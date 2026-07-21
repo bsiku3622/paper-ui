@@ -30,6 +30,8 @@ import {
   type StatusName,
 } from "@studio-baeks/paper-ui";
 
+import { DemoBar } from "../site/chrome";
+
 type State = "todo" | "progress" | "done" | "blocked";
 
 type Issue = {
@@ -99,7 +101,7 @@ export const Demo = () => {
       header: "키",
       render: (r) => (
         <Link href="#" onClick={(e) => e.preventDefault()}>
-          <Text variant="numeric" as="span">
+          <Text variant="body" as="span">
             {r.key}
           </Text>
         </Link>
@@ -132,6 +134,8 @@ export const Demo = () => {
 
   return (
     <Stack>
+      {/* 데모는 실제 제품처럼 자체 Navbar 를 갖고, 통합 DemoBar 로 사이트에 이어진다 */}
+      <DemoBar />
       <Navbar
         brand={
           <Inline gap="sm">

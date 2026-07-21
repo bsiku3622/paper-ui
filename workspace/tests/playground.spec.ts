@@ -12,18 +12,18 @@ const hexToRgb = (hex: string) => {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/#/playground");
+  await page.goto("/playground");
   await page.getByTestId("text-title").waitFor();
 });
 
 // ── 타입 스케일 — 6 variant 의 크기·굵기가 토큰과 일치 ──────────────────────
 const TYPE = {
-  title: { size: "22px", weight: "650" },
+  title: { size: "22px", weight: "700" },
   heading: { size: "15px", weight: "600" },
-  label: { size: "12px", weight: "500" },
-  body: { size: "14px", weight: "400" },
-  numeric: { size: "14px", weight: "450" },
-  caption: { size: "13px", weight: "400" },
+  label: { size: "12px", weight: "600" },
+  body: { size: "14px", weight: "450" },
+  mono: { size: "14px", weight: "450" },
+  caption: { size: "13px", weight: "450" },
 } as const;
 
 for (const [variant, spec] of Object.entries(TYPE)) {
@@ -34,9 +34,8 @@ for (const [variant, spec] of Object.entries(TYPE)) {
   });
 }
 
-test("type · numeric 는 mono + tabular", async ({ page }) => {
-  const el = page.getByTestId("text-numeric");
-  await expect(el).toHaveCSS("font-variant-numeric", "tabular-nums");
+test("type · mono 는 등폭 서체", async ({ page }) => {
+  const el = page.getByTestId("text-mono");
   const fam = await el.evaluate((n) => getComputedStyle(n).fontFamily);
   expect(fam).toMatch(/mono/i);
 });
@@ -123,12 +122,34 @@ test("tooltip · hover 시 나타난다", async ({ page }) => {
   await expect(page.getByRole("tooltip")).toBeVisible();
 });
 
+// ── 컴포넌트 상세 — prop 토글이 preview 와 코드를 함께 움직인다 ──────────────
+test("detail · Button kind 토글이 preview 와 코드에 반영된다", async ({ page }) => {
+  await page.goto("/playground/button");
+  const stageBtn = page.locator(".preview-stage button");
+  const code = page.locator(".code-block pre");
+  await stageBtn.waitFor();
+
+  // 기본 kind=outline → 코드에 kind 가 안 적힌다(기본값 생략), 배경은 투명에 가깝다
+  await expect(code).not.toContainText('kind="solid"');
+
+  // kind=solid 로 바꾸면 코드와 preview 가 함께 바뀐다
+  await page.locator(".detail-body select").selectOption("solid");
+  await expect(code).toContainText('kind="solid"');
+  await expect(stageBtn).toHaveCSS("background-color", hexToRgb("#18181b"));
+});
+
+test("detail · 알 수 없는 slug 는 전수로 되돌린다", async ({ page }) => {
+  await page.goto("/playground/nope");
+  await expect(page).toHaveURL(/\/playground$/);
+  await page.getByTestId("text-title").waitFor();
+});
+
 // ── 콘솔 에러가 없다 ────────────────────────────────────────────────────────
 test("no console errors on playground", async ({ page }: { page: Page }) => {
   const errs: string[] = [];
   page.on("pageerror", (e) => errs.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errs.push(m.text()));
-  await page.goto("/#/playground");
+  await page.goto("/playground");
   await page.getByTestId("text-title").waitFor();
   await page.waitForTimeout(500);
   expect(errs).toEqual([]);
