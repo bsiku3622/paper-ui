@@ -1,23 +1,28 @@
-import { style } from "@vanilla-extract/css";
+import { style, styleVariants } from "@vanilla-extract/css";
 
 import { tokens } from "../tokens";
 
 export const tooltipWrap = style({ position: "relative", display: "inline-flex" });
 
-// 떠 있는 것 — 그래서 그림자를 갖는다. 이 시스템에서 그림자는 overlay 의 표식.
 export const tooltipBubble = style({
   position: "absolute",
-  bottom: "calc(100% + 6px)",
   left: "50%",
   transform: "translateX(-50%)",
   zIndex: tokens.shape.z.overlay,
   whiteSpace: "nowrap",
   padding: `${tokens.shape.space.xs} ${tokens.shape.space.sm}`,
-  borderRadius: tokens.shape.radius.base,
+  borderRadius: tokens.shape.radius.sm,
   background: tokens.color.ink.base,
   color: tokens.color.paper.base,
   fontFamily: tokens.font.sans,
   fontSize: "0.75rem",
+  fontWeight: "450",
   boxShadow: tokens.shape.shadow.overlay,
   pointerEvents: "none",
+});
+
+// 위/아래 — trigger 주변 공간에 따라 시스템이 고른다 (auto-flip).
+export const tooltipPlacement = styleVariants({
+  top: { bottom: "calc(100% + 6px)" },
+  bottom: { top: "calc(100% + 6px)" },
 });
