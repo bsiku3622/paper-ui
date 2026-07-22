@@ -58,7 +58,7 @@ const STATE_STATUS: Record<State, StatusName | undefined> = {
   todo: undefined,
   progress: "info",
   done: "success",
-  blocked: "error",
+  blocked: "danger",
 };
 
 // avatar — 전용 컴포넌트 없이 Box 조합으로. pill + muted 면 + 이니셜.
@@ -73,8 +73,8 @@ const Avatar = ({ name }: { name: string }) => (
       height: "1.5rem",
       display: "inline-grid",
       placeItems: "center",
-      fontSize: "0.6875rem",
-      fontWeight: 600,
+      fontSize: "var(--pui-text-size-label)",
+      fontWeight: "var(--pui-text-weight-semibold)",
     }}
   >
     {name.slice(0, 1)}
@@ -149,13 +149,13 @@ export const Demo = () => {
                 color: tokens.color.primary.fg,
                 display: "grid",
                 placeItems: "center",
-                fontSize: "0.8125rem",
-                fontWeight: 700,
+                fontSize: "var(--pui-text-size-caption)",
+                fontWeight: "var(--pui-text-weight-bold)",
               }}
             >
               S
             </Box>
-            <Text variant="heading">Studio</Text>
+            <Text variant="subheading">Studio</Text>
           </Inline>
         }
         items={[
@@ -170,7 +170,7 @@ export const Demo = () => {
               <Field placeholder="검색…" aria-label="검색" />
             </Box>
             <Tooltip label="새 이슈 (C)">
-              <Button kind="solid" onClick={() => setOpen(true)}>
+              <Button onClick={() => setOpen(true)}>
                 새 이슈
               </Button>
             </Tooltip>
@@ -179,7 +179,7 @@ export const Demo = () => {
       />
 
       <Box paddingX="xl" paddingY="xl">
-        <Stack gap="xl" style={{ maxWidth: "72rem", marginInline: "auto" }}>
+        <Stack gap="xl" style={{ maxWidth: tokens.layout.container.content, marginInline: "auto" }}>
           <Stack gap="xs">
             <Text variant="label">프로젝트 · Studio UI</Text>
             <Inline justify="between" align="baseline">
@@ -239,8 +239,8 @@ export const Demo = () => {
         onClose={() => setOpen(false)}
         footer={
           <>
-            <Button kind="quiet" onClick={() => setOpen(false)}>취소</Button>
-            <Button kind="solid" onClick={() => setOpen(false)}>만들기</Button>
+            <Button variant="quiet" onClick={() => setOpen(false)}>취소</Button>
+            <Button onClick={() => setOpen(false)}>만들기</Button>
           </>
         }
       >

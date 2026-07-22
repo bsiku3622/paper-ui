@@ -20,7 +20,7 @@ export const SITE_NAV = [
 const isActive = (pathname: string, to: string) =>
   to === "/" ? pathname === "/" : pathname.startsWith(to);
 
-export const NAV_HEIGHT = "3.5rem";
+export const NAV_HEIGHT = tokens.shape.atom.navbar;
 
 // 브랜드 — 손글씨 로고. 홈으로 가는 통로.
 const Brand = ({ height = 26 }: { height?: number }) => (
@@ -33,43 +33,32 @@ const Brand = ({ height = 26 }: { height?: number }) => (
 export const SiteNav = () => {
   const { pathname } = useLocation();
   return (
-    <Box
-      as="header"
-      paper="base"
-      paddingX="xl"
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 20,
-        borderBottom: `1px solid ${tokens.color.border.base}`,
-      }}
-    >
-      <Inline gap="xl" justify="between" style={{ height: NAV_HEIGHT, maxWidth: "72rem", marginInline: "auto" }}>
-        <Inline gap="xl" align="center">
+    <Box as="header" paddingX="xl" className="gnb">
+      <div className="gnb-inner">
+        <Inline gap="lg" align="center">
           <Brand />
-          <Inline as="nav" gap="lg">
+          <nav className="gnb-nav">
             {SITE_NAV.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                style={{
-                  textDecoration: "none",
-                  fontSize: "0.875rem",
-                  fontWeight: isActive(pathname, n.to) ? 550 : 450,
-                  color: isActive(pathname, n.to) ? tokens.color.ink.base : tokens.color.ink.soft,
-                }}
-              >
+              <Link key={n.to} to={n.to} className="gnb-link" data-active={isActive(pathname, n.to)}>
                 {n.label}
               </Link>
             ))}
-          </Inline>
+          </nav>
         </Inline>
-        <Inline gap="md" align="center">
-          <Text variant="caption" as="span" ink="faint" style={{ fontVariantNumeric: "tabular-nums" }}>
-            v0.1.0
-          </Text>
+        <Inline gap="sm" align="center">
+          <Box
+            paper="subtle"
+            radius="pill"
+            paddingX="sm"
+            paddingY="xs"
+            style={{ border: `${tokens.shape.constants.borderWidth} solid ${tokens.color.border.base}` }}
+          >
+            <Text variant="caption" as="span" ink="soft" style={{ fontVariantNumeric: "tabular-nums" }}>
+              v0.1.0
+            </Text>
+          </Box>
         </Inline>
-      </Inline>
+      </div>
     </Box>
   );
 };
@@ -85,7 +74,7 @@ export const DemoBar = () => (
       color: tokens.color.paper.base,
     }}
   >
-    <Inline gap="md" justify="between" align="center" style={{ height: "2.5rem", maxWidth: "72rem", marginInline: "auto" }}>
+    <Inline gap="md" justify="between" align="center" style={{ height: tokens.shape.height.lg.interaction, maxWidth: tokens.layout.container.content, marginInline: "auto" }}>
       <Inline gap="sm" align="center">
         <Link to="/" style={{ textDecoration: "none", color: tokens.color.paper.base, display: "inline-flex" }} aria-label="Paper UI 홈">
           <Logo height={17} />
@@ -95,7 +84,7 @@ export const DemoBar = () => (
         </Text>
       </Inline>
       <Link to="/" style={{ textDecoration: "none" }}>
-        <Text variant="caption" as="span" style={{ color: tokens.color.paper.base, fontWeight: 550 }}>
+        <Text variant="caption" as="span" style={{ color: tokens.color.paper.base, fontWeight: tokens.text.weight.medium }}>
           ← 사이트로
         </Text>
       </Link>

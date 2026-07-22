@@ -2,26 +2,21 @@ import { style } from "@vanilla-extract/css";
 
 import { tokens } from "../tokens";
 
-// 상태 한 낱말. status 면 wash(옅은 색 면), 아니면 조용한 회색.
+// geometry 만. 색은 resolveColorClassnames("soft", status) 가 붙이는 pui-c-soft-*
+// 클래스가 정한다 (옅은 색 면 = soft variant). Badge 는 gate(pui-interactive)를
+// 붙이지 않아 hover 색이 뜨지 않는다 — 표시용이지 누르는 자리가 아니다.
 export const badgeRoot = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: tokens.shape.space.xs,
-  height: "1.375rem",
-  paddingInline: tokens.shape.space.sm,
-  borderRadius: tokens.shape.radius.sm,
-  borderWidth: tokens.shape.borderWidth.base,
+  gap: tokens.shape.gap.xs,
+  height: tokens.shape.atom.badgeHeight,
+  paddingInline: tokens.shape.padding.sm.interaction,
+  borderRadius: tokens.shape.radius.interaction,
+  borderWidth: tokens.shape.constants.borderWidth,
   borderStyle: "solid",
-  borderColor: "transparent",
-  fontFamily: tokens.font.sans,
-  fontSize: "0.75rem",
-  fontWeight: tokens.weight.medium,
-  letterSpacing: "0",
+  fontFamily: tokens.text.font.sans,
+  fontSize: tokens.text.size.label,
+  fontWeight: tokens.text.weight.medium,
+  letterSpacing: tokens.text.tracking.caption,
   whiteSpace: "nowrap",
-});
-
-// 무채색 기본 배지.
-export const badgeNeutral = style({
-  background: tokens.color.paper.muted,
-  color: tokens.color.ink.soft,
 });

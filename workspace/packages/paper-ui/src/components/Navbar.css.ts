@@ -1,13 +1,13 @@
 import { style } from "@vanilla-extract/css";
 
-import { tokens } from "../tokens";
+import { tokens, stateTransition } from "../tokens";
 
 export const navbarRoot = style({
   position: "sticky",
   top: 0,
-  zIndex: tokens.shape.z.sticky,
-  minHeight: "3.25rem",
-  borderBottomWidth: tokens.shape.borderWidth.base,
+  zIndex: tokens.layout.z.sticky,
+  minHeight: tokens.shape.atom.navbar,
+  borderBottomWidth: tokens.shape.constants.borderWidth,
   borderBottomStyle: "solid",
   borderBottomColor: tokens.color.border.base,
 });
@@ -17,17 +17,17 @@ export const navItem = style({
   background: "transparent",
   border: "none",
   cursor: "pointer",
-  height: "2rem",
-  paddingInline: tokens.shape.space.sm,
-  borderRadius: tokens.shape.radius.sm,
-  fontFamily: tokens.font.sans,
-  fontSize: "0.875rem",
+  height: tokens.shape.atom.navItem,
+  paddingInline: tokens.shape.padding.sm.interaction,
+  borderRadius: tokens.shape.radius.interaction,
+  fontFamily: tokens.text.font.sans,
+  fontSize: tokens.text.size.body,
   color: tokens.color.ink.soft,
-  transition: "background 130ms ease, color 130ms ease",
+  transition: stateTransition("background", "color"),
   selectors: { "&:hover": { color: tokens.color.ink.base, background: tokens.color.paper.muted } },
 });
 
 export const navItemActive = style({
   color: tokens.color.ink.base,
-  fontWeight: tokens.weight.medium,
+  fontWeight: tokens.text.weight.medium,
 });

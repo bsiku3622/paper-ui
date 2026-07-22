@@ -1,13 +1,13 @@
 import { style } from "@vanilla-extract/css";
 
-import { tokens } from "../tokens";
+import { tokens, stateTransition } from "../tokens";
 
 export const tabsList = style({
   display: "inline-flex",
-  gap: "2px",
-  padding: "3px",
+  gap: tokens.shape.atom.tabsTrackGap,
+  padding: tokens.shape.atom.tabsTrackPad,
   background: tokens.color.paper.muted,
-  borderRadius: tokens.shape.radius.md,
+  borderRadius: tokens.shape.radius.layout.md,
 });
 
 export const tabItem = style({
@@ -15,14 +15,14 @@ export const tabItem = style({
   background: "transparent",
   border: "none",
   cursor: "pointer",
-  height: "1.75rem",
-  paddingInline: tokens.shape.space.md,
-  borderRadius: tokens.shape.radius.sm,
-  fontFamily: tokens.font.sans,
-  fontSize: "0.8125rem",
-  fontWeight: tokens.weight.medium,
+  height: tokens.shape.height.sm.interaction,
+  paddingInline: tokens.shape.padding.md.interaction,
+  borderRadius: tokens.shape.radius.interaction,
+  fontFamily: tokens.text.font.sans,
+  fontSize: tokens.text.size.caption,
+  fontWeight: tokens.text.weight.medium,
   color: tokens.color.ink.soft,
-  transition: "background 130ms ease, color 130ms ease",
+  transition: stateTransition("background", "color"),
   selectors: { "&:hover": { color: tokens.color.ink.base } },
 });
 

@@ -44,13 +44,13 @@ const LiveSampler = () => {
   const [tab, setTab] = useState("form");
   const [agree, setAgree] = useState(true);
   const [priority, setPriority] = useState("보통");
-  const STATUSES: StatusName[] = ["info", "success", "error"];
+  const STATUSES: StatusName[] = ["info", "success", "warning", "danger"];
 
   return (
     <Card style={{ width: "100%" }}>
       <Stack gap="lg">
         <Inline justify="between" align="center">
-          <Text variant="heading">라이브 샘플러</Text>
+          <Text variant="subheading">라이브 샘플러</Text>
           <Text variant="caption" ink="faint">실제 컴포넌트</Text>
         </Inline>
 
@@ -99,7 +99,7 @@ const LiveSampler = () => {
             </Inline>
             <Divider />
             <Inline gap="sm" wrap align="center">
-              {(["blue", "green", "red"] as const).map((a) => (
+              {(["blue", "green", "amber", "red"] as const).map((a) => (
                 <Inline key={a} gap="sm" align="center">
                   <Box accent={a} tone="dot" radius="pill" style={{ width: "0.75rem", height: "0.75rem" }} />
                   <Text variant="caption" as="span" className={`pui-${a}-ink`}>{a}</Text>
@@ -111,15 +111,16 @@ const LiveSampler = () => {
 
         {tab === "action" && (
           <Stack gap="md">
-            <Text variant="caption" ink="soft">면을 채우는 건 검정 primary 뿐. 색은 danger 처럼 뜻을 질 때만.</Text>
+            <Text variant="caption" ink="soft">variant(무게) × status(색)가 직교한다. 큰 면을 채우는 건 검정뿐, 색은 뜻을 질 때만.</Text>
             <Inline gap="sm" wrap>
-              <Button kind="solid">저장</Button>
-              <Button kind="outline">미리보기</Button>
-              <Button kind="quiet">취소</Button>
+              <Button>저장</Button>
+              <Button variant="soft">미리보기</Button>
+              <Button variant="quiet">취소</Button>
             </Inline>
             <Inline gap="sm" wrap>
-              <Button kind="solid" danger>삭제</Button>
-              <Button kind="outline" disabled>비활성</Button>
+              <Button status="danger">삭제</Button>
+              <Button variant="soft" status="success">완료</Button>
+              <Button variant="outline" disabled>비활성</Button>
             </Inline>
           </Stack>
         )}
@@ -152,7 +153,7 @@ const DemoPreview = () => (
     <Box paper="base" padding="md">
       <Stack gap="xs">
         {PREVIEW_ROWS.map((r) => (
-          <Inline key={r.key} gap="md" align="center" paddingX="sm" paddingY="sm" style={{ borderRadius: tokens.shape.radius.sm }}>
+          <Inline key={r.key} gap="md" align="center" paddingX="sm" paddingY="sm" style={{ borderRadius: tokens.shape.radius.interaction }}>
             <Text variant="caption" as="span" ink="soft" style={{ width: "4.5rem", fontVariantNumeric: "tabular-nums" }}>{r.key}</Text>
             <Text variant="body" as="span" style={{ flex: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.title}</Text>
             <Badge status={r.status}>{r.label}</Badge>
@@ -168,7 +169,7 @@ export const Home = () => (
     <SiteNav />
 
     <Box paddingX="xl">
-      <Stack gap="xl" style={{ maxWidth: "72rem", marginInline: "auto", width: "100%" }}>
+      <Stack gap="xl" style={{ maxWidth: tokens.layout.container.content, marginInline: "auto", width: "100%" }}>
         {/* ── Hero ─────────────────────────────────────────────── */}
         <Box className="hero-grid" style={{ paddingBlock: "3.5rem 3rem" }}>
           <Stack gap="lg">
@@ -179,26 +180,26 @@ export const Home = () => (
 
             <Logo height={112} style={{ maxWidth: "100%", height: "auto", width: "min(26rem, 72vw)" }} />
 
-            <Text variant="title" ink="base" style={{ fontSize: "1.75rem", lineHeight: 1.25, letterSpacing: "-0.02em", maxWidth: "30rem" }}>
+            <Text variant="title" style={{ maxWidth: "30rem" }}>
               순백과 검정, 그리고 의미가 있을 때만의 색.
             </Text>
-            <Text variant="body" ink="soft" style={{ maxWidth: "32rem", fontSize: "0.9375rem" }}>
+            <Text variant="body" ink="soft" style={{ maxWidth: "32rem" }}>
               복잡한 웹앱을 위한 디자인 시스템입니다. Atlassian의 밀도, shadcn의 뉴트럴, ChatGPT의 조용함, SwiftUI의 마감을 한 결로 묶었습니다.
             </Text>
 
             <Inline gap="sm" style={{ marginTop: "0.25rem" }}>
               <Link to="/docs" style={{ textDecoration: "none" }}>
-                <Button kind="solid">문서 보기</Button>
+                <Button>문서 보기</Button>
               </Link>
               <Link to="/playground" style={{ textDecoration: "none" }}>
-                <Button kind="outline">플레이그라운드</Button>
+                <Button variant="outline">플레이그라운드</Button>
               </Link>
             </Inline>
 
             <Inline gap="xl" style={{ marginTop: "0.5rem" }}>
               {STAT.map((s) => (
                 <Stack key={s.l} gap="xs">
-                  <Text variant="title" as="span" style={{ fontSize: "1.5rem", fontVariantNumeric: "tabular-nums" }}>{s.n}</Text>
+                  <Text variant="title" as="span" style={{ fontVariantNumeric: "tabular-nums" }}>{s.n}</Text>
                   <Text variant="caption" ink="soft">{s.l}</Text>
                 </Stack>
               ))}
@@ -231,7 +232,7 @@ export const Home = () => (
             {PRINCIPLES.map((p) => (
               <Card key={p.k}>
                 <Stack gap="xs">
-                  <Text variant="heading">{p.k}</Text>
+                  <Text variant="subheading">{p.k}</Text>
                   <Text variant="caption" ink="soft">{p.v}</Text>
                 </Stack>
               </Card>
