@@ -1,4 +1,4 @@
-// Playground(전수) — 20 개 컴포넌트를 한 화면에 전부 깔아둔 레퍼런스.
+// Playground(전수) — 컴포넌트를 한 화면에 전부 깔아둔 레퍼런스.
 //
 // 두 독자를 위한 표면:
 //   1. 사람 — variant/state 를 한눈에 훑고 결이 맞는지 본다. 개별 컴포넌트를 만져
@@ -81,7 +81,7 @@ export const Playground = () => {
         <Stack gap="xs">
           <Text variant="label">Studio Baeks · Design System</Text>
           <Text variant="title">Component Playground</Text>
-          <Text variant="caption">20 컴포넌트 · variant · state 전수. 이 페이지가 자동 테스트의 대상이다. 개별 컴포넌트는 사이드바에서 상세로.</Text>
+          <Text variant="caption">26 컴포넌트 · variant · state 전수. 이 페이지가 자동 테스트의 대상이다. 개별 컴포넌트는 사이드바에서 상세로.</Text>
         </Stack>
 
         {/* ── Tokens ─────────────────────────────────────────── */}
@@ -135,6 +135,11 @@ export const Playground = () => {
             <Button variant="soft" status="warning">주의</Button>
             <Button variant="quiet" status="danger">지우기</Button>
           </Spec>
+          <Spec label="size — 크기 3 단 sm·md·lg (fontSize 는 14 고정, lg 만 16·semibold)" testid="spec-button-sizes">
+            <Button size="sm" data-testid="btn-sm">sm</Button>
+            <Button size="md" data-testid="btn-md">md</Button>
+            <Button size="lg" data-testid="btn-lg">lg</Button>
+          </Spec>
           <Spec label="state">
             <Button disabled data-testid="btn-disabled">disabled</Button>
           </Spec>
@@ -161,6 +166,17 @@ export const Playground = () => {
                 { value: "b", label: "옵션 B" },
               ]} />
             </Box>
+          </Spec>
+          {/* size 정렬 — Field·Select·Button 이 같은 사다리라 나란히 두면 높이가 맞는다 */}
+          <Spec label="size md — Field · Select · Button 같은 높이" testid="spec-size-md">
+            <Box style={{ width: "10rem" }}><Field size="md" placeholder="Field" aria-label="field md" /></Box>
+            <Box style={{ width: "9rem" }}><Select size="md" options={[{ value: "a", label: "Select" }]} /></Box>
+            <Button size="md">Button</Button>
+          </Spec>
+          <Spec label="size lg — 셋이 함께 커진다" testid="spec-size-lg">
+            <Box style={{ width: "10rem" }}><Field size="lg" placeholder="Field" aria-label="field lg" /></Box>
+            <Box style={{ width: "9rem" }}><Select size="lg" options={[{ value: "a", label: "Select" }]} /></Box>
+            <Button size="lg">Button</Button>
           </Spec>
           <Spec label="Checkbox">
             <Inline as="label" gap="sm">

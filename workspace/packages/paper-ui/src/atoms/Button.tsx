@@ -11,11 +11,15 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import { joinClass } from "../internal/joinClass";
 import { resolveColorClassnames, INTERACTIVE, type Variant, type ColorStatus } from "../resolvers";
-import { buttonRoot } from "./Button.css";
+import type { ControlSize } from "../tokens";
+import { buttonRoot, buttonSize } from "./Button.css";
 
 export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   variant?: Variant;
   status?: ColorStatus;
+  // 크기 3 단 (sm·md·lg). md 가 anchor(기본), sm 은 밀집/보조, lg 는 CTA. Field·Select 와
+  // 같은 사다리라 나란히 두면 높이가 맞는다.
+  size?: ControlSize;
   children?: ReactNode;
   className?: string;
 };
@@ -23,6 +27,7 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "classNa
 export const Button = ({
   variant = "solid",
   status = "default",
+  size = "md",
   children,
   className,
   type = "button",
@@ -30,7 +35,7 @@ export const Button = ({
 }: ButtonProps) => (
   <button
     type={type}
-    className={joinClass(INTERACTIVE, buttonRoot, resolveColorClassnames(variant, status), className)}
+    className={joinClass(INTERACTIVE, buttonRoot, buttonSize[size], resolveColorClassnames(variant, status), className)}
     {...rest}
   >
     {children}

@@ -21,12 +21,19 @@ import {
   Link,
   Modal,
   Navbar,
+  Banner,
   Select,
   Stack,
   Table,
   Tabs,
   Text,
   TextField,
+  Textarea,
+  Switch,
+  Radio,
+  RadioGroup,
+  Spinner,
+  Alert,
   Tooltip,
   tokens,
   type Column,
@@ -103,6 +110,43 @@ export const COMPONENTS: CompSpec[] = [
     ),
     code: (st) => `<Box paper="${s(st.paper)}" radius="${s(st.radius)}" padding="${s(st.padding)}">…</Box>`,
   },
+  {
+    slug: "stack",
+    name: "Stack",
+    group: "Primitives",
+    blurb: "세로로 쌓는다. gap 으로 사이 간격만 정한다 — 나머지는 자식이 알아서.",
+    controls: [{ kind: "enum", prop: "gap", label: "gap", options: ["sm", "md", "lg"], def: "md" }],
+    render: (st) => (
+      <Stack gap={s(st.gap) as "sm" | "md" | "lg"} style={{ width: "12rem" }}>
+        {["하나", "둘", "셋"].map((t) => (
+          <Box key={t} paper="muted" radius="sm" padding="sm">
+            <Text variant="caption" as="span">{t}</Text>
+          </Box>
+        ))}
+      </Stack>
+    ),
+    code: (st) => `<Stack gap="${s(st.gap)}">\n  <Box>…</Box>\n  <Box>…</Box>\n</Stack>`,
+  },
+  {
+    slug: "inline",
+    name: "Inline",
+    group: "Primitives",
+    blurb: "가로로 늘어놓는다. gap · justify · align · wrap 으로 한 줄 배치를 정한다.",
+    controls: [
+      { kind: "enum", prop: "gap", label: "gap", options: ["sm", "md", "lg"], def: "sm" },
+      { kind: "enum", prop: "justify", label: "justify", options: ["start", "center", "end", "between"], def: "start" },
+    ],
+    render: (st) => (
+      <Inline gap={s(st.gap) as "sm" | "md" | "lg"} justify={s(st.justify) as "start" | "center" | "end" | "between"} style={{ width: "18rem" }}>
+        {["A", "B", "C"].map((t) => (
+          <Box key={t} paper="muted" radius="sm" padding="sm">
+            <Text variant="caption" as="span">{t}</Text>
+          </Box>
+        ))}
+      </Inline>
+    ),
+    code: (st) => `<Inline gap="${s(st.gap)}"${AE("justify", s(st.justify), "start")}>\n  …\n</Inline>`,
+  },
 
   // ─ Atoms ─
   {
@@ -113,6 +157,7 @@ export const COMPONENTS: CompSpec[] = [
     controls: [
       { kind: "enum", prop: "variant", label: "variant", options: ["solid", "soft", "outline", "quiet"], def: "solid" },
       { kind: "enum", prop: "status", label: "status", options: ["default", "info", "success", "warning", "danger"], def: "default" },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
       { kind: "text", prop: "children", label: "children", def: "버튼" },
     ],
@@ -120,13 +165,14 @@ export const COMPONENTS: CompSpec[] = [
       <Button
         variant={s(st.variant) as "solid" | "soft" | "outline" | "quiet"}
         status={s(st.status) as "default" | StatusName}
+        size={s(st.size) as "sm" | "md" | "lg"}
         disabled={b(st.disabled)}
       >
         {s(st.children)}
       </Button>
     ),
     code: (st) =>
-      `<Button${AE("variant", s(st.variant), "solid")}${AE("status", s(st.status), "default")}${A("disabled", b(st.disabled))}>${s(st.children)}</Button>`,
+      `<Button${AE("variant", s(st.variant), "solid")}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${A("disabled", b(st.disabled))}>${s(st.children)}</Button>`,
   },
   {
     slug: "badge",
@@ -135,12 +181,13 @@ export const COMPONENTS: CompSpec[] = [
     blurb: "상태 한 낱말. status 를 주면 옅은 색 면(wash)이 붙는다. 없으면 중립.",
     controls: [
       { kind: "enum", prop: "status", label: "status", options: ["none", "info", "success", "warning", "danger"], def: "info" },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
       { kind: "text", prop: "children", label: "children", def: "진행" },
     ],
     render: (st) => (
-      <Badge status={st.status === "none" ? undefined : (s(st.status) as StatusName)}>{s(st.children)}</Badge>
+      <Badge status={st.status === "none" ? undefined : (s(st.status) as StatusName)} size={s(st.size) as "sm" | "md" | "lg"}>{s(st.children)}</Badge>
     ),
-    code: (st) => `<Badge${st.status === "none" ? "" : A("status", s(st.status))}>${s(st.children)}</Badge>`,
+    code: (st) => `<Badge${st.status === "none" ? "" : A("status", s(st.status))}${AE("size", s(st.size), "md")}>${s(st.children)}</Badge>`,
   },
   {
     slug: "field",
@@ -150,16 +197,17 @@ export const COMPONENTS: CompSpec[] = [
     controls: [
       { kind: "text", prop: "placeholder", label: "placeholder", def: "검색…" },
       { kind: "enum", prop: "status", label: "status", options: ["default", "info", "success", "warning", "danger"], def: "default" },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
       { kind: "bool", prop: "numeric", label: "numeric", def: false },
     ],
     render: (st) => (
       <Box style={{ width: "16rem" }}>
-        <Field placeholder={s(st.placeholder)} status={s(st.status) as "default" | StatusName} disabled={b(st.disabled)} numeric={b(st.numeric)} />
+        <Field placeholder={s(st.placeholder)} status={s(st.status) as "default" | StatusName} size={s(st.size) as "sm" | "md" | "lg"} disabled={b(st.disabled)} numeric={b(st.numeric)} />
       </Box>
     ),
     code: (st) =>
-      `<Field${A("placeholder", s(st.placeholder))}${AE("status", s(st.status), "default")}${A("disabled", b(st.disabled))}${A("numeric", b(st.numeric))} />`,
+      `<Field${A("placeholder", s(st.placeholder))}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${A("disabled", b(st.disabled))}${A("numeric", b(st.numeric))} />`,
   },
   {
     slug: "checkbox",
@@ -168,17 +216,18 @@ export const COMPONENTS: CompSpec[] = [
     blurb: "켜고 끄는 네모. 라벨과 나란히 두면 통째로 누를 수 있다.",
     controls: [
       { kind: "bool", prop: "checked", label: "checked", def: true },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
       { kind: "text", prop: "label", label: "label", def: "동의합니다" },
     ],
     render: (st) => (
       <Inline as="label" gap="sm" align="center">
-        <Checkbox checked={b(st.checked)} disabled={b(st.disabled)} readOnly />
+        <Checkbox checked={b(st.checked)} size={s(st.size) as "sm" | "md" | "lg"} disabled={b(st.disabled)} readOnly />
         <Text variant="body" as="span">{s(st.label)}</Text>
       </Inline>
     ),
     code: (st) =>
-      `<Inline as="label" gap="sm" align="center">\n  <Checkbox checked={${b(st.checked)}}${A("disabled", b(st.disabled))} />\n  <Text variant="body" as="span">${s(st.label)}</Text>\n</Inline>`,
+      `<Inline as="label" gap="sm" align="center">\n  <Checkbox checked={${b(st.checked)}}${AE("size", s(st.size), "md")}${A("disabled", b(st.disabled))} />\n  <Text variant="body" as="span">${s(st.label)}</Text>\n</Inline>`,
   },
   {
     slug: "link",
@@ -203,10 +252,14 @@ export const COMPONENTS: CompSpec[] = [
     name: "Select",
     group: "Atoms",
     blurb: "native select 를 종이 결로 감싼 것. options 를 data 로 받는다.",
-    controls: [{ kind: "bool", prop: "disabled", label: "disabled", def: false }],
+    controls: [
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "bool", prop: "disabled", label: "disabled", def: false },
+    ],
     render: (st) => (
       <Box style={{ width: "12rem" }}>
         <Select
+          size={s(st.size) as "sm" | "md" | "lg"}
           disabled={b(st.disabled)}
           options={[
             { value: "a", label: "옵션 A" },
@@ -217,23 +270,26 @@ export const COMPONENTS: CompSpec[] = [
       </Box>
     ),
     code: (st) =>
-      `<Select${A("disabled", b(st.disabled))}\n  options={[\n    { value: "a", label: "옵션 A" },\n    { value: "b", label: "옵션 B" },\n  ]}\n/>`,
+      `<Select${AE("size", s(st.size), "md")}${A("disabled", b(st.disabled))}\n  options={[\n    { value: "a", label: "옵션 A" },\n    { value: "b", label: "옵션 B" },\n  ]}\n/>`,
   },
   {
     slug: "icon",
     name: "Icon",
     group: "Atoms",
     blurb: "24 그리드 stroke 아이콘. 자식 svg path 를 감싸 currentColor 로 그린다.",
-    controls: [{ kind: "enum", prop: "ink", label: "잉크", options: ["base", "soft", "faint"], def: "base" }],
+    controls: [
+      { kind: "enum", prop: "ink", label: "잉크", options: ["base", "soft", "faint"], def: "base" },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+    ],
     render: (st) => (
       <Text ink={s(st.ink) as "base" | "soft" | "faint"} as="span">
-        <Icon aria-label="정보">
+        <Icon aria-label="정보" size={s(st.size) as "sm" | "md" | "lg"}>
           <circle cx="12" cy="12" r="9" />
           <path d="M12 11v5M12 8h.01" />
         </Icon>
       </Text>
     ),
-    code: () => `<Icon aria-label="정보">\n  <circle cx="12" cy="12" r="9" />\n  <path d="M12 11v5M12 8h.01" />\n</Icon>`,
+    code: (st) => `<Icon aria-label="정보"${AE("size", s(st.size), "md")}>\n  <circle cx="12" cy="12" r="9" />\n  <path d="M12 11v5M12 8h.01" />\n</Icon>`,
   },
   {
     slug: "divider",
@@ -251,6 +307,75 @@ export const COMPONENTS: CompSpec[] = [
       </Box>
     ),
     code: () => `<Divider />`,
+  },
+  {
+    slug: "textarea",
+    name: "Textarea",
+    group: "Atoms",
+    blurb: "여러 줄 입력. Field 와 같은 status 축, 세로로만 resize.",
+    controls: [
+      { kind: "text", prop: "placeholder", label: "placeholder", def: "여러 줄 입력…" },
+      { kind: "enum", prop: "status", label: "status", options: ["default", "info", "success", "warning", "danger"], def: "default" },
+      { kind: "bool", prop: "disabled", label: "disabled", def: false },
+    ],
+    render: (st) => (
+      <Box style={{ width: "18rem" }}>
+        <Textarea placeholder={s(st.placeholder)} status={s(st.status) as "default" | StatusName} disabled={b(st.disabled)} rows={3} />
+      </Box>
+    ),
+    code: (st) =>
+      `<Textarea${A("placeholder", s(st.placeholder))}${AE("status", s(st.status), "default")}${A("disabled", b(st.disabled))} />`,
+  },
+  {
+    slug: "switch",
+    name: "Switch",
+    group: "Atoms",
+    blurb: "켬/끔 토글. 즉시 적용되는 설정 자리. 켜지면 검정 트랙(색이 아니라 primary).",
+    controls: [
+      { kind: "bool", prop: "checked", label: "checked", def: true },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "bool", prop: "disabled", label: "disabled", def: false },
+      { kind: "text", prop: "label", label: "label", def: "알림 받기" },
+    ],
+    render: (st) => (
+      <Inline as="label" gap="sm" align="center">
+        <Switch checked={b(st.checked)} size={s(st.size) as "sm" | "md" | "lg"} disabled={b(st.disabled)} readOnly />
+        <Text variant="body" as="span">{s(st.label)}</Text>
+      </Inline>
+    ),
+    code: (st) =>
+      `<Inline as="label" gap="sm" align="center">\n  <Switch checked={${b(st.checked)}}${AE("size", s(st.size), "md")}${A("disabled", b(st.disabled))} />\n  <Text variant="body" as="span">${s(st.label)}</Text>\n</Inline>`,
+  },
+  {
+    slug: "radio",
+    name: "Radio",
+    group: "Atoms",
+    blurb: "여럿 중 하나. 보통 RadioGroup 이 묶지만 단독 원자로도 쓴다.",
+    controls: [
+      { kind: "bool", prop: "checked", label: "checked", def: true },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "bool", prop: "disabled", label: "disabled", def: false },
+      { kind: "text", prop: "label", label: "label", def: "옵션" },
+    ],
+    render: (st) => (
+      <Inline as="label" gap="sm" align="center">
+        <Radio checked={b(st.checked)} size={s(st.size) as "sm" | "md" | "lg"} disabled={b(st.disabled)} readOnly />
+        <Text variant="body" as="span">{s(st.label)}</Text>
+      </Inline>
+    ),
+    code: (st) =>
+      `<Inline as="label" gap="sm" align="center">\n  <Radio checked={${b(st.checked)}}${AE("size", s(st.size), "md")}${A("disabled", b(st.disabled))} />\n  <Text variant="body" as="span">${s(st.label)}</Text>\n</Inline>`,
+  },
+  {
+    slug: "spinner",
+    name: "Spinner",
+    group: "Atoms",
+    blurb: "진행 중 표시. 옅은 링에 한 조각만 진해 회전으로 읽힌다. 주기는 motion 토큰.",
+    controls: [
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+    ],
+    render: (st) => <Spinner size={s(st.size) as "sm" | "md" | "lg"} />,
+    code: (st) => `<Spinner${AE("size", s(st.size), "md")} />`,
   },
 
   // ─ Molecules ─
@@ -298,10 +423,12 @@ export const COMPONENTS: CompSpec[] = [
     name: "Tabs",
     group: "Molecules",
     blurb: "세그먼트 컨트롤. 활성은 흰 pill 로 떠오른다(그림자 없이).",
-    controls: [],
-    render: () => <TabsDemo />,
-    code: () =>
-      `const [tab, setTab] = useState("one");\n<Tabs value={tab} onChange={setTab} items={[\n  { value: "one", label: "하나" },\n  { value: "two", label: "둘" },\n  { value: "three", label: "셋" },\n]} />`,
+    controls: [
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "sm" },
+    ],
+    render: (st) => <TabsDemo size={s(st.size) as "sm" | "md" | "lg"} />,
+    code: (st) =>
+      `const [tab, setTab] = useState("one");\n<Tabs value={tab} onChange={setTab}${AE("size", s(st.size), "sm")} items={[\n  { value: "one", label: "하나" },\n  { value: "two", label: "둘" },\n  { value: "three", label: "셋" },\n]} />`,
   },
   {
     slug: "tooltip",
@@ -315,6 +442,35 @@ export const COMPONENTS: CompSpec[] = [
       </Tooltip>
     ),
     code: (st) => `<Tooltip label="${s(st.label)}">\n  <Button variant="outline">hover</Button>\n</Tooltip>`,
+  },
+  {
+    slug: "radiogroup",
+    name: "RadioGroup",
+    group: "Molecules",
+    blurb: "여럿 중 하나. Radio + Label 을 options 로 묶고 한 그룹으로 만든다.",
+    controls: [],
+    render: () => <RadioGroupDemo />,
+    code: () =>
+      `const [v, setV] = useState("a");\n<RadioGroup value={v} onChange={setV} options={[\n  { value: "a", label: "옵션 A" },\n  { value: "b", label: "옵션 B" },\n  { value: "c", label: "옵션 C" },\n]} />`,
+  },
+  {
+    slug: "alert",
+    name: "Alert",
+    group: "Molecules",
+    blurb: "상태 한 줄을 옅은 색 면으로 알린다. status 시스템의 표시 자리.",
+    controls: [
+      { kind: "enum", prop: "status", label: "status", options: ["info", "success", "warning", "danger"], def: "info" },
+      { kind: "text", prop: "title", label: "title", def: "확인이 필요합니다" },
+      { kind: "text", prop: "children", label: "children", def: "이 작업은 되돌릴 수 없습니다." },
+    ],
+    render: (st) => (
+      <Box style={{ width: "22rem" }}>
+        <Alert status={s(st.status) as StatusName} title={s(st.title)}>
+          {s(st.children)}
+        </Alert>
+      </Box>
+    ),
+    code: (st) => `<Alert status="${s(st.status)}" title="${s(st.title)}">${s(st.children)}</Alert>`,
   },
 
   // ─ Components ─
@@ -360,19 +516,66 @@ export const COMPONENTS: CompSpec[] = [
     code: () =>
       `<Navbar\n  brand={<Text variant="subheading">Studio</Text>}\n  items={[{ value: "issues", label: "이슈" }, { value: "boards", label: "보드" }]}\n  active="issues"\n  trailing={<Button>새 이슈</Button>}\n/>`,
   },
+  {
+    slug: "banner",
+    name: "Banner",
+    group: "Components",
+    blurb: "얇은 풀폭 상단 바. 화면을 채우는 색은 검정(solid)뿐 — status 색은 그 색의 의미를 짊어질 때(공지·경고)만. 좌 콘텐츠 + 우 액션.",
+    controls: [
+      { kind: "enum", prop: "tone", label: "tone", options: ["solid", "info", "success", "warning", "danger"], def: "solid" },
+      { kind: "text", prop: "children", label: "children", def: "데모 · 이슈 트래커" },
+    ],
+    render: (st) => (
+      <Box style={{ width: "100%", borderRadius: tokens.shape.radius.layout.md, overflow: "hidden" }}>
+        <Banner
+          tone={s(st.tone) as "solid" | StatusName}
+          action={
+            <Text variant="caption" as="span" style={{ color: tokens.color.paper.base, fontWeight: tokens.text.weight.medium }}>
+              ← 사이트로
+            </Text>
+          }
+        >
+          <Text variant="caption" as="span" style={{ color: tokens.color.paper.base, fontWeight: tokens.text.weight.semibold }}>
+            Paper UI
+          </Text>
+          <Text variant="caption" as="span" style={{ color: tokens.color.paper.muted }}>
+            {s(st.children)}
+          </Text>
+        </Banner>
+      </Box>
+    ),
+    code: (st) =>
+      `<Banner${AE("tone", s(st.tone), "solid")} action={<Link>← 사이트로</Link>}>\n  Paper UI · ${s(st.children)}\n</Banner>`,
+  },
 ];
 
 // ── 상태가 필요한 미리보기(내부 컴포넌트) ────────────────────────────────────
-const TabsDemo = () => {
+const TabsDemo = ({ size }: { size?: "sm" | "md" | "lg" }) => {
   const [tab, setTab] = useState("one");
   return (
     <Tabs
       value={tab}
       onChange={setTab}
+      size={size}
       items={[
         { value: "one", label: "하나" },
         { value: "two", label: "둘" },
         { value: "three", label: "셋" },
+      ]}
+    />
+  );
+};
+
+const RadioGroupDemo = () => {
+  const [v, setV] = useState("a");
+  return (
+    <RadioGroup
+      value={v}
+      onChange={setV}
+      options={[
+        { value: "a", label: "옵션 A" },
+        { value: "b", label: "옵션 B" },
+        { value: "c", label: "옵션 C" },
       ]}
     />
   );

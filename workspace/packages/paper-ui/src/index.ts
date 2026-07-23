@@ -11,7 +11,7 @@ import "./styles/color.css";
 export { Box, Stack, Inline, Text } from "./primitives";
 export type { BoxProps, StackProps, InlineProps, TextProps } from "./primitives";
 
-// Atoms (9)
+// Atoms (13)
 export {
   Button,
   Field,
@@ -22,6 +22,10 @@ export {
   Divider,
   Link,
   Select,
+  Textarea,
+  Switch,
+  Radio,
+  Spinner,
 } from "./atoms";
 export type {
   ButtonProps,
@@ -34,15 +38,28 @@ export type {
   LinkProps,
   SelectProps,
   SelectOption,
+  TextareaProps,
+  SwitchProps,
+  RadioProps,
+  SpinnerProps,
 } from "./atoms";
 
-// Molecules (4)
-export { Card, TextField, Tabs, Tooltip } from "./molecules";
-export type { CardProps, TextFieldProps, TabsProps, TabItem, TooltipProps } from "./molecules";
+// Molecules (6)
+export { Card, TextField, Tabs, Tooltip, RadioGroup, Alert } from "./molecules";
+export type {
+  CardProps,
+  TextFieldProps,
+  TabsProps,
+  TabItem,
+  TooltipProps,
+  RadioGroupProps,
+  RadioOption,
+  AlertProps,
+} from "./molecules";
 
-// Components (3)
-export { Table, Modal, Navbar } from "./components";
-export type { TableProps, Column, ModalProps, NavbarProps, NavItem } from "./components";
+// Components (4)
+export { Table, Modal, Navbar, Banner } from "./components";
+export type { TableProps, Column, ModalProps, NavbarProps, NavItem, BannerProps } from "./components";
 
 // Provider
 export { PaperProvider } from "./provider/PaperProvider";
@@ -50,7 +67,7 @@ export type { PaperProviderProps } from "./provider/PaperProvider";
 
 // Tokens — 앱이 시스템 값에 닿는 유일한 통로
 export { tokens, stateTransition } from "./tokens";
-export type { AccentName, StatusName, TextVariant, Space } from "./tokens";
+export type { AccentName, StatusName, TextVariant, Space, ControlSize } from "./tokens";
 
 // Resolver 타입 — 앱이 자기 컴포넌트를 이 어휘로 만들 때
 export type { Paper, Ink, Tone } from "./resolvers";

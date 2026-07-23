@@ -12,6 +12,10 @@ import { Box, Stack, Text, tokens } from "@studio-baeks/paper-ui";
 import { SiteNav, NAV_HEIGHT } from "../site/chrome";
 import { COMPONENTS, GROUPS } from "./registry";
 
+// 사이드바 항목 = nav 전용 밀도(.side-link). 컨트롤(Button)의 size 체계를 상속하지
+// 않는다 — nav 는 행 높이만 촘촘하게(28) 두고 글자는 14 로 고정한다(가독성). Button
+// size="sm" 에 태우면 밀도 축이 폰트 축을 끌고 내려가 맥없어진다(VS Code·Atlassian·
+// Linear 전부 nav 를 버튼 스케일과 분리). active 는 옅은 면 + weight 로 보상.
 const SideLink = ({ to, label, active }: { to: string; label: string; active: boolean }) => (
   <Link to={to} className="side-link" data-active={active}>
     {label}
