@@ -61,11 +61,11 @@ const STATE_STATUS: Record<State, StatusName | undefined> = {
   blocked: "error",
 };
 
-// avatar — 전용 컴포넌트 없이 Box 조합으로. pill + muted 면 + 이니셜.
+// avatar — 전용 컴포넌트 없이 Box 조합으로. 알약(radius=full) + well 면 + 이니셜.
 const Avatar = ({ name }: { name: string }) => (
   <Box
     surface="well"
-    radius="pill"
+    radius="full"
     className="avatar"
     aria-hidden
     style={{
@@ -218,7 +218,7 @@ export const Demo = () => {
             </Inline>
           </Inline>
 
-          {/* 옅은 면 카드 위의 표. 테두리 없이 paper.sunken 이 감싼다 */}
+          {/* 흰 면 + 헤어라인 카드 위의 표. 회색은 그 안의 table head 에만 온다 */}
           <Box surface="raised" border radius="md" style={{ overflow: "hidden" }}>
             <Table columns={columns} rows={rows} rowKey={(r) => r.id} />
           </Box>

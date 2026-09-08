@@ -27,6 +27,7 @@ import {
   Table,
   Tabs,
   Text,
+  Textarea,
   TextField,
   Tooltip,
   type Column,
@@ -130,7 +131,7 @@ export const Playground = () => {
           <Spec label="accent — 작게 얹는 색 (dot=채운 점, ink=글자, wash=옅은 면)">
             {ACCENTS.map((a) => (
               <Inline key={a} gap="sm" align="center">
-                <Box className={`pui-${a}-dot`} radius="pill" data-testid={`dot-${a}`}
+                <Box className={`pui-${a}-dot`} radius="full" data-testid={`dot-${a}`}
                   style={{ width: "1rem", height: "1rem" }} />
                 <Text variant="body" as="span" ink={a} data-testid={`ink-${a}`}>{a}</Text>
                 <Badge color={STATUSES[ACCENTS.indexOf(a)]}>{STATUSES[ACCENTS.indexOf(a)]}</Badge>
@@ -204,6 +205,14 @@ export const Playground = () => {
               <Button fullWidth data-testid="btn-fullwidth">가로 꽉 (폼·모바일)</Button>
             </Box>
           </Spec>
+          {/* 알약은 기본값이 아니라 선택이다 — 화면에 하나둘 있을 때만 "여기가 가장 중요한
+              행동" 이라는 뜻을 진다. 고르는 건 곡선의 크기가 아니라 알약이냐 아니냐뿐. */}
+          <Spec label="shape — 시스템 곡선 ⇄ 알약(pill)" testid="spec-button-shape">
+            <Button data-testid="btn-shape-default">기본</Button>
+            <Button shape="pill" data-testid="btn-shape-pill">알약</Button>
+            <Button variant="outline" shape="pill">알약 outline</Button>
+            <Button size="lg" shape="pill">알약 lg</Button>
+          </Spec>
         </Section>
 
         <Section id="sec-form" title="Field · Label · Select · Checkbox">
@@ -256,6 +265,29 @@ export const Playground = () => {
             <Box style={{ width: "9rem" }}><Select size="lg" options={[{ value: "a", label: "Select" }]} /></Box>
             <Button size="lg">Button</Button>
           </Spec>
+          {/* 공통 base — 넷이 같은 컨트롤 여백을 쓰는가. 높이가 아니라 *글자 시작점* 을 본다:
+              Textarea 는 줄 수만큼 자라 높이로는 줄을 못 세우고, Select 는 화살표 때문에
+              오른쪽만 넓다. 왼쪽 여백 하나가 넷을 한 세로선에 세운다. */}
+          <Spec label="base — Button · Field · Select · Textarea 가 같은 여백(md 13)" testid="spec-control-base">
+            <Button size="md" data-testid="base-button">Button</Button>
+            <Box style={{ width: "9rem" }}><Field size="md" placeholder="Field" aria-label="field base" data-testid="base-field" /></Box>
+            <Box style={{ width: "9rem" }}><Select size="md" options={[{ value: "a", label: "Select" }]} data-testid="base-select" /></Box>
+            <Box style={{ width: "12rem" }}><Textarea size="md" rows={2} placeholder="Textarea" aria-label="textarea base" data-testid="base-textarea" /></Box>
+          </Spec>
+          {/* 알약은 컨트롤 어휘 하나다 — Button·Field·Select 가 같은 곡선을 든다. 검색
+              한 줄에 셋이 나란히 서는 게 이 어휘가 있는 이유고, 여백은 안 움직인다
+              (shape 은 실루엣 축이지 밀도 축이 아니다).
+              Textarea 에는 없다 — 알약은 "높이의 절반" 이라 한 줄짜리에서만 성립한다. */}
+          <Spec label="shape=pill — 검색 한 줄 (Field · Select · Button 같은 곡선)" testid="spec-pill-row">
+            <Box style={{ width: "12rem" }}>
+              <Field shape="pill" placeholder="검색" aria-label="검색" data-testid="field-pill"
+                leading={<Icon size="sm"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>} />
+            </Box>
+            <Box style={{ width: "8rem" }}>
+              <Select shape="pill" options={[{ value: "a", label: "전체" }]} data-testid="select-pill" />
+            </Box>
+            <Button shape="pill" data-testid="button-pill-row">검색</Button>
+          </Spec>
           <Spec label="Checkbox">
             <Inline as="label" gap="sm">
               <Checkbox checked={checked} onChange={(e) => setChecked(e.currentTarget.checked)} data-testid="checkbox" />
@@ -285,14 +317,29 @@ export const Playground = () => {
             <Badge color="info" dot>진행</Badge>
             <Badge color="success" dot>정상</Badge>
           </Spec>
-          <Spec label="Link · Icon">
+          {/* 배지도 컨트롤과 같은 규칙 — 높이만 움직이고 글자는 12 로 고정이다. 예전엔
+              11·12·14 로 높이를 따라가서, 작은 배지의 글자가 가독성 하한 아래로 떨어졌다. */}
+          <Spec label="Badge — size (높이 20·22·24, 글자는 12 고정)" testid="spec-badge-size">
+            <Badge size="sm" color="info" data-testid="badge-sm">sm</Badge>
+            <Badge size="md" color="info" data-testid="badge-md">md</Badge>
+            <Badge size="lg" color="info" data-testid="badge-lg">lg</Badge>
+          </Spec>
+          <Spec label="Badge — shape (Button 과 같은 어휘라 나란히 서면 곡선이 맞는다)" testid="spec-badge-shape">
+            <Badge color="success" data-testid="badge-shape-default">완료</Badge>
+            <Badge color="success" shape="pill" data-testid="badge-shape-pill">완료</Badge>
+            <Badge color="error" variant="solid" shape="pill">3</Badge>
+            <Badge color="info" dot shape="pill">진행</Badge>
+          </Spec>
+          {/* Divider 는 세로로 세워 표본으로 보인다. 가로 한 줄을 그으면 섹션을 가르는
+              선처럼 읽혀, 예제 화면이 줄무늬가 된다 — 두 축은 상세 페이지에서 전환한다. */}
+          <Spec label="Divider · Link · Icon">
             <Link href="#/" data-testid="link">링크</Link>
+            <Divider axis="vertical" />
             <Icon aria-label="정보" data-testid="icon">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 11v5M12 8h.01" />
             </Icon>
           </Spec>
-          <Divider />
         </Section>
 
         {/* ── Molecules ─────────────────────────────────────── */}

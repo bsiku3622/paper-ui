@@ -39,6 +39,8 @@ Primitives(4) → Atoms(13) → Molecules(6) → Components(4)
 
 **raw HTML은 Primitive와 Atom까지입니다.** `Box · Stack · Inline · Text`(Primitive)가 기본 태그 레이어이고, Atom도 자기 시맨틱 태그를 직접 렌더합니다(`Button`→`button` · `Field`→`input` · `Link`→`a`). **Molecule부터는** raw 태그를 직접 쓰지 않고 Primitive·Atom으로 합성합니다 — raw 태그가 꼭 필요하면 `<Box as="button">`이 유일한 통로입니다. eslint는 이 금지를 Molecule·Component 레이어에 강제합니다(규칙 4).
 
+Atom에도 `as`가 있지만(`<Button as={Link} to="/docs">`) 그건 raw 태그를 뚫는 구멍이 아니라 같은 자리의 역할을 바꾸는 축입니다. 버튼처럼 생겼는데 실제로 하는 일이 이동이라면 그것은 링크여야 하고, 그렇다고 `<Link>`로 `<Button>`을 감싸면 `<a>` 안에 `<button>`이 들어가 탭 정지가 둘로 늘어납니다. 태그 하나만 그리게 하는 것이 `as`의 몫입니다.
+
 ## 절대 규칙 4
 
 원칙은 기억이 아니라 빌드가 지킵니다. 넷 다 eslint가 강제합니다.
@@ -50,4 +52,4 @@ Primitives(4) → Atoms(13) → Molecules(6) → Components(4)
 
 ## 검증
 
-시스템에는 검증 표면이 둘 있습니다. 데모(이슈 트래커)는 실제 화면에서 시스템이 서는지 보는 자리이고, playground는 컴포넌트를 전수 깔아 자동 테스트가 정렬·색·포커스·타입을 계산값으로 assert하는 표면입니다. 값을 하드코딩해 두어, 토큰이 의도치 않게 바뀌면 테스트가 걸립니다. `surface`를 `paper`로, CSS prefix를 `pui-`로, 토큰 구조를 studio-ui 결로 재개편하면서도 마음이 편했던 건 이 하네스 덕입니다.
+시스템에는 검증 표면이 둘 있습니다. 데모(이슈 트래커)는 실제 화면에서 시스템이 서는지 보는 자리이고, playground는 컴포넌트를 전수 깔아 자동 테스트가 정렬·색·포커스·타입을 계산값으로 assert하는 표면입니다. 값을 하드코딩해 두어, 토큰이 의도치 않게 바뀌면 테스트가 걸립니다. `paper`를 `surface`로, CSS prefix를 `pui-`로, 토큰 구조를 studio-ui 결로 재개편하면서도 마음이 편했던 건 이 하네스 덕입니다.

@@ -2,14 +2,14 @@ import { style, styleVariants } from "@vanilla-extract/css";
 
 import { tokens, stateTransition, CONTROL_SIZES, type ControlSize } from "../tokens";
 
-// 켬/끔 토글. muted 트랙 위 흰 손잡이, 켜지면 검정 트랙(색이 아니라 primary).
+// 켬/끔 토글. well 트랙 위 흰 손잡이, 켜지면 검정 트랙(색이 아니라 primary).
 // 크기(트랙·손잡이·켜짐 이동)는 size 축(switchSize)이 정한다.
 export const switchRoot = style({
   appearance: "none",
   position: "relative",
   flexShrink: 0,
   margin: 0,
-  borderRadius: tokens.shape.constants.pillRadius,
+  borderRadius: tokens.shape.radius.full,
   background: tokens.color.paper.well,
   cursor: "pointer",
   transition: stateTransition("background"),
@@ -20,7 +20,7 @@ export const switchRoot = style({
       top: "50%",
       left: tokens.shape.constants.borderWidth,
       transform: "translate(0, -50%)",
-      borderRadius: tokens.shape.constants.pillRadius,
+      borderRadius: tokens.shape.radius.full,
       background: tokens.color.paper.raised,
       boxShadow: tokens.shape.shadow.overlayMinimal,
       transition: `transform ${tokens.motion.duration.base} ${tokens.motion.easing.standard}`,
