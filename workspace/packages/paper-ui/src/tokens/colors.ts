@@ -41,26 +41,48 @@ export const INK = {
   faint: "#a1a1aa", // 흐린 · placeholder · disabled
 } as const;
 
-// ───── border — 괘선 ───────────────────────────────────────────────────────
+// ───── border — 괘선 (한 벌) ───────────────────────────────────────────────
 //
 // 이 시스템의 구획은 얇은 뉴트럴 선으로 나뉜다 (shadcn/Atlassian 의 결).
+//
+// ⚠ **화면의 회색 선은 한 종류다.** 한동안 컨트롤 전용 회색(`border.control`)을 따로 뒀다.
+// 근거는 그럴듯했다 — 빈 Field 는 상자 말고 아무 단서가 없으니 카드 헤어라인보다 진해야
+// 한다는 것. 그런데 실물에서는 **그게 바로 어긋남으로 읽혔다**: 표를 감싼 카드 테두리는
+// 거의 안 보이는데 그 위 검색창만 진하니, 한 화면에 회색이 두 벌이 된다. 선의 *역할* 이
+// 다르다고 *색* 까지 갈리면, 화면은 그걸 두 팔레트로 읽는다(백재원, 2026-09-09).
+//
+// 그래서 쉬는 상태는 base 한 벌을 유지하고, 상호작용 중인 컨트롤만 strong 으로 올린다.
+// strong 을 raised 대비 1.60까지 벌려 hover가 손가락 아래에서 분명히 보이게 했다. 구조선
+// 전체를 올리지 않으므로 정적인 화면에는 여전히 회색이 한 벌만 남는다.
+//
+// accent 는 사정이 다르다 — 그쪽은 `edge`(wash 괘선)와 `edgeStrong`(outline 테두리)이
+// 갈려 있는데, 색이 있는 선은 *라벨 색과 맞아야* 하므로 애초에 뉴트럴 괘선과 다른 물건이다.
 
 export const BORDER = {
-  base: "#e8e8ea", // 기본 경계 — 거의 안 보이게. 선보다 면으로 나누는 게 먼저.
-  strong: "#d8d8dc", // 강한 경계 — 섹션 · table head 밑처럼 선이 필요한 자리만
+  base: "#e8e8ea", // 쉬는 경계 — 카드 헤어라인 · 구획 · 입력칸 · 체크박스 · outline
+  strong: "#ccccd1", // 중간 회색 선 — table head 밑 · Checkbox/Radio 외곽 (raised 위 1.60:1)
 } as const;
 
 // ───── accent — 작게 얹는 점 ────────────────────────────────────────────────
 //
 // 4 색. 이름이 곧 의미다 — info(정보/상호작용) · success(성공) · warning(주의) ·
-// error(위험). API 에 hue 이름(blue 등)은 없다. 각 색은 4 자리를 갖는다:
+// error(위험). API 에 hue 이름(blue 등)은 없다. 각 색은 5 자리를 갖는다:
 //   solid   — 채운 면/점 (dot · 채운 배지 · status 버튼). 진한 톤(그 위 옅은 색 글자와 대비).
-//   solidFg — solid 위 *글자* 색. **같은 hue 의 옅은 톤**(모노크로매틱, 한 방향으로 통일) —
-//             흰색이 아니라 그 색의 옅은 톤. 채움은 다 진하게 맞춰(green·amber 포함) 늘 옅은
-//             글자가 얹힌다. 버튼 전체가 한 색으로 통일된다.
 //   ink     — 흰 배경 위 *글자* 색 (AA 대비). 700 톤.
-//   wash    — 아주 옅은 면 (subtle 배지 · soft 버튼 · 선택 행). 50 톤.
-//   edge    — wash 의 괘선. 200 톤.
+//   wash    — 아주 옅은 면 (subtle 배지 · soft 버튼 · 선택 행), 그리고 solid 위 글자.
+//             같은 hue의 양끝을 재사용해 별도 on-solid 토큰 없이 모노크로매틱 대비를 만든다.
+//   edge    — wash 의 괘선, 그리고 soft 의 hover 면. 200 톤.
+//   edgeStrong — **홀로 서는 테두리** (outline 변형). canvas 대비 3:1 로 맞춘 값.
+//
+// ⚠ edge 와 edgeStrong 을 가르는 이유. 예전엔 outline 이 edge 를 빌려 썼는데, 두 자리가
+// 요구하는 세기가 다르다. wash 의 괘선은 이미 색이 깔린 면의 가장자리라 살짝만 진하면
+// 되지만, **outline 은 그 선이 곧 컴포넌트다** — 흰 면 위에서 혼자 형태를 만들어야 한다.
+// 200 톤은 canvas 대비 1.18~1.41 이라 그 일을 못 했다(비텍스트 기준 3:1 의 절반도 안 된다).
+// 다크 팔레트 주석이 "edge 가 두 일을 겸하는 구조 문제" 라고 이미 적어 둔 그 문제다.
+//
+// ⚠ **톤은 램프 인덱스가 아니라 대비로 고른다.** 넷을 다 400 톤으로 맞춰 보면 초록·amber
+// 가 파랑·빨강보다 눈에 띄게 옅다 — hue 마다 고유 명도가 달라서다. 그래서 각자 canvas
+// 대비 3.0 이 되는 자리를 따로 찾았다(solid 를 "진한 톤으로 낮춤" 한 것과 같은 이유).
 //
 // 색 면은 그 색의 *의미* 를 짊어질 때만 쓴다 (error 버튼처럼). 장식으로 면을
 // 채우지 않는다 — 큰 면을 채우는 건 primary(검정) 뿐.
@@ -68,31 +90,31 @@ export const BORDER = {
 export const ACCENT = {
   info: {
     solid: "#2563eb",
-    solidFg: "#d6e4fd", // 옅은 파랑 글자
     ink: "#1d4ed8",
-    wash: "#eff6ff",
-    edge: "#bfdbfe",
+    wash: "#f5f9fe", // Veil — 현 pigment를 paper.canvas 쪽으로 45% 접은 옅은 면
+    edge: "#d1e1f5", // Veil — 현 pigment를 border.base 쪽으로 45% 접은 괘선
+    edgeStrong: "#5694e9", // canvas 3.01
   },
   success: {
     solid: "#15803d", // 진한 초록으로 낮춤(옅은 글자 대비 확보)
-    solidFg: "#d6f2df", // 옅은 초록 글자
     ink: "#15803d",
-    wash: "#f0fdf4",
-    edge: "#bbf7d0",
+    wash: "#f5fdf8",
+    edge: "#cff0dc",
+    edgeStrong: "#35a75f", // canvas 2.99
   },
   warning: {
     solid: "#b45309", // 진한 amber 로 낮춤
-    solidFg: "#fbe7b4", // 옅은 amber 글자
     ink: "#b45309",
-    wash: "#fffbeb",
-    edge: "#fde68a",
+    wash: "#fefbf3",
+    edge: "#f4e7b5",
+    edgeStrong: "#c5861b", // canvas 3.01
   },
   error: {
     solid: "#dc2626",
-    solidFg: "#ffe0e0", // 옅은 빨강 글자
     ink: "#b91c1c",
-    wash: "#fef2f2",
-    edge: "#fecaca",
+    wash: "#fdf7f7",
+    edge: "#f4d8d8",
+    edgeStrong: "#ed6969", // canvas 3.00
   },
 } as const;
 
@@ -107,7 +129,21 @@ export const PRIMARY = {
   base: "#18181b",
   hover: "#3f3f46", // 어두운 면은 hover 때 *밝아진다* — 이미 검정에 가까워 더 어둡게는 안 보인다. 한 단 확실히.
   fg: "#ffffff",
+  // variant `outline` 의 테두리. accent 의 edgeStrong 과 같은 자리다 — **색 family 가
+  // 자기 outline 선을 소유한다.**
+  //
+  // ⚠ 이 값은 위의 BORDER 표와 **다른 종류**다. BORDER 는 지면이 소유한 선이라 카드·구획·
+  // 빈 입력칸이 한 벌로 쓰고, 여기 이 값은 컨트롤 하나가 "나는 테두리로 존재한다" 고 말할 때
+  // 고르는 선이다. 한때 이 구분을 입력칸에까지 적용했다가 물렸는데(회색이 두 벌로 읽혔다),
+  // 차이는 **누가 고르느냐** 다: 지면의 선은 모든 화면에 깔리고, 이 선은 variant 로 고른다.
+  edgeStrong: "#92929b", // 흰 면 위 3.09:1
 } as const;
+
+// ⚠ primary 는 자기 `edgeStrong` 을 들지 않는다. 한때 뒀다가 `border.control` 로 합쳤는데,
+// **중립 컨트롤의 경계는 하나**이기 때문이다 — outline 버튼의 테두리와 빈 Field 의 테두리는
+// 같은 일을 하는 같은 선이다. Field 는 색 family 의 소비자가 아니라서, primary 밑에 두면
+// 입력이 "primary 색"을 참조하는 이상한 모양이 된다. accent 는 반대다 — 그쪽 테두리는
+// 라벨 색과 맞아야 하므로 각 색이 자기 edgeStrong 을 소유한다.
 
 // ───── focus — 파란 링 ──────────────────────────────────────────────────────
 //
@@ -261,8 +297,8 @@ const INK_DARK = {
 //     다크 base       1.38    1.35    1.27   1.10
 //     라이트 base     1.22    1.19    1.11   1.06
 const BORDER_DARK = {
-  base: "#2b2b31", //   헤어라인 — well 바로 너머, GRAY 쪽 (raised 위 1.38:1)
-  strong: "#3d3d44", // 강한 경계 — table head·섹션·컨트롤 테두리 (1.80:1)
+  base: "#2b2b31", //   쉬는 경계 (raised 위 1.38:1)
+  strong: "#3d3d44", // 한 단 또렷하게 (1.80:1)
 } as const;
 
 // ╔══════════════════════════════════════════════════════════════════════════╗
@@ -297,35 +333,38 @@ const BORDER_DARK = {
 //     wash    .225 / .048   면 — 지면 바로 위, 색으로만 갈린다
 //     edge    .330 / .078   wash 의 hover · outline 테두리
 //     solid   .660 / .150   채운 면 (밝은 채움 + 어두운 글자 — 불변식 C)
-//     solidFg .215 / .050   solid 위 글자
+//     wash    .225 / .048   solid 위 글자도 겸한다
 //     ink     .790 / .110   어두운 면 위 글자
 //
 // ⚠ edge 만 접기에서 벗어난다(엄밀한 거울은 L .305). 거기서는 canvas 위 1.42 로
 // border.base(1.35)와 거의 같아 **outline 버튼의 테두리가 안 보인다.** .330 으로
 // 올려 1.50~1.60 을 준다 — 대신 soft 의 hover 폭이 ΔL .104 로 라이트(.073)보다 넓다.
-// **edge 가 두 일(테두리 · hover 면)을 겸하는 구조 문제**라 값으로는 여기까지다.
+//
+// ✅ **그 구조 문제는 풀렸다** (2026-09-09). 여기 "edge 가 두 일(테두리 · hover 면)을
+// 겸한다" 고 적어 둔 게 원인이었고, 자리를 갈라 `edgeStrong` 을 신설했다. edge 는 이제
+// wash 의 괘선 + soft 의 hover 면만 지고, outline 테두리는 edgeStrong 이 진다.
+// 다크 edgeStrong 은 **가장 밝은 면(well)** 위에서 3:1 이 되는 자리다 — 이 파일이
+// solid 를 well 기준으로 잡은 것과 같은 기준이라, 트랙 위에 얹혀도 테두리가 산다.
 //
 // 계약 (전 항목 통과):
 //     solid↔well     4.56~5.25  (비텍스트 3:1)
-//     solidFg↔solid  5.29~5.93  (AA 4.5)
+//     wash↔solid     5.16~5.80  (AA 4.5)
 //     ink↔wash       8.55~9.09  · ink↔raised 9.60~10.46
 //
-// ⚠ **라이트 solidFg 는 아직 AA 미달이다** (3.91~4.21, error 가 최악). 라이트는 채움을
-// 더 진하게 내리면 풀리므로 구조가 아니라 값의 문제다. 이번 범위 밖이라 남겨 둔다.
-//
-// ⚠ **Banner 는 채운 면 위 글자를 solidFg 로 쓴다.** 한때 `paper.raised` 로 하드코딩돼
-// 있었는데 다크의 raised 는 최암이라 2.24~2.45 였다. 되돌리지 말 것.
+// ⚠ 채운 면 위 글자는 wash를 쓴다. 별도 solidFg가 wash와 거의 같은 끝점을 중복하고,
+// 라이트에서는 대비도 3.91~4.21로 약했다. Veil wash는 양 테마 모두 AA를 넘는다.
 const ACCENT_DARK = {
-  info: { solid: "#5492ec", solidFg: "#0a1930", ink: "#8ebcff", wash: "#0d1c32", edge: "#1a355d" },
-  success: { solid: "#32ac64", solidFg: "#03200e", ink: "#81cf99", wash: "#062211", edge: "#094021" },
-  warning: { solid: "#c58300", solidFg: "#271500", ink: "#e4b066", wash: "#291800", edge: "#4c2e00" },
-  error: { solid: "#df6768", solidFg: "#2d0f0f", ink: "#f99e9b", wash: "#2f1211", edge: "#572223" },
+  info: { solid: "#5492ec", ink: "#8ebcff", wash: "#0d1c32", edge: "#1a355d", edgeStrong: "#4c6fa3" },
+  success: { solid: "#32ac64", ink: "#81cf99", wash: "#062211", edge: "#094021", edgeStrong: "#3a7b52" },
+  warning: { solid: "#c58300", ink: "#e4b066", wash: "#291800", edge: "#4c2e00", edgeStrong: "#8e672c" },
+  error: { solid: "#df6768", ink: "#f99e9b", wash: "#2f1211", edge: "#572223", edgeStrong: "#a15a59" },
 } as const;
 
 const PRIMARY_DARK = {
   base: "#e8e8ea", // 일꾼 면 — 순백은 딥다크 위에서 튄다. soft white 로 눌러도 "가장 밝은 = primary" 유지
   hover: "#d6d6d9", // 밝은 면은 hover 때 살짝 어두워진다
   fg: "#18181b",
+  edgeStrong: "#6e6e75", // 가장 밝은 면(well) 위에서도 3:1 — accent edgeStrong 과 같은 기준
 } as const;
 
 const FOCUS_DARK = {

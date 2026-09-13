@@ -11,6 +11,7 @@
 import { Fragment, useState } from "react";
 
 import {
+  Alert,
   Badge,
   Box,
   Button,
@@ -22,8 +23,11 @@ import {
   Inline,
   Link,
   Modal,
+  Radio,
   Select,
+  Spinner,
   Stack,
+  Switch,
   Table,
   Tabs,
   Text,
@@ -68,6 +72,7 @@ export const Playground = () => {
   const [tab, setTab] = useState("one");
   const [checked, setChecked] = useState(true);
   const [modal, setModal] = useState(false);
+  const [longModal, setLongModal] = useState(false);
 
   const columns: Column<{ id: string; k: string; s: "info" | "success" | "error"; n: number }>[] = [
     { key: "k", header: "키", render: (r) => <Text variant="body" as="span">{r.k}</Text> },
@@ -164,6 +169,7 @@ export const Playground = () => {
             <Button variant="solid" data-testid="btn-solid">solid</Button>
             <Button variant="soft" data-testid="btn-soft">soft</Button>
             <Button variant="outline" data-testid="btn-outline">outline</Button>
+            <Button variant="hairline" data-testid="btn-hairline">hairline</Button>
             <Button variant="quiet" data-testid="btn-quiet">quiet</Button>
           </Spec>
           <Spec label="color — 의미 색 (variant 와 직교)">
@@ -249,6 +255,7 @@ export const Playground = () => {
           <Spec label="Select">
             <Box style={{ width: "12rem" }}>
               <Select data-testid="select" options={[
+                { value: "", label: "선택하세요" },
                 { value: "a", label: "옵션 A" },
                 { value: "b", label: "옵션 B" },
               ]} />
@@ -268,7 +275,7 @@ export const Playground = () => {
           {/* 공통 base — 넷이 같은 컨트롤 여백을 쓰는가. 높이가 아니라 *글자 시작점* 을 본다:
               Textarea 는 줄 수만큼 자라 높이로는 줄을 못 세우고, Select 는 화살표 때문에
               오른쪽만 넓다. 왼쪽 여백 하나가 넷을 한 세로선에 세운다. */}
-          <Spec label="base — Button · Field · Select · Textarea 가 같은 여백(md 13)" testid="spec-control-base">
+          <Spec label="base — 높이·글자는 공유, 가로는 라벨 13 · 값 9로 갈린다" testid="spec-control-base">
             <Button size="md" data-testid="base-button">Button</Button>
             <Box style={{ width: "9rem" }}><Field size="md" placeholder="Field" aria-label="field base" data-testid="base-field" /></Box>
             <Box style={{ width: "9rem" }}><Select size="md" options={[{ value: "a", label: "Select" }]} data-testid="base-select" /></Box>
@@ -292,6 +299,26 @@ export const Playground = () => {
             <Inline as="label" gap="sm">
               <Checkbox checked={checked} onChange={(e) => setChecked(e.currentTarget.checked)} data-testid="checkbox" />
               <Text variant="body" as="span">동의</Text>
+            </Inline>
+          </Spec>
+          {/* 작은 표식들이 한 줄에 섰을 때 서로 같은 무게로 읽히는지 — 숫자가 같은 것과
+              같아 보이는 것은 다르다. 아이콘은 24 아트보드 안에서 여백을 갖고, 스위치는
+              폭이 넓어 같은 높이여도 더 크게 읽힌다. */}
+          <Spec label="작은 표식 — 한 줄에 세웠을 때 (md)" testid="spec-marks">
+            <Inline gap="lg" align="center">
+              <Checkbox defaultChecked data-testid="mark-checkbox" />
+              {/* 꺼진 상태 — 경계가 유일한 단서인 자리라 대비 계약이 여기 걸린다. */}
+              <Checkbox data-testid="mark-checkbox-off" aria-label="꺼진 체크박스" />
+              <Radio name="mark" defaultChecked data-testid="mark-radio" />
+              <Radio name="mark-off" data-testid="mark-radio-off" aria-label="꺼진 라디오" />
+              <Switch defaultChecked data-testid="mark-switch" />
+              <Icon aria-label="정보" data-testid="mark-icon">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8h.01M12 11v5" />
+              </Icon>
+              <Spinner data-testid="mark-spinner" />
+              <Badge data-testid="mark-badge">배지</Badge>
+              <Button size="sm" data-testid="mark-button">버튼</Button>
             </Inline>
           </Spec>
           <Spec label="TextField (Label + Field + hint/error)">
@@ -352,12 +379,23 @@ export const Playground = () => {
               </Stack>
             </Card>
           </Spec>
-          <Spec label="Tabs (segmented)">
-            <Tabs value={tab} onChange={setTab} items={[
-              { value: "one", label: "하나" },
-              { value: "two", label: "둘" },
-              { value: "three", label: "셋" },
-            ]} />
+          <Spec label="Tabs — shape (트랙·항목이 함께 갈린다. 각진 쪽 안쪽 반경 = 6 − 트랙 여백 3)" testid="spec-tabs-shape">
+            <Inline gap="lg" wrap align="center">
+              <Box data-testid="tabs-shape-default">
+                <Tabs value={tab} onChange={setTab} items={[
+                  { value: "one", label: "하나" },
+                  { value: "two", label: "둘" },
+                  { value: "three", label: "셋" },
+                ]} />
+              </Box>
+              <Box data-testid="tabs-shape-pill">
+                <Tabs value={tab} onChange={setTab} shape="pill" items={[
+                  { value: "one", label: "하나" },
+                  { value: "two", label: "둘" },
+                  { value: "three", label: "셋" },
+                ]} />
+              </Box>
+            </Inline>
           </Spec>
           <Spec label="Tooltip (hover)">
             <Tooltip label="툴팁 내용">
@@ -367,14 +405,79 @@ export const Playground = () => {
         </Section>
 
         {/* ── Components ─────────────────────────────────────── */}
+        <Section id="sec-feedback" title="Alert · outline">
+          {/* Alert 은 Button·Badge 와 같은 color × variant 매트릭스를 문다. 면을 위한
+              별도 축을 세우지 않은 건 variant 가 이미 *면의 무게* 축이기 때문이다. */}
+          <Spec label="Alert — variant (같은 색, 네 가지 면의 무게)" testid="spec-alert-variant">
+            <Inline gap="md" wrap align="start">
+              {(["soft", "solid", "outline", "hairline", "quiet"] as const).map((v) => (
+                <Box key={v} style={{ width: "15rem" }} data-testid={`alert-${v}`}>
+                  <Alert color="error" variant={v} title="확인이 필요합니다">
+                    이 작업은 되돌릴 수 없습니다.
+                  </Alert>
+                </Box>
+              ))}
+            </Inline>
+          </Spec>
+          <Spec label="Alert — color (primary 는 중립 안내)" testid="spec-alert-color">
+            <Inline gap="md" wrap align="start">
+              {(["primary", "info", "success", "warning", "error"] as const).map((c) => (
+                <Box key={c} style={{ width: "11rem" }}>
+                  <Alert color={c} title={c} />
+                </Box>
+              ))}
+            </Inline>
+          </Spec>
+          {/* outline 의 테두리는 wash 괘선(edge)이 아니라 edgeStrong 이다 — 면을 안 칠하는
+              변형에서 테두리는 장식이 아니라 형태 그 자체라, 지면 대비 3:1 로 맞춰 뒀다. */}
+          {/* 테두리만 있는 변형이 둘이다. 세기가 아니라 **어느 선이냐**로 갈린다 —
+              outline 은 컨트롤이 소유한 선(color family 의 edgeStrong), hairline 은 지면이
+              소유한 선(카드 헤어라인·빈 입력칸과 같은 border.base). 그래서 hairline 은 여러
+              개 깔려도 조용하고, outline 은 하나만 놓아야 말이 된다. */}
+          <Spec label="outline — 컨트롤이 소유한 선 (지면 대비 3:1)" testid="spec-outline">
+            <Inline gap="sm" wrap align="center">
+              <Button variant="outline" data-testid="outline-primary">기본</Button>
+              {STATUSES.map((c) => (
+                <Button key={c} color={c} variant="outline" data-testid={`outline-${c}`}>{c}</Button>
+              ))}
+              {STATUSES.map((c) => (
+                <Badge key={c} color={c} variant="outline">{c}</Badge>
+              ))}
+            </Inline>
+          </Spec>
+          <Spec label="hairline — 지면이 소유한 선 (카드·빈 입력칸과 같은 헤어라인)" testid="spec-hairline">
+            <Inline gap="sm" wrap align="center">
+              <Button variant="hairline" data-testid="hairline-primary">기본</Button>
+              {STATUSES.map((c) => (
+                <Button key={c} color={c} variant="hairline" data-testid={`hairline-${c}`}>{c}</Button>
+              ))}
+              {STATUSES.map((c) => (
+                <Badge key={c} color={c} variant="hairline">{c}</Badge>
+              ))}
+              <Box style={{ width: "9rem" }}>
+                <Field placeholder="같은 선" aria-label="같은 선" data-testid="hairline-field" />
+              </Box>
+            </Inline>
+          </Spec>
+        </Section>
+
+
         <Section id="sec-comp" title="Table · Modal">
           <Spec label="Table">
             <Box surface="raised" border radius="md" style={{ overflow: "hidden", width: "28rem" }}>
               <Table columns={columns} rows={rows} rowKey={(r) => r.id} />
             </Box>
           </Spec>
-          <Spec label="Modal (열기)">
-            <Button onClick={() => setModal(true)} data-testid="modal-open">모달 열기</Button>
+          {/* 긴 본문 모달이 따로 있는 이유 — backdrop 이 fixed 라 패널이 뷰포트보다 커지면
+              넘친 부분에 닿을 방법이 없다(body 스크롤도 잠겨 있다). 예전엔 700px 화면에서
+              패널이 1069px 로 자라 푸터 버튼이 화면 밖으로 나갔다. */}
+          <Spec label="Modal (열기 · 긴 본문은 본문만 구른다)">
+            <Inline gap="sm">
+              <Button onClick={() => setModal(true)} data-testid="modal-open">모달 열기</Button>
+              <Button variant="outline" onClick={() => setLongModal(true)} data-testid="modal-open-long">
+                긴 본문 열기
+              </Button>
+            </Inline>
           </Spec>
         </Section>
       </Stack>
@@ -391,6 +494,21 @@ export const Playground = () => {
         }
       >
         <Text variant="body">떠 있는 것만 그림자를 갖는다. Esc 로 닫힌다.</Text>
+      </Modal>
+
+      <Modal
+        open={longModal}
+        title="긴 본문"
+        onClose={() => setLongModal(false)}
+        footer={<Button onClick={() => setLongModal(false)} data-testid="long-modal-confirm">확인</Button>}
+      >
+        <Stack gap="md" data-testid="long-modal-body">
+          {Array.from({ length: 24 }, (_, i) => (
+            <Text key={i} variant="body">
+              {i + 1}. 패널에 높이 상한이 있어 이 본문만 구른다. 제목과 푸터는 붙박이다.
+            </Text>
+          ))}
+        </Stack>
       </Modal>
     </PlaygroundLayout>
   );

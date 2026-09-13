@@ -35,7 +35,19 @@ const primaryProfile: Record<Variant, ColorSpec> = {
   // outline 은 **면을 칠하지 않는다** — 테두리만 두르고 밑면이 그대로 비친다.
   // raised 를 칠하고 있었는데, 이 팔레트에서는 raised(#ffffff)와 canvas(#fcfcfc)가
   // 거의 같아 티가 안 났을 뿐 이름과는 어긋난 자리였다.
+  //
+  // outline — **컨트롤이 소유한 선.** 면을 안 칠하니 테두리가 곧 형태라, primary 자신의
+  // edgeStrong(지면 대비 3:1)을 쓴다. 강조가 필요한 자리에 고르는 변형이다.
   outline: {
+    background: "transparent",
+    color: tokens.color.ink.base,
+    borderColor: tokens.color.primary.edgeStrong,
+    hoverOverlay: tokens.color.interaction.hover,
+  },
+  // hairline — **지면이 소유한 선.** 카드 헤어라인·빈 입력칸과 같은 border.base 를 두른다.
+  // 화면에 여러 개 깔려도 조용한 쪽이라, 폼의 보조 버튼처럼 수가 많은 자리가 여기다.
+  // (예전 `outline` 이 이 자리였다 — 이름만 옮겼고 값은 그대로다.)
+  hairline: {
     background: "transparent",
     color: tokens.color.ink.base,
     borderColor: tokens.color.border.base,
@@ -53,13 +65,14 @@ const primaryProfile: Record<Variant, ColorSpec> = {
 // ── accent — 의미 4색 ────────────────────────────────────────────────────────
 // solid=채운 색면 · soft=옅은 면(wash) · outline=흰 면+색 테두리 · quiet=색 글자만.
 // 색 면은 그 색의 의미를 짊어질 때만 (error 버튼처럼). hover 는 색 스텝(오버레이 아님).
-// solid 위 글자는 각 색의 solidFg(on-solid 대비쌍) — 배경 밝기 따라 흰/어두운 잉크가 갈린다.
-type AccentTones = { solid: string; solidFg: string; ink: string; wash: string; edge: string };
+// solid 위 글자는 같은 hue의 반대 끝인 wash를 재사용한다. 별도 on-solid 슬롯을 두지 않아도
+// 라이트의 진한 solid에는 옅은 wash, 다크의 밝은 solid에는 어두운 wash가 올라간다.
+type AccentTones = { solid: string; ink: string; wash: string; edge: string; edgeStrong: string };
 
 const accentProfile = (c: AccentTones): Record<Variant, ColorSpec> => ({
   solid: {
     background: c.solid,
-    color: c.solidFg,
+    color: c.wash,
     borderColor: "transparent",
     // 진한 색면 위에 어둠을 얹어(darken) hover — solid 가 ink(700톤)와 같아 색 교체로는
     // hover 가 안 뜬다. 검정 틴트라 라이트·다크 어느 색면에서도 한 단 어두워진다(비테마).
@@ -71,8 +84,20 @@ const accentProfile = (c: AccentTones): Record<Variant, ColorSpec> => ({
     borderColor: "transparent",
     hoverBackground: c.edge,
   },
+  // 테두리는 edge(wash 의 괘선)가 아니라 edgeStrong 이다. 두 자리가 요구하는 세기가
+  // 다르다 — wash 의 괘선은 이미 색이 깔린 면의 가장자리지만, outline 은 그 선이 곧
+  // 컴포넌트라 흰 면 위에서 혼자 형태를 만들어야 한다.
   outline: {
     background: "transparent", // 면을 칠하지 않는다 — 밑면이 비친다
+    color: c.ink,
+    borderColor: c.edgeStrong,
+    hoverBackground: c.wash,
+  },
+  // hairline — 색은 지되 선은 물러난다. 뉴트럴이 지면의 헤어라인을 쓰듯, 여기서는 그 색의
+  // 가장 옅은 괘선(edge)을 쓴다. 색 있는 자리에 뉴트럴 회색을 두르면 그 컴포넌트만
+  // 색 정체성을 잃는다 — 그래서 뉴트럴처럼 border.base 로 넘어가지 않는다.
+  hairline: {
+    background: "transparent",
     color: c.ink,
     borderColor: c.edge,
     hoverBackground: c.wash,

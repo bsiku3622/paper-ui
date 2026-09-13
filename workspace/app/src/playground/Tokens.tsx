@@ -52,7 +52,7 @@ const INKS = ["base", "soft", "faint"] as const;
 const BORDERS = ["base", "strong"] as const;
 const PRIMARIES = ["base", "hover", "fg"] as const;
 const ACCENTS = ["info", "success", "warning", "error"] as const;
-const TONES = ["solid", "solidFg", "ink", "wash", "edge"] as const;
+const TONES = ["solid", "ink", "wash", "edge"] as const;
 const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 const CONTROLS = ["sm", "md", "lg"] as const;
 const VARIANTS = ["display", "title", "heading", "subheading", "body", "caption", "label"] as const;
@@ -99,7 +99,7 @@ export const Tokens = () => {
 
       <Stack gap="xl">
         {/* ── Color · 흰과 검정 ─────────────────────────────── */}
-        <Section id="tok-neutral" title="Color · surface (면 깊이) · ink · border · primary" desc="surface 는 Box 의 깊이 축(색 아님) — raised(최명)·canvas(기준면)·sunken·well. 토큰은 color.paper.*. 다크는 YouTube·ChatGPT 결의 깊은 중립 base. ⚠ **다크 사다리는 라이트의 거울이다 — 순서가 반대다.** 각 테마에는 목표가 있고 raised 가 거기 가장 가깝다: 라이트는 WHITE|raised|canvas|sunken|well|GRAY, 다크는 BLACK|raised|canvas|sunken|well|GRAY. 그래서 **다크에서는 raised 가 최암, well 이 최명**이다. 간격은 canvas 를 축으로 라이트를 접은 값이라 쌍의 거리가 양 테마에서 거의 같다(canvas↔raised 1.019 vs 1.026). primary(검정 일꾼, 면 채우는 유일한 색)·ink(마크)·border·focus·scrim 은 잉크·경계·오버레이. 값은 현재 테마로 표시된다.">
+        <Section id="tok-neutral" title="Color · surface (면 깊이) · ink · border · primary" desc="surface 는 Box 의 깊이 축(색 아님) — raised(최명)·canvas(기준면)·sunken·well. 토큰은 color.paper.*. 다크는 YouTube·ChatGPT 결의 깊은 중립 base. ⚠ **다크 사다리는 라이트의 거울이다 — 순서가 반대다.** 각 테마에는 목표가 있고 raised 가 거기 가장 가깝다: 라이트는 WHITE|raised|canvas|sunken|well|GRAY, 다크는 BLACK|raised|canvas|sunken|well|GRAY. 그래서 **다크에서는 raised 가 최암, well 이 최명**이다. 간격은 canvas 를 축으로 라이트를 접은 값이라 쌍의 거리가 양 테마에서 거의 같다(canvas↔raised 1.019 vs 1.026). primary(검정 일꾼, 면 채우는 유일한 색)·ink(마크)·border·focus·scrim 은 잉크·경계·오버레이. ⚠ **화면의 회색 선은 한 벌이다** — 카드 헤어라인·구획·빈 입력칸·꺼진 체크박스·hairline 버튼이 모두 border.base 를 쓴다. 컨트롤 전용 회색을 따로 뒀다가 물렸는데, 카드는 거의 안 보이는데 그 위 검색창만 진하니 한 화면에 회색이 두 벌로 읽혔다. 쉬는 neutral Form은 base를 유지하고 hover에서 primary solid 선으로 올라간다. semantic Form은 처음부터 accent solid 선을 쓰고, hover에서 같은 pigment가 중앙 shadow로 번진다. 값은 현재 테마로 표시된다.">
           <Inline gap="lg" wrap>
             {PAPERS.map((s) => <Swatch key={`p-${s}`} name={`surface.${s}`} token={tokens.color.paper[s]} />)}
             {INKS.map((s) => <Swatch key={`i-${s}`} name={`ink.${s}`} token={tokens.color.ink[s]} />)}
@@ -128,7 +128,7 @@ export const Tokens = () => {
 
 
         {/* ── Color · accent ─────────────────────────────────── */}
-        <Section id="tok-accent" title="Color · accent (4색 × 5자리)" desc="이름이 곧 의미 — info · success · warning · error (hue 이름 없음). solid 채운 면 · solidFg solid 위 글자(대비쌍 — 밝은 배경은 어두운 잉크) · ink 흰 배경 위 글자(AA) · wash 옅은 면 · edge wash 괘선. ⚠ **다크에서 채움(solid)은 뒤집힌다 — 밝은 면 + 어두운 글자다.** 라이트를 canvas 축으로 접은 값이다(라이트 canvas .991→solid .53~.58 / 다크 canvas .205→solid .645, solidFg 는 .92~.94 / .245). 오래 다크 solid 를 .44 로 눌러 뒀는데 — 옅은 글자를 얹어야 하니 면이 어두워야 한다는 생각이었다 — 그러면 **채움이 면에서 안 떨어진다**: solid→면 대비가 1.79~2.45 였다(라이트 3.74~5.17). 비텍스트 3:1 을 못 넘기니 배지·버튼의 윤곽 자체가 계약을 깬 것이고, 글자 없는 상태 점은 아예 안 보였다. 눌러서는 못 고친다 — 가장 밝은 면(well)의 상대휘도가 .022 라 그 아래로 3:1 을 만들려면 채움의 휘도가 음수여야 한다. 위로 가는 길뿐이다. primary 는 이미 뒤집고 있었고(흰 채움/검정 글자) accent solid 만 안 뒤집힌 축으로 남아 있었다. 뒤집으면 solid→면 4.20~5.84 · solidFg→solid 4.76~5.13 으로 라이트와 나란해진다. 곁딸려 Banner 도 고쳤다 — 채운 면 위 글자를 paper.raised 로 박아 뒀는데 다크의 raised 는 최암이라 status Banner 가 2.2~2.5 였다. ⚠ 라이트 solidFg 는 아직 3.91~4.21 로 AA 미달이다 — 구조가 아니라 값의 문제라 이번 범위 밖으로 남겨 뒀다.">
+        <Section id="tok-accent" title="Color · accent (4색 × 5자리)" desc="이름이 곧 의미 — info · success · warning · error. solid는 채운 면, ink는 지면 위 글자, wash는 옅은 면이자 solid 위 글자, edge는 wash의 괘선, edgeStrong은 홀로 서는 outline 선입니다. 별도 solidFg는 wash와 같은 끝점을 중복하면서 라이트 대비가 약해 제거했습니다. 다크에서는 solid가 밝고 wash가 어두워져 같은 두 슬롯이 반대 방향으로 AA 대비를 만듭니다.">
           <Stack gap="lg">
             {ACCENTS.map((a) => (
               <Inline key={a} gap="lg" align="center" wrap>
@@ -210,7 +210,7 @@ export const Tokens = () => {
 
 
         {/* ── Control size ───────────────────────────────────── */}
-        <Section id="tok-control" title="Control size (3단)" desc="Button·Field·Select·Textarea·Tabs 의 size. height 와 여백만 세 단으로 움직이고 글자는 14 로 고정. 라벨이 14 고정이라 세로 여백은 height 가 정해 버리므로 두 축을 함께 잡는다 — 세로 controlPaddingY 8·10·13, 가로 controlPaddingX 10·13·17. sm 높이가 30 인 것도 세로 8 을 만들기 위해서다. Textarea 는 줄 수만큼 자라 height 를 못 박는 대신 controlPaddingY 를 직접 써서 첫 줄이 Field 와 같은 자리에서 시작한다.">
+        <Section id="tok-control" title="Control size (3단)" desc="Button·Field·Select·Textarea·Tabs가 height와 글자(14 고정)를 공유합니다. 버튼·탭은 controlPaddingX(10·13·17), Field·Select·Textarea는 정사각 form geometry인 inputPaddingX(7·9·12)를 씁니다. md는 세로 (34 − 14) / 2 = 10, 가로 border 1 + padding 9 = 10입니다. Textarea는 줄상자 반 여백 3.5를 빼 textareaPaddingY(3.5·5.5·8.5)를 계산합니다.">
           <Inline gap="lg" align="end" wrap>
             {CONTROLS.map((c) => (
               <Stack key={c} gap="xs" align="start">
@@ -218,7 +218,27 @@ export const Tokens = () => {
                   <Text variant="body" as="span" style={{ fontSize: tokens.shape.controlFontSize[c] }}>텍스트</Text>
                 </Box>
                 <Text variant="caption" family="mono" ink="faint" as="span">{c} · h {val(tokens.shape.height[c].interaction)}</Text>
-                <Text variant="caption" family="mono" ink="faint" as="span">{val(tokens.shape.controlPaddingY[c])} × {val(tokens.shape.controlPaddingX[c])}</Text>
+                <Text variant="caption" family="mono" ink="faint" as="span">가로 {val(tokens.shape.controlPaddingX[c])}</Text>
+              </Stack>
+            ))}
+          </Inline>
+        </Section>
+
+
+        {/* ── Mark size ──────────────────────────────────────── */}
+        <Section id="tok-mark" title="Mark size (아이콘 · 체크박스 · 스위치)" desc="폼 한 줄에 나란히 서는 작은 표식들. 세 사다리가 따로지만 같은 열에 앉도록 묶여 있다. ⚠ icon 값은 아트보드지 잉크가 아니다 — viewBox 24 안에서 path 는 18~20 만 채우므로 화면의 잉크는 아트보드의 75~83% 다. 그래서 아트보드가 체크박스와 같은 16 이면 아이콘만 한 단 작아 보인다. 사다리를 한 단 올려(16·18·20) md 18 의 잉크가 체크박스 16 과 같은 무게로 앉는다. Switch 는 반대로 한 단 내렸다 — 옛 규칙은 손잡이를 체크박스에 맞춰(16) 트랙이 20 이 됐는데, 폭이 트랙 두 배라 같은 높이여도 면적이 세 배다. 이제 손잡이 = 체크박스 − 2 라 트랙이 체크박스 + 2 로 앉고, 켜짐 이동은 w − h 한 항등식으로 떨어진다.">
+          <Inline gap="xl" align="end" wrap>
+            {CONTROLS.map((c) => (
+              <Stack key={c} gap="sm" align="start">
+                <Inline gap="md" align="center" style={{ height: "1.5rem" }}>
+                  <Box style={{ width: tokens.shape.icon[c], height: tokens.shape.icon[c], borderRadius: tokens.shape.radius.full, border: `2px solid ${tokens.color.ink.soft}` }} />
+                  <Box style={{ width: tokens.shape.checkbox[c].box, height: tokens.shape.checkbox[c].box, borderRadius: tokens.shape.checkbox[c].radius, background: tokens.color.primary.base }} />
+                  <Box style={{ width: tokens.shape.switch[c].w, height: tokens.shape.switch[c].h, borderRadius: tokens.shape.radius.full, background: tokens.color.paper.well }} />
+                </Inline>
+                <Text variant="caption" family="mono" ink="faint" as="span">{c}</Text>
+                <Text variant="caption" family="mono" ink="faint" as="span">icon {val(tokens.shape.icon[c])}</Text>
+                <Text variant="caption" family="mono" ink="faint" as="span">box {val(tokens.shape.checkbox[c].box)}</Text>
+                <Text variant="caption" family="mono" ink="faint" as="span">switch {val(tokens.shape.switch[c].w)} × {val(tokens.shape.switch[c].h)}</Text>
               </Stack>
             ))}
           </Inline>
@@ -226,7 +246,7 @@ export const Tokens = () => {
 
 
         {/* ── Shadow ─────────────────────────────────────────── */}
-        <Section id="tok-shadow" title="Shadow (2단 — 떠 있는 것의 표식)" desc="원칙 4: 떠 있는 것만 그림자를 갖는다. 붙은 면(Button·Field·Card·Table)은 그림자 없음(prop 생략). overlay=자유롭게 뜬 것 · overlayMinimal=아주 살짝. radius 와 나란한 shape 토큰일 뿐 별도 'elevation' 축 아님. 다크에선 near-black 이 사라지므로 더 짙은 그림자로 교체(테마 인식) — 다크 토글로 확인.">
+        <Section id="tok-shadow" title="Shadow (2단 — 떠 있는 것의 표식)" desc="원칙 4: 떠 있는 것만 지속 그림자를 갖는다. 붙은 면(Button·Field·Card·Table)은 resting shadow가 없다. 예외는 semantic Form hover의 중앙 pigment halo뿐이며 elevation이 아니라 interaction 피드백이다. overlay=자유롭게 뜬 것 · overlayMinimal=아주 살짝. radius 와 나란한 shape 토큰일 뿐 별도 'elevation' 축 아님. 다크에선 near-black 이 사라지므로 더 짙은 그림자로 교체(테마 인식) — 다크 토글로 확인.">
           <Inline gap="xl" wrap>
             {[
               { name: "overlay", desc: "Modal · Tooltip · Popover · 목업", token: tokens.shape.shadow.overlay },

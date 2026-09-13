@@ -40,7 +40,6 @@ import {
   type Surface,
   type Color,
   type Variant,
-  type Accent,
   type Ink,
   type StatusName,
   type TextVariant,
@@ -179,10 +178,10 @@ export const COMPONENTS: CompSpec[] = [
     slug: "button",
     name: "Button",
     group: "Atoms",
-    blurb: "두 축이 직교한다 — color(primary·의미 4색) × variant(solid·soft·outline·quiet, 시각 무게). 큰 면을 채우는 건 검정(primary)뿐, 색은 뜻을 질 때만. shape=\"pill\" 은 알약 — 화면에서 가장 중요한 행동 한둘에만. 누르면 이동하는 자리는 as={Link} 로 링크 하나만 그린다(감싸면 탭 정지가 둘이 된다).",
+    blurb: "두 축이 직교한다 — color(primary·의미 4색) × variant(solid·soft·outline·hairline·quiet, 면의 무게). 테두리만 있는 자리가 둘인데, 세기가 아니라 어느 선이냐로 갈린다 — outline 은 컨트롤이 소유한 또렷한 선(지면 대비 3:1), hairline 은 지면이 소유한 헤어라인(카드·빈 입력칸과 같은 선). 큰 면을 채우는 건 검정(primary)뿐, 색은 뜻을 질 때만. shape=\"pill\" 은 알약 — 화면에서 가장 중요한 행동 한둘에만. 누르면 이동하는 자리는 as={Link} 로 링크 하나만 그린다(감싸면 탭 정지가 둘이 된다).",
     controls: [
       { kind: "enum", prop: "color", label: "color", options: ["primary", "info", "success", "warning", "error"], def: "primary" },
-      { kind: "enum", prop: "variant", label: "variant", options: ["solid", "soft", "outline", "quiet"], def: "solid" },
+      { kind: "enum", prop: "variant", label: "variant", options: ["solid", "soft", "outline", "hairline", "quiet"], def: "solid" },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
       { kind: "bool", prop: "loading", label: "loading", def: false },
       { kind: "bool", prop: "fullWidth", label: "fullWidth", def: false },
@@ -220,7 +219,7 @@ export const COMPONENTS: CompSpec[] = [
     blurb: "상태 한 낱말. color × variant(soft·solid·outline·quiet). dot 으로 앞에 상태 점. 표시용이라 hover 없음. shape=\"pill\" 이면 알약 — Button 과 같은 어휘라 나란히 서도 곡선이 갈리지 않는다.",
     controls: [
       { kind: "enum", prop: "color", label: "color", options: ["primary", "info", "success", "warning", "error"], def: "primary" },
-      { kind: "enum", prop: "variant", label: "variant", options: ["soft", "solid", "outline", "quiet"], def: "soft" },
+      { kind: "enum", prop: "variant", label: "variant", options: ["soft", "solid", "outline", "hairline", "quiet"], def: "soft" },
       { kind: "bool", prop: "dot", label: "dot", def: false },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
       { kind: "enum", prop: "shape", label: "shape", options: ["default", "pill"], def: "default" },
@@ -503,13 +502,14 @@ export const COMPONENTS: CompSpec[] = [
     slug: "tabs",
     name: "Tabs",
     group: "Molecules",
-    blurb: "세그먼트 컨트롤. 활성은 흰 pill 로 떠오른다(그림자 없이).",
+    blurb: "세그먼트 컨트롤. 활성은 흰 면으로 떠오른다(그림자 없이). shape 은 트랙과 항목에 함께 걸리고, 각진 쪽 안쪽 반경은 바깥에서 트랙 여백을 뺀 동심 값이다.",
     controls: [
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "sm" },
+      { kind: "enum", prop: "shape", label: "shape", options: ["default", "pill"], def: "default" },
     ],
-    render: (st) => <TabsDemo size={s(st.size) as "sm" | "md" | "lg"} />,
+    render: (st) => <TabsDemo size={s(st.size) as "sm" | "md" | "lg"} shape={s(st.shape) as "default" | "pill"} />,
     code: (st) =>
-      `const [tab, setTab] = useState("one");\n<Tabs value={tab} onChange={setTab}${AE("size", s(st.size), "sm")} items={[\n  { value: "one", label: "하나" },\n  { value: "two", label: "둘" },\n  { value: "three", label: "셋" },\n]} />`,
+      `const [tab, setTab] = useState("one");\n<Tabs value={tab} onChange={setTab}${AE("size", s(st.size), "sm")}${AE("shape", s(st.shape), "default")} items={[\n  { value: "one", label: "하나" },\n  { value: "two", label: "둘" },\n  { value: "three", label: "셋" },\n]} />`,
   },
   {
     slug: "tooltip",
@@ -540,20 +540,22 @@ export const COMPONENTS: CompSpec[] = [
     slug: "alert",
     name: "Alert",
     group: "Molecules",
-    blurb: "상태 한 줄을 옅은 색 면으로 알린다. color 로 의미를 정한다 (언제나 soft).",
+    blurb: "상태 한 줄을 색이 깔린 면으로 알린다. Button·Badge 와 같은 color × variant 매트릭스를 그대로 문다 — variant 가 이미 면의 무게 축이라 Alert 전용 surface 축을 따로 세우지 않았다.",
     controls: [
-      { kind: "enum", prop: "color", label: "color", options: ["info", "success", "warning", "error"], def: "info" },
+      { kind: "enum", prop: "color", label: "color", options: ["primary", "info", "success", "warning", "error"], def: "info" },
+      { kind: "enum", prop: "variant", label: "variant", options: ["soft", "solid", "outline", "hairline", "quiet"], def: "soft" },
       { kind: "text", prop: "title", label: "title", def: "확인이 필요합니다" },
       { kind: "text", prop: "children", label: "children", def: "이 작업은 되돌릴 수 없습니다." },
     ],
     render: (st) => (
       <Box style={{ width: "22rem" }}>
-        <Alert color={s(st.color) as Accent} title={s(st.title)}>
+        <Alert color={s(st.color) as Color} variant={s(st.variant) as Variant} title={s(st.title)}>
           {s(st.children)}
         </Alert>
       </Box>
     ),
-    code: (st) => `<Alert color="${s(st.color)}" title="${s(st.title)}">${s(st.children)}</Alert>`,
+    code: (st) =>
+      `<Alert color="${s(st.color)}"${AE("variant", s(st.variant), "soft")} title="${s(st.title)}">${s(st.children)}</Alert>`,
   },
 
   // ─ Components ─
@@ -581,23 +583,28 @@ export const COMPONENTS: CompSpec[] = [
     slug: "navbar",
     name: "Navbar",
     group: "Components",
-    blurb: "지면 맨 위 한 줄. brand·items·trailing 을 받는다.",
-    controls: [],
-    render: () => (
+    blurb: "지면 맨 위 한 줄. brand·items·trailing 을 받는다. 항목은 버튼일 수도 링크일 수도 있다 — as 로 태그를 갈아 끼우면 나머지 키(href·to·target)가 그대로 흘러간다. width 는 안쪽 줄의 폭만 정하고(full=제품 chrome · content=사이트 헤더) 괘선은 어느 쪽이든 화면 끝까지 간다.",
+    controls: [
+      { kind: "enum", prop: "width", label: "width", options: ["full", "content"], def: "full" },
+    ],
+    render: (st) => (
       <Box style={{ width: "100%", border: `1px solid ${tokens.color.border.base}`, borderRadius: tokens.shape.radius.layout.md, overflow: "hidden" }}>
         <Navbar
+          width={s(st.width) as "full" | "content"}
           brand={<Text variant="subheading">Studio</Text>}
           items={[
             { value: "issues", label: "이슈" },
             { value: "boards", label: "보드" },
+            // 링크 항목 — 태그가 갈리면 속성도 갈린다(여기선 href).
+            { value: "docs", label: "문서", as: "a", href: "#/" },
           ]}
           active="issues"
           trailing={<Button>새 이슈</Button>}
         />
       </Box>
     ),
-    code: () =>
-      `<Navbar\n  brand={<Text variant="subheading">Studio</Text>}\n  items={[{ value: "issues", label: "이슈" }, { value: "boards", label: "보드" }]}\n  active="issues"\n  trailing={<Button>새 이슈</Button>}\n/>`,
+    code: (st) =>
+      `<Navbar${AE("width", s(st.width), "full")}\n  brand={<Text variant="subheading">Studio</Text>}\n  items={[\n    { value: "issues", label: "이슈" },\n    { value: "docs", label: "문서", as: Link, to: "/docs" },\n  ]}\n  active="issues"\n  trailing={<Button>새 이슈</Button>}\n/>`,
   },
   {
     slug: "banner",
@@ -610,7 +617,7 @@ export const COMPONENTS: CompSpec[] = [
     ],
     render: (st) => (
       <Box style={{ width: "100%", borderRadius: tokens.shape.radius.layout.md, overflow: "hidden" }}>
-        {/* 글자색을 덮지 않는다. 채운 면 위 글자는 Banner 가 tone 마다 solidFg 로 정하고
+        {/* 글자색을 덮지 않는다. 채운 면 위 글자는 Banner 가 tone 마다 wash 로 정하고
             자식이 그걸 상속한다 — 여기서 색을 박으면 tone 토글이 그 계약을 못 보여준다.
             (Text 를 쓰면 variant 클래스가 자기 ink 를 들고 와 같은 문제가 난다.) */}
         <Banner
@@ -628,13 +635,14 @@ export const COMPONENTS: CompSpec[] = [
 ];
 
 // ── 상태가 필요한 미리보기(내부 컴포넌트) ────────────────────────────────────
-const TabsDemo = ({ size }: { size?: "sm" | "md" | "lg" }) => {
+const TabsDemo = ({ size, shape }: { size?: "sm" | "md" | "lg"; shape?: "default" | "pill" }) => {
   const [tab, setTab] = useState("one");
   return (
     <Tabs
       value={tab}
       onChange={setTab}
       size={size}
+      shape={shape}
       items={[
         { value: "one", label: "하나" },
         { value: "two", label: "둘" },

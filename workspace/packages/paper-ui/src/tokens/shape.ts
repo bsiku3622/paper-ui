@@ -173,21 +173,47 @@ export const CONTROL_PADDING_X = {
   lg: REM(17),
 } as const;
 
-// ───── control paddingBlock — height 가 정해 버리는 세로 여백 (3 단) ────────
+// ───── input paddingInline — 입력칸 전용 가로 여백 (3 단) ───────────────────
 //
-// (height − 14) / 2 다. 라벨이 14 로 고정이라 한 줄짜리 컨트롤에서는 이 값이 계산으로
-// 나오고, 위 X 축의 비(1.25·1.30·1.31)도 이 세로를 분모로 잡은 것이다 — 그동안 주석에만
-// 적혀 있고 토큰이 없었다.
+// **보이는 잉크를 정사각으로 맞춘다.** 한 줄 입력의 세로 잉크는 높이가 정한다:
+// (height − 글자 14) / 2 = 8 · 10 · 13. 가로는 테두리 1px도 함께 보이므로 CSS padding은
+// 한 픽셀 작은 7 · 9 · 12가 된다. Field·Select·Textarea가 이 값을 함께 쓴다.
 //
-// 필요한 곳은 **높이가 안 정해진 컨트롤**이다. Textarea 는 줄 수만큼 자라 height 를 못
-// 박으므로 세로 여백을 직접 줘야 하는데, 그때 이 값을 쓰면 첫 줄이 같은 size 의 Field 와
-// 같은 높이에서 시작한다. Box 여백 사다리(8·12·16)를 빌리면 그 정렬이 깨진다.
+// 버튼은 이 표를 안 쓴다. 거기 라벨은 상자를 *정의하는* 글자라 좌우가 넉넉해야 형태가
+// 살고, 입력칸은 상자가 먼저 있고 값이 그 안에 놓이는 자리다(shadcn 버튼 16 · 입력 12,
+// Ant 15 · 11 도 같은 방향으로 갈라 둔다).
+//
+// 이 값은 한때 답답하다는 이유로 10 · 12 · 15까지 벌렸지만, 아이콘과 chevron이 들어간
+// Field·Select에서 좌우만 길어져 비대칭이 더 크게 읽혔다. 높이를 키우면 Button과의 정렬과
+// 34px 밀도 앵커가 깨지므로, 높이는 유지하고 공통 form 여백을 줄이는 쪽을 최종 선택했다.
 
-export const CONTROL_PADDING_Y = {
-  sm: REM(8), //  (30 − 14) / 2
-  md: REM(10), // (34 − 14) / 2 ◀ anchor
-  lg: REM(13), // (40 − 14) / 2
+export const INPUT_PADDING_X = {
+  sm: REM(7), // 테두리 포함 잉크 8 (세로 8)
+  md: REM(9), // 테두리 포함 잉크 10 (세로 10) ◀ anchor
+  lg: REM(12), // 테두리 포함 잉크 13 (세로 13)
 } as const;
+
+// ───── textarea paddingBlock — 글 상자의 세로 여백 (3 단) ───────────────────
+//
+// **가로에서 세로를 계산한다** — 여기서는 정사각이 뜻을 갖는다. 글이 여러 줄로 흐르면
+// 위·아래·좌·우가 다 보이기 때문이다(한 줄짜리 Field 는 좌우만 보인다).
+//
+//   paddingBlock = inputPaddingX − 반 줄 여백 3.5
+//   (반 줄 여백 = (줄상자 21 − 글자 14) / 2. 줄상자가 글자 위아래에 이미 갖고 있는 몫이라,
+//    그만큼 빼야 잉크가 가로와 같은 자리에 앉는다. 테두리는 양쪽에 똑같이 붙어 상쇄된다.)
+//
+// md 기준 1 + 5.5 + 3.5 = 10 = 1 + 9. 선언값을 정사각(9 / 9)으로 맞추면 되레 첫 줄이
+// 왼쪽 여백보다 3.5 내려간다 — 눈이 읽는 건 선언값이 아니라 잉크의 자리다.
+//
+// ⚠ **여러 줄은 가로 여백이 매 줄 눈에 걸린다.** 글이 넘어가는 상자는 줄마다 오른쪽 벽에
+// 닿으므로, 같은 값이라도 Field 보다 좁게 느껴진다.
+
+export const TEXTAREA_PADDING_Y = {
+  sm: REM(3.5), //  7 − 3.5
+  md: REM(5.5), //  9 − 3.5 ◀ anchor
+  lg: REM(8.5), // 12 − 3.5
+} as const;
+
 
 // ───── control fontSize — 밀도와 분리한 컨트롤 라벨 크기 (14 고정) ───────────
 //
@@ -202,12 +228,24 @@ export const CONTROL_FONT_SIZE = {
   lg: REM(14),
 } as const;
 
-// ───── dot — 작은 시각 요소 (Icon · status dot · Spinner 공용, 3 단) ────────
+// ───── icon — 아이콘·스피너의 아트보드 (3 단) ───────────────────────────────
+//
+// ⚠ **이 값은 아트보드지 잉크가 아니다.** Icon 은 viewBox 24 짜리 path 를 받아 그리는데,
+// 아이콘 규격(lucide 등)은 그 24 안에 여백을 두고 18~20 만 채운다. 그래서 아트보드 16 은
+// 화면에서 12~13 으로 읽힌다 — 같은 16 인 Checkbox 는 16 이 통째로 잉크(채운 사각형)라,
+// 숫자가 같은데도 아이콘만 한 단 작아 보였다.
+//
+// 그래서 한 단 올렸다(14 · 16 · 18 → 16 · 18 · 20). md 18 이면 잉크가 13.5~15 로 나와
+// Checkbox 16 과 같은 무게로 앉는다. 20 까지 올리면 이번엔 아이콘이 체크박스보다 커
+// 보인다(실측 비교로 고름).
+//
+// ⚠ 이름이 `dot` 이었다. status dot 은 이 축을 안 쓴다(Badge 는 0.5em, 유틸 dot 은 자기
+// 값) — 소비처는 Icon 과 Spinner 둘뿐이라 이름이 축을 잘못 가리키고 있었다.
 
-export const SHAPE_DOT = {
-  sm: REM(14),
-  md: REM(16), // ◀ anchor (Icon 기본)
-  lg: REM(18),
+export const SHAPE_ICON = {
+  sm: REM(16),
+  md: REM(18), // ◀ anchor (Icon 기본)
+  lg: REM(20),
 } as const;
 
 // ───── badge — 인라인 라벨 높이 사다리 (3 단) ───────────────────────────────
@@ -218,6 +256,27 @@ export const SHAPE_BADGE = {
   sm: REM(20),
   md: REM(22), // ◀ anchor
   lg: REM(24),
+} as const;
+
+// ───── badge paddingInline — 배지 전용 가로 여백 (3 단) ─────────────────────
+//
+// 배지는 컨트롤이 아니다. 컨트롤의 가로 여백은 세로 여백에 대한 비(1.25~1.31)로
+// 잡히는데, 배지는 20~24 짜리 상자에 18 짜리 줄상자가 들어가 세로가 0~2 밖에 안 남는다
+// — 나눌 분모가 없다. 그래서 자기 사다리를 따로 든다.
+//
+// **높이와 같은 보폭으로 움직인다(20·22·24 ↔ 6·8·10, 둘 다 Δ2).** 그래야 세 크기가
+// 같은 실루엣의 축소·확대로 읽힌다.
+//
+// ⚠ 예전엔 Box 여백 사다리(padding.{xs,sm,md}.interaction = 4 · 8 · 12)를 빌려 썼다.
+// 그 사다리는 Δ4 라 높이보다 두 배 빨리 벌어졌고, 글자가 12 로 고정된 뒤 어긋남이
+// 드러났다 — sm 은 4px 여백에 12px 글자가 눌려 답답했고 lg 는 12px 이 헐거웠다.
+// **Box 여백을 컨트롤에 빌리지 말 것** 이라는 규칙이 배지에도 그대로 걸린다
+// (CONTROL_PADDING_X 가 같은 이유로 떨어져 나왔다).
+
+export const BADGE_PADDING_X = {
+  sm: REM(6),
+  md: REM(8), // ◀ anchor (값은 그대로 — 양 끝만 안으로 모았다)
+  lg: REM(10),
 } as const;
 
 // ───── checkbox — 변·틱·모서리 사다리 (3 단) ────────────────────────────────
@@ -234,14 +293,24 @@ export const SHAPE_CHECKBOX = {
   lg: { box: REM(18), mark: REM(9), short: REM(4.5), radius: REM(3.5) },
 } as const;
 
-// ───── switch — 트랙·손잡이 사다리 (비례 스케일, 3 단) ──────────────────────
+// ───── switch — 트랙·손잡이 사다리 (3 단) ───────────────────────────────────
 //
-// w(트랙 가로) · h(트랙 세로) · thumb(손잡이). 켜짐 이동은 css 가 이 값으로 calc. md anchor.
+// w(트랙 가로) · h(트랙 세로) · thumb(손잡이). 켜짐 이동은 css 가 이 값으로 calc.
+//
+// **묶는 규칙이 뒤집혔다 — 이제 손잡이가 아니라 전체 실루엣이 Checkbox 를 따라간다.**
+//   옛 규칙: thumb = checkbox 변(16) → 트랙이 20 이 되어 체크박스보다 늘 4 컸다.
+//   새 규칙: thumb = checkbox 변 − 2 → 트랙 = checkbox + 2. 나란히 세우면 높이가 맞는다.
+// 스위치는 체크박스와 같은 자리(폼의 한 줄)에 서는데, 폭이 트랙 두 배라 같은 높이여도
+// 면적이 세 배다. 높이까지 크면 그 줄에서 스위치만 튄다.
+//
+// 가로는 손잡이가 자기 크기만큼 이동하는 폭이다 — w = thumb × 2 + 여백 2 × 2.
+// 그래서 **이동 거리 = w − h** 가 되고(양쪽 여백이 (h − thumb) / 2 로 같으므로),
+// Switch.css.ts 는 이 항등식 하나로 켜짐 위치를 계산한다.
 
 export const SHAPE_SWITCH = {
-  sm: { w: REM(32), h: REM(18), thumb: REM(14) },
-  md: { w: REM(36), h: REM(20), thumb: REM(16) }, // ◀ anchor
-  lg: { w: REM(42), h: REM(24), thumb: REM(19) },
+  sm: { w: REM(30), h: REM(17), thumb: REM(13) }, // checkbox 15
+  md: { w: REM(32), h: REM(18), thumb: REM(14) }, // ◀ anchor — checkbox 16
+  lg: { w: REM(36), h: REM(20), thumb: REM(16) }, // checkbox 18
 } as const;
 
 // ───── measure — prose 줄길이 ───────────────────────────────────────────────
@@ -256,8 +325,9 @@ export const SHAPE_MEASURE = {
 
 // ───── shadow — 떠 있는 것의 표식 (2단, 축 아님) ────────────────────────────
 //
-// 원칙 4: "떠 있는 것만 그림자를 갖는다". 붙어있는 면(Button·Field·Card·Table)은
-// 그림자 없음 — 그냥 prop 을 안 준다. radius·size 와 나란한 shape 토큰일 뿐,
+// 원칙 4: "떠 있는 것만 지속 그림자를 갖는다". 붙어있는 면(Button·Field·Card·Table)은
+// resting 그림자 없음 — semantic Form hover의 일시적 pigment 피드백만 아래 helper로 예외다.
+// radius·size 와 나란한 shape 토큰일 뿐,
 // "elevation" 같은 추상 축이 아니다 (그 이름은 surface 의 'raised' 와 충돌했다 —
 // 떠오른 흰 면(raised)은 그림자 없이 뜨는데 elevation.raised 는 그림자였다).
 //
@@ -283,6 +353,12 @@ export const SHADOW_DARK = {
   overlayMinimal: "0 1px 2px 0 rgba(0, 0, 0, 0.45)",
 } as const;
 
+// semantic Form의 hover는 elevation이 아니라 상태 pigment가 잠깐 번지는 피드백이다.
+// 색은 status마다 달라 CSS var 하나로 고정할 수 없으므로, geometry와 농도를 이 helper에
+// 모으고 소비처는 accent.solid만 건넨다. 아래로 떨어뜨리지 않은 0/0 offset이 핵심이다.
+export const semanticFormHoverShadow = (pigment: string): string =>
+  `0 0 ${REM(12)} color-mix(in srgb, ${pigment} 22%, transparent)`;
+
 // z 층 tier 는 shape 가 아니라 layout 책임 — tokens/layout.ts 로 옮겼다.
 
 // ───── constants — 전역 1D ──────────────────────────────────────────────────
@@ -300,6 +376,13 @@ export const SHAPE_CONSTANTS = {
 //
 // 5 단 ladder 에 안 맞아 자기 값을 갖는 자리. 여기 모아두면 컴포넌트가 raw 리터럴
 // 대신 토큰을 참조한다 (상위 레이어 하드코딩 제거의 근거).
+//
+// ⚠ **이 서랍은 절반이 안 쓰인다.** checkbox · checkMark · checkboxRadius · badgeHeight ·
+// radioDot · spinner 는 각자 3 단 사다리(SHAPE_CHECKBOX · SHAPE_BADGE · SHAPE_ICON)가
+// 생기면서 소비처를 잃었는데 값만 남아 있다. 지금 지우지 않는 건 이번 작업 범위 밖이라서고,
+// 남겨 두는 값이 아니라 **정리 대상**이다. 새 코드는 사다리를 본다.
+// (switchWidth · switchHeight · switchThumb 셋은 지웠다 — "손잡이 = checkbox" 라는 옛
+//  규칙을 주석으로 못 박고 있어, 뒤집힌 새 규칙과 나란히 두면 둘 중 뭐가 참인지 알 수 없다.)
 
 export const ATOM_INTRINSIC = {
   checkbox: REM(16), //        Checkbox 크기
@@ -307,18 +390,17 @@ export const ATOM_INTRINSIC = {
   checkboxRadius: REM(3), //   Checkbox 모서리 (작아서 radius 사다리와 별도)
   badgeHeight: REM(22), //     Badge 높이 (control 34 보다 낮은 인라인 라벨)
   navbar: REM(52), //          Navbar · 사이트 GNB 바 높이
-  navItem: REM(32), //         Navbar 항목 높이
-  // ⚠ 알약은 자기 여백을 먹는다. 항목이 pill 이면 좌우 반경이 높이의 절반까지 커져 곡선이
-  //   padding 위에 얹히고, 글자와 가장자리 사이가 실측보다 넓어 보인다. 그래서 간격과
-  //   항목 여백을 각진 상태 기준보다 한 단씩 내렸다 — 트랙이 429px 에서 369px 로 줄며 읽힘이 맞다.
+  // ⚠ tabsTrackPad 는 여백이면서 **동심 반경의 분모**다. 각진 탭(shape="default")의 항목
+  //   반경을 `radius.interaction − tabsTrackPad` 로 계산하므로, 이 값을 건드리면 안쪽
+  //   곡선이 같이 움직인다. 3 → 6 이면 항목 반경이 0 이 되어 안쪽만 직각이 된다.
+  //
+  // ⚠ 옛 `tabsItemPadX`(9px)는 지웠다. 항목 여백을 사다리보다 한 단 좁게 두려던 값인데,
+  //   tabItemSize 가 뒤에 와서 공통 사다리(10 · 13 · 17)로 덮고 있었다 — 살아 있는 척만
+  //   하는 값이었다. 탭도 컨트롤이라 사다리를 그대로 진다.
   tabsTrackGap: "1px", //      세그먼트 트랙 항목 간격
-  tabsTrackPad: "3px", //      세그먼트 트랙 안쪽 여백 — 2px 면 활성 pill 이 트랙에 낀다
-  tabsItemPadX: "9px", //      세그먼트 항목 좌우 여백 (control 사다리의 10px 보다 한 단 좁게)
+  tabsTrackPad: "3px", //      세그먼트 트랙 안쪽 여백 — 2px 면 활성 면이 트랙에 낀다
   modalWidth: REM(432), //     Modal 기본 최대 폭 (27rem)
   selectArrow: REM(10), //     Select 화살표 아이콘 크기 (0.625rem)
-  switchWidth: REM(36), //     Switch 트랙 가로
-  switchHeight: REM(20), //    Switch 트랙 세로
-  switchThumb: REM(16), //     Switch 손잡이 (= checkbox)
   radioDot: REM(8), //         Radio 채운 점
   spinner: REM(18), //         Spinner 크기
 } as const;
@@ -333,10 +415,12 @@ export const SHAPE_VALUES = {
   radius: SHAPE_RADIUS,
   fontSize: SHAPE_FONT_SIZE,
   controlPaddingX: CONTROL_PADDING_X,
-  controlPaddingY: CONTROL_PADDING_Y,
+  inputPaddingX: INPUT_PADDING_X,
+  textareaPaddingY: TEXTAREA_PADDING_Y,
   controlFontSize: CONTROL_FONT_SIZE,
-  dot: SHAPE_DOT,
+  icon: SHAPE_ICON,
   badge: SHAPE_BADGE,
+  badgePaddingX: BADGE_PADDING_X,
   checkbox: SHAPE_CHECKBOX,
   switch: SHAPE_SWITCH,
   measure: SHAPE_MEASURE,
