@@ -42,8 +42,9 @@ const ControlRow = ({ control, value, onChange }: { control: Control; value: str
         <Select
           value={value === undefined ? "" : String(value)}
           onChange={(e) => onChange(e.currentTarget.value)}
-          options={control.options.map((o) => ({ value: o, label: o }))}
-        />
+        >
+          {control.options.map((option) => <Select.Option key={option} value={option}>{option}</Select.Option>)}
+        </Select>
       ) : (
         <Field
           value={value === undefined ? "" : String(value)}
@@ -103,7 +104,7 @@ const DetailView = ({ spec }: { spec: CompSpec }) => {
       <div className="detail-body">
         {/* preview + code */}
         <Stack gap="md" style={{ minWidth: 0 }}>
-          <div className="preview-stage">{preview}</div>
+          <div className={`preview-stage${spec.preview === "flush" ? " preview-stage--flush" : ""}`}>{preview}</div>
           <Stack gap="xs">
             <Text variant="label">코드</Text>
             <CodeBlock code={code} />
@@ -143,7 +144,7 @@ export const ComponentDetail = () => {
   const spec = bySlug(slug);
   if (!spec) return <Navigate to="/playground" replace />;
   return (
-    <PlaygroundLayout active={spec.slug}>
+    <PlaygroundLayout value={spec.slug}>
       {/* key=slug — 컴포넌트가 바뀌면 상태를 새로 시작 */}
       <DetailView spec={spec} key={spec.slug} />
     </PlaygroundLayout>

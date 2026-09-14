@@ -55,25 +55,25 @@ chroma 는 저명도에서 지각이 약해지므로 다크 쪽을 조금 올려
 
 ⚠ 한동안 다크가 **완전 무채**(`C .0000`, 전 항목)였습니다. 라이트만 캐스트를 갖고 있어서 다크가 밋밋하게 읽혔습니다 — 사다리 순서·`accent.solid` 방향에 이어 **뒤집히지 않은 채 남아 있던 셋째 축**이었습니다.
 
-**accent — 4색 × 5자리.** 이름이 곧 의미(`info`·`success`·`warning`·`error`) — API 에 hue 이름(blue 등)은 없습니다. 각 색은 다섯 자리: `solid`(채운 면/점) · `ink`(면 위 글자, AA) · `wash`(옅은 면이자 solid 위 글자) · `edge`(wash의 괘선) · `edgeStrong`(홀로 서는 outline 선).
+**accent — 4색 × 7자리.** 이름이 곧 의미(`info`·`success`·`warning`·`error`) — API 에 hue 이름(blue 등)은 없습니다. 각 색은 일곱 자리: `solid`(채운 면/점) · `ink`(일반 지면 위 글자) · `wash`(가장 옅은 색이자 solid 위 글자) · `soft`(shared soft/plain의 면) · `softInk`(soft 위 AA 글자) · `edge`(hover 면) · `edgeStrong`(홀로 서는 outline 선).
 
 라이트
 
-| | solid | ink | wash | edge | edgeStrong |
-|---|---|---|---|---|---|
-| **info** | `#2563eb` | `#1d4ed8` | `#f5f9fe` | `#d1e1f5` | `#5694e9` |
-| **success** | `#15803d` | `#15803d` | `#f5fdf8` | `#cff0dc` | `#35a75f` |
-| **warning** | `#b45309` | `#b45309` | `#fefbf3` | `#f4e7b5` | `#c5861b` |
-| **error** | `#dc2626` | `#b91c1c` | `#fdf7f7` | `#f4d8d8` | `#ed6969` |
+| | solid | ink | wash | soft | softInk | edge | edgeStrong |
+|---|---|---|---|---|---|---|---|
+| **info** | `#2563eb` | `#1d4ed8` | `#f5f9fe` | `oklch(.9304 .0263 254)` | `#1d4ed8` | `#d1e1f5` | `#5694e9` |
+| **success** | `#15803d` | `#15803d` | `#f5fdf8` | `oklch(.9319 .0355 158.8)` | `oklch(.5024 .1371 150.1)` | `#cff0dc` | `#35a75f` |
+| **warning** | `#b45309` | `#b45309` | `#fefbf3` | `oklch(.9323 .0524 95.2)` | `oklch(.5298 .1455 49)` | `#f4e7b5` | `#c5861b` |
+| **error** | `#dc2626` | `#b91c1c` | `#fdf7f7` | `oklch(.9304 .025 17.7)` | `#b91c1c` | `#f4d8d8` | `#ed6969` |
 
-다크 — **accent 하나당 hue 하나** (`info` 258 · `success` 153 · `warning` 75 · `error` 22). 라이트는 Tailwind 램프를 섞어 쓴 흔적이 남아 `warning` 이 `solid` H49(주황) / `wash` H95(노랑)로 46° 벌어져 있습니다. 다크는 다섯 톤이 한 각을 공유합니다.
+다크 — **accent 하나당 hue 하나** (`info` 258 · `success` 153 · `warning` 75 · `error` 22). 라이트는 Tailwind 램프를 섞어 쓴 흔적이 남아 `warning` 이 `solid` H49(주황) / `wash` H95(노랑)로 46° 벌어져 있습니다. 다크는 여섯 톤이 한 각을 공유합니다.
 
-| | solid | ink | wash | edge | edgeStrong |
-|---|---|---|---|---|---|
-| **info** | `#5492ec` | `#8ebcff` | `#0d1c32` | `#1a355d` | `#4c6fa3` |
-| **success** | `#32ac64` | `#81cf99` | `#062211` | `#094021` | `#3a7b52` |
-| **warning** | `#c58300` | `#e4b066` | `#291800` | `#4c2e00` | `#8e672c` |
-| **error** | `#df6768` | `#f99e9b` | `#2f1211` | `#572223` | `#a15a59` |
+| | solid | ink | wash | soft | softInk | edge | edgeStrong |
+|---|---|---|---|---|---|---|---|
+| **info** | `#5492ec` | `#8ebcff` | `#0d1c32` | `oklch(.2561 .0708 258.2)` | `#8ebcff` | `#1a355d` | `#4c6fa3` |
+| **success** | `#32ac64` | `#81cf99` | `#062211` | `oklch(.2558 .07 153.2)` | `#81cf99` | `#094021` | `#3a7b52` |
+| **warning** | `#c58300` | `#e4b066` | `#291800` | `oklch(.2561 .0654 70.9)` | `#e4b066` | `#4c2e00` | `#8e672c` |
+| **error** | `#df6768` | `#f99e9b` | `#2f1211` | `oklch(.2562 .0711 21.3)` | `#f99e9b` | `#572223` | `#a15a59` |
 
 톤별 자리(다크, OKLCH `L / C`) — `wash` `.225/.048` · `edge` `.330/.078` · `solid` `.660/.150` · `ink` `.790/.110`.
 
@@ -101,27 +101,27 @@ chroma 는 저명도에서 지각이 약해지므로 다크 쪽을 조금 올려
 
 ⚠ **채운 면 위 글자는 `wash`입니다.** `paper.raised`는 다크에서 최암이라 쓸 수 없고, 별도 `solidFg`는 wash와 거의 같은 끝점을 중복하면서 라이트 대비가 `3.91~4.21`로 약했습니다. Veil wash를 재사용하면 라이트 `4.56~4.89`, 다크 `5.16~5.80`으로 양쪽 모두 AA를 넘습니다.
 
-**accent 5자리** — `solid`(채운 면) · `ink`(지면 위 글자, AA) · `wash`(옅은 면이자 solid 위 글자) · `edge`(wash의 괘선, 그리고 `soft`의 hover 면) · `edgeStrong`(**홀로 서는 테두리** — `outline` 변형).
+**accent 7자리** — `solid`(채운 면) · `ink`(지면 위 글자) · `wash`(가장 옅은 색이자 solid 위 글자) · `soft`(shared soft/plain 면) · `softInk`(soft 위 AA 글자) · `edge`(soft의 hover 면) · `edgeStrong`(**홀로 서는 테두리** — `outline` 변형).
 
-**중립 outline의 테두리는 `border.base`입니다** — 카드 헤어라인·빈 Field와 같은 선입니다. primary가 자기 `edgeStrong`을 들지 않는 이유이고, accent는 반대로 각 색이 자기 것을 소유합니다.
+**중립 outline의 테두리는 `primary.edgeStrong`입니다.** 카드 헤어라인·빈 Field와 같은 `border.base`는 `hairline`이 맡습니다. primary와 accent 모두 outline에서는 각 color family의 강한 선을, hairline에서는 지면이나 옅은 색의 선을 사용합니다.
 
 `edge`와 `edgeStrong`을 가르는 이유는, 두 자리가 요구하는 세기가 다르기 때문입니다. wash의 괘선은 이미 색이 깔린 면의 가장자리라 살짝만 진하면 되지만, **`outline`은 그 선이 곧 컴포넌트입니다** — 흰 면 위에서 혼자 형태를 만들어야 합니다. 한동안 outline이 `edge`(200톤)를 빌려 써서 지면 대비 1.18~1.41이었는데, 비텍스트 기준 3:1의 절반도 안 되는 값입니다. 다크 팔레트 주석이 "edge가 두 일을 겸하는 구조 문제"라고 이미 적어 둔 그 문제였습니다.
 
 **톤은 램프 인덱스가 아니라 대비로 고릅니다.** 넷을 다 400톤으로 맞춰 보면 초록·amber가 파랑·빨강보다 눈에 띄게 옅습니다 — hue마다 고유 명도가 달라서입니다. 그래서 각자 지면 대비 3.0이 되는 자리를 따로 찾았습니다(`solid`를 "진한 톤으로 낮춤" 한 것과 같은 이유). primary는 자기 `edgeStrong`을 들지 않습니다 — 위의 `border.control`이 그 자리입니다.
 
-**color × variant — 잉크색을 입는 컴포넌트(Button·Badge·Alert).** `color`(primary + 4 accent) × `variant`(`solid`·`soft`·`outline`·`hairline`·`quiet`)로 색을 받습니다.
+**color × shared variant — 잉크색을 입는 컴포넌트(Button·Badge·Alert).** `color`(primary + 4 accent) × `variant`(`solid`·`soft`·`plain`·`outline`·`hairline`·`quiet`)로 색을 받습니다. `plain`은 soft 면과 outline 선을 함께 쓰는 공통 단계이며 Table의 지역 `plain`과 타입이 다릅니다. Accent의 `soft`·`plain` 배경은 OKLCH에서 hue를 각 accent에 고정합니다. `L`은 wash에서 primary soft로 75%, `C`는 같은 hue의 wash에서 edge로 75% 이동합니다. 그래서 primary 사다리에 가까운 진하기를 얻되 zinc hue가 섞인 탁한 중간색은 만들지 않습니다. solid 위 전경으로도 쓰이는 raw wash의 대비 계약은 그대로입니다.
 
 **테두리만 있는 변형이 둘인데, 세기가 아니라 *어느 선이냐*로 갈립니다.** `outline`은 color family가 소유한 선입니다 — primary는 `primary.edgeStrong`, accent는 각자의 `edgeStrong`이고 둘 다 지면 대비 3:1입니다. 면을 안 칠하니 테두리가 곧 형태여서, 강조가 필요한 자리에 고르는 변형입니다. `hairline`은 지면이 소유한 선입니다 — 뉴트럴은 카드 헤어라인·빈 입력칸과 같은 `border.base`를 그대로 두르고, accent는 그 색의 가장 옅은 괘선(`edge`)으로 갑니다(색 있는 자리에 뉴트럴 회색을 두르면 그 컴포넌트만 색 정체성을 잃습니다).
 
 그래서 `hairline`은 여러 개 깔려도 조용하고 — 폼의 보조 버튼처럼 수가 많은 자리가 여기입니다 — `outline`은 하나만 놓아야 말이 됩니다.
 
-한때 `outline` 하나뿐이었고 그게 지금의 `hairline`이었습니다. 헤어라인만으로는 "테두리가 곧 형태"인 변형이 지면에서 떨어지지 않아(1.19:1) 진한 쪽을 새로 열고 이름을 옮겼습니다. 그렇다고 지면의 선 자체를 올리지는 않았는데, 그러면 카드는 안 보이는데 그 위 컨트롤만 진해져 한 화면에 회색이 두 벌이 됩니다 — 어느 쪽을 쓸지는 **variant로 고릅니다.** 이건 면(surface)과 **다른 종류**라 Box 는 `color` 를 안 받습니다. `status`(validation)는 Field·TextField·Textarea 만 받고, 이름은 accent 와 같습니다(`danger` 폐기 → `error`).
+한때 `outline` 하나뿐이었고 그게 지금의 `hairline`이었습니다. 헤어라인만으로는 "테두리가 곧 형태"인 변형이 지면에서 떨어지지 않아(1.19:1) 진한 쪽을 새로 열고 이름을 옮겼습니다. 그렇다고 지면의 선 자체를 올리지는 않았는데, 그러면 카드는 안 보이는데 그 위 컨트롤만 진해져 한 화면에 회색이 두 벌이 됩니다 — 어느 쪽을 쓸지는 **variant로 고릅니다.** 이건 면(surface)과 **다른 종류**라 Box 는 `color` 를 안 받습니다. `status`(validation)는 Field·Textarea가 받고, 이름은 accent와 같습니다(`danger` 폐기 → `error`).
 
 **primary / focus / interaction.** `primary`는 검정 일꾼(`base` `#18181b` · `hover` `#3f3f46` · `fg` `#ffffff`, 다크선 흰 채움으로 반전). 검정 면은 hover 때 *밝아진다* — 이미 검정에 가까워 더 어둡게는 눈에 안 보이기 때문(원칙 3의 예외). `focus.ring`은 파란 링 `#2563eb`(= `accent.info.solid`, 한 곳에서 굳힘). hover·selected·active 는 solid 회색이 아니라 **interaction 오버레이**(ink 계열 alpha — 어느 면 위든 밑을 그대로 어둡게, 다크는 흰빛 alpha)로 얹고, `scrim`(모달 뒤)도 테마 인식입니다.
 
 ## Shape
 
-크기는 **5단 사다리(xs~xl) × intent(interaction·layout)** 구조입니다 — chrome(Button·Field)은 `interaction`, container(Card·Modal)는 `layout`을 씁니다. 값은 넉넉한 라운드·부드러운 밀도를 지킵니다.
+크기는 **5단 사다리(xs~xl) × intent(interaction·layout)** 구조입니다 — chrome(Button·Field)은 `interaction`, container(Box·Modal)는 `layout`을 씁니다. 값은 넉넉한 라운드·부드러운 밀도를 지킵니다.
 
 **height** — `interaction` 24/30/34/40/44 (control = `md.interaction` 34) · `layout` 64~320
 **입력 글자는 `weight.normal`(450)입니다.** 이 시스템의 `normal`은 400이 아니라 450인데 — 작은 sans가 Retina에서 힘이 빠지는 걸 잡는 half-step입니다 — 한동안 Field·Select·Textarea만 굵기를 안 정해 브라우저 기본값 400으로 떨어져 있었습니다. 사람이 글자를 *써 넣는* 자리만 그 보정을 못 받고 있었던 셈이고, 크기는 넷 다 14인데 입력만 얇아 보이던 원인입니다. 자간은 `tracking.body`입니다 — 입력칸에 든 것은 UI 라벨이 아니라 사람이 쓴 내용이라, Button의 label 자간(+0.01em)이 아니라 본문 자간을 따릅니다.
@@ -136,11 +136,13 @@ chroma 는 저명도에서 지각이 약해지므로 다크 쪽을 조금 올려
 
 `textareaPaddingY`는 **가로에서 세로를 계산합니다** — `inputPaddingX − 반 줄 여백 3.5`입니다. 반 줄 여백은 `(줄상자 21 − 글자 14) / 2`로, 줄상자가 글자 위아래에 이미 갖고 있는 몫입니다. md에서 `1 + 5.5 + 3.5 = 10`이 되어 가로(`1 + 9`)와 같은 자리에 앉습니다. 눈이 읽는 것은 선언값이 아니라 잉크의 자리입니다.
 
-`Button`·`Field`·`Select`·`Textarea`·`Tabs`가 이 사다리를 공유합니다 — height와 글자 크기입니다. Select는 오른쪽을 화살표 자리로 한 번 더 덮고, Textarea는 height를 빼고 세로 여백을 더합니다.
+`Button`·`Field`·`Select`·`Textarea`·`SegmentedControl`·`Tabs`가 이 사다리를 공유합니다 — height와 글자 크기입니다. Select는 오른쪽을 화살표 자리로 한 번 더 덮고, Textarea는 height를 빼고 세로 여백을 더합니다. SegmentedControl은 `sm`, Tabs는 `md`를 각 역할의 기본값으로 고릅니다.
+
+상위 구조의 크기는 control 사다리에 넣지 않습니다. `shape.component.modalWidth`의 360·432·640px은 Modal이 담는 일의 폭이고, `shape.component.tableRowHeight`의 36·44·52px은 Table의 정보 밀도입니다. 전자는 `size`, 후자는 `density`로 노출됩니다. 이름과 값이 비슷해 보여도 누르는 표적 크기와 정보량은 서로 따라 움직이지 않습니다.
 
 Link는 여기 없습니다 — 상자가 아니라 글자라, 높이도 여백도 없이 주변 텍스트에 실려 갑니다.
 
-**베이스에서 벗어나려면 통로로 나갑니다.** `internal/sizeLadder`의 `ladderRules(patch)`가 그 자리입니다 — 인자 없이 부르면 베이스 그대로(Button·Tabs), 키를 돌려주면 그 축만 교체하고(Field·Select), `null`을 돌려주면 그 축을 뺍니다(Textarea의 `height`). 사다리를 손으로 베끼면 언젠가 갈라지고(Select가 실제로 그랬습니다), 베이스가 전부를 강제하면 역할이 다른 컨트롤이 억지로 같아집니다. 통로로 나가면 무엇을 왜 바꿨는지가 호출부 한 줄에 남고, 나머지 축은 베이스가 바뀔 때 저절로 따라옵니다.
+**베이스에서 벗어나려면 통로로 나갑니다.** `internal/sizeLadder`의 `ladderRules(patch)`가 그 자리입니다 — 인자 없이 부르면 베이스 그대로(Button·SegmentedControl·Tabs), 키를 돌려주면 그 축만 교체하고(Field·Select), `null`을 돌려주면 그 축을 뺍니다(Textarea의 `height`). 사다리를 손으로 베끼면 언젠가 갈라지고(Select가 실제로 그랬습니다), 베이스가 전부를 강제하면 역할이 다른 컨트롤이 억지로 같아집니다. 통로로 나가면 무엇을 왜 바꿨는지가 호출부 한 줄에 남고, 나머지 축은 베이스가 바뀔 때 저절로 따라옵니다.
 
 **badge** — 높이 20/22/24, 가로 여백 `badgePaddingX` 6/8/10, **글자는 12 고정**입니다. 가로 여백이 높이와 같은 보폭(Δ2)으로 움직여 세 크기가 한 실루엣의 축소·확대로 읽힙니다. 배지는 컨트롤이 아니라 자기 축을 듭니다 — 컨트롤의 가로 여백은 세로 여백에 대한 비로 잡히는데, 배지는 20~24 상자에 18짜리 줄상자가 들어가 나눌 세로가 0~2밖에 없습니다. 배지도 컨트롤과 같은 규칙을 집니다. 밀도와 가독성은 다른 축이라, 배지가 작아진다고 글자가 따라 내려가지 않습니다. 컨트롤이 14인 자리에서 배지가 12인 것은 배지가 버튼 라벨보다 한 단 낮은 표식이기 때문이고, 각 tier가 자기 앵커를 하나씩 듭니다.
 **padding** — `interaction` 4/8/12/16/24 (Box 여백) · `layout` 8/12/16/24/32 (container)
@@ -156,7 +158,7 @@ Link는 여기 없습니다 — 상자가 아니라 글자라, 높이도 여백�
 
 이 값은 원래 `constants.pillRadius`였습니다. 이름은 맞았지만 자리가 틀렸습니다. radius 축을 읽는 사람에게 알약이 보이지 않았고, 쓰려면 축 바깥의 서랍을 뒤져야 했습니다. 그러는 동안 데모의 hero CTA는 라이브러리 밖에서 CSS로 버튼 모서리를 덮어쓰고 있었습니다. 축이 자기 최대값을 API로 들지 않으면 소비처는 축을 우회합니다.
 
-토큰의 이름은 `radius.full`이지만 컴포넌트가 여는 prop은 `shape="pill"`입니다. 이름이 갈리는 데는 이유가 있습니다. Box는 곡선의 크기를 고릅니다 — `sm`·`md`·`lg`·`full`이 한 사다리 위에 있고, `radius`는 그중 어느 칸이냐를 묻습니다. Button·Badge·Field·Select·Tabs는 사다리를 아예 열지 않습니다. 물어보는 것은 실루엣이 알약이냐 아니냐 하나뿐이라, `radius`라는 이름은 있지도 않은 선택지를 암시합니다. 같은 999px을 두 이름으로 부르는 게 아니라, 서로 다른 두 질문에 각자의 이름을 준 것입니다.
+토큰의 이름은 `radius.full`이지만 컴포넌트가 여는 prop은 `shape="pill"`입니다. 이름이 갈리는 데는 이유가 있습니다. Box는 곡선의 크기를 고릅니다 — `sm`·`md`·`lg`·`full`이 한 사다리 위에 있고, `radius`는 그중 어느 칸이냐를 묻습니다. Button·Badge·Field·Select·SegmentedControl은 사다리를 아예 열지 않습니다. 물어보는 것은 실루엣이 알약이냐 아니냐 하나뿐이라, `radius`라는 이름은 있지도 않은 선택지를 암시합니다. 같은 999px을 두 이름으로 부르는 게 아니라, 서로 다른 두 질문에 각자의 이름을 준 것입니다. Tabs는 열린 underline navigation이라 이 shape 축 자체를 갖지 않습니다.
 
 `shape`는 실루엣 축이지 밀도 축이 아닙니다. 알약이 되어도 여백은 컨트롤 사다리 그대로여서, 같은 `size`의 형제와 글자 시작점이 갈리지 않습니다. 그리고 Textarea에는 이 축이 없습니다 — 999px은 "높이의 절반"이라는 규칙이라 한 줄짜리 컨트롤에서만 알약이 되고, 여러 줄 상자에서는 경기장이 됩니다.
 

@@ -1,76 +1,62 @@
-// Tabs — 같은 자리에 다른 장(章).
-//
-// raw <button> 대신 <Box as="button"> — Molecule 이 raw 태그에 닿는 유일한 통로.
-//
-// 접근성(WAI-ARIA Tabs): 활성 탭만 Tab 순서에 있고(roving tabindex), 좌우(·상하) 화살표와
-// Home/End 로 탭 사이를 옮긴다(포커스를 따라 활성도 바뀐다). 패널을 쓰면 `panelId` 로
-// aria-controls 를 잇는다 — 탭 id 는 `${panelId}-tab` 라, 패널에서 aria-labelledby 로 되짚는다.
+// Tabs — underline navigation과 연결된 panel을 소유하는 compound component.
 
-import { useId, type KeyboardEvent } from "react";
+import { Children, createContext, isValidElement, useContext, useId, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
 
-import { Box, Inline } from "../primitives";
+import { Box, Inline, type BoxProps } from "../primitives";
 import { joinClass } from "../internal/joinClass";
+import { useControllableState } from "../internal/useControllableState";
 import type { ControlSize } from "../tokens";
-import { tabsList, tabsListShape, tabItem, tabItemSize, tabItemShape, tabItemActive } from "./Tabs.css";
+import { tabContent, tabItem, tabItemActive, tabItemSize, tabsList, tabsRoot } from "./Tabs.css";
 
-export type TabItem = { value: string; label: string; panelId?: string };
+type TabsContextValue = { value: string; onValueChange: (value: string) => void; size: ControlSize; id: string };
+const TabsContext = createContext<TabsContextValue | null>(null);
 
-export type TabsProps = {
-  items: readonly TabItem[];
-  value: string;
-  onChange: (value: string) => void;
-  // 크기 3 단 (sm·md·lg). 세그먼트는 컴팩트해서 기본 sm.
+export type TabsProps = Omit<BoxProps<"div">, "as" | "children"> & {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
   size?: ControlSize;
-  // 실루엣 — Button·Badge·Field·Select 와 같은 어휘. 트랙과 항목이 함께 갈린다
-  // (default 의 안쪽 반경은 바깥 − 트랙 여백으로 동심을 맞춘다).
-  shape?: "default" | "pill";
-  className?: string;
+  children: ReactNode;
 };
 
-export const Tabs = ({ items, value, onChange, size = "sm", shape = "default", className }: TabsProps) => {
-  const uid = useId();
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const idx = items.findIndex((t) => t.value === value);
-    let next = idx;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % items.length;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + items.length) % items.length;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = items.length - 1;
-    else return;
-    e.preventDefault();
-    const t = items[next];
-    if (!t) return;
-    onChange(t.value);
-    // 활성이 바뀌면 그 탭으로 포커스도 옮긴다(roving).
-    e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
-  };
-
-  return (
-    <Inline
-      role="tablist"
-      className={joinClass(tabsList, tabsListShape[shape], className)}
-      onKeyDown={onKeyDown}
-    >
-      {items.map((t) => {
-        const selected = t.value === value;
-        return (
-          <Box
-            key={t.value}
-            as="button"
-            type="button"
-            role="tab"
-            id={`${uid}-${t.value}`}
-            aria-selected={selected}
-            aria-controls={t.panelId}
-            tabIndex={selected ? 0 : -1}
-            className={joinClass(tabItem, tabItemSize[size], tabItemShape[shape], selected && tabItemActive)}
-            onClick={() => onChange(t.value)}
-          >
-            {t.label}
-          </Box>
-        );
-      })}
-    </Inline>
+const firstTriggerValue = (children: ReactNode): string => {
+  const list = Children.toArray(children).find(
+    (child): child is ReactElement<TabsListProps> => isValidElement(child) && child.type === TabsList,
   );
+  return Children.toArray(list?.props.children).find(
+    (child): child is ReactElement<TabsTriggerProps> => isValidElement(child) && child.type === TabsTrigger,
+  )?.props.value ?? "";
 };
+
+const TabsRoot = ({ value: controlledValue, defaultValue, onValueChange, size = "md", className, children, ...rest }: TabsProps) => {
+  const id = useId();
+  const [value, setValue] = useControllableState({ value: controlledValue, defaultValue: defaultValue ?? firstTriggerValue(children), onValueChange });
+  return <TabsContext.Provider value={{ value, onValueChange: setValue, size, id }}><Box className={joinClass(tabsRoot, className)} {...rest}>{children}</Box></TabsContext.Provider>;
+};
+
+export type TabsListProps = Omit<BoxProps<"div">, "as">;
+export const TabsList = ({ className, onKeyDown, ...rest }: TabsListProps) => <Inline {...rest} role="tablist" className={joinClass(tabsList, className)} onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+  onKeyDown?.(event); if (event.defaultPrevented) return;
+  const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
+  const current = tabs.indexOf(document.activeElement as HTMLElement); let next = current;
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % tabs.length;
+  else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+  else if (event.key === "Home") next = 0; else if (event.key === "End") next = tabs.length - 1; else return;
+  event.preventDefault(); tabs[next]?.click(); tabs[next]?.focus();
+}} />;
+
+const valueId = (id: string, kind: "tab" | "panel", value: string) => `${id}-${kind}-${value.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+
+export type TabsTriggerProps = Omit<BoxProps<"button">, "as" | "value"> & { value: string };
+export const TabsTrigger = ({ value, className, onClick, ...rest }: TabsTriggerProps) => {
+  const context = useContext(TabsContext); if (!context) throw new Error("Tabs.Trigger must be used inside Tabs"); const selected = value === context.value;
+  return <Box {...rest} as="button" type="button" role="tab" id={valueId(context.id, "tab", value)} aria-selected={selected} aria-controls={valueId(context.id, "panel", value)} tabIndex={selected ? 0 : -1} className={joinClass(tabItem, tabItemSize[context.size], selected && tabItemActive, className)} onClick={(event) => { onClick?.(event); if (!event.defaultPrevented) context.onValueChange(value); }} />;
+};
+
+export type TabsContentProps = Omit<BoxProps<"div">, "as" | "value"> & { value: string };
+export const TabsContent = ({ value, className, ...rest }: TabsContentProps) => {
+  const context = useContext(TabsContext); if (!context) throw new Error("Tabs.Content must be used inside Tabs");
+  return <Box {...rest} role="tabpanel" id={valueId(context.id, "panel", value)} aria-labelledby={valueId(context.id, "tab", value)} hidden={value !== context.value} tabIndex={0} className={joinClass(tabContent, className)} />;
+};
+
+export const Tabs = Object.assign(TabsRoot, { List: TabsList, Trigger: TabsTrigger, Content: TabsContent });

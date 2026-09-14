@@ -144,12 +144,22 @@ test("form · neutral은 solid hover, semantic은 pigment shadow", async ({ page
 });
 
 // ── Badge status → 색 (info·success·warning·danger) ─────────────────────────
-const BADGE = { info: "#1d4ed8", success: "#15803d", warning: "#b45309", error: "#b91c1c" } as const;
+const BADGE = {
+  info: hexToRgb("#1d4ed8"),
+  success: "oklch(0.5024 0.1371 150.1)",
+  warning: "oklch(0.5298 0.1455 49)",
+  error: hexToRgb("#b91c1c"),
+} as const;
 for (const [status, ink] of Object.entries(BADGE)) {
   test(`badge · ${status} 글자색 = ${ink}`, async ({ page }) => {
-    await expect(page.getByTestId(`badge-${status}`)).toHaveCSS("color", hexToRgb(ink));
+    await expect(page.getByTestId(`badge-${status}`)).toHaveCSS("color", ink);
   });
 }
+
+test("accent soft · OKLCH에서 hue를 지키며 primary soft 쪽으로 진해진다", async ({ page }) => {
+  await expect(page.getByTestId("btn-soft-success")).toHaveCSS("background-color", "oklch(0.9319 0.0355 158.8)");
+  await expect(page.getByTestId("btn-soft-warning")).toHaveCSS("background-color", "oklch(0.9323 0.0524 95.2)");
+});
 
 // ── Button — variant × status. solid=검정 채움, soft=회색 면, status=danger=빨강 ─
 test("button · solid 는 검정 채움 + weight 550", async ({ page }) => {
@@ -192,13 +202,55 @@ test("button · iconOnly 는 정사각(md 34×34)", async ({ page }) => {
   expect(Math.round(box!.height)).toBe(34);
 });
 
-// ── Tabs — 활성 탭이 흰 면으로 떠오르고 클릭으로 바뀐다 ────────────────────
+// ── SegmentedControl / Tabs — 닫힌 선택과 열린 panel navigation을 분리한다 ──
 //
-// shape 표본이 둘이라 이름만으로는 탭이 특정되지 않는다 — 각진 쪽 트랙 안에서 찾는다.
-test("tabs · 클릭하면 활성이 바뀐다", async ({ page }) => {
-  const two = page.getByTestId("tabs-shape-default").getByRole("tab", { name: "둘" });
+// SegmentedControl은 sm 닫힌 track, Tabs는 md underline과 panel 관계가 기본이다.
+test("segmented control · 클릭하면 단일 선택이 바뀐다", async ({ page }) => {
+  const root = page.getByTestId("segmented-shape-default");
+  const two = root.getByRole("radio", { name: "둘" });
   await two.click();
   await expect(two).toHaveCSS("background-color", hexToRgb("#ffffff"));
+  await expect(two).toHaveAttribute("aria-checked", "true");
+  await expect(two).toHaveCSS("height", "30px");
+});
+
+test("tabs · underline trigger가 md panel을 전환한다", async ({ page }) => {
+  const root = page.getByTestId("spec-tabs");
+  const list = root.getByRole("tablist");
+  const props = root.getByRole("tab", { name: "Props" });
+  await props.click();
+
+  await expect(list).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(props).toHaveCSS("height", "34px");
+  await expect(props).toHaveCSS("border-bottom-width", "2px");
+  await expect(props).toHaveCSS("border-bottom-color", hexToRgb("#18181b"));
+  await expect(props).toHaveCSS("border-radius", "0px");
+  await expect(root.getByRole("tabpanel")).toContainText("Props 문서");
+});
+
+test("radiogroup · horizontal은 짧은 선택지를 한 행에 배치한다", async ({ page }) => {
+  await expect(page.getByRole("radiogroup", { name: "보기 방식" })).toHaveCSS("flex-direction", "row");
+});
+
+test("table · variant는 행 구분법을 중복하지 않는다", async ({ page }) => {
+  const ruledRow = page.getByTestId("table-ruled").locator("tbody tr").first();
+  const stripedEven = page.getByTestId("table-striped").locator("tbody tr").nth(1);
+  const plainRow = page.getByTestId("table-plain").locator("tbody tr").first();
+
+  await expect(ruledRow).toHaveCSS("border-bottom-color", hexToRgb("#e8e8ea"));
+  await expect(ruledRow).toHaveCSS("border-bottom-style", "solid");
+  await expect(stripedEven).toHaveCSS("background-color", hexToRgb("#f4f4f5"));
+  await expect(plainRow).toHaveCSS("border-bottom-style", "none");
+});
+
+test("table · density는 14px 글자를 유지하고 행 높이만 36·44·52로 바꾼다", async ({ page }) => {
+  const expected = { compact: 36, default: 44, comfortable: 52 } as const;
+  for (const [density, height] of Object.entries(expected)) {
+    const row = page.getByTestId(`table-density-${density}`).locator("tbody tr").first();
+    const box = await row.boundingBox();
+    expect(Math.round(box!.height), density).toBe(height);
+    await expect(row.locator("td").first()).toHaveCSS("font-size", "14px");
+  }
 });
 
 // ── Modal — 포커스 트랩·복귀·배경 inert + Esc 닫힘 (a11y 계약) ────────────────
@@ -229,6 +281,17 @@ test("modal · 열리면 포커스 진입·배경 inert, Esc 닫힘·포커스 �
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
+});
+
+test("modal · size는 담는 일의 폭 사다리를 따른다", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.getByTestId("modal-open").click();
+  await expect(page.getByRole("dialog")).toHaveCSS("max-width", "360px");
+  await page.keyboard.press("Escape");
+
+  await page.getByTestId("modal-open-long").click();
+  await expect(page.getByRole("dialog")).toHaveCSS("max-width", "640px");
+  await page.keyboard.press("Escape");
 });
 
 // ── Tooltip — hover 시 나타난다 ────────────────────────────────────────────
@@ -273,6 +336,17 @@ test("detail · 컴포넌트 전환 시 상태가 초기화된다", async ({ pag
   await expect(code).toHaveText("<Button>버튼</Button>");
   await expect(code).not.toContainText("undefined");
   await expect(code).not.toContainText('variant=""');
+});
+
+test("sidebar · 클릭 직후 hover보다 selected 면이 즉시 우선한다", async ({ page }) => {
+  await page.goto("/playground/button");
+  const badgeLink = page.locator('a[href="/playground/badge"]');
+  await badgeLink.click();
+  await expect(page).toHaveURL(/\/playground\/badge$/);
+
+  const active = page.locator('a[href="/playground/badge"]');
+  await expect(active).toHaveCSS("background-color", "rgba(24, 25, 28, 0.13)");
+  await expect(active).toHaveCSS("transition-property", "color");
 });
 
 // ── 콘솔 에러가 없다 ────────────────────────────────────────────────────────
@@ -385,22 +459,22 @@ test("pill · 곡선만 바뀌고 각자의 가로 여백은 그대로다", asyn
   await expect(page.getByTestId("button-pill-row")).toHaveCSS("padding-left", "13px");
 });
 
-// ── Tabs shape — 트랙과 항목이 함께 갈리고, 각진 쪽은 동심이다 ─────────────
+// ── SegmentedControl shape — 트랙과 항목이 함께 갈리고, 각진 쪽은 동심이다 ─
 //
 // 안쪽 반경을 상수로 박지 않고 `바깥 − 트랙 여백` 으로 계산한다. 두 곡선의 중심이 같아야
 // 트랙과 활성 면 사이 간격이 모서리에서도 일정하다. 여백은 shape 을 안 따라간다.
-test("tabs · shape 이 트랙·항목에 함께 걸리고 안쪽은 동심(6 − 3 = 3)", async ({ page }) => {
-  const def = page.getByTestId("tabs-shape-default");
-  await expect(def.getByRole("tablist")).toHaveCSS("border-radius", "6px");
-  await expect(def.getByRole("tab").first()).toHaveCSS("border-radius", "3px");
+test("segmented control · shape이 트랙·항목에 함께 걸리고 안쪽은 동심", async ({ page }) => {
+  const def = page.getByTestId("segmented-shape-default");
+  await expect(def.getByRole("radiogroup")).toHaveCSS("border-radius", "6px");
+  await expect(def.getByRole("radio").first()).toHaveCSS("border-radius", "3px");
 
-  const pill = page.getByTestId("tabs-shape-pill");
-  await expect(pill.getByRole("tablist")).toHaveCSS("border-radius", "999px");
-  await expect(pill.getByRole("tab").first()).toHaveCSS("border-radius", "999px");
+  const pill = page.getByTestId("segmented-shape-pill");
+  await expect(pill.getByRole("radiogroup")).toHaveCSS("border-radius", "999px");
+  await expect(pill.getByRole("radio").first()).toHaveCSS("border-radius", "999px");
 
   // 여백은 두 shape 이 같다 — 실루엣 축이지 밀도 축이 아니다(sm 사다리 10).
   for (const root of [def, pill]) {
-    await expect(root.getByRole("tab").first()).toHaveCSS("padding-left", "10px");
+    await expect(root.getByRole("radio").first()).toHaveCSS("padding-left", "10px");
   }
 });
 
@@ -492,18 +566,18 @@ test("outline · 테두리가 지면 대비 3:1 을 넘는다 (다섯 색 전부
 
 // ── 화면의 회색 선은 한 벌이다 ──────────────────────────────────────────────
 //
-// 빈 Field 는 상자 말고 아무 단서가 없으니 카드 헤어라인보다 진해야 한다 — 그럴듯해서
+// 빈 Field는 상자 말고 아무 단서가 없으니 붙은 면의 헤어라인보다 진해야 한다 — 그럴듯해서
 // 한동안 컨트롤 전용 회색을 따로 뒀는데, **실물에서는 그게 바로 어긋남으로 읽혔다.**
-// 표를 감싼 카드는 거의 안 보이는데 그 위 검색창만 진하면 한 화면에 회색이 두 벌이 된다.
+// 붙은 면은 거의 안 보이는데 그 위 검색창만 진하면 한 화면에 회색이 두 벌이 된다.
 // 선의 *역할* 이 다르다고 *색* 까지 갈리면 화면은 그걸 두 팔레트로 읽는다.
 //
 // 그래서 잠그는 건 강도가 아니라 **한 벌이라는 것** 이다. 컨트롤 하나를 또렷하게 하고 싶으면
 // 표를 올리는 게 아니라 variant 로 고른다 — 그게 `outline` 이고, 이 테스트에 없는 이유다.
-test("edge · 입력·카드·hairline 이 같은 회색 선을 쓴다", async ({ page }) => {
+test("edge · 입력·Box·hairline 이 같은 회색 선을 쓴다", async ({ page }) => {
   const colors = await page.evaluate(() => {
     const q = (sel: string) => document.querySelector(sel) as HTMLElement;
     return {
-      card: getComputedStyle(q('[data-testid="card"]')).borderTopColor,
+      box: getComputedStyle(q('[data-testid="box-border"]')).borderTopColor,
       field: getComputedStyle(q('[data-testid="base-field"]')).borderTopColor,
       select: getComputedStyle(q('[data-testid="base-select"]')).borderTopColor,
       textarea: getComputedStyle(q('[data-testid="base-textarea"]')).borderTopColor,
@@ -603,10 +677,11 @@ test("modal · 긴 본문이어도 패널이 화면 안에 있고 푸터가 보�
 test("navbar · GNB 항목이 <a href> 이고 현재 항목만 aria-current", async ({ page }) => {
   await page.goto("/docs");
   const nav = page.locator("header nav");
-  const links = nav.locator("a");
+  // compound Navbar의 Brand도 nav 안의 홈 링크다. GNB item 계약은 Brand를 제외해 본다.
+  const links = nav.locator('a:not([aria-label="Paper UI 홈"])');
   await expect(links).toHaveCount(4);
   for (const href of ["/", "/demo", "/playground", "/docs"]) {
-    await expect(nav.locator(`a[href="${href}"]`)).toHaveCount(1);
+    await expect(nav.locator(`a:not([aria-label="Paper UI 홈"])[href="${href}"]`)).toHaveCount(1);
   }
   await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
   await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", "/docs");

@@ -4,12 +4,19 @@ import { tokens } from "../tokens";
 
 export const tooltipWrap = style({ position: "relative", display: "inline-flex" });
 
+export const tooltipTrigger = style({
+  all: "unset",
+  display: "inline-flex",
+  cursor: "help",
+});
+
 export const tooltipBubble = style({
   position: "absolute",
   left: "50%",
   transform: "translateX(-50%)",
   zIndex: tokens.layout.z.overlay,
-  whiteSpace: "nowrap",
+  maxWidth: tokens.shape.width.lg.layout,
+  whiteSpace: "normal",
   padding: `${tokens.shape.padding.xs.interaction} ${tokens.shape.padding.sm.interaction}`,
   borderRadius: tokens.shape.radius.interaction,
   background: tokens.color.ink.base,

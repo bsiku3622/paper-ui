@@ -67,10 +67,11 @@ export const SiteNav = () => {
   return (
     <Navbar
       width="content"
-      brand={<Brand />}
-      active={active}
-      items={SITE_NAV.map((n) => ({ value: n.to, label: n.label, as: Link, to: n.to }))}
-      trailing={
+      value={active}
+    >
+      <Navbar.Brand><Brand /></Navbar.Brand>
+      {SITE_NAV.map((n) => <Navbar.Item key={n.to} value={n.to} as={Link} to={n.to}>{n.label}</Navbar.Item>)}
+      <Navbar.Actions>
         <Inline gap="sm" align="center">
           <ThemeToggle />
           <Box
@@ -85,31 +86,32 @@ export const SiteNav = () => {
             </Text>
           </Box>
         </Inline>
-      }
-    />
+      </Navbar.Actions>
+    </Navbar>
   );
 };
 
 // 데모용 얇은 통합 바 — 라이브러리 Banner(검정 solid)로 브랜드를 이어 붙이고 사이트로
 // 돌아가는 escape 를 준다. 데모의 제품 Navbar 는 이 아래에 그대로 살아 사실감을 지킨다.
 export const DemoBar = () => (
-  <Banner
-    action={
+  <Banner>
+    <Banner.Content>
+      <Link to="/" style={{ textDecoration: "none", color: tokens.color.paper.canvas, display: "inline-flex" }} aria-label="Paper UI 홈">
+        <Logo height={17} />
+      </Link>
+      <Text variant="caption" as="span" style={{ color: tokens.color.paper.well }}>
+        데모 · 이슈 트래커
+      </Text>
+    </Banner.Content>
+    <Banner.Action>
       <Link to="/" style={{ textDecoration: "none" }}>
         <Text variant="caption" as="span" style={{ color: tokens.color.paper.canvas, fontWeight: tokens.text.weight.medium }}>
           ← 사이트로
         </Text>
       </Link>
-    }
-  >
-    <Link to="/" style={{ textDecoration: "none", color: tokens.color.paper.canvas, display: "inline-flex" }} aria-label="Paper UI 홈">
-      <Logo height={17} />
-    </Link>
-    <Text variant="caption" as="span" style={{ color: tokens.color.paper.well }}>
-      데모 · 이슈 트래커
-    </Text>
+    </Banner.Action>
   </Banner>
 );
 
-// Navbar 를 직접 쓰고 싶은 페이지용 (data API). 위 SiteNav 가 기본.
+// Navbar 를 직접 쓰고 싶은 페이지용. 위 SiteNav 가 기본.
 export { Navbar };

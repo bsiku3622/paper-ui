@@ -52,7 +52,7 @@ export type ShapeIntent = (typeof SHAPE_INTENTS)[number];
 //
 // interaction: chrome (Button · Field · Select · NavItem). md=34 anchor
 //   (shadcn 36 · Atlassian 32 사이의 paper-ui 밀도). 차분한 범위 24~44.
-// layout: container surface (Card · Sidebar · Modal). endpoint-driven.
+// layout: container surface (Box · Sidebar · Modal). endpoint-driven.
 
 export const SHAPE_HEIGHT = {
   xs: { interaction: REM(24), layout: REM(64) },
@@ -78,7 +78,7 @@ export const SHAPE_WIDTH = {
 //
 // interaction: interactive·chrome 여백 (Button·Field·Tab·Box). 4px 배수, md=12
 //   anchor — 기존 space 사다리와 같은 값이라 Box padding 심미성이 그대로 유지된다.
-// layout: block container uniform padding (Card·block). 한 단 더 넉넉히. md=16.
+// layout: block container uniform padding (Box·block). 한 단 더 넉넉히. md=16.
 
 export const SHAPE_PADDING = {
   xs: { interaction: REM(4), layout: REM(8) },
@@ -95,7 +95,7 @@ export const SHAPE_PADDING = {
 export const SHAPE_GAP = {
   xs: REM(4), // inline icon + label
   sm: REM(8), // 기본 Inline 짝 간격
-  md: REM(12), // Card 내부 · 기본 Stack ◀ default
+  md: REM(12), // Box 내부 · 기본 Stack ◀ default
   lg: REM(16), // 블록 사이
   xl: REM(24), // 섹션 사이
 } as const;
@@ -129,7 +129,7 @@ export const SHAPE_RADIUS = {
   interaction: REM(6), // Button·Field·Badge·Select — 날만 죽인 6
   layout: {
     sm: REM(6), // Tooltip·Popover — 작은 면은 interaction 과 같은 곡선
-    md: REM(8), // Card ◀ anchor
+    md: REM(8), // Box ◀ anchor
     lg: REM(12), // Modal·큰 면
   },
   full: "999px", // 알약 — 높이의 절반. intent 로 안 갈린다(어느 면에나 같은 값)
@@ -325,7 +325,7 @@ export const SHAPE_MEASURE = {
 
 // ───── shadow — 떠 있는 것의 표식 (2단, 축 아님) ────────────────────────────
 //
-// 원칙 4: "떠 있는 것만 지속 그림자를 갖는다". 붙어있는 면(Button·Field·Card·Table)은
+// 원칙 4: "떠 있는 것만 지속 그림자를 갖는다". 붙어있는 면(Button·Field·Box·Table)은
 // resting 그림자 없음 — semantic Form hover의 일시적 pigment 피드백만 아래 helper로 예외다.
 // radius·size 와 나란한 shape 토큰일 뿐,
 // "elevation" 같은 추상 축이 아니다 (그 이름은 surface 의 'raised' 와 충돌했다 —
@@ -390,19 +390,36 @@ export const ATOM_INTRINSIC = {
   checkboxRadius: REM(3), //   Checkbox 모서리 (작아서 radius 사다리와 별도)
   badgeHeight: REM(22), //     Badge 높이 (control 34 보다 낮은 인라인 라벨)
   navbar: REM(52), //          Navbar · 사이트 GNB 바 높이
-  // ⚠ tabsTrackPad 는 여백이면서 **동심 반경의 분모**다. 각진 탭(shape="default")의 항목
-  //   반경을 `radius.interaction − tabsTrackPad` 로 계산하므로, 이 값을 건드리면 안쪽
+  // ⚠ segmentedTrackPad 는 여백이면서 **동심 반경의 분모**다. 각진 segment의 항목
+  //   반경을 `radius.interaction − segmentedTrackPad` 로 계산하므로, 이 값을 건드리면 안쪽
   //   곡선이 같이 움직인다. 3 → 6 이면 항목 반경이 0 이 되어 안쪽만 직각이 된다.
   //
   // ⚠ 옛 `tabsItemPadX`(9px)는 지웠다. 항목 여백을 사다리보다 한 단 좁게 두려던 값인데,
-  //   tabItemSize 가 뒤에 와서 공통 사다리(10 · 13 · 17)로 덮고 있었다 — 살아 있는 척만
-  //   하는 값이었다. 탭도 컨트롤이라 사다리를 그대로 진다.
-  tabsTrackGap: "1px", //      세그먼트 트랙 항목 간격
-  tabsTrackPad: "3px", //      세그먼트 트랙 안쪽 여백 — 2px 면 활성 면이 트랙에 낀다
-  modalWidth: REM(432), //     Modal 기본 최대 폭 (27rem)
+  //   item size가 뒤에 와서 공통 사다리(10 · 13 · 17)로 덮고 있었다 — 살아 있는 척만
+  //   하는 값이었다. SegmentedControl도 컨트롤이라 사다리를 그대로 진다.
+  segmentedTrackGap: "1px", // 세그먼트 트랙 항목 간격
+  segmentedTrackPad: "3px", // 세그먼트 트랙 안쪽 여백 — 2px 면 활성 면이 트랙에 낀다
   selectArrow: REM(10), //     Select 화살표 아이콘 크기 (0.625rem)
   radioDot: REM(8), //         Radio 채운 점
   spinner: REM(18), //         Spinner 크기
+} as const;
+
+// ───── component intrinsic — 상위 구조가 소유하는 크기 ────────────────────
+//
+// 컨트롤 사다리(size)와 섞지 않는다. Modal 폭은 담는 일의 범위이고, Table 행 높이는
+// 같은 정보를 얼마나 촘촘하게 읽는가(density)다. 둘 다 컴포넌트가 소유하는 축이라 atom
+// 서랍에 두면 이름과 책임이 어긋난다.
+export const COMPONENT_INTRINSIC = {
+  modalWidth: {
+    sm: REM(360),
+    md: REM(432),
+    lg: REM(640),
+  },
+  tableRowHeight: {
+    compact: REM(36),
+    default: REM(44),
+    comfortable: REM(52),
+  },
 } as const;
 
 // ───── VALUES — emit 대상 트리 ─────────────────────────────────────────────
@@ -427,6 +444,7 @@ export const SHAPE_VALUES = {
   shadow: SHADOW,
   constants: SHAPE_CONSTANTS,
   atom: ATOM_INTRINSIC,
+  component: COMPONENT_INTRINSIC,
 } as const;
 
 // ───── Box override prop keys ───────────────────────────────────────────────

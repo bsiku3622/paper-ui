@@ -14,27 +14,38 @@ import {
   Alert,
   Badge,
   Box,
+  Breadcrumb,
   Button,
-  Card,
   Checkbox,
+  CommandMenu,
   Divider,
+  DropdownMenu,
   Field,
+  FormField,
   Icon,
   Inline,
   Link,
   Modal,
+  Menu,
+  EmptyState,
+  PageHeader,
+  Pagination,
   Radio,
+  RadioGroup,
+  SegmentedControl,
   Select,
   Spinner,
   Stack,
+  Sidebar,
+  Steps,
   Switch,
   Table,
+  TableOfContents,
   Tabs,
   Text,
   Textarea,
-  TextField,
   Tooltip,
-  type Column,
+  TreeNavigation,
 } from "@studio-baeks/paper-ui";
 
 import { PlaygroundLayout } from "../playground/shell";
@@ -59,6 +70,7 @@ const Spec = ({ label, testid, children }: { label: string; testid?: string; chi
 );
 
 const TEXT_VARIANTS = ["display", "title", "heading", "subheading", "body", "caption", "label"] as const;
+const searchIcon = <Icon size="sm" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>;
 // family=mono 표본 — 해당 variant 행 바로 밑에 같은 크기 mono 로 깔아 sans 와 비교시킨다.
 const MONO_DEMO: Partial<Record<(typeof TEXT_VARIANTS)[number], string>> = {
   title: "paper-ui",
@@ -73,25 +85,32 @@ export const Playground = () => {
   const [checked, setChecked] = useState(true);
   const [modal, setModal] = useState(false);
   const [longModal, setLongModal] = useState(false);
+  const [page, setPage] = useState(4);
+  const [radio, setRadio] = useState("one");
+  const [menuActive, setMenuActive] = useState("overview");
+  const [step, setStep] = useState("review");
+  const [tocActive, setTocActive] = useState("props");
+  const [treeActive, setTreeActive] = useState("button");
 
-  const columns: Column<{ id: string; k: string; s: "info" | "success" | "error"; n: number }>[] = [
-    { key: "k", header: "키", render: (r) => <Text variant="body" as="span">{r.k}</Text> },
-    { key: "s", header: "상태", render: (r) => <Badge color={r.s}>{r.s}</Badge> },
-    { key: "n", header: "값", numeric: true, render: (r) => <Text variant="body" as="span">{r.n.toLocaleString()}</Text> },
-  ];
   const rows = [
     { id: "1", k: "PG-1", s: "info" as const, n: 1240 },
     { id: "2", k: "PG-2", s: "success" as const, n: 88 },
     { id: "3", k: "PG-3", s: "error" as const, n: 5 },
   ];
+  const renderTable = (variant: "plain" | "ruled" | "striped", density: "compact" | "default" | "comfortable", limit = 3) => (
+    <Table variant={variant} density={density}>
+      <Table.Header><Table.Column>키</Table.Column><Table.Column>상태</Table.Column><Table.Column numeric>값</Table.Column></Table.Header>
+      <Table.Body>{rows.slice(0, limit).map((row) => <Table.Row key={row.id}><Table.Cell>{row.k}</Table.Cell><Table.Cell><Badge color={row.s}>{row.s}</Badge></Table.Cell><Table.Cell numeric>{row.n.toLocaleString()}</Table.Cell></Table.Row>)}</Table.Body>
+    </Table>
+  );
 
   return (
-    <PlaygroundLayout active="all">
+    <PlaygroundLayout value="all">
       <Stack gap="xl" style={{ maxWidth: "48rem" }}>
         <Stack gap="xs">
           <Text variant="label">Studio Baeks · Design System</Text>
           <Text variant="title">Component Playground</Text>
-          <Text variant="caption">27 컴포넌트 · variant · state 전수. 이 페이지가 자동 테스트의 대상이다. 개별 컴포넌트는 사이드바에서 상세로.</Text>
+          <Text variant="caption">38 컴포넌트 · variant · state 전수. 이 페이지가 자동 테스트의 대상이다. 개별 컴포넌트는 사이드바에서 상세로.</Text>
         </Stack>
 
         {/* ── Tokens ─────────────────────────────────────────── */}
@@ -147,11 +166,11 @@ export const Playground = () => {
 
         {/* ── Primitives · Box ──────────────────────────────── */}
         <Section id="sec-box" title="Box · 구조 패널">
-          <Spec label="surface + border (카드 헤어라인) · inverse (검은 판)">
+          <Spec label="surface + border (붙은 면의 헤어라인) · inverse (검은 판)">
             <Box surface="raised" padding="md" radius="md">
               <Text variant="caption" as="span">raised</Text>
             </Box>
-            <Box surface="raised" border padding="md" radius="md">
+            <Box surface="raised" border padding="md" radius="md" data-testid="box-border">
               <Text variant="caption" as="span">raised + border</Text>
             </Box>
             <Box surface="sunken" padding="md" radius="md">
@@ -168,14 +187,15 @@ export const Playground = () => {
           <Spec label="variant — 시각 무게" testid="spec-button-variants">
             <Button variant="solid" data-testid="btn-solid">solid</Button>
             <Button variant="soft" data-testid="btn-soft">soft</Button>
+            <Button variant="plain" data-testid="btn-plain">plain</Button>
             <Button variant="outline" data-testid="btn-outline">outline</Button>
             <Button variant="hairline" data-testid="btn-hairline">hairline</Button>
             <Button variant="quiet" data-testid="btn-quiet">quiet</Button>
           </Spec>
           <Spec label="color — 의미 색 (variant 와 직교)">
             <Button color="error" data-testid="btn-danger">삭제</Button>
-            <Button variant="soft" color="success">완료</Button>
-            <Button variant="soft" color="warning">주의</Button>
+            <Button variant="soft" color="success" data-testid="btn-soft-success">완료</Button>
+            <Button variant="soft" color="warning" data-testid="btn-soft-warning">주의</Button>
             <Button variant="quiet" color="error">지우기</Button>
           </Spec>
           <Spec label="solid — 텍스트도 그 색의 톤으로 (모노크로매틱, 버튼 전체가 한 색)">
@@ -254,22 +274,18 @@ export const Playground = () => {
           </Spec>
           <Spec label="Select">
             <Box style={{ width: "12rem" }}>
-              <Select data-testid="select" options={[
-                { value: "", label: "선택하세요" },
-                { value: "a", label: "옵션 A" },
-                { value: "b", label: "옵션 B" },
-              ]} />
+              <Select data-testid="select"><Select.Option value="">선택하세요</Select.Option><Select.Option value="a">옵션 A</Select.Option><Select.Option value="b">옵션 B</Select.Option></Select>
             </Box>
           </Spec>
           {/* size 정렬 — Field·Select·Button 이 같은 사다리라 나란히 두면 높이가 맞는다 */}
           <Spec label="size md — Field · Select · Button 같은 높이" testid="spec-size-md">
             <Box style={{ width: "10rem" }}><Field size="md" placeholder="Field" aria-label="field md" /></Box>
-            <Box style={{ width: "9rem" }}><Select size="md" options={[{ value: "a", label: "Select" }]} /></Box>
+            <Box style={{ width: "9rem" }}><Select size="md"><Select.Option value="a">Select</Select.Option></Select></Box>
             <Button size="md">Button</Button>
           </Spec>
           <Spec label="size lg — 셋이 함께 커진다" testid="spec-size-lg">
             <Box style={{ width: "10rem" }}><Field size="lg" placeholder="Field" aria-label="field lg" /></Box>
-            <Box style={{ width: "9rem" }}><Select size="lg" options={[{ value: "a", label: "Select" }]} /></Box>
+            <Box style={{ width: "9rem" }}><Select size="lg"><Select.Option value="a">Select</Select.Option></Select></Box>
             <Button size="lg">Button</Button>
           </Spec>
           {/* 공통 base — 넷이 같은 컨트롤 여백을 쓰는가. 높이가 아니라 *글자 시작점* 을 본다:
@@ -278,7 +294,7 @@ export const Playground = () => {
           <Spec label="base — 높이·글자는 공유, 가로는 라벨 13 · 값 9로 갈린다" testid="spec-control-base">
             <Button size="md" data-testid="base-button">Button</Button>
             <Box style={{ width: "9rem" }}><Field size="md" placeholder="Field" aria-label="field base" data-testid="base-field" /></Box>
-            <Box style={{ width: "9rem" }}><Select size="md" options={[{ value: "a", label: "Select" }]} data-testid="base-select" /></Box>
+            <Box style={{ width: "9rem" }}><Select size="md" data-testid="base-select"><Select.Option value="a">Select</Select.Option></Select></Box>
             <Box style={{ width: "12rem" }}><Textarea size="md" rows={2} placeholder="Textarea" aria-label="textarea base" data-testid="base-textarea" /></Box>
           </Spec>
           {/* 알약은 컨트롤 어휘 하나다 — Button·Field·Select 가 같은 곡선을 든다. 검색
@@ -291,7 +307,7 @@ export const Playground = () => {
                 leading={<Icon size="sm"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>} />
             </Box>
             <Box style={{ width: "8rem" }}>
-              <Select shape="pill" options={[{ value: "a", label: "전체" }]} data-testid="select-pill" />
+              <Select shape="pill" data-testid="select-pill"><Select.Option value="a">전체</Select.Option></Select>
             </Box>
             <Button shape="pill" data-testid="button-pill-row">검색</Button>
           </Spec>
@@ -321,12 +337,20 @@ export const Playground = () => {
               <Button size="sm" data-testid="mark-button">버튼</Button>
             </Inline>
           </Spec>
-          <Spec label="TextField (Label + Field + hint/error)">
+          <Spec label="FormField + Field — label · hint · error">
             <Box style={{ width: "16rem" }}>
-              <TextField label="이름" placeholder="입력" hint="공백 없이" data-testid="textfield" />
+              <FormField>
+                <FormField.Label>이름</FormField.Label>
+                <FormField.Control><Field placeholder="입력" data-testid="formfield-field" /></FormField.Control>
+                <FormField.Hint>공백 없이</FormField.Hint>
+              </FormField>
             </Box>
             <Box style={{ width: "16rem" }}>
-              <TextField label="금액" numeric align="end" placeholder="0" error="숫자만 입력하세요" />
+              <FormField align="end">
+                <FormField.Label>금액</FormField.Label>
+                <FormField.Control><Field numeric align="end" status="error" placeholder="0" /></FormField.Control>
+                <FormField.Error>숫자만 입력하세요</FormField.Error>
+              </FormField>
             </Box>
           </Spec>
         </Section>
@@ -336,9 +360,10 @@ export const Playground = () => {
             {STATUSES.map((s) => <Badge key={s} color={s} data-testid={`badge-${s}`}>{s}</Badge>)}
             <Badge data-testid="badge-neutral">중립</Badge>
           </Spec>
-          <Spec label="Badge — variant (solid·outline·quiet) · dot">
+          <Spec label="Badge — shared variant · dot">
             <Badge color="error" variant="solid">3</Badge>
             <Badge color="success" variant="solid">완료</Badge>
+            <Badge color="info" variant="plain">plain</Badge>
             <Badge color="info" variant="outline">검토</Badge>
             <Badge color="warning" variant="quiet">주의</Badge>
             <Badge color="info" dot>진행</Badge>
@@ -370,37 +395,97 @@ export const Playground = () => {
         </Section>
 
         {/* ── Molecules ─────────────────────────────────────── */}
-        <Section id="sec-mol" title="Card · Tabs · Tooltip">
-          <Spec label="Card">
-            <Card style={{ width: "16rem" }} data-testid="card">
-              <Stack gap="xs">
-                <Text variant="subheading">카드 제목</Text>
-                <Text variant="caption">흰 면 + 헤어라인으로 정의되는 컨테이너.</Text>
-              </Stack>
-            </Card>
-          </Spec>
-          <Spec label="Tabs — shape (트랙·항목이 함께 갈린다. 각진 쪽 안쪽 반경 = 6 − 트랙 여백 3)" testid="spec-tabs-shape">
+        <Section id="sec-mol" title="FormField · SegmentedControl · Tabs · Tooltip">
+          <Spec label="SegmentedControl — sm 기본 · default/pill shape" testid="spec-segmented-shape">
             <Inline gap="lg" wrap align="center">
-              <Box data-testid="tabs-shape-default">
-                <Tabs value={tab} onChange={setTab} items={[
-                  { value: "one", label: "하나" },
-                  { value: "two", label: "둘" },
-                  { value: "three", label: "셋" },
-                ]} />
+              <Box data-testid="segmented-shape-default">
+                <SegmentedControl value={tab} onValueChange={setTab}><SegmentedControl.Item value="one">하나</SegmentedControl.Item><SegmentedControl.Item value="two">둘</SegmentedControl.Item><SegmentedControl.Item value="three">셋</SegmentedControl.Item></SegmentedControl>
               </Box>
-              <Box data-testid="tabs-shape-pill">
-                <Tabs value={tab} onChange={setTab} shape="pill" items={[
-                  { value: "one", label: "하나" },
-                  { value: "two", label: "둘" },
-                  { value: "three", label: "셋" },
-                ]} />
+              <Box data-testid="segmented-shape-pill">
+                <SegmentedControl value={tab} onValueChange={setTab} shape="pill"><SegmentedControl.Item value="one">하나</SegmentedControl.Item><SegmentedControl.Item value="two">둘</SegmentedControl.Item><SegmentedControl.Item value="three">셋</SegmentedControl.Item></SegmentedControl>
               </Box>
             </Inline>
           </Spec>
-          <Spec label="Tooltip (hover)">
-            <Tooltip label="툴팁 내용">
-              <Button variant="outline" data-testid="tooltip-trigger">hover 해보세요</Button>
+          <Spec label="Tabs — md 기본 · underline trigger와 panel" testid="spec-tabs">
+            <Box style={{ width: "24rem", maxWidth: "100%" }}>
+              <Tabs value={tab} onValueChange={setTab}>
+                <Tabs.List aria-label="컴포넌트 문서"><Tabs.Trigger value="one">개요</Tabs.Trigger><Tabs.Trigger value="two">Props</Tabs.Trigger><Tabs.Trigger value="three">예제</Tabs.Trigger></Tabs.List>
+                <Tabs.Content value="one"><Stack gap="xs"><Text variant="subheading">컴포넌트 개요</Text><Text ink="soft">역할과 기본 사용 원칙을 읽습니다.</Text></Stack></Tabs.Content>
+                <Tabs.Content value="two"><Stack gap="xs"><Text variant="subheading">Props 문서</Text><Text ink="soft">공개된 축과 기본값을 확인합니다.</Text></Stack></Tabs.Content>
+                <Tabs.Content value="three"><Stack gap="xs"><Text variant="subheading">사용 예제</Text><Text ink="soft">실제 content composition을 살펴봅니다.</Text></Stack></Tabs.Content>
+              </Tabs>
+            </Box>
+          </Spec>
+          <Spec label="RadioGroup — 세로 질문과 가로 선택지">
+            <RadioGroup
+              value={radio}
+              onValueChange={setRadio}
+              orientation="horizontal"
+              aria-label="보기 방식"
+            ><RadioGroup.Item value="one">목록</RadioGroup.Item><RadioGroup.Item value="two">보드</RadioGroup.Item><RadioGroup.Item value="three">달력</RadioGroup.Item></RadioGroup>
+          </Spec>
+          <Spec label="FormField — Select·Textarea도 Label·설명 연결을 같은 리듬으로">
+            <Box style={{ width: "16rem" }}>
+              <FormField>
+                <FormField.Label>우선순위</FormField.Label>
+                <FormField.Control><Select><Select.Option value="">선택하세요</Select.Option><Select.Option value="high">높음</Select.Option><Select.Option value="normal">보통</Select.Option></Select></FormField.Control>
+                <FormField.Hint>저장 후에도 변경할 수 있습니다.</FormField.Hint>
+              </FormField>
+            </Box>
+          </Spec>
+          <Spec label="검색 Field — type · leading · clearable 조합">
+            <Box style={{ width: "16rem" }}>
+              <Field type="search" leading={searchIcon} clearable aria-label="검색" placeholder="이슈 검색" defaultValue="focus" />
+            </Box>
+          </Spec>
+          <Spec label="Tooltip — trigger와 content가 드러나는 구조">
+            <Tooltip>
+              <Tooltip.Trigger asChild><Button variant="outline" data-testid="tooltip-trigger">hover 해보세요</Button></Tooltip.Trigger>
+              <Tooltip.Content><Stack gap="xs"><Text variant="label" ink="inherit">단축키</Text><Text variant="caption" ink="inherit">새 이슈 · C</Text></Stack></Tooltip.Content>
             </Tooltip>
+          </Spec>
+          <Spec label="Breadcrumb · Sidebar — location과 local navigation">
+            <Breadcrumb><Breadcrumb.Item>Atoms</Breadcrumb.Item><Breadcrumb.Item>Component</Breadcrumb.Item><Breadcrumb.Item current>Checkbox</Breadcrumb.Item></Breadcrumb>
+            <Box style={{ width: "14rem" }}>
+              <Sidebar value="components">
+                <Sidebar.Group label="문서">
+                  <Sidebar.Item value="overview">개요</Sidebar.Item>
+                  <Sidebar.Item value="tokens">토큰<Sidebar.Badge color="warning">MOD</Sidebar.Badge></Sidebar.Item>
+                  <Sidebar.Item value="components">컴포넌트<Sidebar.Badge color="info">NEW</Sidebar.Badge></Sidebar.Item>
+                </Sidebar.Group>
+              </Sidebar>
+            </Box>
+          </Spec>
+        </Section>
+
+        <Section id="sec-navigation" title="Menu · Steps · TableOfContents · DropdownMenu · CommandMenu · TreeNavigation">
+          <Spec label="Menu — 한 열의 action과 현재 위치">
+            <Box style={{ width: "18rem" }}>
+              <Menu value={menuActive} onValueChange={setMenuActive}><Menu.Item value="overview" description="시스템의 기본 원칙">개요</Menu.Item><Menu.Item value="tokens" shortcut="⌘ T">토큰</Menu.Item><Menu.Item value="archive" danger>보관하기</Menu.Item></Menu>
+            </Box>
+          </Spec>
+          <Spec label="Steps — 실제 순서를 번호와 연결선으로">
+            <Box style={{ width: "32rem", maxWidth: "100%" }}>
+              <Steps value={step} onValueChange={setStep}><Steps.Item value="draft" description="내용 작성">초안</Steps.Item><Steps.Item value="review" description="구조 확인">검토</Steps.Item><Steps.Item value="publish" description="문서 공개">배포</Steps.Item></Steps>
+            </Box>
+          </Spec>
+          <Spec label="TableOfContents — 문서 내부의 현재 위치">
+            <Box style={{ width: "16rem" }}>
+              <TableOfContents value={tocActive} onValueChange={setTocActive}><TableOfContents.Item value="overview">개요</TableOfContents.Item><TableOfContents.Item value="props" depth={1}>Props</TableOfContents.Item><TableOfContents.Item value="examples" depth={1}>예제</TableOfContents.Item></TableOfContents>
+            </Box>
+          </Spec>
+          <Spec label="DropdownMenu — 떠 있는 action surface만 overlay shadow">
+            <DropdownMenu><DropdownMenu.Trigger><Button variant="outline">문서 작업</Button></DropdownMenu.Trigger><DropdownMenu.Content><DropdownMenu.Item value="duplicate" shortcut="⌘ D">복제</DropdownMenu.Item><DropdownMenu.Item value="move">이동</DropdownMenu.Item><DropdownMenu.Item value="delete" danger>삭제</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu>
+          </Spec>
+          <Spec label="CommandMenu — 검색과 키보드 선택을 한 listbox로">
+            <Box style={{ width: "28rem", maxWidth: "100%" }}>
+              <CommandMenu><CommandMenu.Group label="컴포넌트"><CommandMenu.Item value="button" description="Atoms" shortcut="B">Button</CommandMenu.Item><CommandMenu.Item value="sidebar" description="Components" shortcut="S">Sidebar</CommandMenu.Item></CommandMenu.Group><CommandMenu.Group label="문서"><CommandMenu.Item value="colors" description="Foundations" keywords={["palette"]}>Color tokens</CommandMenu.Item></CommandMenu.Group></CommandMenu>
+            </Box>
+          </Spec>
+          <Spec label="TreeNavigation — 접고 펴는 계층 탐색">
+            <Box style={{ width: "18rem" }}>
+              <TreeNavigation value={treeActive} onValueChange={setTreeActive} defaultExpandedValues={["components", "atoms"]}><TreeNavigation.Item value="foundations" label="Foundations"><TreeNavigation.Item value="colors" label="Color" /><TreeNavigation.Item value="shape" label="Shape" /></TreeNavigation.Item><TreeNavigation.Item value="components" label="Components"><TreeNavigation.Item value="atoms" label="Atoms"><TreeNavigation.Item value="button" label="Button" /><TreeNavigation.Item value="badge" label="Badge" /></TreeNavigation.Item><TreeNavigation.Item value="molecules" label="Molecules" /></TreeNavigation.Item></TreeNavigation>
+            </Box>
           </Spec>
         </Section>
 
@@ -410,10 +495,11 @@ export const Playground = () => {
               별도 축을 세우지 않은 건 variant 가 이미 *면의 무게* 축이기 때문이다. */}
           <Spec label="Alert — variant (같은 색, 네 가지 면의 무게)" testid="spec-alert-variant">
             <Inline gap="md" wrap align="start">
-              {(["soft", "solid", "outline", "hairline", "quiet"] as const).map((v) => (
+              {(["soft", "solid", "plain", "outline", "hairline", "quiet"] as const).map((v) => (
                 <Box key={v} style={{ width: "15rem" }} data-testid={`alert-${v}`}>
-                  <Alert color="error" variant={v} title="확인이 필요합니다">
-                    이 작업은 되돌릴 수 없습니다.
+                  <Alert color="error" variant={v}>
+                    <Alert.Title>확인이 필요합니다</Alert.Title>
+                    <Alert.Description>이 작업은 되돌릴 수 없습니다.</Alert.Description>
                   </Alert>
                 </Box>
               ))}
@@ -423,7 +509,7 @@ export const Playground = () => {
             <Inline gap="md" wrap align="start">
               {(["primary", "info", "success", "warning", "error"] as const).map((c) => (
                 <Box key={c} style={{ width: "11rem" }}>
-                  <Alert color={c} title={c} />
+                  <Alert color={c}><Alert.Title>{c}</Alert.Title></Alert>
                 </Box>
               ))}
             </Inline>
@@ -432,7 +518,7 @@ export const Playground = () => {
               변형에서 테두리는 장식이 아니라 형태 그 자체라, 지면 대비 3:1 로 맞춰 뒀다. */}
           {/* 테두리만 있는 변형이 둘이다. 세기가 아니라 **어느 선이냐**로 갈린다 —
               outline 은 컨트롤이 소유한 선(color family 의 edgeStrong), hairline 은 지면이
-              소유한 선(카드 헤어라인·빈 입력칸과 같은 border.base). 그래서 hairline 은 여러
+              소유한 선(붙은 면의 헤어라인·빈 입력칸과 같은 border.base). 그래서 hairline 은 여러
               개 깔려도 조용하고, outline 은 하나만 놓아야 말이 된다. */}
           <Spec label="outline — 컨트롤이 소유한 선 (지면 대비 3:1)" testid="spec-outline">
             <Inline gap="sm" wrap align="center">
@@ -445,7 +531,7 @@ export const Playground = () => {
               ))}
             </Inline>
           </Spec>
-          <Spec label="hairline — 지면이 소유한 선 (카드·빈 입력칸과 같은 헤어라인)" testid="spec-hairline">
+          <Spec label="hairline — 지면이 소유한 선 (붙은 면·빈 입력칸과 같은 헤어라인)" testid="spec-hairline">
             <Inline gap="sm" wrap align="center">
               <Button variant="hairline" data-testid="hairline-primary">기본</Button>
               {STATUSES.map((c) => (
@@ -462,10 +548,68 @@ export const Playground = () => {
         </Section>
 
 
-        <Section id="sec-comp" title="Table · Modal">
-          <Spec label="Table">
-            <Box surface="raised" border radius="md" style={{ overflow: "hidden", width: "28rem" }}>
-              <Table columns={columns} rows={rows} rowKey={(r) => r.id} />
+        <Section id="sec-comp" title="PageHeader · EmptyState · Pagination · Table · Modal">
+          <Spec label="PageHeader — 페이지 제목과 행동의 시작선">
+            <Box style={{ width: "28rem" }}>
+              <PageHeader>
+                <PageHeader.Location><Breadcrumb><Breadcrumb.Item>Components</Breadcrumb.Item><Breadcrumb.Item current>Checkbox</Breadcrumb.Item></Breadcrumb></PageHeader.Location>
+                <PageHeader.Content><PageHeader.Title>이슈</PageHeader.Title><PageHeader.Description>12건이 현재 필터와 일치합니다.</PageHeader.Description></PageHeader.Content>
+                <PageHeader.Actions><Button size="sm">새 이슈</Button></PageHeader.Actions>
+              </PageHeader>
+            </Box>
+          </Spec>
+          <Spec label="EmptyState — 빈 결과에서 다음 행동 하나를 남긴다">
+            <Box surface="raised" border radius="md" style={{ width: "28rem" }}>
+              <EmptyState>
+                <EmptyState.Title>일치하는 이슈가 없습니다</EmptyState.Title>
+                <EmptyState.Description>필터를 바꾸거나 새 이슈를 만들어 시작하세요.</EmptyState.Description>
+                <EmptyState.Action><Button size="sm">필터 초기화</Button></EmptyState.Action>
+              </EmptyState>
+            </Box>
+          </Spec>
+          <Spec label="Pagination — outline · soft · minimal">
+            {(["outline", "soft", "minimal"] as const).map((variant) => (
+              <Pagination key={variant} variant={variant} page={page} totalPages={12} onPageChange={setPage} />
+            ))}
+          </Spec>
+          <Spec label="Table — 행을 구분하는 방식" testid="spec-table-variant">
+            {(["plain", "ruled", "striped"] as const).map((variant) => (
+              <Box key={variant} surface="raised" border radius="md" style={{ overflow: "hidden", width: "15rem" }} data-testid={`table-${variant}`}>
+                {renderTable(variant, "default")}
+              </Box>
+            ))}
+          </Spec>
+          <Spec label="Table — 같은 14px 글자, 다른 정보 밀도" testid="spec-table-density">
+            {(["compact", "default", "comfortable"] as const).map((density) => (
+              <Box key={density} surface="raised" border radius="md" style={{ overflow: "hidden", width: "15rem" }} data-testid={`table-density-${density}`}>
+                {renderTable("plain", density, 2)}
+              </Box>
+            ))}
+          </Spec>
+          <Spec label="Table anatomy — Column별 align과 조합 가능한 semantic parts">
+            <Box style={{ width: "30rem", maxWidth: "100%" }}>
+              <Table variant="plain">
+                <Table.Header>
+                  <Table.Column>키</Table.Column>
+                  <Table.Column>이슈</Table.Column>
+                  <Table.Column align="center">담당</Table.Column>
+                  <Table.Column align="end">상태</Table.Column>
+                </Table.Header>
+                <Table.Body>
+                  <Table.Row>
+                    <Table.Cell><Text as="span" variant="caption" ink="soft">STU-142</Text></Table.Cell>
+                    <Table.Cell>토큰 트리를 두 번 걷는 emit 파이프라인</Table.Cell>
+                    <Table.Cell align="center">재원</Table.Cell>
+                    <Table.Cell align="end"><Badge color="info">진행</Badge></Table.Cell>
+                  </Table.Row>
+                  <Table.Row>
+                    <Table.Cell><Text as="span" variant="caption" ink="soft">STU-139</Text></Table.Cell>
+                    <Table.Cell>Select 포커스 링이 사파리에서 잘림</Table.Cell>
+                    <Table.Cell align="center">민주</Table.Cell>
+                    <Table.Cell align="end"><Badge color="error">막힘</Badge></Table.Cell>
+                  </Table.Row>
+                </Table.Body>
+              </Table>
             </Box>
           </Spec>
           {/* 긴 본문 모달이 따로 있는 이유 — backdrop 이 fixed 라 패널이 뷰포트보다 커지면
@@ -482,33 +626,30 @@ export const Playground = () => {
         </Section>
       </Stack>
 
-      <Modal
-        open={modal}
-        title="모달 제목"
-        onClose={() => setModal(false)}
-        footer={
-          <>
-            <Button variant="quiet" onClick={() => setModal(false)}>취소</Button>
-            <Button onClick={() => setModal(false)}>확인</Button>
-          </>
-        }
-      >
-        <Text variant="body">떠 있는 것만 그림자를 갖는다. Esc 로 닫힌다.</Text>
+      <Modal open={modal} onOpenChange={setModal} size="sm">
+        <Modal.Header>
+          <Modal.Title>모달 제목</Modal.Title>
+          <Modal.Description>변경할 내용을 확인하세요.</Modal.Description>
+        </Modal.Header>
+        <Modal.Body><Text variant="body">떠 있는 것만 그림자를 갖는다. Esc 로 닫힌다.</Text></Modal.Body>
+        <Modal.Footer>
+          <Modal.Close variant="quiet">취소</Modal.Close>
+          <Modal.Close>확인</Modal.Close>
+        </Modal.Footer>
       </Modal>
 
-      <Modal
-        open={longModal}
-        title="긴 본문"
-        onClose={() => setLongModal(false)}
-        footer={<Button onClick={() => setLongModal(false)} data-testid="long-modal-confirm">확인</Button>}
-      >
-        <Stack gap="md" data-testid="long-modal-body">
-          {Array.from({ length: 24 }, (_, i) => (
-            <Text key={i} variant="body">
-              {i + 1}. 패널에 높이 상한이 있어 이 본문만 구른다. 제목과 푸터는 붙박이다.
-            </Text>
-          ))}
-        </Stack>
+      <Modal open={longModal} onOpenChange={setLongModal} size="lg">
+        <Modal.Header><Modal.Title>긴 본문</Modal.Title></Modal.Header>
+        <Modal.Body>
+          <Stack gap="md" data-testid="long-modal-body">
+            {Array.from({ length: 24 }, (_, i) => (
+              <Text key={i} variant="body">
+                {i + 1}. 패널에 높이 상한이 있어 이 본문만 구른다. 제목과 푸터는 붙박이다.
+              </Text>
+            ))}
+          </Stack>
+        </Modal.Body>
+        <Modal.Footer><Modal.Close data-testid="long-modal-confirm">확인</Modal.Close></Modal.Footer>
       </Modal>
     </PlaygroundLayout>
   );
