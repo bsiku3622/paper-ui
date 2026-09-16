@@ -1,6 +1,6 @@
 import { style, styleVariants, keyframes } from "@vanilla-extract/css";
 
-import { tokens, stateTransition, type ControlSize } from "../tokens";
+import { tokens, stateTransition, TEXT_VARIANTS, type ControlSize, type TextVariant } from "../tokens";
 import { ladderRules } from "../internal/sizeLadder";
 
 // geometry·motion 만. 색(background·color·border-color)은 resolveColor 가 붙이는 pui-c-*
@@ -74,6 +74,12 @@ const BUTTON_WEIGHT: Record<ControlSize, string> = {
 // height 와 fontSize 는 양쪽이 계속 공유한다 — 폼 한 줄에서 같은 높이에 서는 건 별개 문제.
 export const buttonSize = styleVariants(
   ladderRules((s) => ({ fontWeight: BUTTON_WEIGHT[s] })),
+);
+
+export const buttonFontSize = styleVariants(
+  Object.fromEntries(
+    TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.text.size[variant] }]),
+  ) as Record<TextVariant, { fontSize: string }>,
 );
 
 // 아이콘 전용 — 정사각(높이=너비), 좌우 패딩 제거. aria-label 은 필수(호출부 책임).

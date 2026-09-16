@@ -1,7 +1,8 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
 import { tokens, STATUS, STATUS_ACCENT, semanticFormHoverShadow, stateTransition } from "../tokens";
-import type { StatusName } from "../tokens";
+import type { StatusName, TextVariant } from "../tokens";
+import { TEXT_VARIANTS } from "../tokens";
 import { ladderRules } from "../internal/sizeLadder";
 
 // Field 는 input group — 래퍼가 면·테두리·포커스링·상태·크기를 지고, 안쪽 input 은
@@ -32,13 +33,13 @@ export const fieldWrap = style({
   cursor: "text",
   transition: stateTransition("border-color", "box-shadow", "background"),
   selectors: {
-    // neutral hover는 배경을 흔들지 않고 primary solid 선으로 형태를 확실히 세운다.
+    // neutral hover는 배경을 흔들지 않고 ink.faint 선으로 형태를 가볍게 세운다.
     '&[data-pui-status="default"]:hover:not(:focus-within):has(input:enabled)': {
-      borderColor: tokens.color.primary.base,
+      borderColor: tokens.color.ink.faint,
     },
-    // 포커스 — 안쪽 input 이 포커스되면 래퍼 *바깥* 에 파란 링(outline). 전역 :focus-visible·
-    // Checkbox·Switch 와 같은 outside-the-border 방식 — 보더 위가 아니라 보더 밖에 뜬다.
-    "&:focus-within": {
+    // keyboard focus — 안쪽 input 이 :focus-visible일 때만 래퍼 *바깥* 에 파란 링.
+    // 클릭은 caret과 edge만 남기고, Tab 탐색 위치에만 ring을 쓴다.
+    "&:has(input:focus-visible)": {
       outline: `${tokens.shape.constants.focusRingWidth} solid ${tokens.color.focus.ring}`,
       outlineOffset: tokens.shape.constants.focusRingOffset,
     },
@@ -73,6 +74,10 @@ export const fieldInput = style({
 // Field·Select·Textarea가 같은 form geometry를 공유한다. 자세한 계산은 tokens/shape.ts.
 export const fieldSize = styleVariants(
   ladderRules((s) => ({ paddingInline: tokens.shape.inputPaddingX[s] })),
+);
+
+export const fieldFontSize = styleVariants(
+  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.text.size[variant] }])) as Record<TextVariant, { fontSize: string }>,
 );
 
 // status — semantic Form은 처음부터 solid 선으로 상태를 분명히 보이고, hover에서는 선을 더

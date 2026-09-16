@@ -1,6 +1,6 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { tokens, stateTransition } from "../tokens";
+import { tokens, stateTransition, TEXT_VARIANTS, type TextVariant } from "../tokens";
 import { ladderRules } from "../internal/sizeLadder";
 
 // 크기(height·fontSize·좌우 padding)는 size 축(selectSize)이 정한다 — Button·Field 와
@@ -45,9 +45,9 @@ export const selectRoot = style({
       backgroundImage:
         "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23a1a1aa' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\")",
     },
-    "&:hover:not(:focus)": { borderColor: tokens.color.primary.base },
-    // 포커스 — 보더 *바깥* 에 파란 링(outline). 전역/Checkbox 와 같은 방식.
-    "&:focus": {
+    "&:hover:not(:focus)": { borderColor: tokens.color.ink.faint },
+    // keyboard focus만 바깥 ring으로 알린다. 클릭은 native open state와 edge로 충분하다.
+    "&:focus-visible": {
       outline: `${tokens.shape.constants.focusRingWidth} solid ${tokens.color.focus.ring}`,
       outlineOffset: tokens.shape.constants.focusRingOffset,
     },
@@ -78,6 +78,10 @@ export const selectSize = styleVariants(
     paddingInline: tokens.shape.inputPaddingX[s],
     paddingInlineEnd: tokens.shape.padding.xl.interaction,
   })),
+);
+
+export const selectFontSize = styleVariants(
+  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.text.size[variant] }])) as Record<TextVariant, { fontSize: string }>,
 );
 
 // 알약 — Field 와 같은 어휘. 화살표는 오른쪽 여백 24 안에 앉아 곡선과 안 부딪친다

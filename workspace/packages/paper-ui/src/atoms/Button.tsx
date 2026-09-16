@@ -1,14 +1,13 @@
 // Button — 누르는 자리. 색은 resolver 가 정한다: color(의미) × variant(시각 무게).
 //   color    primary(검정 일꾼) · info · success · warning · error
-//   variant  solid · soft · outline · quiet
+//   variant  solid · soft · outline · ghostMuted
 //   shape    rounded(시스템 곡선) · pill(알약)
 //
 // 예) <Button>저장</Button>                        검정 solid (primary)
 //     <Button variant="soft">미리보기</Button>      회색 secondary
 //     <Button color="error">삭제</Button>           빨강 solid
-//     <Button color="error" variant="quiet">…</Button>  빨강 텍스트
+//     <Button color="error" variant="ghostMuted">…</Button>  빨강 텍스트
 //     <Button loading>저장 중</Button>              스피너 + aria-busy
-//     <Button iconOnly aria-label="닫기"><Icon>…</Icon></Button>  정사각
 //     <Button shape="pill">시작하기</Button>        알약 (hero CTA 자리)
 //     <Button as={Link} to="/docs">문서 읽기</Button>  누르면 이동하는 자리
 //
@@ -25,14 +24,14 @@ import {
 
 import { joinClass } from "../internal/joinClass";
 import { resolveColor, INTERACTIVE, type Color, type Variant } from "../resolvers";
-import type { ControlSize } from "../tokens";
+import type { ControlSize, TextVariant } from "../tokens";
 import {
   buttonRoot,
   buttonSize,
   buttonSpinner,
-  buttonIconOnly,
   buttonFull,
   buttonPill,
+  buttonFontSize,
 } from "./Button.css";
 
 type ButtonOwn<As extends ElementType> = {
@@ -48,6 +47,8 @@ type ButtonOwn<As extends ElementType> = {
   // 크기 3 단 (sm·md·lg). md 가 anchor(기본), sm 은 밀집/보조, lg 는 CTA. Field·Select 와
   // 같은 사다리라 나란히 두면 높이가 맞는다.
   size?: ControlSize;
+  // 컨트롤 실루엣은 유지하고 라벨만 조정하는 통로. 기본값은 size 사다리를 따른다.
+  fontSize?: TextVariant;
   // 실루엣 — rounded 는 시스템 곡선(radius.interaction), pill 은 알약(높이의 절반).
   // 값이 둘뿐인 건 의도다 — 고르는 건 *알약이냐 아니냐* 지 곡선의 크기가 아니다.
   shape?: "rounded" | "pill";
@@ -59,20 +60,11 @@ type ButtonOwn<As extends ElementType> = {
   className?: string;
 };
 
-// iconOnly 면 접근 이름이 필수다 — 아이콘만 있는 버튼은 읽을 텍스트가 없어 스크린리더가
-// 침묵한다. 타입으로 강제해 aria-label(또는 aria-labelledby) 없이는 컴파일이 막는다.
-type IconOnly =
-  | { iconOnly: true; "aria-label": string }
-  | { iconOnly: true; "aria-labelledby": string }
-  | { iconOnly?: false };
-
 // 자기 prop 을 뺀 나머지는 그 태그의 속성 그대로 (as={Link} 면 to·replace 까지).
 export type ButtonProps<As extends ElementType = "button"> = ButtonOwn<As> &
-  Omit<ComponentPropsWithRef<As>, keyof ButtonOwn<As> | "iconOnly"> &
-  IconOnly;
+  Omit<ComponentPropsWithRef<As>, keyof ButtonOwn<As>>;
 
-type ButtonImplProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> &
-  ButtonOwn<ElementType> & { iconOnly?: boolean };
+type ButtonImplProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & ButtonOwn<ElementType>;
 
 const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(
   {
@@ -80,9 +72,9 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(
     color = "primary",
     variant = "solid",
     size = "md",
+    fontSize,
     shape = "rounded",
     loading,
-    iconOnly,
     fullWidth,
     disabled,
     children,
@@ -113,8 +105,8 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(
         INTERACTIVE,
         buttonRoot,
         buttonSize[size],
+        fontSize && buttonFontSize[fontSize],
         resolveColor(color, variant),
-        iconOnly && buttonIconOnly,
         fullWidth && buttonFull,
         shape === "pill" && buttonPill,
         className,
@@ -122,8 +114,7 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(
       {...rest}
     >
       {loading ? <span className={buttonSpinner} aria-hidden /> : null}
-      {/* 아이콘 전용 로딩이면 아이콘 대신 스피너만 — 나머지는 스피너 + 라벨 */}
-      {loading && iconOnly ? null : children}
+      {children}
     </Tag>
   );
 });

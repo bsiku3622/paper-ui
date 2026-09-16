@@ -18,6 +18,7 @@ import {
   Field,
   FormField,
   Icon,
+  IconButton,
   Inline,
   Label,
   Link,
@@ -196,58 +197,74 @@ export const COMPONENTS: CompSpec[] = [
     change: "mod",
     name: "Button",
     group: "Atoms",
-    blurb: "두 축이 직교한다 — color(primary·의미 4색) × variant(solid·soft·plain·outline·hairline·quiet). plain은 soft 면과 outline 선을 함께 든다. 큰 면을 채우는 건 검정(primary)뿐, 색은 뜻을 질 때만.",
+    blurb: "color × variant가 독립된 시각 무게 축이다. solid·outline·hairline·softMuted·ghost 계열을 고르고, fontSize는 버튼 실루엣과 별도로 조절한다.",
     controls: [
       { kind: "enum", prop: "color", label: "color", options: ["primary", "info", "success", "warning", "error"], def: "primary" },
-      { kind: "enum", prop: "variant", label: "variant", options: ["solid", "soft", "plain", "outline", "hairline", "quiet"], def: "solid" },
+      { kind: "enum", prop: "variant", label: "variant", options: ["solid", "soft", "softMuted", "plain", "plainMuted", "outline", "outlineMuted", "hairline", "hairlineMuted", "ghost", "ghostMuted"], def: "solid" },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "enum", prop: "fontSize", label: "fontSize", options: ["default", "label", "caption", "body"], def: "default" },
       { kind: "bool", prop: "loading", label: "loading", def: false },
       { kind: "bool", prop: "fullWidth", label: "fullWidth", def: false },
-      { kind: "bool", prop: "iconOnly", label: "iconOnly(aria-label 필수)", def: false },
       { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
       { kind: "text", prop: "children", label: "children", def: "버튼" },
     ],
     render: (st) => {
-      // iconOnly 는 접근 이름이 타입으로 강제된다 — 라벨 대신 aria-label 을 진다.
       const common = {
         color: s(st.color) as Color,
         variant: s(st.variant) as Variant,
         size: s(st.size) as "sm" | "md" | "lg",
+        fontSize: st.fontSize === "default" ? undefined : (s(st.fontSize) as TextVariant),
         loading: b(st.loading),
         fullWidth: b(st.fullWidth),
         shape: s(st.shape) as "rounded" | "pill",
         disabled: b(st.disabled),
       };
-      return b(st.iconOnly) ? (
-        <Button {...common} iconOnly aria-label={s(st.children) || "추가"}>
-          <Icon><path d="M12 5v14M5 12h14" /></Icon>
-        </Button>
-      ) : (
-        <Button {...common}>{s(st.children)}</Button>
-      );
+      return <Button {...common}>{s(st.children)}</Button>;
     },
-    code: (st) =>
-      `<Button${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "solid")}${AE("size", s(st.size), "md")}${A("loading", b(st.loading))}${A("fullWidth", b(st.fullWidth))}${AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}${b(st.iconOnly) ? ` iconOnly aria-label="${s(st.children) || "추가"}"><Icon>…</Icon>` : `>${s(st.children)}`}</Button>`,
+    code: (st) => {
+      return `<Button${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "solid")}${AE("size", s(st.size), "md")}${AE("fontSize", s(st.fontSize), "default")}${A("loading", b(st.loading))}${A("fullWidth", b(st.fullWidth))}${AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}>${s(st.children)}</Button>`;
+    },
+  },
+  {
+    slug: "iconbutton",
+    change: "new",
+    name: "IconButton",
+    group: "Atoms",
+    blurb: "아이콘만 담는 정사각 버튼. Button과 분리해 iconSize와 접근성 이름을 명시한다.",
+    controls: [
+      { kind: "enum", prop: "color", label: "color", options: ["primary", "info", "success", "warning", "error"], def: "primary" },
+      { kind: "enum", prop: "variant", label: "variant", options: ["solid", "soft", "softMuted", "plain", "plainMuted", "outline", "outlineMuted", "hairline", "hairlineMuted", "ghost", "ghostMuted"], def: "solid" },
+      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "enum", prop: "iconSize", label: "iconSize", options: ["label", "caption", "body", "subheading"], def: "body" },
+      { kind: "bool", prop: "disabled", label: "disabled", def: false },
+    ],
+    render: (st) => (
+      <IconButton color={s(st.color) as Color} variant={s(st.variant) as Variant} size={s(st.size) as "sm" | "md" | "lg"} iconSize={s(st.iconSize) as "label" | "caption" | "body" | "subheading"} disabled={b(st.disabled)} aria-label="추가">
+        <Icon><path d="M12 5v14M5 12h14" /></Icon>
+      </IconButton>
+    ),
+    code: (st) => `<IconButton${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "solid")}${AE("size", s(st.size), "md")}${AE("iconSize", s(st.iconSize), "body")}${A("disabled", b(st.disabled))} aria-label="추가"><Icon>…</Icon></IconButton>`,
   },
   {
     slug: "badge",
     change: "mod",
     name: "Badge",
     group: "Atoms",
-    blurb: "상태 한 낱말. color × variant(soft·solid·outline·quiet). dot 으로 앞에 상태 점. 표시용이라 hover 없음. shape=\"pill\" 이면 알약 — Button 과 같은 어휘라 나란히 서도 곡선이 갈리지 않는다.",
+    blurb: "상태 한 낱말. color × variant(soft·softMuted·solid·outline·outlineMuted·ghostMuted). dot 으로 앞에 상태 점. 표시용이라 hover 없음.",
     controls: [
       { kind: "enum", prop: "color", label: "color", options: ["primary", "info", "success", "warning", "error"], def: "primary" },
-      { kind: "enum", prop: "variant", label: "variant", options: ["soft", "solid", "plain", "outline", "hairline", "quiet"], def: "soft" },
+      { kind: "enum", prop: "variant", label: "variant", options: ["soft", "softMuted", "plain", "plainMuted", "solid", "outline", "outlineMuted", "hairline", "hairlineMuted", "ghost", "ghostMuted"], def: "soft" },
       { kind: "bool", prop: "dot", label: "dot", def: false },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "enum", prop: "fontSize", label: "fontSize", options: ["default", "label", "caption", "body"], def: "default" },
       { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "text", prop: "children", label: "children", def: "진행" },
     ],
     render: (st) => (
-      <Badge color={s(st.color) as Color} variant={s(st.variant) as Variant} dot={b(st.dot)} size={s(st.size) as "sm" | "md" | "lg"} shape={s(st.shape) as "rounded" | "pill"}>{s(st.children)}</Badge>
+      <Badge color={s(st.color) as Color} variant={s(st.variant) as Variant} dot={b(st.dot)} size={s(st.size) as "sm" | "md" | "lg"} fontSize={st.fontSize === "default" ? undefined : (s(st.fontSize) as TextVariant)} shape={s(st.shape) as "rounded" | "pill"}>{s(st.children)}</Badge>
     ),
-    code: (st) => `<Badge${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "soft")}${A("dot", b(st.dot))}${AE("size", s(st.size), "md")}${AE("shape", s(st.shape), "rounded")}>${s(st.children)}</Badge>`,
+    code: (st) => `<Badge${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "soft")}${A("dot", b(st.dot))}${AE("size", s(st.size), "md")}${AE("fontSize", s(st.fontSize), "default")}${AE("shape", s(st.shape), "rounded")}>${s(st.children)}</Badge>`,
   },
   {
     slug: "field",
@@ -264,6 +281,7 @@ export const COMPONENTS: CompSpec[] = [
       { kind: "enum", prop: "align", label: "align", options: ["start", "center", "end"], def: "start" },
       { kind: "enum", prop: "status", label: "status", options: ["default", "info", "success", "warning", "error"], def: "default" },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "enum", prop: "fontSize", label: "fontSize", options: ["default", "label", "caption", "body"], def: "default" },
       { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
       { kind: "bool", prop: "numeric", label: "numeric", def: false },
@@ -273,7 +291,7 @@ export const COMPONENTS: CompSpec[] = [
         <Field
           placeholder={s(st.placeholder)}
           type={s(st.type)}
-          leading={b(st.leading) ? <Icon size="sm"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon> : undefined}
+          leading={b(st.leading) ? <Icon size="caption"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon> : undefined}
           trailing={b(st.trailing) ? <Text variant="caption" as="span" ink="faint">kg</Text> : undefined}
           clearable={b(st.clearable)}
           showPasswordToggle={b(st.showPasswordToggle)}
@@ -281,6 +299,7 @@ export const COMPONENTS: CompSpec[] = [
           align={s(st.align) as "start" | "center" | "end"}
           status={s(st.status) as "default" | StatusName}
           size={s(st.size) === "default" ? undefined : s(st.size) as "sm" | "md" | "lg"}
+          fontSize={st.fontSize === "default" ? undefined : (s(st.fontSize) as TextVariant)}
           shape={s(st.shape) === "default" ? undefined : s(st.shape) as "rounded" | "pill"}
           disabled={b(st.disabled)}
           numeric={b(st.numeric)}
@@ -288,7 +307,7 @@ export const COMPONENTS: CompSpec[] = [
       </Box>
     ),
     code: (st) =>
-      `<Field${A("placeholder", s(st.placeholder))}${AE("type", s(st.type), "text")}${b(st.leading) ? " leading={<Icon>…</Icon>}" : ""}${b(st.trailing) ? ' trailing={<Text ink="faint">kg</Text>}' : ""}${A("clearable", b(st.clearable))}${A("showPasswordToggle", b(st.showPasswordToggle))}${AE("align", s(st.align), "start")}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}${A("numeric", b(st.numeric))} />`,
+      `<Field${A("placeholder", s(st.placeholder))}${AE("type", s(st.type), "text")}${b(st.leading) ? " leading={<Icon>…</Icon>}" : ""}${b(st.trailing) ? ' trailing={<Text ink="faint">kg</Text>}' : ""}${A("clearable", b(st.clearable))}${A("showPasswordToggle", b(st.showPasswordToggle))}${AE("align", s(st.align), "start")}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${AE("fontSize", s(st.fontSize), "default")}${AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}${A("numeric", b(st.numeric))} />`,
   },
   {
     slug: "checkbox",
@@ -337,6 +356,7 @@ export const COMPONENTS: CompSpec[] = [
     blurb: "native select anatomy를 Select.Option과 Select.Group으로 드러낸다. Button·Field와 같은 사다리를 쓰고, option 안에는 native 계약에 맞게 텍스트만 둔다.",
     controls: [
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "enum", prop: "fontSize", label: "fontSize", options: ["default", "label", "caption", "body"], def: "default" },
       { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
     ],
@@ -344,6 +364,7 @@ export const COMPONENTS: CompSpec[] = [
       <Box style={{ width: "12rem" }}>
         <Select
           size={s(st.size) === "default" ? undefined : s(st.size) as "sm" | "md" | "lg"}
+          fontSize={st.fontSize === "default" ? undefined : (s(st.fontSize) as TextVariant)}
           shape={s(st.shape) === "default" ? undefined : s(st.shape) as "rounded" | "pill"}
           disabled={b(st.disabled)}
         >
@@ -356,24 +377,24 @@ export const COMPONENTS: CompSpec[] = [
       </Box>
     ),
     code: (st) =>
-      `<Select${st.size === "default" ? "" : AE("size", s(st.size), "md")}${st.shape === "default" ? "" : AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}>\n  <Select.Option value="a">옵션 A</Select.Option>\n  <Select.Group label="추가 옵션">\n    <Select.Option value="b">옵션 B</Select.Option>\n  </Select.Group>\n</Select>`,
+      `<Select${st.size === "default" ? "" : AE("size", s(st.size), "md")}${AE("fontSize", s(st.fontSize), "default")}${st.shape === "default" ? "" : AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}>\n  <Select.Option value="a">옵션 A</Select.Option>\n  <Select.Group label="추가 옵션">\n    <Select.Option value="b">옵션 B</Select.Option>\n  </Select.Group>\n</Select>`,
   },
   {
     slug: "icon",
     name: "Icon",
-    group: "Atoms",
-    blurb: "24 그리드 stroke 아이콘. 자식 svg path 를 감싸 currentColor 로 그린다. ink 로 자기 색을 정한다(Text 로 감쌀 필요 없이).",
+    group: "Primitives",
+    blurb: "Primitive 아이콘. typography ladder 이름(label·caption·body·subheading)으로 아트보드 크기를 고르고 currentColor 또는 ink로 그린다.",
     controls: [
       { kind: "enum", prop: "ink", label: "ink", options: ["default", "base", "soft", "faint", "info", "success", "warning", "error"], def: "default" },
-      { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "enum", prop: "size", label: "size", options: ["label", "caption", "body", "subheading"], def: "body" },
     ],
     render: (st) => (
-      <Icon aria-label="정보" ink={st.ink === "default" ? undefined : (s(st.ink) as Ink)} size={s(st.size) as "sm" | "md" | "lg"}>
+      <Icon aria-label="정보" ink={st.ink === "default" ? undefined : (s(st.ink) as Ink)} size={s(st.size) as "label" | "caption" | "body" | "subheading"}>
         <circle cx="12" cy="12" r="9" />
         <path d="M12 11v5M12 8h.01" />
       </Icon>
     ),
-    code: (st) => `<Icon aria-label="정보"${AE("ink", s(st.ink), "default")}${AE("size", s(st.size), "md")}>\n  <circle cx="12" cy="12" r="9" />\n  <path d="M12 11v5M12 8h.01" />\n</Icon>`,
+    code: (st) => `<Icon aria-label="정보"${AE("ink", s(st.ink), "default")}${AE("size", s(st.size), "body")}>\n  <circle cx="12" cy="12" r="9" />\n  <path d="M12 11v5M12 8h.01" />\n</Icon>`,
   },
   {
     slug: "divider",
@@ -413,15 +434,16 @@ export const COMPONENTS: CompSpec[] = [
       { kind: "text", prop: "placeholder", label: "placeholder", def: "여러 줄 입력…" },
       { kind: "enum", prop: "status", label: "status", options: ["default", "info", "success", "warning", "error"], def: "default" },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
+      { kind: "enum", prop: "fontSize", label: "fontSize", options: ["default", "label", "caption", "body"], def: "default" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
     ],
     render: (st) => (
       <Box style={{ width: "18rem" }}>
-        <Textarea placeholder={s(st.placeholder)} status={s(st.status) as "default" | StatusName} size={s(st.size) as "sm" | "md" | "lg"} disabled={b(st.disabled)} rows={3} />
+        <Textarea placeholder={s(st.placeholder)} status={s(st.status) as "default" | StatusName} size={s(st.size) as "sm" | "md" | "lg"} fontSize={st.fontSize === "default" ? undefined : (s(st.fontSize) as TextVariant)} disabled={b(st.disabled)} rows={3} />
       </Box>
     ),
     code: (st) =>
-      `<Textarea${A("placeholder", s(st.placeholder))}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${A("disabled", b(st.disabled))} />`,
+      `<Textarea${A("placeholder", s(st.placeholder))}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${AE("fontSize", s(st.fontSize), "default")}${A("disabled", b(st.disabled))} />`,
   },
   {
     slug: "switch",
@@ -583,7 +605,7 @@ export const COMPONENTS: CompSpec[] = [
     blurb: "상태 한 줄을 색이 깔린 면으로 알린다. Button·Badge 와 같은 color × variant 매트릭스를 그대로 문다 — variant 가 이미 면의 무게 축이라 Alert 전용 surface 축을 따로 세우지 않았다.",
     controls: [
       { kind: "enum", prop: "color", label: "color", options: ["primary", "info", "success", "warning", "error"], def: "info" },
-      { kind: "enum", prop: "variant", label: "variant", options: ["soft", "solid", "plain", "outline", "hairline", "quiet"], def: "soft" },
+      { kind: "enum", prop: "variant", label: "variant", options: ["soft", "softMuted", "plain", "plainMuted", "solid", "outline", "outlineMuted", "hairline", "hairlineMuted", "ghost", "ghostMuted"], def: "soft" },
       { kind: "text", prop: "title", label: "title", def: "확인이 필요합니다" },
       { kind: "text", prop: "children", label: "children", def: "이 작업은 되돌릴 수 없습니다." },
     ],
@@ -735,7 +757,7 @@ export const COMPONENTS: CompSpec[] = [
     ],
     render: (st) => <ModalDemo title={s(st.title)} size={s(st.size) as "sm" | "md" | "lg"} />,
     code: (st) =>
-      `const [open, setOpen] = useState(false);\n<Modal open={open} onOpenChange={setOpen}${AE("size", s(st.size), "md")}>\n  <Modal.Header><Modal.Title>${s(st.title)}</Modal.Title><Modal.Description>설명</Modal.Description></Modal.Header>\n  <Modal.Body><Text variant="body">본문</Text></Modal.Body>\n  <Modal.Footer><Modal.Close variant="quiet">취소</Modal.Close><Modal.Close>확인</Modal.Close></Modal.Footer>\n</Modal>`,
+      `const [open, setOpen] = useState(false);\n<Modal open={open} onOpenChange={setOpen}${AE("size", s(st.size), "md")}>\n  <Modal.Header><Modal.Title>${s(st.title)}</Modal.Title><Modal.Description>설명</Modal.Description></Modal.Header>\n  <Modal.Body><Text variant="body">본문</Text></Modal.Body>\n  <Modal.Footer><Modal.Close variant="ghostMuted">취소</Modal.Close><Modal.Close>확인</Modal.Close></Modal.Footer>\n</Modal>`,
   },
   {
     slug: "navbar",
@@ -894,7 +916,7 @@ const ModalDemo = ({ title, size }: { title: string; size?: "sm" | "md" | "lg" }
         </Modal.Header>
         <Modal.Body><Text variant="body">떠 있는 것만 그림자를 갖는다. Esc로 닫힌다.</Text></Modal.Body>
         <Modal.Footer>
-          <Modal.Close variant="quiet">취소</Modal.Close>
+          <Modal.Close variant="ghostMuted">취소</Modal.Close>
           <Modal.Close>확인</Modal.Close>
         </Modal.Footer>
       </Modal>

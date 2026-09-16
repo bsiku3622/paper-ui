@@ -11,7 +11,7 @@
 import { useMemo, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
-import { Box, Button, Field, Icon, Inline, Select, Stack, Switch, Text, tokens } from "@studio-baeks/paper-ui";
+import { Box, Button, Field, Icon, IconButton, Inline, Select, Stack, Switch, Text, tokens } from "@studio-baeks/paper-ui";
 
 import { PlaygroundLayout } from "./shell";
 import { bySlug, defaultState, type CompSpec, type Control, type State } from "./registry";
@@ -101,17 +101,17 @@ const CodeBlock = ({ code, onChange, error }: { code: string; onChange: (code: s
   return (
     <div className={`code-block${editing ? " code-block--editing" : ""}${error ? " code-block--error" : ""}`}>
       <div className="code-actions">
-        <button type="button" className="code-copy" onClick={copy}>{copied ? "복사됨" : "복사"}</button>
-        <Button
-          variant="hairline"
+        <Button variant="hairlineMuted" size="sm" fontSize="label" onClick={copy}>{copied ? "복사됨" : "복사"}</Button>
+        <IconButton
+          variant="hairlineMuted"
           size="sm"
-          iconOnly
+          iconSize="caption"
           aria-label={editing ? "코드 편집 닫기" : "코드 편집"}
           className="code-edit"
           onClick={() => setEditing((current) => !current)}
         >
-          <Icon size="sm">{editing ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="m14.7 6.3 3 3M4 20l4.2-.9L19.2 8a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z" />}</Icon>
-        </Button>
+          <Icon>{editing ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="m14.7 6.3 3 3M4 20l4.2-.9L19.2 8a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z" />}</Icon>
+        </IconButton>
       </div>
       {editing ? <textarea className="code-editor" value={code} onChange={(event) => onChange(event.currentTarget.value)} spellCheck={false} aria-label="컴포넌트 코드 편집" /> : <pre><code>{code}</code></pre>}
       {error ? <Text variant="caption" ink="error" className="code-error">{error}</Text> : null}
@@ -173,9 +173,9 @@ const DetailView = ({ spec }: { spec: CompSpec }) => {
           <Stack gap="lg">
             <Inline justify="between" align="center">
               <Text variant="label">Props</Text>
-              {/* 손으로 꾸민 raw <button> 이었다 — quiet 변형이 바로 그 자리다. */}
+              {/* 손으로 꾸민 raw <button> 이었다 — ghostMuted 변형이 바로 그 자리다. */}
               {spec.controls.length > 0 && (
-                <Button variant="quiet" size="sm" onClick={() => { setState(defaultState(spec)); setDraft(undefined); setCodeError(undefined); }}>
+                <Button variant="ghostMuted" size="sm" onClick={() => { setState(defaultState(spec)); setDraft(undefined); setCodeError(undefined); }}>
                   초기화
                 </Button>
               )}

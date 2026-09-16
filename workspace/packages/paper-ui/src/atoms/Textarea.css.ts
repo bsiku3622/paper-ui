@@ -1,6 +1,6 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 
-import { tokens, stateTransition } from "../tokens";
+import { tokens, stateTransition, TEXT_VARIANTS, type TextVariant } from "../tokens";
 import { ladderRules } from "../internal/sizeLadder";
 
 // Field 와 같은 결의 여러 줄 입력. 높이만 자라고, 세로로만 resize.
@@ -33,10 +33,10 @@ export const textareaRoot = style({
   selectors: {
     "&::placeholder": { color: tokens.color.ink.faint },
     '&[data-pui-status="default"]:hover:not(:focus):not(:disabled)': {
-      borderColor: tokens.color.primary.base,
+      borderColor: tokens.color.ink.faint,
     },
-    // 포커스 — 보더 *바깥* 에 파란 링(outline). 전역/Checkbox 와 같은 방식.
-    "&:focus": {
+    // keyboard focus만 바깥 ring으로 알린다. 클릭은 caret과 edge만 남긴다.
+    "&:focus-visible": {
       outline: `${tokens.shape.constants.focusRingWidth} solid ${tokens.color.focus.ring}`,
       outlineOffset: tokens.shape.constants.focusRingOffset,
     },
@@ -60,4 +60,8 @@ export const textareaSize = styleVariants(
     paddingInline: tokens.shape.inputPaddingX[s],
     paddingBlock: tokens.shape.textareaPaddingY[s],
   })),
+);
+
+export const textareaFontSize = styleVariants(
+  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.text.size[variant] }])) as Record<TextVariant, { fontSize: string }>,
 );
