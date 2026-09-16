@@ -46,29 +46,56 @@ globalStyle(".code-block", {
   position: "relative",
   border: `${tokens.shape.constants.borderWidth} solid ${tokens.color.border.base}`,
   borderRadius: tokens.shape.radius.layout.md,
-  background: tokens.color.paper.raised,
+  background: tokens.color.paper.sunken,
   overflow: "hidden",
 });
 
+globalStyle(".code-editor", {
+  display: "block",
+  width: "100%",
+  minHeight: tokens.shape.height.xl.layout,
+  boxSizing: "border-box",
+  resize: "vertical",
+  margin: 0,
+  paddingBlock: tokens.shape.padding.xl.interaction,
+  paddingInline: tokens.shape.padding.md.layout,
+  border: 0,
+  outline: 0,
+  background: "transparent",
+  overflowX: "auto",
+  fontFamily: tokens.text.font.mono,
+  fontSize: tokens.text.size.caption,
+  fontWeight: tokens.text.weight.normal,
+  fontStyle: "normal",
+  letterSpacing: tokens.text.tracking.caption,
+  lineHeight: tokens.text.leading.body,
+  color: tokens.color.ink.base,
+  tabSize: 2,
+});
+
+globalStyle(".code-block--error", { borderColor: tokens.color.accent.error.edge });
+globalStyle(".code-block--editing", { background: tokens.color.paper.raised });
+globalStyle(".code-error", { display: "block", paddingInline: tokens.shape.padding.md.layout, paddingBottom: tokens.shape.padding.sm.interaction });
+
 globalStyle(".code-block pre", {
   margin: 0,
-  paddingBlock: tokens.shape.padding.md.interaction,
+  paddingBlock: tokens.shape.padding.xl.interaction,
   paddingInline: tokens.shape.padding.md.layout,
   overflowX: "auto",
   fontFamily: tokens.text.font.mono,
   fontSize: tokens.text.size.caption,
+  fontWeight: tokens.text.weight.normal,
+  fontStyle: "normal",
+  letterSpacing: tokens.text.tracking.caption,
   lineHeight: tokens.text.leading.body,
   color: tokens.color.ink.base,
   tabSize: 2,
 });
 
 globalStyle(".code-copy", {
-  position: "absolute",
-  top: tokens.shape.padding.xs.layout,
-  right: tokens.shape.padding.xs.layout,
   appearance: "none",
-  border: `${tokens.shape.constants.borderWidth} solid ${tokens.color.border.base}`,
-  background: tokens.color.paper.raised,
+  border: 0,
+  background: "transparent",
   color: tokens.color.ink.soft,
   borderRadius: tokens.shape.radius.interaction,
   height: tokens.shape.height.sm.interaction,
@@ -78,4 +105,15 @@ globalStyle(".code-copy", {
   cursor: "pointer",
   transition: stateTransition("background", "color"),
 });
-globalStyle(".code-copy:hover", { background: tokens.color.paper.well, color: tokens.color.ink.base });
+globalStyle(".code-copy:hover", { background: "transparent", color: tokens.color.ink.base });
+
+globalStyle(".code-actions", {
+  position: "absolute",
+  top: tokens.shape.padding.xs.layout,
+  right: tokens.shape.padding.xs.layout,
+  zIndex: 1,
+  display: "flex",
+  alignItems: "center",
+  gap: tokens.shape.gap.xs,
+});
+globalStyle(".code-edit", { minWidth: tokens.shape.height.sm.interaction });

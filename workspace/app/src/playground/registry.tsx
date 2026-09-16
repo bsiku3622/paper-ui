@@ -47,6 +47,7 @@ import {
   Tooltip,
   TreeNavigation,
   tokens,
+  type BoxDimension,
   type Surface,
   type Color,
   type Variant,
@@ -58,7 +59,7 @@ import {
 // ── 컨트롤 ───────────────────────────────────────────────────────────────────
 export type Control =
   | { kind: "bool"; prop: string; label: string; def: boolean }
-  | { kind: "enum"; prop: string; label: string; options: string[]; def: string }
+  | { kind: "enum"; prop: string; label: string; options: string[]; def: string; labels?: Record<string, string> }
   | { kind: "text"; prop: string; label: string; def: string };
 
 export type State = Record<string, string | boolean>;
@@ -118,13 +119,16 @@ export const COMPONENTS: CompSpec[] = [
     slug: "box",
     name: "Box",
     group: "Primitives",
-    blurb: "구조 패널. surface(면 깊이)에 border(붙은 면의 헤어라인)·radius·shadow·padding 을 얹는다. 넷 다 안 주는 게 기본이라(none) 아무것도 안 준 Box 는 투명한 각진 칸이다. 색(잉크)은 여기 없다 — 큰 면은 색으로 안 채운다. 검은 판은 inverse. 간격 축은 padding 말고 paddingX·paddingY·gap 도 같은 사다리로 받는다. as 로 어떤 태그든.",
+    blurb: "구조 패널. surface·border·radius·shadow와 padding을 얹고, width·height·min/max·overflow로 box model을 정한다. sm~xl 크기는 layout token, 실제 CSS 길이는 화면 고유 layout의 escape hatch다. 색과 flex/position 책임은 열지 않는다.",
     controls: [
       { kind: "enum", prop: "surface", label: "surface", options: ["none", "raised", "canvas", "sunken", "well"], def: "raised" },
       { kind: "bool", prop: "border", label: "border", def: false },
       { kind: "bool", prop: "inverse", label: "inverse", def: false },
       { kind: "enum", prop: "shadow", label: "shadow", options: ["none", "overlay", "overlayMinimal"], def: "none" },
       { kind: "enum", prop: "radius", label: "radius", options: ["none", "sm", "md", "lg", "full"], def: "md" },
+      { kind: "enum", prop: "width", label: "width", options: ["fit", "xs", "sm", "md", "lg", "xl", "full"], def: "md" },
+      { kind: "enum", prop: "maxWidth", label: "maxWidth", options: ["none", "xs", "sm", "md", "lg", "xl", "full"], def: "none" },
+      { kind: "enum", prop: "overflow", label: "overflow", options: ["visible", "hidden", "auto"], def: "visible" },
     ],
     render: (st) => (
       <Box
@@ -134,12 +138,14 @@ export const COMPONENTS: CompSpec[] = [
         shadow={s(st.shadow) === "none" ? undefined : (s(st.shadow) as "overlay" | "overlayMinimal")}
         radius={s(st.radius) === "none" ? undefined : (s(st.radius) as "sm" | "md" | "lg" | "full")}
         padding={s(st.padding) === "none" ? undefined : (s(st.padding) as "sm" | "md" | "lg" | "xl")}
-        style={{ minWidth: "8rem" }}
+        width={s(st.width) as BoxDimension}
+        maxWidth={s(st.maxWidth) === "none" ? undefined : s(st.maxWidth) as BoxDimension}
+        overflow={s(st.overflow) as "visible" | "hidden" | "auto"}
       >
         <Text variant="caption" as="span">surface={s(st.surface)}</Text>
       </Box>
     ),
-    code: (st) => `<Box${st.surface === "none" ? "" : A("surface", s(st.surface))}${A("border", b(st.border))}${A("inverse", b(st.inverse))}${AE("shadow", s(st.shadow), "none")}${AE("radius", s(st.radius), "none")}${AE("padding", s(st.padding), "none")}>…</Box>`,
+    code: (st) => `<Box${AE("surface", s(st.surface), "raised")}${A("border", b(st.border))}${A("inverse", b(st.inverse))}${AE("shadow", s(st.shadow), "none")}${AE("radius", s(st.radius), "md")}${AE("width", s(st.width), "md")}${AE("maxWidth", s(st.maxWidth), "none")}${AE("overflow", s(st.overflow), "visible")}>\n  <Text variant="caption" as="span">surface=${s(st.surface)}</Text>\n</Box>`,
   },
   {
     slug: "stack",
@@ -198,7 +204,7 @@ export const COMPONENTS: CompSpec[] = [
       { kind: "bool", prop: "loading", label: "loading", def: false },
       { kind: "bool", prop: "fullWidth", label: "fullWidth", def: false },
       { kind: "bool", prop: "iconOnly", label: "iconOnly(aria-label 필수)", def: false },
-      { kind: "enum", prop: "shape", label: "shape", options: ["default", "pill"], def: "default" },
+      { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
       { kind: "text", prop: "children", label: "children", def: "버튼" },
     ],
@@ -210,7 +216,7 @@ export const COMPONENTS: CompSpec[] = [
         size: s(st.size) as "sm" | "md" | "lg",
         loading: b(st.loading),
         fullWidth: b(st.fullWidth),
-        shape: s(st.shape) as "default" | "pill",
+        shape: s(st.shape) as "rounded" | "pill",
         disabled: b(st.disabled),
       };
       return b(st.iconOnly) ? (
@@ -222,7 +228,7 @@ export const COMPONENTS: CompSpec[] = [
       );
     },
     code: (st) =>
-      `<Button${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "solid")}${AE("size", s(st.size), "md")}${A("loading", b(st.loading))}${A("fullWidth", b(st.fullWidth))}${AE("shape", s(st.shape), "default")}${A("disabled", b(st.disabled))}${b(st.iconOnly) ? ` iconOnly aria-label="${s(st.children) || "추가"}"><Icon>…</Icon>` : `>${s(st.children)}`}</Button>`,
+      `<Button${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "solid")}${AE("size", s(st.size), "md")}${A("loading", b(st.loading))}${A("fullWidth", b(st.fullWidth))}${AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}${b(st.iconOnly) ? ` iconOnly aria-label="${s(st.children) || "추가"}"><Icon>…</Icon>` : `>${s(st.children)}`}</Button>`,
   },
   {
     slug: "badge",
@@ -235,13 +241,13 @@ export const COMPONENTS: CompSpec[] = [
       { kind: "enum", prop: "variant", label: "variant", options: ["soft", "solid", "plain", "outline", "hairline", "quiet"], def: "soft" },
       { kind: "bool", prop: "dot", label: "dot", def: false },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
-      { kind: "enum", prop: "shape", label: "shape", options: ["default", "pill"], def: "default" },
+      { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "text", prop: "children", label: "children", def: "진행" },
     ],
     render: (st) => (
-      <Badge color={s(st.color) as Color} variant={s(st.variant) as Variant} dot={b(st.dot)} size={s(st.size) as "sm" | "md" | "lg"} shape={s(st.shape) as "default" | "pill"}>{s(st.children)}</Badge>
+      <Badge color={s(st.color) as Color} variant={s(st.variant) as Variant} dot={b(st.dot)} size={s(st.size) as "sm" | "md" | "lg"} shape={s(st.shape) as "rounded" | "pill"}>{s(st.children)}</Badge>
     ),
-    code: (st) => `<Badge${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "soft")}${A("dot", b(st.dot))}${AE("size", s(st.size), "md")}${AE("shape", s(st.shape), "default")}>${s(st.children)}</Badge>`,
+    code: (st) => `<Badge${AE("color", s(st.color), "primary")}${AE("variant", s(st.variant), "soft")}${A("dot", b(st.dot))}${AE("size", s(st.size), "md")}${AE("shape", s(st.shape), "rounded")}>${s(st.children)}</Badge>`,
   },
   {
     slug: "field",
@@ -258,7 +264,7 @@ export const COMPONENTS: CompSpec[] = [
       { kind: "enum", prop: "align", label: "align", options: ["start", "center", "end"], def: "start" },
       { kind: "enum", prop: "status", label: "status", options: ["default", "info", "success", "warning", "error"], def: "default" },
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
-      { kind: "enum", prop: "shape", label: "shape", options: ["default", "pill"], def: "default" },
+      { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
       { kind: "bool", prop: "numeric", label: "numeric", def: false },
     ],
@@ -274,15 +280,15 @@ export const COMPONENTS: CompSpec[] = [
           defaultValue={b(st.clearable) ? "지울 값" : undefined}
           align={s(st.align) as "start" | "center" | "end"}
           status={s(st.status) as "default" | StatusName}
-          size={s(st.size) as "sm" | "md" | "lg"}
-          shape={s(st.shape) as "default" | "pill"}
+          size={s(st.size) === "default" ? undefined : s(st.size) as "sm" | "md" | "lg"}
+          shape={s(st.shape) === "default" ? undefined : s(st.shape) as "rounded" | "pill"}
           disabled={b(st.disabled)}
           numeric={b(st.numeric)}
         />
       </Box>
     ),
     code: (st) =>
-      `<Field${A("placeholder", s(st.placeholder))}${AE("type", s(st.type), "text")}${b(st.leading) ? " leading={<Icon>…</Icon>}" : ""}${b(st.trailing) ? ' trailing={<Text ink="faint">kg</Text>}' : ""}${A("clearable", b(st.clearable))}${A("showPasswordToggle", b(st.showPasswordToggle))}${AE("align", s(st.align), "start")}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${AE("shape", s(st.shape), "default")}${A("disabled", b(st.disabled))}${A("numeric", b(st.numeric))} />`,
+      `<Field${A("placeholder", s(st.placeholder))}${AE("type", s(st.type), "text")}${b(st.leading) ? " leading={<Icon>…</Icon>}" : ""}${b(st.trailing) ? ' trailing={<Text ink="faint">kg</Text>}' : ""}${A("clearable", b(st.clearable))}${A("showPasswordToggle", b(st.showPasswordToggle))}${AE("align", s(st.align), "start")}${AE("status", s(st.status), "default")}${AE("size", s(st.size), "md")}${AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}${A("numeric", b(st.numeric))} />`,
   },
   {
     slug: "checkbox",
@@ -331,14 +337,14 @@ export const COMPONENTS: CompSpec[] = [
     blurb: "native select anatomy를 Select.Option과 Select.Group으로 드러낸다. Button·Field와 같은 사다리를 쓰고, option 안에는 native 계약에 맞게 텍스트만 둔다.",
     controls: [
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "md" },
-      { kind: "enum", prop: "shape", label: "shape", options: ["default", "pill"], def: "default" },
+      { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "rounded" },
       { kind: "bool", prop: "disabled", label: "disabled", def: false },
     ],
     render: (st) => (
       <Box style={{ width: "12rem" }}>
         <Select
-          size={s(st.size) as "sm" | "md" | "lg"}
-          shape={s(st.shape) as "default" | "pill"}
+          size={s(st.size) === "default" ? undefined : s(st.size) as "sm" | "md" | "lg"}
+          shape={s(st.shape) === "default" ? undefined : s(st.shape) as "rounded" | "pill"}
           disabled={b(st.disabled)}
         >
           <Select.Option value="a">옵션 A</Select.Option>
@@ -350,7 +356,7 @@ export const COMPONENTS: CompSpec[] = [
       </Box>
     ),
     code: (st) =>
-      `<Select${AE("size", s(st.size), "md")}${AE("shape", s(st.shape), "default")}${A("disabled", b(st.disabled))}>\n  <Select.Option value="a">옵션 A</Select.Option>\n  <Select.Group label="추가 옵션">\n    <Select.Option value="b">옵션 B</Select.Option>\n  </Select.Group>\n</Select>`,
+      `<Select${st.size === "default" ? "" : AE("size", s(st.size), "md")}${st.shape === "default" ? "" : AE("shape", s(st.shape), "rounded")}${A("disabled", b(st.disabled))}>\n  <Select.Option value="a">옵션 A</Select.Option>\n  <Select.Group label="추가 옵션">\n    <Select.Option value="b">옵션 B</Select.Option>\n  </Select.Group>\n</Select>`,
   },
   {
     slug: "icon",
@@ -503,12 +509,12 @@ export const COMPONENTS: CompSpec[] = [
     change: "new",
     name: "SegmentedControl",
     group: "Molecules",
-    blurb: "닫힌 track 안에서 필터·보기 방식처럼 값 하나를 고른다. sm이 기본이며 default와 pill은 같은 geometry 사다리에서 shape만 바꾼다.",
+    blurb: "닫힌 track 안에서 필터·보기 방식처럼 값 하나를 고른다. sm·pill이 기본이며 rounded와 pill은 같은 geometry 사다리에서 shape만 바꾼다.",
     controls: [
       { kind: "enum", prop: "size", label: "size", options: ["sm", "md", "lg"], def: "sm" },
-      { kind: "enum", prop: "shape", label: "shape", options: ["default", "pill"], def: "default" },
+      { kind: "enum", prop: "shape", label: "shape", options: ["rounded", "pill"], def: "pill" },
     ],
-    render: (st) => <SegmentedControlDemo size={s(st.size) as "sm" | "md" | "lg"} shape={s(st.shape) as "default" | "pill"} />,
+    render: (st) => <SegmentedControlDemo size={s(st.size) as "sm" | "md" | "lg"} shape={s(st.shape) as "rounded" | "pill"} />,
     code: (st) =>
       `const [filter, setFilter] = useState("all");\n<SegmentedControl value={filter} onValueChange={setFilter}${AE("size", s(st.size), "sm")}${AE("shape", s(st.shape), "default")}>\n  <SegmentedControl.Item value="all">전체</SegmentedControl.Item>\n  <SegmentedControl.Item value="open">열림</SegmentedControl.Item>\n  <SegmentedControl.Item value="done">완료</SegmentedControl.Item>\n</SegmentedControl>`,
   },
@@ -530,15 +536,18 @@ export const COMPONENTS: CompSpec[] = [
     change: "mod",
     name: "Tooltip",
     group: "Molecules",
-    blurb: "Trigger와 Content가 명시된 비상호작용 설명. 임의의 ReactNode를 담고 위 공간이 없으면 아래로 뒤집는다. 버튼·폼은 Popover의 책임이다.",
-    controls: [{ kind: "text", prop: "content", label: "content", def: "단축키 C로도 열 수 있습니다." }],
+    blurb: "Trigger와 Content가 명시된 비상호작용 설명. Content는 내용 너비로 펼쳐지고 기본 xl 상한에서만 줄바꿈한다. Box layout props로 폭을 조절하며, 위 공간이 없으면 아래로 뒤집는다. 버튼·폼은 Popover의 책임이다.",
+    controls: [
+      { kind: "text", prop: "content", label: "content", def: "단축키 C로도 열 수 있습니다." },
+      { kind: "enum", prop: "maxWidth", label: "maxWidth", options: ["sm", "md", "lg", "xl"], def: "xl" },
+    ],
     render: (st) => (
       <Tooltip>
         <Tooltip.Trigger asChild><Button variant="outline">hover 해보세요</Button></Tooltip.Trigger>
-        <Tooltip.Content><Stack gap="xs"><Text variant="label" ink="inherit">새 이슈</Text><Text variant="caption" ink="inherit">{s(st.content)}</Text></Stack></Tooltip.Content>
+        <Tooltip.Content maxWidth={s(st.maxWidth) as BoxDimension}><Stack gap="xs"><Text variant="label" ink="inherit">새 이슈</Text><Text variant="caption" ink="inherit">{s(st.content)}</Text></Stack></Tooltip.Content>
       </Tooltip>
     ),
-    code: (st) => `<Tooltip>\n  <Tooltip.Trigger asChild>\n    <Button variant="outline">hover</Button>\n  </Tooltip.Trigger>\n  <Tooltip.Content>\n    <Stack><Text>새 이슈</Text><Text>${s(st.content)}</Text></Stack>\n  </Tooltip.Content>\n</Tooltip>`,
+    code: (st) => `<Tooltip>\n  <Tooltip.Trigger asChild>\n    <Button variant="outline">hover</Button>\n  </Tooltip.Trigger>\n  <Tooltip.Content${AE("maxWidth", s(st.maxWidth), "xl")}>\n    <Stack><Text>새 이슈</Text><Text>${s(st.content)}</Text></Stack>\n  </Tooltip.Content>\n</Tooltip>`,
   },
   {
     slug: "breadcrumb",
@@ -830,7 +839,7 @@ const TreeNavigationDemo = ({ value: initialValue }: { value: string }) => {
   return <TreeNavigation value={value} onValueChange={setValue} defaultExpandedValues={["components", "atoms"]}><TreeNavigation.Item value="foundations" label="Foundations"><TreeNavigation.Item value="colors" label="Color" /><TreeNavigation.Item value="shape" label="Shape" /></TreeNavigation.Item><TreeNavigation.Item value="components" label="Components"><TreeNavigation.Item value="atoms" label="Atoms"><TreeNavigation.Item value="button" label="Button" /><TreeNavigation.Item value="badge" label="Badge" /></TreeNavigation.Item><TreeNavigation.Item value="molecules" label="Molecules" /></TreeNavigation.Item></TreeNavigation>;
 };
 
-const SegmentedControlDemo = ({ size, shape }: { size?: "sm" | "md" | "lg"; shape?: "default" | "pill" }) => {
+const SegmentedControlDemo = ({ size, shape }: { size?: "sm" | "md" | "lg"; shape?: "rounded" | "pill" }) => {
   const [value, setValue] = useState("all");
   return <SegmentedControl value={value} onValueChange={setValue} size={size} shape={shape}><SegmentedControl.Item value="all">전체</SegmentedControl.Item><SegmentedControl.Item value="open">열림</SegmentedControl.Item><SegmentedControl.Item value="done">완료</SegmentedControl.Item></SegmentedControl>;
 };
