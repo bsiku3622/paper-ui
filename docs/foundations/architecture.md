@@ -4,14 +4,17 @@
 
 ## 트리를 한 번 걷는다
 
-`tokens/`의 다섯 도메인(`colors` · `shape` · `text` · `motion` · `layout`)에 raw 값(hex·rem·ms)이 트리로 있습니다. `walkValues`와 `buildVarTree`가 그 트리를 걸어 두 곳에 값을 흘려보냅니다 — 하나는 CSS 변수를 굽고, 하나는 컴포넌트가 볼 참조 객체를 만듭니다.
+`shape` · `text` · `motion` · `layout`은 각자 한 values tree를 갖습니다. 색은 **OKLCH Palette → generated HEX Palette Tokens → semantic systems** 순서로 만듭니다. `walkValues`와 `buildVarTree`는 마지막 semantic tree를 걸어 CSS 변수와 컴포넌트 참조 객체를 함께 만듭니다. 색의 네 단계는 [색 아키텍처](color-architecture.md)가 정본입니다.
 
 ```
-VALUES (raw hex/rem/ms — 유일한 정의 위치)
-        │  walkValues() / buildVarTree() — 같은 트리, 같은 규칙
-        ├──► theme.css.ts   :root { --pui-color-ink-base: #18181b … }
-        │                   (raw hex 를 import 하는 유일한 모듈)
-        └──► tokens 객체     tokens.color.ink.base = "var(--pui-color-ink-base)"
+palette.ts (L0 OKLCH source)
+        ↓
+color-ladder.ts (L1 generated HEX Palette Tokens)
+        ↓
+colors.ts (L2 semantic bg/border/ink/accent/interaction/constants tree)
+        │  walkValues() / buildVarTree() — 같은 tree, 같은 규칙
+        ├──► theme.css.ts   :root { --pui-color-ink-primary: … }
+        └──► tokens 객체     tokens.color.ink.primary = "var(--pui-color-ink-primary)"
                             (컴포넌트가 보는 것)
 ```
 
@@ -21,15 +24,15 @@ VALUES (raw hex/rem/ms — 유일한 정의 위치)
 
 ## resolver — 규칙의 주인
 
-색은 `.css.ts`마다 흩어지지 않고 **resolver + 중앙 emission** 한 자리에 모입니다. 컴포넌트는 "내가 어떤 color·variant인지"(또는 어떤 surface인지)만 말하고, 그게 무슨 클래스가 되는지는 모릅니다.
+색은 `.css.ts`마다 흩어지지 않고 **resolver + 중앙 emission** 한 자리에 모입니다. 컴포넌트는 "내가 어떤 accent·variant인지"(또는 어떤 surface인지)만 말하고, 그게 무슨 클래스가 되는지는 모릅니다.
 
 ```
-resolveColor(color, variant)  →  "pui-c-error-solid"   (이름 규칙)
+resolveAccent(accent, variant)  →  "pui-a-error-solid"   (이름 규칙)
         │                              │
-styles/color.css.ts  ── COLORS × VARIANTS 를 loop ──┘  (그 클래스의 실체)
+styles/color.css.ts  ── ACCENTS × VARIANTS 를 loop ──┘  (그 클래스의 실체)
 ```
 
-`resolveColor("error", "solid")`가 `"pui-c-error-solid"`를 돌려주고, 그 클래스가 무엇인지(background·color·border)는 `styles/color.css.ts`가 같은 `COLORS × VARIANTS` 배열을 걸어 굳힙니다. 면은 색과 다른 종류라 resolver 도 따로입니다 — `resolveSurface(surface)` → `"pui-surface-raised"`. 두 자리가 한 배열을 돌기 때문에 resolver가 만들 수 있는 모든 이름에 대응하는 규칙이 반드시 있습니다 — 조합이 빠지거나 어긋날 수 없습니다. hover는 `.pui-interactive` gate가 함께 있을 때만 뭅니다(Button은 붙이고, 표시용 Badge는 안 붙입니다).
+`resolveAccent("error", "solid")`가 `"pui-a-error-solid"`를 돌려주고, 그 클래스가 무엇인지(background·color·border)는 `styles/color.css.ts`가 같은 `ACCENTS × VARIANTS` 배열을 걸어 굳힙니다. 면은 색과 다른 종류라 resolver도 따로입니다 — `resolveSurface(surface)` → `"pui-surface-raised"`. 두 자리가 한 배열을 돌기 때문에 resolver가 만들 수 있는 모든 이름에 대응하는 규칙이 반드시 있습니다 — 조합이 빠지거나 어긋날 수 없습니다. shared accent hover는 `.pui-interactive` gate가 함께 있을 때만 물고, Form의 border/focus와 navigation의 selected 우선순위는 각 컴포넌트가 소유합니다. 전체 계약은 [Interaction](interaction.md)에 고정합니다.
 
 ## 레이어
 
@@ -45,8 +48,8 @@ Atom에도 `as`가 있지만(`<Button as={Link} to="/docs">`) 그건 raw 태그�
 
 원칙은 기억이 아니라 빌드가 지킵니다. 넷 다 eslint가 강제합니다.
 
-1. **raw 값 금지** — hex는 `tokens/colors.ts`에만. `tokens.color.X`로만 참조합니다.
-2. **VALUES import 격리** — raw 값 모듈은 `styles/theme.css.ts`만 import 합니다.
+1. **raw 색값 금지** — OKLCH source는 `tokens/palette.ts`, HEX 생성과 gamut mapping은 `tokens/color-ladder.ts`에만 둡니다. 소비처는 `tokens.color.X`만 참조하고 runtime color math를 하지 않습니다.
+2. **color layer import 격리** — palette·ladder·semantic VALUES는 component·resolver·app에서 import하지 않습니다.
 3. **inline style로 토큰 주입 금지** — `.css.ts`의 className으로만 적용합니다.
 4. **Primitive 위에서 raw HTML 금지** — Molecule부터는 Primitive/Atom으로 합성합니다.
 

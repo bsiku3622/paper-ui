@@ -8,7 +8,7 @@ export const radioRoot = style({
   appearance: "none",
   margin: 0,
   flexShrink: 0,
-  background: tokens.color.paper.raised,
+  background: tokens.color.bg.raised,
   borderWidth: tokens.shape.constants.borderWidth,
   borderStyle: "solid",
   borderColor: tokens.color.border.strong,
@@ -18,14 +18,14 @@ export const radioRoot = style({
   placeContent: "center",
   transition: stateTransition("border-color"),
   selectors: {
-    "&:checked": { borderColor: tokens.color.primary.base },
+    "&:checked": { borderColor: tokens.color.accent.primary.solid },
     "&:checked::after": {
       content: "''",
       borderRadius: tokens.shape.radius.full,
-      background: tokens.color.primary.base,
+      background: tokens.color.accent.primary.solid,
     },
     "&:focus-visible": {
-      outline: `${tokens.shape.constants.focusRingWidth} solid ${tokens.color.focus.ring}`,
+      outline: `${tokens.shape.constants.focusRingWidth} solid ${tokens.color.interaction.focus}`,
       outlineOffset: tokens.shape.constants.focusRingOffset,
     },
     "&:disabled": { opacity: 0.45, cursor: "not-allowed" },

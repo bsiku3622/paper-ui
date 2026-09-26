@@ -50,23 +50,32 @@ export default [
   },
 
   // ── 규칙 1 — raw 색·크기 값 금지 ─────────────────────────────────────────
-  // hex 는 tokens/colors.ts 에만. 다른 데서 #fff 를 쓰면 팔레트가 두 곳이 된다.
+  // OKLCH source는 L0 palette, generated HEX token은 L1 generator에만. 소비처에 raw HEX를
+  // 쓰면 같은 색의 정본이 두 곳이 된다.
   {
     files: ["packages/paper-ui/src/**/*.{ts,tsx}", "app/src/**/*.{ts,tsx}"],
     ignores: [
-      "packages/paper-ui/src/tokens/colors.ts",
-      "packages/paper-ui/src/tokens/shape.ts",
-      "packages/paper-ui/src/tokens/text.ts",
-      "packages/paper-ui/src/styles/theme.css.ts",
+      "packages/paper-ui/src/tokens/palette.ts",
+      "packages/paper-ui/src/tokens/color-ladder.ts",
       "**/*.test.{ts,tsx}",
     ],
     rules: {
       "no-restricted-syntax": [
         "error",
         {
-          selector: "Literal[value=/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/]",
+          selector: "Literal[value=/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/]",
           message:
-            "규칙 1 — raw hex 금지. 색은 tokens/colors.ts 에만 정의하고 tokens.color.X 로 참조하라.",
+            "규칙 1 — raw hex 금지. OKLCH source는 palette, HEX generation은 color-ladder에 두고 tokens.color.X 로 참조하라.",
+        },
+        {
+          selector: "Literal[value=/^(?:rgba?|hsla?|oklch|color-mix)\\(/i]",
+          message:
+            "규칙 1 — raw color function 금지. 색은 Palette에서 생성하고 tokens.color semantic 참조를 사용하라.",
+        },
+        {
+          selector: "TemplateLiteral[quasis.0.value.raw=/\\b(?:rgba?|hsla?|oklch|color-mix)\\(/i]",
+          message:
+            "규칙 1 — runtime color math 금지. alpha/glow 값도 Palette Token으로 생성하라.",
         },
         {
           selector: "Literal[value=/^var\\(--paper-/]",
@@ -78,21 +87,23 @@ export default [
   },
 
   // ── 규칙 2 — VALUES(raw) import 격리 ────────────────────────────────────
-  // COLOR_VALUES · SHAPE_VALUES 의 *값* 은 theme.css.ts 만 본다.
+  // L0 palette·L1 ladder·L2 raw VALUES는 theme.css.ts/token assembly만 본다. Palette
+  // foundations viewer만 source layer를 그대로 보여주는 inspector라 예외다.
   {
     files: [
       "packages/paper-ui/src/{primitives,atoms,molecules,components,provider,resolvers}/**/*.{ts,tsx}",
       "app/src/**/*.{ts,tsx}",
     ],
+    ignores: ["app/src/playground/Palette.tsx"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: ["**/tokens/colors", "**/tokens/shape"],
+              group: ["**/tokens/palette", "**/tokens/color-ladder", "**/tokens/colors", "**/tokens/shape"],
               message:
-                "규칙 2 — raw 값 모듈은 styles/theme.css.ts 만 import 한다. tokens 배럴의 var 참조를 쓰라.",
+                "규칙 2 — palette·ladder·raw VALUES는 소비처에서 import하지 않는다. tokens 배럴의 semantic var 참조를 쓰라.",
             },
           ],
         },

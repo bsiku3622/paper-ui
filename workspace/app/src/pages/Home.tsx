@@ -70,8 +70,8 @@ const AppMockup = () => {
       <div className="home-mockup-body">
         <aside className="home-mockup-side">
           <Inline gap="sm" align="center" style={{ paddingInline: tokens.shape.padding.sm.interaction }}>
-            <Box style={{ width: "1.5rem", height: "1.5rem", borderRadius: tokens.shape.radius.interaction, background: tokens.color.ink.base, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Text variant="caption" as="span" style={{ color: tokens.color.paper.canvas, fontWeight: tokens.text.weight.bold }}>S</Text>
+            <Box style={{ width: "1.5rem", height: "1.5rem", borderRadius: tokens.shape.radius.interaction, background: tokens.color.ink.primary, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Text variant="caption" as="span" style={{ color: tokens.color.bg.canvas, fontWeight: tokens.text.weight.bold }}>S</Text>
             </Box>
             <Text variant="subheading" as="span">Studio</Text>
           </Inline>
@@ -79,7 +79,7 @@ const AppMockup = () => {
           <div className="home-nav">
             {NAV.map((n) => (
               <div key={n.label} className="home-navitem" data-active={n.active}>
-                <Box radius="full" style={{ width: "0.4rem", height: "0.4rem", background: n.active ? tokens.color.ink.base : tokens.color.ink.faint }} />
+                <Box radius="full" style={{ width: "0.4rem", height: "0.4rem", background: n.active ? tokens.color.ink.primary : tokens.color.ink.tertiary }} />
                 {n.label}
               </div>
             ))}
@@ -118,7 +118,7 @@ const AppMockup = () => {
           </Stack>
 
           <Box style={{ padding: tokens.shape.padding.md.interaction }}>
-            <Table><Table.Header><Table.Column>키</Table.Column><Table.Column>이슈</Table.Column><Table.Column>담당</Table.Column><Table.Column>상태</Table.Column></Table.Header><Table.Body>{ISSUES.map((issue) => <Table.Row key={issue.id}><Table.Cell><Text variant="caption" family="mono" as="span" ink="soft">{issue.key}</Text></Table.Cell><Table.Cell>{issue.title}</Table.Cell><Table.Cell><Text variant="caption" as="span" ink="soft">{issue.who}</Text></Table.Cell><Table.Cell><Badge color={issue.status}>{issue.label}</Badge></Table.Cell></Table.Row>)}</Table.Body></Table>
+            <Table><Table.Header><Table.Column>키</Table.Column><Table.Column>이슈</Table.Column><Table.Column>담당</Table.Column><Table.Column>상태</Table.Column></Table.Header><Table.Body>{ISSUES.map((issue) => <Table.Row key={issue.id}><Table.Cell><Text variant="caption" family="mono" as="span" ink="soft">{issue.key}</Text></Table.Cell><Table.Cell>{issue.title}</Table.Cell><Table.Cell><Text variant="caption" as="span" ink="soft">{issue.who}</Text></Table.Cell><Table.Cell><Badge accent={issue.status}>{issue.label}</Badge></Table.Cell></Table.Row>)}</Table.Body></Table>
           </Box>
         </main>
       </div>
@@ -135,7 +135,7 @@ export const Home = () => (
         {/* ── Hero ─────────────────────────────────────────────── */}
         <div className="home-hero">
           <Inline gap="sm" align="center" style={{ marginBottom: tokens.shape.gap.lg }}>
-            <Badge color="info">Studio Baeks</Badge>
+            <Badge accent="info">Studio Baeks</Badge>
             <Text variant="caption" ink="soft">Design System · v0.1.0</Text>
           </Inline>
 
@@ -160,7 +160,7 @@ export const Home = () => (
             <Button as={Link} to="/docs" size="lg" shape="pill" style={{ textDecoration: "none" }}>
               문서 읽기
             </Button>
-            <Button as={Link} to="/playground" size="lg" variant="outline" shape="pill" style={{ textDecoration: "none" }}>
+            <Button as={Link} to="/playground" size="lg" variant="hairline" shape="pill" style={{ textDecoration: "none" }}>
               컴포넌트 보기
             </Button>
           </Inline>
