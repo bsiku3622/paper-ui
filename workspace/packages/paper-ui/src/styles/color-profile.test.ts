@@ -16,9 +16,14 @@ describe("muted color profile", () => {
     }
   });
 
-  it("uses the shared soft tone for every hairline accent border", () => {
+  it("uses the shared form surface and neutral border for every hairline accent", () => {
     for (const accent of ["primary", "info", "success", "warning", "error"] as const) {
-      expect(accentProfile(accent, "hairline").borderColor).toBe(tokens.color.accent[accent].soft);
+      const profile = accentProfile(accent, "hairline");
+      expect(profile.background).toBe(tokens.color.bg.raised);
+      expect(profile.borderColor).toBe(tokens.color.border.base);
+      expect(profile.hoverBorderColor).toBe(tokens.color.border.hover);
+      expect(profile.hoverOverlay).toBeUndefined();
+      expect(profile.color).toBe(accent === "primary" ? tokens.color.ink.primary : tokens.color.accent[accent].solid);
     }
   });
 });

@@ -77,7 +77,7 @@ const MONO_DEMO: Partial<Record<(typeof TEXT_VARIANTS)[number], string>> = {
   title: "paper-ui",
   body: 'const paper = "ui"; // 0123',
 };
-const PAPERS = ["canvas", "raised", "sunken", "well"] as const;
+const PAPERS = ["canvas", "raised", "sunken"] as const;
 const ACCENTS = ["info", "success", "warning", "error"] as const;
 const STATUSES = ["info", "success", "warning", "error"] as const;
 const COLOR_ACCENTS = ["primary", ...ACCENTS] as const;
@@ -110,11 +110,13 @@ export const Playground = () => {
   return (
     <PlaygroundLayout value="all">
       <Stack gap="xl" style={{ maxWidth: "48rem" }}>
-        <Stack gap="xs">
-          <Text variant="label">Studio Baeks · Design System</Text>
-          <Text variant="title">Component Playground</Text>
-          <Text variant="caption">38 컴포넌트 · variant · state 전수. 이 페이지가 자동 테스트의 대상이다. 개별 컴포넌트는 사이드바에서 상세로.</Text>
-        </Stack>
+        <PageHeader>
+          <PageHeader.Location><Text variant="label">Studio Baeks · Design System</Text></PageHeader.Location>
+          <PageHeader.Content>
+            <PageHeader.Title>Component Playground</PageHeader.Title>
+            <PageHeader.Description>38 컴포넌트 · variant · state 전수. 이 페이지가 자동 테스트의 대상이다. 개별 컴포넌트는 사이드바에서 상세로.</PageHeader.Description>
+          </PageHeader.Content>
+        </PageHeader>
 
         {/* ── Tokens ─────────────────────────────────────────── */}
         <Section id="sec-type" title="Type scale">
@@ -147,7 +149,7 @@ export const Playground = () => {
         </Section>
 
         <Section id="sec-color" title="Color">
-          <Spec label="surface — 면 깊이 4 단 (Box 의 구조 축, 색 아님)">
+          <Spec label="surface — 면 깊이 3 단 (Box 의 구조 축, 색 아님)">
             {PAPERS.map((s) => (
               <Box key={s} surface={s} border radius="md" padding="lg" data-testid={`swatch-paper-${s}`}
                 style={{ minWidth: "5rem" }}>
@@ -208,6 +210,11 @@ export const Playground = () => {
             <Box inverse surface="canvas" border padding="md" radius="md">
               <Text variant="caption" as="span">inverse</Text>
             </Box>
+          </Spec>
+          <Spec label="radius — 작은 면 4 · 카드 6 · 큰 면 8" testid="spec-layout-radius">
+            <Box surface="raised" border radius="sm" padding="md" data-testid="radius-small"><Text variant="caption">4px · small</Text></Box>
+            <Box surface="raised" border radius="md" padding="md" data-testid="radius-card"><Text variant="caption">6px · card</Text></Box>
+            <Box surface="raised" border radius="lg" padding="md" data-testid="radius-large"><Text variant="caption">8px · large</Text></Box>
           </Spec>
         </Section>
 
@@ -318,12 +325,17 @@ export const Playground = () => {
             </Box>
           </Spec>
           {/* size 정렬 — Field·Select·Button 이 같은 사다리라 나란히 두면 높이가 맞는다 */}
-          <Spec label="size md — Field · Select · Button 같은 높이" testid="spec-size-md">
+          <Spec label="size sm — compact 30px" testid="spec-size-sm">
+            <Box style={{ width: "10rem" }}><Field size="sm" defaultValue="11.25" trailing="pt" aria-label="field sm" /></Box>
+            <Box style={{ width: "9rem" }}><Select size="sm" aria-label="select sm"><Select.Option value="a">본명조</Select.Option></Select></Box>
+            <Button size="sm">Button</Button>
+          </Spec>
+          <Spec label="size md — default 32px · radius 4px" testid="spec-size-md">
             <Box style={{ width: "10rem" }}><Field size="md" placeholder="Field" aria-label="field md" /></Box>
             <Box style={{ width: "9rem" }}><Select size="md"><Select.Option value="a">Select</Select.Option></Select></Box>
             <Button size="md">Button</Button>
           </Spec>
-          <Spec label="size lg — 셋이 함께 커진다" testid="spec-size-lg">
+          <Spec label="size lg — roomy 36px" testid="spec-size-lg">
             <Box style={{ width: "10rem" }}><Field size="lg" placeholder="Field" aria-label="field lg" /></Box>
             <Box style={{ width: "9rem" }}><Select size="lg"><Select.Option value="a">Select</Select.Option></Select></Box>
             <Button size="lg">Button</Button>
@@ -331,8 +343,8 @@ export const Playground = () => {
           {/* 공통 base — 넷이 같은 컨트롤 여백을 쓰는가. 높이가 아니라 *글자 시작점* 을 본다:
               Textarea 는 줄 수만큼 자라 높이로는 줄을 못 세우고, Select 는 화살표 때문에
               오른쪽만 넓다. 왼쪽 여백 하나가 넷을 한 세로선에 세운다. */}
-          <Spec label="base — 높이·글자는 공유, 가로는 라벨 13 · 값 9로 갈린다" testid="spec-control-base">
-            <Button size="md" data-testid="base-button">Button</Button>
+          <Spec label="base — radius 4 · 라벨 padding 11 · 값 padding 8" testid="spec-control-base">
+            <Button variant="hairline" size="md" data-testid="base-button">hairline</Button>
             <Box style={{ width: "9rem" }}><Field size="md" placeholder="Field" aria-label="field base" data-testid="base-field" /></Box>
             <Box style={{ width: "9rem" }}><Select size="md" data-testid="base-select"><Select.Option value="a">Select</Select.Option></Select></Box>
             <Box style={{ width: "12rem" }}><Textarea size="md" rows={2} placeholder="Textarea" aria-label="textarea base" data-testid="base-textarea" /></Box>
