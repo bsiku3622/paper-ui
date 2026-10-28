@@ -10,9 +10,11 @@ import {
 
 import { joinClass } from "../internal/joinClass";
 import { resolveControlTypography } from "../resolvers";
-import type { ControlSize, TextVariant } from "../tokens";
-import { selectRoot, selectSize, selectFontSize, selectPill } from "./Select.css";
+import { CONTROL_ICON, type ControlSize, type TextVariant } from "../tokens";
+import { Icon } from "../primitives/Icon";
+import { selectRoot, selectSize, selectFontSize, selectPill, selectWrap, selectArrow, selectArrowSize } from "./Select.css";
 
+// className/style target the visible wrapper; ref and native attributes target select.
 export type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "className" | "children" | "size"> & {
   children: ReactNode;
   size?: ControlSize;
@@ -22,25 +24,28 @@ export type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "classNa
 };
 
 const SelectRoot = forwardRef<HTMLSelectElement, SelectProps>(function SelectRoot(
-  { children, size = "md", fontSize, shape = "rounded", className, onPointerDown, onBlur, ...rest },
+  { children, size = "md", fontSize, shape = "rounded", className, style, onPointerDown, onBlur, ...rest },
   ref,
 ) {
   return (
-    <select
-      ref={ref}
-      onPointerDown={(event) => {
-        event.currentTarget.dataset.puiPointerFocus = "true";
-        onPointerDown?.(event);
-      }}
-      onBlur={(event) => {
-        delete event.currentTarget.dataset.puiPointerFocus;
-        onBlur?.(event);
-      }}
-      className={joinClass(selectRoot, selectSize[size], resolveControlTypography("field", size), fontSize && selectFontSize[fontSize], shape === "pill" && selectPill, className)}
-      {...rest}
-    >
-      {children}
-    </select>
+    <span style={style} className={joinClass(selectWrap, selectSize[size], resolveControlTypography("field", size), fontSize && selectFontSize[fontSize], shape === "pill" && selectPill, className)}>
+      <select
+        ref={ref}
+        onPointerDown={(event) => {
+          event.currentTarget.dataset.puiPointerFocus = "true";
+          onPointerDown?.(event);
+        }}
+        onBlur={(event) => {
+          delete event.currentTarget.dataset.puiPointerFocus;
+          onBlur?.(event);
+        }}
+        className={selectRoot}
+        {...rest}
+      >
+        {children}
+      </select>
+      <Icon size={CONTROL_ICON[size]} className={joinClass(selectArrow, selectArrowSize[size])}><path d="m6 9 6 6 6-6" /></Icon>
+    </span>
   );
 });
 

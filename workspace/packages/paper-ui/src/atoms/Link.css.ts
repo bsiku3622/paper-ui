@@ -8,6 +8,6 @@ export const linkRoot = style({
   textDecoration: "none",
   cursor: "pointer",
   selectors: {
-    "&:hover": { textDecoration: "underline", textUnderlineOffset: "0.2em" },
+    "&:hover": { textDecoration: "underline", textUnderlineOffset: tokens.text.palette.decoration.underlineOffset },
   },
 });

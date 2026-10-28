@@ -18,13 +18,12 @@ for (const width of [760, 1440]) {
       // Labels are vertically centered in the swatch row.
       expect(Math.max(...row) - Math.min(...row)).toBeLessThan(20);
     }
-    await page.goto("/playground/palette");
-    for (const selector of [".palette-grid--neutral", ".palette-grid--accent"]) {
-      const grids = page.locator(selector);
-      for (const grid of await grids.all()) {
-        const tops = await grid.evaluate((el) => Array.from(el.children).map((child) => child.getBoundingClientRect().top));
-        expect(new Set(tops).size).toBe(1);
-      }
-    }
   });
 }
+
+test("former palette and tokens routes land on the Color foundation", async ({ page }) => {
+  for (const route of ["/playground/palette", "/playground/tokens", "/playground/foundations"]) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/\/playground\/foundations\/color$/);
+  }
+});
