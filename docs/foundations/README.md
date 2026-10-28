@@ -12,8 +12,8 @@ Color → Typography → Shape → Layout → Motion → Primitives → Atoms
 
 | 시스템 | 정하는 것 | 앞 시스템에서 가져오는 것 | 원본 |
 |---|---|---|---|
-| [Color](color.md) | 면·잉크·경계·의미색·상태 overlay | — | `tokens/palette.ts` |
-| [Typography](typography.md) | 서체·크기·굵기·행간·자간, 글자 역할 | 역할별 기본 잉크(Color) | `tokens/text.ts` |
+| [Color](color.md) | 면·잉크·경계·의미색·상태 tint | — | `tokens/palette.ts` |
+| [Typography](typography.md) | 서체·크기·굵기·행간·자간, 글자 역할 | 역할별 기본 잉크(Color) | `tokens/typography.ts` |
 | [Shape](shape.md) | 요소 하나의 곡률·선·포커스 링·크기·안쪽 여백 | 컨트롤 글자 줄(Typography) | `tokens/shape.ts` |
 | [Layout](layout.md) | 형제 간격·페이지 틀·breakpoint·elevation | 길이 scale(Shape), 그림자 색(Color) | `tokens/layout.ts` |
 | [Motion](motion.md) | 전이 시간·곡선·상황별 움직임 | 위 네 시스템이 바뀌는 방식 | `tokens/motion.ts` |
@@ -32,7 +32,35 @@ Shape와 Layout의 경계는 하나의 질문으로 가립니다. **빈 캔버�
 | Layout | `LAYOUT_SOURCE` | `gap` · `gutter` · `container` · `elevation` | Box `elevation` |
 | Motion | duration · easing · loop | `press` · `hover` · `state` · `enter` … | `stateTransition()` |
 
-Playground의 [Foundations](/playground/foundations/color) 페이지가 이 순서 그대로 각 시스템을 보여줍니다. 위에서부터 원본, 역할, 조합 순서입니다.
+Playground의 [Foundations](/playground/foundations/color) 페이지가 이 순서 그대로 각 시스템을 보여줍니다. 위에서부터 원본, 역할, 조합 순서입니다. Color만은 예전 형태(Palette 행렬과 역할별 값 카드)를 유지하고, 맨 아래에 accent × variant 표가 붙어 조합 단을 맡습니다. 모든 페이지의 행은 원본에서 파생하므로, 역할이나 단계를 더하면 페이지가 따라옵니다.
+
+## 이름 계약
+
+원본에서 화면까지 이름은 같은 자리에서 나오도록 짜여 있습니다. 사람이 적는 값은 `SOURCE`, 그 값을 CSS 값으로 바꾼 트리는 `VALUES`, 앱이 고르는 변수 참조 객체는 `tokens.<system>`, 역할을 묶은 완성형은 `<system>-recipes.ts`에 둡니다. 시스템마다 세 단계가 놓인 파일은 아래 표와 같습니다. 조합이 아직 `<system>-recipes.ts`로 나뉘지 않은 시스템은 지금 그 조합이 있는 파일을 적었습니다.
+
+```text
+SOURCE  →  VALUES  →  역할 (tokens.<system>)  →  조합 (<system>-recipes.ts)
+dp·em·색    CSS 값       var() 참조                  숫자 없는 완성형
+```
+
+`VALUES`의 prefix는 인자로 줍니다. `buildVarTree(TYPOGRAPHY_VALUES, ["typography"])`는 `--pui-typography-palette-*` 이름을 만들고, 같은 트리를 `walkValues()`로 걸어 `:root` 변수를 굽습니다. 그래서 같은 트리 한 벌에서 CSS 이름과 TS 경로가 나옵니다.
+
+| 시스템 | 파일 |
+|---|---|
+| Color | `tokens/palette.ts` · `tokens/colors.ts` · `tokens/color-recipes.ts` |
+| Typography | `tokens/typography.ts` · `styles/typography.css.ts` |
+| Shape | `tokens/shape.ts` · `tokens/shape-recipes.ts` |
+| Layout | `tokens/layout.ts` · `primitives/Box.css.ts` |
+| Motion | `tokens/motion.ts` |
+
+네 군데는 시스템마다 일부러 다르게 짜여 있습니다. 모양을 억지로 맞추면 쓰임이 틀어지므로, 다른 점과 까닭을 한 표에 모아 둡니다.
+
+| 시스템 | 다른 점 | 까닭 |
+|---|---|---|
+| Color | 역할을 light·dark 두 벌로 굽습니다. | 테마가 바뀌면 같은 이름의 변수 값만 바뀌어, 소비처가 테마를 분기하지 않습니다. |
+| Motion | 변수를 굽지 않습니다. | duration·easing·변위는 한 변수로 줄여 쓰기 어려워, stylesheet가 빌드 때 transition 문자열로 조립합니다. |
+| Typography | Palette를 공개합니다. | 글자 안의 강조는 굵기(`weight`)와 장식(밑줄 `underlineOffset`)을 Palette에서 직접 읽습니다. |
+| Motion | duration을 값으로 공개합니다. | 속성마다 자기 duration을 골라 transition을 따로 적습니다. |
 
 ## 값이 화면까지 가는 길
 
@@ -54,13 +82,47 @@ Playground의 [Foundations](/playground/foundations/color) 페이지가 이 순�
 - **Shape·Layout**은 원본만 굽습니다. 역할은 원본 변수의 별칭이거나 쓰이는 요소에서 계산되는 `calc()` 식이라, 하위 트리에서 원본 하나를 덮으면 그 위의 역할이 그 자리에서 모두 다시 계산됩니다. 그림자는 테마마다 색이 달라 조립된 값을 테마 스코프가 교체합니다.
 - **Motion**은 변수로 굽지 않습니다. duration·easing·변위는 한 변수로 줄여 쓰기 어려워, stylesheet가 빌드 때 transition 문자열로 조립합니다.
 
+## 공개 어휘
+
+prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상수 하나와 타입 하나가 짝으로 공개되고, 앱은 목록을 손으로 다시 적지 않고 이 짝을 씁니다. 모든 짝은 `@studio-baeks/paper-ui/tokens`에서 나오며, 각 짝은 자기 시스템 파일에 한 번만 정의되고 `tokens/vocabulary.ts`가 모아 다시 내보냅니다.
+
+[contract:foundations.vocabulary.one-pair-per-axis]: #
+
+| 짝 (상수 · 타입) | 정의 위치 | 쓰는 prop · tokens 경로 |
+|---|---|---|
+| `STATUSES` · `Status` | `tokens/colors.ts` | Field · Textarea의 `status` |
+| `ACCENTS` · `Accent` | `tokens/colors.ts` | Button · IconButton · Badge의 `accent`, `tokens.color.accent.<accent>` |
+| `ACCENT_TONES` · `AccentTone` | `tokens/colors.ts` | `tokens.color.accent.<accent>.<tone>` |
+| `VARIANTS` · `Variant` | `tokens/color-recipes.ts` | Button · IconButton · Badge의 `variant` |
+| `SELECTABLE_VARIANTS` · `SelectableVariant` | `tokens/color-recipes.ts` | 선택된 상태를 soft 면으로 알릴 수 있는 variant — `VARIANTS`의 부분집합 |
+| `SURFACES` · `Surface` | `tokens/colors.ts` | Box의 `surface`, `tokens.color.bg.<surface>` |
+| `INK_LEVELS` · `InkLevel` | `tokens/colors.ts` | `tokens.color.ink.<level>` |
+| `BORDER_LEVELS` · `BorderLevel` | `tokens/colors.ts` | `tokens.color.border.<level>` |
+| `DIVIDER_LEVELS` · `DividerLevel` | `tokens/colors.ts` | Divider의 `level` — `BORDER_LEVELS`의 부분집합 |
+| `DEPTHS` · `Depth` | `tokens/colors.ts` | `tokens.color.shadow.<depth>`, Layout elevation이 가진 그림자 깊이 |
+| `TEXT_VARIANTS` · `TextVariant` | `tokens/typography.ts` | Text의 `variant`, 컨트롤의 `fontSize`, `tokens.typography.role.<variant>` |
+| `TEXT_FAMILIES` · `TextFamily` | `tokens/typography.ts` | Text의 `family` |
+| `CONTROL_SIZES` · `ControlSize` | `tokens/typography.ts` | 컨트롤의 `size` |
+| `CONTROL_PRESETS` · `ControlPreset` | `tokens/typography.ts` | `tokens.typography.preset.<preset>` |
+| `SPACES` · `Space` | `tokens/shape.ts` | Box의 `padding` · `gap`, `tokens.shape.inset.<space>`, `tokens.layout.gap.<space>` |
+| `DIMENSIONS` · `Dimension` | `tokens/shape.ts` | Box의 `width` · `height` 이름 값, `tokens.shape.dimension` |
+| `MEASURES` · `Measure` | `tokens/shape.ts` | `tokens.shape.measure.<measure>` |
+| `ICON_SIZES` · `IconSize` | `tokens/shape.ts` | Icon의 `size`, IconButton의 `iconSize` — `TEXT_VARIANTS`의 부분집합 |
+| `CONTROL_SHAPES` · `ControlShape` | `tokens/shape.ts` | Button · Badge · Field · Select의 `shape` |
+| `ELEVATIONS` · `Elevation` | `tokens/layout.ts` | Box의 `elevation`, `tokens.layout.elevation.<elevation>` |
+| `BREAKPOINTS` · `Breakpoint` | `tokens/layout.ts` | `tokens.layout.breakpoint.<breakpoint>` |
+| `CONTAINERS` · `Container` | `tokens/layout.ts` | `tokens.layout.container.<container>` |
+| `ORIENTATIONS` · `Orientation` | `tokens/layout.ts` | Divider의 `orientation`, RovingFocus의 `orientation`(`both` 추가) |
+
+새 축은 원본 tree에서 파생하거나 `satisfies`로 양방향 묶고 `vocabulary.ts`에 상수·타입 짝으로 공개합니다. 원본 tree에서 파생한 축은 단계를 더하면 상수와 타입이 함께 늘고, `satisfies`로 묶은 축은 한쪽만 늘면 타입 검사가 막습니다. 글자·아이콘의 잉크 `Ink`만은 아직 상수 없이 타입으로만 같은 entry에서 나옵니다.
+
 ## 앱에서 쓰기
 
-앱은 패키지에서 `tokens`를 가져와 stylesheet에서 역할을 고릅니다. 아래 예시는 패널 하나를 만듭니다.
+앱은 `@studio-baeks/paper-ui/tokens`에서 `tokens`를 가져와 stylesheet에서 역할을 고릅니다. 이 entry는 React와 CSS를 import하지 않으므로 서버 컴포넌트와 stylesheet 어디서든 같은 경로로 씁니다. 아래 예시는 패널 하나를 만듭니다.
 
 ```ts
 import { style } from "@vanilla-extract/css";
-import { tokens } from "@studio-baeks/paper-ui";
+import { tokens } from "@studio-baeks/paper-ui/tokens";
 
 export const panel = style({
   padding: tokens.shape.inset.lg,
@@ -72,15 +134,25 @@ export const panel = style({
 });
 ```
 
+예시처럼 stylesheet를 `.css.ts`로 쓰는 앱은 `@vanilla-extract/css`와 번들러 플러그인(예: `@vanilla-extract/vite-plugin`)을 직접 설치합니다. 패키지는 빌드할 때만 vanilla-extract를 쓰고, 배포본은 완성된 CSS(`styles.css`)만 담기 때문입니다.
+
 안쪽 여백은 `tokens.shape.inset`, 형제 사이와 margin·위치 offset은 `tokens.layout.gap`, 그림자와 z는 `tokens.layout.elevation`에서 고릅니다. 미디어 쿼리는 CSS 변수를 읽지 못하므로 `tokens.layout.breakpoint`는 `"768px"` 같은 값입니다. 사이드바 폭이나 그리드 트랙처럼 그 화면에만 있는 치수는 앱이 직접 씁니다.
 
 ## 규칙은 빌드가 지킨다
 
-원칙은 리뷰어의 기억이 아니라 eslint가 지킵니다.
+원칙은 리뷰어의 기억이 아니라 eslint가 지킵니다. 각 규칙 뒤의 이름은 그 규칙을 거는 eslint 규칙입니다.
 
-1. **raw 색값 금지.** OKLCH source는 `palette.ts`, HEX 생성은 `color-ladder.ts`에만 있습니다. 소비처는 `tokens.color`만 참조하고 색을 계산하지 않습니다.
-2. **원본 import 격리.** palette·ladder·shape·layout의 원본 모듈은 컴포넌트·resolver·앱이 import하지 않습니다. 원본을 그대로 보여주는 Foundations inspector만 예외입니다.
-3. **패키지의 inline style로 토큰 주입 금지.** 패키지 스타일은 `.css.ts`의 className으로만 적용합니다.
-4. **길이는 원본에만.** 패키지는 원본 파일 밖에서 길이 숫자를 쓰지 않습니다. 앱은 간격·형태·깊이(padding·margin·gap·offset·radius·선·그림자·z)를 역할로 고르고, 화면 고유의 치수만 직접 씁니다.
+[contract:guardrails.layered-styles.package-css-layered]: #
+[contract:guardrails.no-rule-disable.paper-rules-stay-on]: #
+[contract:guardrails.no-rule-disable.reason-required]: #
+
+1. **raw 색값 금지** (`paper/raw-color`). OKLCH source는 `palette.ts`, HEX 생성은 `color-ladder.ts`에만 있습니다. 소비처는 `tokens.color`만 참조하고 색을 계산하지 않습니다.
+2. **원본 import 격리** (`no-restricted-imports`). palette·ladder·shape·layout의 원본 모듈은 컴포넌트·resolver·앱이 import하지 않습니다. 원본을 그대로 보여주는 Foundations inspector만 예외입니다.
+3. **패키지의 inline style로 토큰 주입 금지** (`paper/inline-token`). 패키지 스타일은 `.css.ts`의 className으로만 적용합니다.
+4. **길이는 원본에만** (`paper/source-numbers`). 패키지는 원본 파일 밖에서 길이 숫자를 쓰지 않습니다. 앱은 간격·형태·깊이(padding·margin·gap·offset·radius·선·그림자·z)를 역할로 고르고, 화면 고유의 치수만 직접 씁니다.
+5. **패키지 CSS는 레이어 안에** (`paper/layered-styles`). 패키지 stylesheet는 vanilla-extract의 `style` · `styleVariants` · `globalStyle`을 직접 부르지 않고 `tokens/layers.css.ts`의 `layered()`로 규칙을 만듭니다. 그래서 모든 규칙이 cascade layer `pui` 안에 들고, 레이어 밖의 앱 CSS가 로드 순서와 무관하게 이깁니다([우선순위](../get-started/install.md#우선순위)). 레이어를 정의하는 `layers.css.ts`만 예외이고, `keyframes`·`createVar`는 그대로 씁니다.
+6. **규칙은 주석으로 끄지 않음** (`paper/no-rule-disable`). paper 규칙은 `eslint-disable` 주석으로 끌 수 없고, 예외는 `eslint.config.js`에만 선언합니다. 다른 규칙을 끄는 주석은 `--` 뒤에 이유를 적고, 아무것도 가리지 않는 주석은 그 자체로 오류입니다.
+
+이 검사는 사람이 기억해서 돌리지 않습니다. 패키지 build는 lint와 typecheck를 통과해야 번들을 만들고, 배포 전(`prepublishOnly`)과 CI는 `pnpm verify`로 lint · typecheck · 단위 테스트 · build · e2e를 같은 순서로 돌립니다.
 
 접근성도 같은 방식으로 지킵니다. `eslint-plugin-jsx-a11y`가 `as`로 바뀐 요소까지 읽도록 설정되어 있어, `<Box as="button">` 같은 경우도 검사합니다.

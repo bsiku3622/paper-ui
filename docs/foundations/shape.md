@@ -24,6 +24,7 @@ SHAPE_RECIPES   컴포넌트 anatomy: 역할과 원본 anatomy를 조합한 식 
 *.css.ts        className으로 적용
 ```
 
+[contract:foundations.override.rederives-roles]: #
 역할은 자기 변수를 갖지 않습니다. 별칭은 원본 변수 그 자체이고, 식은 그 식을 쓰는 요소에서 계산됩니다. 그래서 어떤 하위 트리에서 원본 변수 하나를 덮어쓰면, 그 위에 지은 역할과 recipe가 그 자리에서 모두 다시 계산됩니다. 아래 예시는 한 영역의 컨트롤 높이만 바꿉니다.
 
 ```css
@@ -32,7 +33,7 @@ SHAPE_RECIPES   컴포넌트 anatomy: 역할과 원본 anatomy를 조합한 식 
 
 이 한 줄로 그 영역의 md 버튼 높이는 40, 입력 inset은 12, 버튼 inset은 17, 체크박스는 20, 스위치 트랙은 40×22가 됩니다. 역할 변수를 따로 구웠다면 `:root`에서 이미 계산이 끝나 이 재정의를 따라가지 못합니다.
 
-패키지 안에서는 숫자를 원본 파일(`shape.ts` · `layout.ts` · `text.ts` · `motion.ts`와 색 원본)에만 씁니다. recipe와 stylesheet에는 숫자가 없고, eslint `no-raw-geometry`가 패키지 전체에서 이를 막습니다.
+패키지 안에서는 숫자를 원본 파일(`shape.ts` · `layout.ts` · `typography.ts` · `motion.ts`와 색 원본)에만 씁니다. recipe와 stylesheet에는 숫자가 없고, eslint `paper/source-numbers`가 패키지 전체에서 이를 막습니다.
 
 ## 길이 scale — inset
 
@@ -59,22 +60,24 @@ Box의 `radius="sm"`은 surface 쪽을 고릅니다. `radius.control`과 값이 
 
 ## Stroke · Focus
 
+[contract:foundations.shape.stroke-px]: #
 선과 포커스 링은 root 글자 크기를 따라 커지지 않도록 CSS px로 둡니다. `stroke.border` 1px은 테두리와 Divider, `stroke.emphasis` 2px은 체크 표시·Spinner 링·스위치 손잡이 둘레, `stroke.icon` 1.75는 24 artboard 위 SVG 선입니다. 포커스 링은 `focus.width` 2px · `focus.offset` 2px이고, 패키지의 모든 포커스 링은 한 스타일(`focusRing`)을 공유합니다. 링의 두께와 offset은 Shape, 색은 Color(`interaction.focus`)가 소유합니다.
 
 ## Control
 
+[contract:foundations.shape.control-geometry]: #
 컨트롤에서 원본은 높이 하나입니다. 나머지는 높이와 컨트롤 글자 줄(Typography의 control preset, 행간 16)에서 계산합니다.
 
 | 역할 | sm | md | lg | 식 |
 |---|---|---|---|---|
 | `control.height` | 30 | 32 | 36 | 원본 |
 | `control.inset.input` | 7 | 8 | 10 | (높이 − 글자 줄) / 2 — 입력값은 줄상자 사방에 같은 여백 |
-| `control.inset.button` | 10 | 11 | 14 | 입력 inset × 1.4, 1px로 반올림 — 라벨이 상자를 정의하므로 더 넓게 |
+| `control.inset.button` | 10 | 11 | 14 | (높이 − 버튼 글자 줄) / 2 × `buttonInsetRatio` 1.4, 1px로 반올림 — 라벨이 상자를 정의하므로 더 넓게 |
 | `selection.size` | 15 | 16 | 18 | 높이 / 2 |
-| `control.icon` | 16 | 18 | 20 | icon caption · body · subheading |
+| `control.icon` | 16 | 18 | 20 | 높이를 따르는 icon 크기 (caption · body · subheading) |
 | `control.gap` | 8 | 8 | 8 | 아이콘과 라벨 사이, inset sm |
 
-같은 size의 Button · Field · Select는 같은 높이를 고르고, 글자는 Typography의 control preset에서 따로 고릅니다. 각 컨트롤은 `internal/shape.ts`의 `controlGeometry`에서 자기 역할을 고르며, stylesheet가 자기만의 크기 사다리를 만들지 않습니다.
+컨트롤 안의 아이콘은 옆 글자가 아니라 컨트롤 높이를 따라 30 → 16, 32 → 18, 36 → 20으로 커집니다. 컨트롤 글자는 control preset(13 · 13 · 14)이라 어느 Text 역할과도 같지 않기 때문입니다. 같은 size의 Button · Field · Select는 같은 높이를 고르고, 글자는 Typography의 control preset에서 따로 고릅니다. 각 컨트롤은 `internal/shape.ts`의 `controlGeometry`에서 자기 역할을 고르며, stylesheet가 자기만의 크기 사다리를 만들지 않습니다.
 
 ## Sizing
 
@@ -85,11 +88,13 @@ Box의 `radius="sm"`은 surface 쪽을 고릅니다. `radius.control`과 값이 
 | `dimension.height` | xs ~ xl | 64 · 96 · 144 · 216 · 320 |
 | `measure` | xs ~ xl | 448 · 512 · 608 · 672 · 736 (28 ~ 46rem) |
 
-아이콘 artboard는 옆에 서는 Text 역할의 이름을 씁니다. `dimension`은 Box의 `width="md"` 같은 이름 있는 크기이고, `measure`는 글 덩어리의 읽기 폭입니다.
+아이콘 artboard의 이름은 Text 역할 이름의 부분집합이라 타입으로 묶여 있고, 그 역할의 글자 옆에 놓는 크기를 뜻합니다. 컨트롤 안의 아이콘은 이 이름이 아니라 `control.icon`을 따릅니다. `dimension`은 Box의 `width="md"` 같은 이름 있는 크기이고, `measure`는 글 덩어리의 읽기 폭입니다.
 
 ## Recipe — 컴포넌트 anatomy
 
 `SHAPE_RECIPES`에는 숫자가 없습니다. 모든 값이 역할이거나, 원본의 anatomy 값이거나, 그 둘 위의 식입니다.
+
+[contract:foundations.shape.recipe-geometry]: #
 
 | 대상 | 규칙 |
 |---|---|
@@ -101,8 +106,8 @@ Box의 `radius="sm"`은 surface 쪽을 고릅니다. `radius.control`과 값이 
 | Spinner | 지름은 `control.icon`, 링은 `stroke.emphasis`입니다. 버튼 안 스피너는 라벨 글자(1em)를 따릅니다. |
 | Badge | 높이 20 · 22 · 24와 inset 6 · 8 · 10은 규칙으로 나오지 않아 원본 anatomy에 둡니다. 점은 글자의 0.5em, 점과 글자 사이는 inset xs입니다. |
 
-링크 밑줄 offset은 글자의 장식이라 Typography(`text.palette.decoration.underlineOffset`)가 소유합니다.
+링크 밑줄 offset은 글자의 장식이라 Typography(`typography.palette.decoration.underlineOffset`)가 소유합니다.
 
 ## 앱에서
 
-앱은 간격·형태·깊이를 역할로 고릅니다. 안쪽 여백은 `tokens.shape.inset`, 형제 사이·margin·위치 offset은 `tokens.layout.gap`, 선은 `tokens.shape.stroke`, 그림자와 z는 `tokens.layout.elevation`입니다. 사이드바 폭이나 그리드 트랙처럼 그 화면에만 있는 치수는 앱이 직접 씁니다. eslint `no-raw-geometry`의 앱 범위가 이 경계를 지킵니다.
+앱은 간격·형태·깊이를 역할로 고릅니다. 안쪽 여백은 `tokens.shape.inset`, 형제 사이·margin·위치 offset은 `tokens.layout.gap`, 선은 `tokens.shape.stroke`, 그림자와 z는 `tokens.layout.elevation`입니다. 사이드바 폭이나 그리드 트랙처럼 그 화면에만 있는 치수는 앱이 직접 씁니다. eslint `paper/source-numbers`의 앱 범위가 이 경계를 지킵니다.

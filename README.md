@@ -36,7 +36,8 @@ The system stacks in three tiers, and the docs and the playground are organised 
 | | A11y 4 | `FocusScope · VisuallyHidden · RovingFocus · FormField` |
 | Atoms | 13 | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link` |
 
-Every Foundations system writes its numbers once, in its source, and exposes roles that select from it: [docs/foundations](docs/foundations/README.md). Product-specific compositions are owned by consuming applications. The package exposes Primitives and Atoms;
+Every Foundations system writes its numbers once, in its source, and exposes roles that select from it: [docs/foundations](docs/foundations/README.md). Product-specific compositions are owned by consuming applications. The package exposes three kinds of names: components and hooks (Primitives and Atoms), `tokens` with its role
+rules, and the vocabulary, one constant and one type for each axis (`Accent`, `Variant`, `Surface`, `Space` …).
 `<Box as="…">` remains the typed route to semantic HTML when an application needs it.
 
 ## Running
@@ -45,11 +46,19 @@ Every Foundations system writes its numbers once, in its source, and exposes rol
 cd workspace
 pnpm install
 pnpm dev          # site, playground, docs and the demo screen
+pnpm check        # lint, typecheck, unit tests and the contract check: the fast loop while working
+pnpm verify       # check, then the package and app builds, then e2e: what CI and prepublish run
 pnpm typecheck
 pnpm lint
-pnpm test         # unit
-pnpm test:e2e     # playground contracts, asserted on computed values
+pnpm test         # unit tests and the contract check (every docs contract has its test)
+pnpm test:e2e     # e2e on computed values: six projects across Chromium, Firefox and WebKit
 ```
+
+`pnpm test:e2e` starts its own two servers: the app on port 41731 and the test harness
+(`workspace/fixtures/harness`) on 41732. Both run with `--strictPort` and are never reused,
+so the run fails when another process holds either port instead of testing that process.
+Set `E2E_APP_PORT` or `E2E_HARNESS_PORT` to move them. Firefox and WebKit come from
+`pnpm exec playwright install firefox webkit`.
 
 ## Licence
 

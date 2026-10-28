@@ -1,5 +1,9 @@
 node_modules/
+# build output, except the specs in tests/dist that run against it
 dist/
+!workspace/tests/dist/
+.types/
+*.tgz
 *.tsbuildinfo
 .vite/
 coverage/
@@ -17,8 +21,6 @@ test-results/
 playwright-report/
 .playwright/
 
-# generated docs mirror
-workspace/app/public/docs/
 workspace/app/dist/
 
 # local work log — stays on the machine, never in the repo

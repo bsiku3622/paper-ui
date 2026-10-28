@@ -1,6 +1,7 @@
-import { style, styleVariants } from "@vanilla-extract/css";
+import { tokens, type DividerLevel, type Orientation } from "../tokens";
+import { layered } from "../tokens/layers.css";
 
-import { tokens } from "../tokens";
+const { style, styleVariants } = layered("components");
 
 export const dividerRoot = style({
   border: "none",
@@ -9,12 +10,12 @@ export const dividerRoot = style({
   background: tokens.color.border.base,
 });
 
-export const dividerWeight = styleVariants({
+export const dividerLevel = styleVariants({
   base: { background: tokens.color.border.base },
   strong: { background: tokens.color.border.strong },
-});
+} satisfies Record<DividerLevel, object>);
 
-export const dividerAxis = styleVariants({
+export const dividerOrientation = styleVariants({
   horizontal: { height: tokens.shape.stroke.border, width: "100%" },
   vertical: { width: tokens.shape.stroke.border, alignSelf: "stretch" },
-});
+} satisfies Record<Orientation, object>);

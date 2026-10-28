@@ -1,8 +1,9 @@
-import { style, styleVariants } from "@vanilla-extract/css";
-
 import { tokens, stateTransition, TEXT_VARIANTS, type TextVariant } from "../tokens";
-import { outlinedControlProfile, outlinedControlHover } from "../styles/color-profile";
+import { outlinedControlProfile, outlinedControlHover } from "../tokens/color-recipes";
 import { controlGeometry, focusRing, geometry } from "../internal/shape";
+import { layered } from "../tokens/layers.css";
+
+const { style, styleVariants } = layered("components");
 
 // Field 와 같은 결의 여러 줄 입력. 높이만 자라고, 세로로만 resize.
 // 크기(padding·fontSize)는 size 축(textareaSize)이 정한다 — 컨트롤 높이·글자 사다리를
@@ -19,7 +20,7 @@ export const textareaRoot = style({
   transition: stateTransition("border-color", "box-shadow", "background"),
   selectors: {
     "&::placeholder": { color: tokens.color.ink.tertiary },
-    '&[data-pui-status="default"]:hover:not(:disabled)': {
+    '&:not([data-status]):hover:not(:disabled)': {
       ...outlinedControlHover,
     },
     // keyboard focus만 바깥 ring으로 알린다. 클릭은 caret과 edge만 남긴다.
@@ -35,5 +36,5 @@ export const textareaSize = styleVariants(
 );
 
 export const textareaFontSize = styleVariants(
-  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.text.style[variant].size }])) as Record<TextVariant, { fontSize: string }>,
+  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.typography.role[variant].size }])) as Record<TextVariant, { fontSize: string }>,
 );

@@ -1,8 +1,9 @@
-import { style, styleVariants } from "@vanilla-extract/css";
-
 import { tokens, stateTransition, CONTROL_SIZES, TEXT_VARIANTS, type ControlSize, type TextVariant } from "../tokens";
-import { outlinedControlProfile, outlinedControlHover } from "../styles/color-profile";
+import { outlinedControlProfile, outlinedControlHover } from "../tokens/color-recipes";
 import { controlGeometry, focusRing, geometry } from "../internal/shape";
+import { layered } from "../tokens/layers.css";
+
+const { style, styleVariants } = layered("components");
 
 // The wrapper owns appearance and layout; native select owns form and focus behavior.
 export const selectWrap = style({
@@ -49,7 +50,7 @@ export const selectRoot = style({
 
 export const selectSize = styleVariants(controlGeometry.select);
 export const selectFontSize = styleVariants(
-  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.text.style[variant].size }])) as Record<TextVariant, { fontSize: string }>,
+  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.typography.role[variant].size }])) as Record<TextVariant, { fontSize: string }>,
 );
 export const selectPill = style({ borderRadius: tokens.shape.radius.full });
 

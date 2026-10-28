@@ -11,6 +11,7 @@ Content Primitive는 화면에 읽히는 것 — 글자와 아이콘 — 을 그
 
 `variant`가 크기·굵기·행간·자간·기본 잉크를 한 번에 정하고, 태그는 `as`가 따로 정합니다. 시각 위계와 의미 태그가 직교하므로, 같은 `title`이 페이지에서는 `h1`, 대화상자 안에서는 `h2`가 될 수 있습니다. 역할별 값은 [Typography](../foundations/typography.md)에 있습니다.
 
+[contract:primitives.text.ink-beats-variant]: #
 크기·굵기·색을 따로 고르는 prop은 없습니다. `ink`만 variant 기본값 위로 한 번 덮을 수 있습니다.
 
 | ink | 뜻 |
@@ -29,7 +30,7 @@ Content Primitive는 화면에 읽히는 것 — 글자와 아이콘 — 을 그
 
 ## Icon
 
-아이콘 세트는 시스템이 소유하지 않습니다. 24 단위 viewBox의 path를 앱이 children으로 넣고(Lucide 등), 크기와 선 굵기는 Paper UI가 정합니다. 크기 이름은 옆에 서는 Text 역할입니다 — `label` 글자 옆이면 `size="label"`(14), 본문 옆이면 `body`(18). 선 굵기는 Shape의 `stroke.icon`(1.75)입니다.
+아이콘 세트는 시스템이 소유하지 않습니다. 24 단위 viewBox의 path를 앱이 children으로 넣고(Lucide 등), 크기와 선 굵기는 Paper UI가 정합니다. 크기 이름은 Text 역할 이름의 부분집합이고 타입으로 묶여 있습니다(`IconSize`는 `TextVariant`의 일부). `label` 글자 옆이면 `size="label"`(14), 본문 옆이면 `body`(18). 선 굵기는 Shape의 `stroke.icon`(1.75)입니다.
 
 `ink`를 주지 않으면 부모의 글자색(currentColor)을 따릅니다. `aria-label`이 있으면 이미지로 읽히고, 없으면 장식으로 보조 기술에서 숨겨집니다.
 

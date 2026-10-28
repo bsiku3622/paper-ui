@@ -1,10 +1,11 @@
-import { style, styleVariants } from "@vanilla-extract/css";
-
-import { tokens, STATUS, stateTransition } from "../tokens";
-import type { StatusName, TextVariant } from "../tokens";
+import { tokens, STATUSES, stateTransition } from "../tokens";
+import type { Status, TextVariant } from "../tokens";
 import { TEXT_VARIANTS } from "../tokens";
-import { outlinedControlProfile, outlinedControlHover } from "../styles/color-profile";
+import { outlinedControlProfile, outlinedControlHover } from "../tokens/color-recipes";
 import { controlGeometry, focusRing } from "../internal/shape";
+import { layered } from "../tokens/layers.css";
+
+const { style, styleVariants } = layered("components");
 
 // Field 는 input group — 래퍼가 면·테두리·포커스링·상태·크기를 지고, 안쪽 input 은
 // 투명·무테로 값만 담는다. leading/trailing 어도먼트(아이콘·$·단위·clear·비밀번호)가
@@ -22,7 +23,7 @@ export const fieldWrap = style({
   transition: stateTransition("border-color", "background"),
   selectors: {
     // neutral hover는 배경을 흔들지 않고 전용 border.hover 선으로 형태를 가볍게 세운다.
-    '&[data-pui-status="default"]:hover:has(input:enabled)': {
+    '&:not([data-status]):hover:has(input:enabled)': {
       ...outlinedControlHover,
     },
     // keyboard focus — 안쪽 input 이 :focus-visible일 때만 래퍼 *바깥* 에 파란 링.
@@ -60,7 +61,7 @@ export const fieldInput = style({
   // control line-height(1)까지 물려받으면 브라우저 caret와 한글 fallback glyph가
   // 한 줄 상자에 눌려 위아래가 잘릴 수 있다. 입력 잉크에는 본문 행간을 주고 래퍼 안에서
   // 중앙 정렬해 caret 높이만 확보한다.
-  lineHeight: tokens.text.style.body.leading,
+  lineHeight: tokens.typography.role.body.leading,
   letterSpacing: "inherit",
   color: "inherit",
   padding: 0,
@@ -79,17 +80,17 @@ export const fieldSize = styleVariants(
 );
 
 export const fieldFontSize = styleVariants(
-  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.text.style[variant].size }])) as Record<TextVariant, { fontSize: string }>,
+  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.typography.role[variant].size }])) as Record<TextVariant, { fontSize: string }>,
 );
 
 // status — semantic Form은 accent ink 선으로 상태를 분명히 표시한다.
 export const fieldStatus = styleVariants(
   Object.fromEntries(
-    STATUS.map((s) => {
+    STATUSES.map((s) => {
       const accent = tokens.color.accent[s];
       return [s, { borderColor: accent.ink }];
     }),
-  ) as Record<StatusName, { borderColor: string }>,
+  ) as Record<Status, { borderColor: string }>,
 );
 
 // 어도먼트 — leading/trailing 슬롯(아이콘·$·단위). 흐린 잉크, 축소 안 됨.

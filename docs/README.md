@@ -18,7 +18,9 @@ Atoms         Button · Field · Select · Checkbox · Badge …
 - **Foundations** — [Overview](foundations/README.md) · [Color](foundations/color.md) · [Typography](foundations/typography.md) · [Shape](foundations/shape.md) · [Layout](foundations/layout.md) · [Motion](foundations/motion.md)
 - **Primitives** — [Overview](primitives/README.md) · [Layout](primitives/layout.md) · [Content](primitives/content.md) · [Interaction](primitives/interaction.md) · [A11y](primitives/a11y.md)
 - **Atoms** — [Overview](atoms/README.md) · [States](atoms/states.md)
-- **Playground** — [Foundations](/playground/foundations/color) · [Primitives](/playground/box) · [Atoms](/playground/button)
+- **Playground** — [Overview](/playground) · [Foundations](/playground/foundations/color) · [Primitives](/playground/box) · [Atoms](/playground/button)
+
+Playground의 [Overview](/playground)는 표본의 파생 색인입니다. 목록은 어휘에서 오고 캡션의 수치는 토큰에서 읽습니다. 컴포넌트 페이지의 코드는 화면에 그려진 그대로를 찍은 것입니다.
 
 시스템을 **쓰려는** 사람은 [설치](get-started/install.md)에서 시작해 [원칙](get-started/philosophy.md)으로 이 시스템이 왜 이렇게 생겼는지를 잡습니다. 시스템을 **이해하려는** 사람은 [Foundations Overview](foundations/README.md)에서 값이 원본에서 화면까지 흐르는 방식을 따라갑니다.
 
@@ -28,4 +30,7 @@ Atoms         Button · Field · Select · Checkbox · Badge …
 - **검정이 일꾼.** 1차 행동도 파랑이 아니라 검정입니다. 이 시스템에는 `primaryColor`가 없습니다.
 - **원본은 한 곳.** 모든 색·크기·시간은 각 시스템의 원본에 한 번만 적히고, 컴포넌트와 앱은 역할을 고릅니다.
 - **직교하는 축.** 컨트롤은 의미(accent)와 시각적 무게(variant), 밀도(size)와 글자(fontSize)를 각각 다른 축으로 고릅니다.
-- **규칙은 빌드가 지킨다.** 네 절대 규칙과 접근성(jsx-a11y)을 문서가 아니라 eslint가 강제합니다.
+- **규칙은 빌드가 지킨다.** 여섯 규칙과 접근성(jsx-a11y)을 문서가 아니라 eslint가 강제하고, 패키지 build와 배포 전 검사, CI가 그 검사를 매번 돌립니다.
+
+[contract:guardrails.contracts.one-to-one]: #
+문서의 계약 문장 앞에는 화면에 보이지 않는 표시(`[contract:<id>]: #`)가 있고 그 계약을 검사하는 테스트는 제목을 같은 id로 시작하므로, `pnpm test`가 둘을 1:1로 대조해 테스트 없는 계약과 문서에 없는 계약을 가리키는 테스트를 모두 실패로 잡습니다.
