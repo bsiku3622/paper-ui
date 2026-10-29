@@ -8,8 +8,9 @@ Primitive는 Foundations의 값을 화면 구조로 옮기는 첫 컴포넌트�
 | Content | Text · Icon | — | [Content](content.md) |
 | Interaction | Pressable · Hoverable · Toggleable · Draggable · Droppable · ToggleGroup · Overlay | usePress · useHover · useToggle · useDrag · useDrop · useToggleGroup · useOverlay | [Interaction](interaction.md) |
 | A11y | FocusScope · VisuallyHidden · RovingFocus · FormField | useFocusRing · useFocusWithin · useRovingFocusItem · useField | [A11y](a11y.md) |
+| 합성 도구 (분류 밖) | — | mergeProps · mergeRefs · composeEventHandlers | [Interaction](interaction.md#이벤트와-ref-합성) |
 
-`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, `mergeProps` · `mergeRefs` · `composeEventHandlers`는 컴포넌트가 아닌 합성 도구입니다. 합계 17개입니다.
+`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, 합성 도구는 컴포넌트가 아니라서 위 네 분류 밖에 따로 둡니다. 합계 17개입니다.
 
 ## 공통 계약
 
@@ -25,11 +26,14 @@ Box · Stack · Inline · Grid · Text · Hoverable은 `as`로 렌더 대상을 
 
 Hoverable은 button 역할이나 Tab 정지를 자동으로 붙이지 않습니다. 행동의 의미에 맞는 native 요소와 접근성 이름은 쓰는 쪽이 고릅니다.
 
-입력·포커스·보조 기술의 이벤트 처리는 React Aria에 위임하고, Paper가 공개 API와 상태 연결을 소유합니다. 패키지 스타일은 CSS class로 적용합니다. Grid track이나 드래그 좌표처럼 실행 중에 정해지는 값만 runtime style을 씁니다.
+[contract:primitives.polymorphic.own-props-win]: #
+`as`로 고른 요소의 native 속성 가운데 Primitive 자신의 prop과 이름이 겹치는 것은 타입에서 빠지고 자신의 prop이 이깁니다. `<Inline as="td" align="start">`의 `align`은 td의 native `align`이 아니라 Inline의 `align`입니다. Text는 `as`를 주지 않아도 variant가 그리는 태그(`label`은 span, `heading`은 h2)의 타입으로 ref를 받습니다.
+
+입력·포커스·보조 기술의 이벤트 처리는 React Aria에 위임하고, Paper가 공개 API와 상태 연결을 소유합니다. 패키지 스타일은 CSS class로 적용하고 토큰을 inline style로 넘기지 않습니다. 실행 중에 정해지는 값만 runtime style을 씁니다: Draggable 이동 좌표, Grid track, Overlay 층 깊이 변수, Overlay 앵커 위치, Overlay 원본 변수 운반, 호출자가 넘긴 style.
 
 ## 테마 도구
 
-`PaperProvider`는 앱 전체의 테마(light · dark · system)를 `<html data-theme>`에 걸고, 고른 테마를 저장합니다. `ThemeScope`는 하위 트리 하나에 테마를 겁니다. `theme="inverse"`는 주변의 반대라, 밝은 화면 위의 어두운 판이나 어두운 화면 위의 밝은 판을 만듭니다. ThemeScope는 `display: contents`라 배치에 영향이 없고, Portal로 그려지는 Overlay도 열린 자리의 테마를 유지합니다. Box의 `inverse`는 같은 일을 별도 노드 없이 그 Box 자신에 합니다.
+하위 트리 하나의 테마는 Box의 `theme` 축이 정합니다. `light` · `dark`는 고정이고 `inverse`는 주변의 반대라, 밝은 화면 위의 어두운 판이나 어두운 화면 위의 밝은 판을 만듭니다. 별도 노드 없이 그 Box 자신에 걸리고, 판(canvas)이 늘 깔리며, Portal로 그려지는 Overlay도 열린 자리의 테마를 유지합니다([Layout](layout.md)). 앱 전체의 테마는 `PaperProvider`가 `<html data-pui-theme>`에 걸어 저장하고, `useTheme` · `useResolvedTheme`이 그것을 읽습니다. 저장과 부팅 스크립트, hook의 규칙은 [Theming](../get-started/theming.md)에 있습니다.
 
 ## 패키지가 멈추는 곳
 

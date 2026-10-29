@@ -16,7 +16,7 @@ export const FoundationSection = ({ title, description, children }: { title: str
   <Stack as="section" className={s.section} gap="md">
     <Stack gap="xs">
       <Text as="h2" variant="heading">{title}</Text>
-      <Text variant="body" ink="soft">{description}</Text>
+      <Text variant="body" ink="secondary">{description}</Text>
     </Stack>
     {children}
   </Stack>
@@ -27,7 +27,7 @@ export const Board = ({ columns, template, minWidth, children }: { columns: Colu
   <Box className={s.board} surface="raised" border radius="lg" padding="md">
     <div className={s.grid} style={{ gridTemplateColumns: `0 ${template} 0`, minWidth }}>
       <div className={s.header}>
-        {columns.map((column) => <Text key={column.label} className={s.align[column.align ?? "start"]} variant="label" ink="base">{column.label}</Text>)}
+        {columns.map((column) => <Text key={column.label} className={s.align[column.align ?? "start"]} variant="label" ink="primary">{column.label}</Text>)}
       </div>
       {children}
     </div>
@@ -36,7 +36,7 @@ export const Board = ({ columns, template, minWidth, children }: { columns: Colu
 
 export const BoardGroup = ({ label, children }: { label?: string; children: ReactNode }) => (
   <div className={s.group}>
-    {label ? <Text className={s.groupLabel} variant="label" ink="soft">{label}</Text> : null}
+    {label ? <Text className={s.groupLabel} variant="label" ink="secondary">{label}</Text> : null}
     {children}
   </div>
 );
@@ -47,8 +47,8 @@ export const BoardRow = ({ size = "sm", children }: { size?: keyof typeof s.row;
 
 export const TokenCell = ({ name, note }: { name: string; note?: ReactNode }) => (
   <Stack className={s.cell} gap="xs">
-    <Text as="code" variant="caption" family="mono" ink="base">{name}</Text>
-    {note ? <Text variant="caption" ink="soft">{note}</Text> : null}
+    <Text as="code" variant="caption" family="mono" ink="primary">{name}</Text>
+    {note ? <Text variant="caption" ink="secondary">{note}</Text> : null}
   </Stack>
 );
 
@@ -58,13 +58,13 @@ export const Cell = ({ align, children }: { align?: Align; children: ReactNode }
 );
 
 export const ValueCell = ({ children, title }: { children: ReactNode; title?: string }) => (
-  <Text className={s.value} variant="caption" family="mono" ink="base" title={title}>{children}</Text>
+  <Text className={s.value} variant="caption" family="mono" ink="primary" title={title}>{children}</Text>
 );
 
 export const MatrixCell = ({ caption, children }: { caption?: ReactNode; children: ReactNode }) => (
   <Stack className={s.matrixCell} gap="xs">
     {children}
-    {caption ? <Text variant="caption" family="mono" ink="faint">{caption}</Text> : null}
+    {caption ? <Text variant="caption" family="mono" ink="tertiary">{caption}</Text> : null}
   </Stack>
 );
 
@@ -72,6 +72,13 @@ export const MatrixCell = ({ caption, children }: { caption?: ReactNode; childre
 
 const remToPx = (value: string) => {
   const match = /^(-?[\d.]+)rem$/.exec(value);
+  return match ? `${value} · ${Math.round(Number(match[1]) * 16 * 100) / 100}px` : value;
+};
+
+// A media query reads em of the browser's default font size, so its px is the one at the default 16: "48em · 768px".
+// (An em elsewhere, such as a tracking, is a ratio of its own element's font and has no px of its own.)
+export const mediaValue = (value: string): string => {
+  const match = /^(-?[\d.]+)em$/.exec(value);
   return match ? `${value} · ${Math.round(Number(match[1]) * 16 * 100) / 100}px` : value;
 };
 
@@ -85,16 +92,17 @@ export const resolved = (ref: string): string => {
 // Just the px part of a resolved length ("0.75rem · 12px" → "12px").
 export const px = (ref: string): string => resolved(ref).match(/(-?[\d.]+px)$/)?.[1] ?? resolved(ref);
 
-// Formula roles are calc()/round() expressions; a hidden probe lets the browser evaluate them.
+// Formula roles are calc()/round() expressions; a hidden probe lets the browser evaluate them. A margin
+// carries the value, since a width cannot be negative and an inset can.
 export const Computed = ({ value, unit = true }: { value: string; unit?: boolean }) => {
   const probe = useRef<HTMLSpanElement>(null);
-  const [width, setWidth] = useState("");
+  const [length, setLength] = useState("");
   useLayoutEffect(() => {
     if (!probe.current) return;
-    const n = Math.round(parseFloat(getComputedStyle(probe.current).width) * 100) / 100;
-    setWidth(unit ? `${n}px` : String(n));
+    const n = Math.round(parseFloat(getComputedStyle(probe.current).marginLeft) * 100) / 100;
+    setLength(unit ? `${n}px` : String(n));
   }, [value, unit]);
-  return <>{width}<span ref={probe} aria-hidden style={{ position: "absolute", visibility: "hidden", width: value }} /></>;
+  return <>{length}<span ref={probe} aria-hidden style={{ position: "absolute", visibility: "hidden", marginLeft: value }} /></>;
 };
 
 // Several sizes of one role, joined the way the docs write them: "7 · 8 · 10".

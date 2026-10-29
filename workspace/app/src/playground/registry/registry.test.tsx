@@ -98,15 +98,11 @@ describe("enum options", () => {
     }
   });
 
-  it("explain a component-local list or a sample, and name the stage that replaces a pending one", () => {
+  it("explain a component-local list or a sample", () => {
     for (const { entry, control } of enums) {
       if (control.kind !== "enum") continue;
       const label = `${entry.name}.${control.prop}`;
       if (control.source.kind === "local" || control.source.kind === "sample") expect(control.source.reason, label).not.toBe("");
-      if (control.source.kind === "pending") {
-        expect(control.source.stage, label).toMatch(/^S\d{2}$/);
-        expect(control.source.becomes, label).not.toBe("");
-      }
     }
   });
 
@@ -184,6 +180,16 @@ describe("defaults", () => {
     }
   });
 
+  it("let a root default name itself on the select without becoming a stated default", () => {
+    const rooted = enums.filter(({ control }) => control.rootDefault !== undefined);
+    expect(rooted.length).toBeGreaterThan(0);
+    for (const { entry, control } of rooted) {
+      if (control.kind !== "enum") continue;
+      expect(control.options, `${entry.name}.${control.prop}`).toContain(control.rootDefault);
+      expect(entry.defaults[control.prop], `${entry.name}.${control.prop}`).toBeUndefined();
+    }
+  });
+
   it("leave every prop without a default changing the markup, option by option", () => {
     for (const entry of REGISTRY) {
       const harness = harnessOf(entry);
@@ -191,10 +197,9 @@ describe("defaults", () => {
         if (control.kind === "text" || control.behaviorOnly || entry.defaults[control.prop] !== undefined || (control.kind === "enum" && control.required)) continue;
         const omitted = markup(entry.subject({ ...base(entry), [control.key]: control.kind === "bool" ? false : undefined }, harness));
         const values = control.kind === "bool" ? [true] : control.options;
-        for (const value of values) {
-          const state = { ...base(entry), [control.key]: value };
-          expect(markup(entry.subject(state, harness)), `${entry.name}.${control.prop}=${String(value)}`).not.toBe(omitted);
-        }
+        // A derived prop has one option that says what omitting it already means; every other option shows.
+        const unchanged = values.filter((value) => markup(entry.subject({ ...base(entry), [control.key]: value }, harness)) === omitted);
+        expect(unchanged.length, `${entry.name}.${control.prop} leaves ${JSON.stringify(unchanged)} as omitted`).toBe(control.derived ? 1 : 0);
       }
     }
   });

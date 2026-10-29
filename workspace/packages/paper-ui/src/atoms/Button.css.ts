@@ -1,13 +1,13 @@
 import { keyframes } from "@vanilla-extract/css";
 
-import { tokens, stateTransition, TEXT_VARIANTS, type TextVariant } from "../tokens";
+import { tokens, stateTransition } from "../tokens";
 import { controlGeometry, geometry } from "../internal/shape";
 import { layered } from "../tokens/layers.css";
 
 const { style, styleVariants } = layered("components");
 
-// geometry·motion 만. 색(background·color·border-color)은 resolveAccent 가 붙이는 pui-a-*
-// 클래스가 정한다 — Button 은 어떤 색인지 모른다.
+// geometry·motion 만. 색(background·color·border-color)은 resolveAccent 가 붙이는
+// accentVariantClass 가 정한다 — Button 은 어떤 색인지 모른다.
 // 크기(height·padding·fontSize·weight)는 size 축(buttonSize) 이 정한다.
 export const buttonRoot = style({
   display: "inline-flex",
@@ -18,7 +18,6 @@ export const buttonRoot = style({
   borderWidth: tokens.shape.stroke.border,
   borderStyle: "solid",
   cursor: "pointer",
-  whiteSpace: "nowrap",
   userSelect: "none",
   transition: stateTransition("background", "border-color", "color", "transform"),
   selectors: {
@@ -64,12 +63,6 @@ export const buttonFull = style({ width: "100%" });
 // 같은 높이에 서는 것과 각 역할의 글자 스타일은 별개 축이다.
 export const buttonSize = styleVariants(
   controlGeometry.button,
-);
-
-export const buttonFontSize = styleVariants(
-  Object.fromEntries(
-    TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.typography.role[variant].size }]),
-  ) as Record<TextVariant, { fontSize: string }>,
 );
 
 // 아이콘 전용 — 정사각(높이=너비), 좌우 패딩 제거. aria-label 은 필수(호출부 책임).

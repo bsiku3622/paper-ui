@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 
 import { accentProfile } from "./color-recipes";
-import { COLOR_VALUES, COLOR_VALUES_DARK, STATUS_PALETTE } from "./colors";
+import { COLOR_SELECTION, COLOR_VALUES, COLOR_VALUES_DARK, STATUS_PALETTE } from "./colors";
 import { LAYOUT_SOURCE } from "./layout";
 import * as publicEntry from "./public";
 import { SHAPE_SOURCE } from "./shape";
@@ -14,9 +14,9 @@ const keysOf = (tree: object): string[] => Object.keys(tree);
 describe("vocabulary", () => {
   it("[foundations.vocabulary.one-pair-per-axis] exports every constant once and nothing else", () => {
     expect(constants.map(([name]) => name).sort()).toEqual([
-      "ACCENTS", "ACCENT_TONES", "BORDER_LEVELS", "BREAKPOINTS", "CONTAINERS", "CONTROL_PRESETS", "CONTROL_SHAPES", "CONTROL_SIZES",
-      "DEPTHS", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "ICON_SIZES", "INK_LEVELS", "MEASURES", "ORIENTATIONS", "SELECTABLE_VARIANTS",
-      "SPACES", "STATUSES", "SURFACES", "TEXT_FAMILIES", "TEXT_VARIANTS", "VARIANTS",
+      "ACCENTS", "ACCENT_TONES", "ALIGNS", "BORDER_LEVELS", "BOX_RADII", "BOX_THEMES", "BREAKPOINTS", "COLOR_MODES", "CONTAINERS", "CONTROL_FONT_SIZES", "CONTROL_PRESETS", "CONTROL_SHAPES",
+      "CONTROL_SIZES", "DEPTHS", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "ICON_SIZES", "INKS", "INK_LEVELS", "JUSTIFIES", "JUSTIFY_ITEMS", "MEASURES", "ORIENTATIONS",
+      "SELECTABLE_VARIANTS", "SPACES", "STATUSES", "SURFACES", "TEXT_FAMILIES", "TEXT_VARIANTS", "THEME_PREFERENCES", "VARIANTS",
     ]);
   });
 
@@ -34,6 +34,7 @@ describe("vocabulary", () => {
   it("[foundations.vocabulary.one-pair-per-axis] derives the Color axes from the trees that author them", () => {
     expect(vocabulary.SURFACES).toEqual(keysOf(COLOR_VALUES.bg));
     expect(vocabulary.INK_LEVELS).toEqual(keysOf(COLOR_VALUES.ink));
+    expect(vocabulary.INKS).toEqual([...keysOf(COLOR_VALUES.ink), ...keysOf(STATUS_PALETTE), "inherit"]);
     expect(vocabulary.BORDER_LEVELS).toEqual(keysOf(COLOR_VALUES.border));
     expect(vocabulary.ACCENTS).toEqual(keysOf(COLOR_VALUES.accent));
     expect(vocabulary.STATUSES).toEqual(keysOf(STATUS_PALETTE));
@@ -41,6 +42,12 @@ describe("vocabulary", () => {
     for (const values of [COLOR_VALUES, COLOR_VALUES_DARK]) {
       for (const accent of vocabulary.ACCENTS) expect(vocabulary.ACCENT_TONES, accent).toEqual(keysOf(values.accent[accent]));
     }
+  });
+
+  it("[foundations.vocabulary.one-pair-per-axis] derives the mode axes from the modes the selection table has", () => {
+    expect(vocabulary.COLOR_MODES).toEqual(keysOf(COLOR_SELECTION));
+    expect(vocabulary.THEME_PREFERENCES).toEqual([...vocabulary.COLOR_MODES, "system"]);
+    expect(vocabulary.BOX_THEMES).toEqual([...vocabulary.COLOR_MODES, "inverse"]);
   });
 
   it("orders the surfaces as the Color docs do", () => {
@@ -66,6 +73,9 @@ describe("vocabulary", () => {
     expect(vocabulary.TEXT_FAMILIES).toEqual(keysOf(TYPOGRAPHY_SOURCE.family));
     expect(vocabulary.CONTROL_PRESETS).toEqual(keysOf(TYPOGRAPHY.preset));
     expect(vocabulary.CONTROL_SIZES).toEqual(keysOf(TYPOGRAPHY.preset.field));
+    expect(vocabulary.EMPHASES).toEqual(["regular", "medium", "semibold", "bold"]);
+    for (const emphasis of vocabulary.EMPHASES) expect(keysOf(TYPOGRAPHY_SOURCE.weight), emphasis).toContain(emphasis);
+    for (const fontSize of vocabulary.CONTROL_FONT_SIZES) expect(vocabulary.TEXT_VARIANTS, fontSize).toContain(fontSize);
   });
 
   it("[foundations.vocabulary.one-pair-per-axis] derives the Shape axes from the trees that author them", () => {
@@ -74,6 +84,7 @@ describe("vocabulary", () => {
     expect(vocabulary.DIMENSIONS).toEqual(keysOf(SHAPE_SOURCE.dimension.height));
     expect(vocabulary.MEASURES).toEqual(keysOf(SHAPE_SOURCE.measure));
     expect(vocabulary.ICON_SIZES).toEqual(keysOf(SHAPE_SOURCE.icon));
+    expect(vocabulary.BOX_RADII).toEqual([...keysOf(SHAPE_SOURCE.radius.surface), "full"]);
     expect(vocabulary.CONTROL_SIZES).toEqual(keysOf(SHAPE_SOURCE.control.height));
     for (const size of vocabulary.ICON_SIZES) expect(vocabulary.TEXT_VARIANTS, size).toContain(size);
   });
@@ -91,22 +102,32 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.Variant>().toEqualTypeOf<(typeof vocabulary.VARIANTS)[number]>();
     expectTypeOf<vocabulary.SelectableVariant>().toEqualTypeOf<(typeof vocabulary.SELECTABLE_VARIANTS)[number]>();
     expectTypeOf<vocabulary.Depth>().toEqualTypeOf<(typeof vocabulary.DEPTHS)[number]>();
+    expectTypeOf<vocabulary.ColorMode>().toEqualTypeOf<(typeof vocabulary.COLOR_MODES)[number]>();
+    expectTypeOf<vocabulary.ThemePreference>().toEqualTypeOf<(typeof vocabulary.THEME_PREFERENCES)[number]>();
+    expectTypeOf<vocabulary.BoxTheme>().toEqualTypeOf<(typeof vocabulary.BOX_THEMES)[number]>();
     expectTypeOf<vocabulary.Surface>().toEqualTypeOf<(typeof vocabulary.SURFACES)[number]>();
     expectTypeOf<vocabulary.InkLevel>().toEqualTypeOf<(typeof vocabulary.INK_LEVELS)[number]>();
+    expectTypeOf<vocabulary.Ink>().toEqualTypeOf<(typeof vocabulary.INKS)[number]>();
     expectTypeOf<vocabulary.BorderLevel>().toEqualTypeOf<(typeof vocabulary.BORDER_LEVELS)[number]>();
     expectTypeOf<vocabulary.DividerLevel>().toEqualTypeOf<(typeof vocabulary.DIVIDER_LEVELS)[number]>();
     expectTypeOf<vocabulary.TextVariant>().toEqualTypeOf<(typeof vocabulary.TEXT_VARIANTS)[number]>();
     expectTypeOf<vocabulary.TextFamily>().toEqualTypeOf<(typeof vocabulary.TEXT_FAMILIES)[number]>();
     expectTypeOf<vocabulary.ControlSize>().toEqualTypeOf<(typeof vocabulary.CONTROL_SIZES)[number]>();
+    expectTypeOf<vocabulary.ControlFontSize>().toEqualTypeOf<(typeof vocabulary.CONTROL_FONT_SIZES)[number]>();
     expectTypeOf<vocabulary.ControlPreset>().toEqualTypeOf<(typeof vocabulary.CONTROL_PRESETS)[number]>();
+    expectTypeOf<vocabulary.Emphasis>().toEqualTypeOf<(typeof vocabulary.EMPHASES)[number]>();
     expectTypeOf<vocabulary.Space>().toEqualTypeOf<(typeof vocabulary.SPACES)[number]>();
     expectTypeOf<vocabulary.Dimension>().toEqualTypeOf<(typeof vocabulary.DIMENSIONS)[number]>();
     expectTypeOf<vocabulary.Measure>().toEqualTypeOf<(typeof vocabulary.MEASURES)[number]>();
     expectTypeOf<vocabulary.IconSize>().toEqualTypeOf<(typeof vocabulary.ICON_SIZES)[number]>();
     expectTypeOf<vocabulary.ControlShape>().toEqualTypeOf<(typeof vocabulary.CONTROL_SHAPES)[number]>();
+    expectTypeOf<vocabulary.BoxRadius>().toEqualTypeOf<(typeof vocabulary.BOX_RADII)[number]>();
     expectTypeOf<vocabulary.Elevation>().toEqualTypeOf<(typeof vocabulary.ELEVATIONS)[number]>();
     expectTypeOf<vocabulary.Breakpoint>().toEqualTypeOf<(typeof vocabulary.BREAKPOINTS)[number]>();
     expectTypeOf<vocabulary.Container>().toEqualTypeOf<(typeof vocabulary.CONTAINERS)[number]>();
+    expectTypeOf<vocabulary.Align>().toEqualTypeOf<(typeof vocabulary.ALIGNS)[number]>();
+    expectTypeOf<vocabulary.Justify>().toEqualTypeOf<(typeof vocabulary.JUSTIFIES)[number]>();
+    expectTypeOf<vocabulary.JustifyItem>().toEqualTypeOf<(typeof vocabulary.JUSTIFY_ITEMS)[number]>();
     expectTypeOf<vocabulary.Orientation>().toEqualTypeOf<(typeof vocabulary.ORIENTATIONS)[number]>();
   });
 
@@ -114,9 +135,20 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.Status>().toEqualTypeOf<"info" | "success" | "warning" | "error">();
     expectTypeOf<vocabulary.Accent>().toEqualTypeOf<"primary" | "info" | "success" | "warning" | "error">();
     expectTypeOf<vocabulary.Surface>().toEqualTypeOf<"canvas" | "raised" | "sunken">();
+    expectTypeOf<vocabulary.Ink>().toEqualTypeOf<"primary" | "secondary" | "tertiary" | "info" | "success" | "warning" | "error" | "inherit">();
     expectTypeOf<vocabulary.ControlSize>().toEqualTypeOf<"sm" | "md" | "lg">();
+    expectTypeOf<vocabulary.ControlFontSize>().toEqualTypeOf<"label" | "caption" | "body">();
+    expectTypeOf<vocabulary.Emphasis>().toEqualTypeOf<"regular" | "medium" | "semibold" | "bold">();
+    expectTypeOf<vocabulary.TextVariant>().toEqualTypeOf<"hero" | "display" | "title" | "heading" | "subheading" | "body" | "caption" | "label">();
     expectTypeOf<vocabulary.Space>().toEqualTypeOf<"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl">();
     expectTypeOf<vocabulary.DividerLevel>().toEqualTypeOf<"base" | "strong">();
+    expectTypeOf<vocabulary.BoxRadius>().toEqualTypeOf<"sm" | "md" | "lg" | "full">();
+    expectTypeOf<vocabulary.Align>().toEqualTypeOf<"start" | "center" | "end" | "stretch" | "baseline">();
+    expectTypeOf<vocabulary.Justify>().toEqualTypeOf<"start" | "center" | "end" | "between">();
+    expectTypeOf<vocabulary.JustifyItem>().toEqualTypeOf<"start" | "center" | "end" | "stretch">();
     expectTypeOf<vocabulary.Orientation>().toEqualTypeOf<"horizontal" | "vertical">();
+    expectTypeOf<vocabulary.ColorMode>().toEqualTypeOf<"light" | "dark">();
+    expectTypeOf<vocabulary.ThemePreference>().toEqualTypeOf<"light" | "dark" | "system">();
+    expectTypeOf<vocabulary.BoxTheme>().toEqualTypeOf<"light" | "dark" | "inverse">();
   });
 });

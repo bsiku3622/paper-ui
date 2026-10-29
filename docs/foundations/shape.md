@@ -66,12 +66,12 @@ Box의 `radius="sm"`은 surface 쪽을 고릅니다. `radius.control`과 값이 
 ## Control
 
 [contract:foundations.shape.control-geometry]: #
-컨트롤에서 원본은 높이 하나입니다. 나머지는 높이와 컨트롤 글자 줄(Typography의 control preset, 행간 16)에서 계산합니다.
+컨트롤에서 원본은 높이 하나입니다. 나머지는 높이와 컨트롤 글자 줄(Typography의 control preset이 읽는 글자 한 줄, 행간 16)에서 계산합니다. 입력값이 앉는 줄상자 `inputLeading` 20은 이 식의 입력이 아니라 caret 높이를 위한 값이라, 글자 줄 안쪽에서 중앙에 앉습니다.
 
 | 역할 | sm | md | lg | 식 |
 |---|---|---|---|---|
 | `control.height` | 30 | 32 | 36 | 원본 |
-| `control.inset.input` | 7 | 8 | 10 | (높이 − 글자 줄) / 2 — 입력값은 줄상자 사방에 같은 여백 |
+| `control.inset.input` | 7 | 8 | 10 | (높이 − preset 글자 줄) / 2 — 입력값은 글자 줄 사방에 같은 여백 |
 | `control.inset.button` | 10 | 11 | 14 | (높이 − 버튼 글자 줄) / 2 × `buttonInsetRatio` 1.4, 1px로 반올림 — 라벨이 상자를 정의하므로 더 넓게 |
 | `selection.size` | 15 | 16 | 18 | 높이 / 2 |
 | `control.icon` | 16 | 18 | 20 | 높이를 따르는 icon 크기 (caption · body · subheading) |
@@ -88,7 +88,20 @@ Box의 `radius="sm"`은 surface 쪽을 고릅니다. `radius.control`과 값이 
 | `dimension.height` | xs ~ xl | 64 · 96 · 144 · 216 · 320 |
 | `measure` | xs ~ xl | 448 · 512 · 608 · 672 · 736 (28 ~ 46rem) |
 
-아이콘 artboard의 이름은 Text 역할 이름의 부분집합이라 타입으로 묶여 있고, 그 역할의 글자 옆에 놓는 크기를 뜻합니다. 컨트롤 안의 아이콘은 이 이름이 아니라 `control.icon`을 따릅니다. `dimension`은 Box의 `width="md"` 같은 이름 있는 크기이고, `measure`는 글 덩어리의 읽기 폭입니다.
+아이콘 artboard의 이름은 Text 역할 이름의 부분집합이라 타입으로 묶여 있고, 그 역할의 글자 옆에 놓는 크기를 뜻합니다. 컨트롤 안의 아이콘은 이 이름이 아니라 `control.icon`을 따릅니다. `dimension`은 Box의 `width="md"` 같은 이름 있는 크기이고, `measure`는 글 덩어리의 읽기 폭이라 Box에서는 `maxWidth="measure.md"`로 고릅니다. 이름 있는 크기는 모두 class가 됩니다.
+
+## Target
+
+[contract:foundations.shape.target-reach]: #
+누를 수 있는 최소 크기는 `target.min` 24px(CSS px)입니다. 시각 크기가 더 작은 표식은 보이지 않는 hit area를 `targetReach`로 넓힙니다. `targetReach(visual)`은 `(min(visual, target.min) − target.min) / 2`라서 표식이 24px에 못 미치는 만큼의 절반이고, 이미 24px 이상이면 0입니다. 값은 hit area가 표식 밖으로 뻗는 거리를 음수 inset으로 적은 것입니다.
+
+| 대상 | 식 | sm | md | lg |
+|---|---|---|---|---|
+| `target.selection` | targetReach(`selection.size`) | −4.5 | −4 | −3 |
+| `target.switchBlock` | targetReach(Switch 트랙 높이) | −3.5 | −3 | −2 |
+| `target.action` | targetReach(`control.icon`) | −4 | −3 | −2 |
+
+coarse pointer에서 더 키우지 않습니다 — 촘촘한 목록에서 hit area가 겹치면 탭이 엉뚱한 곳으로 가기 때문이고, 행 단위 hit area는 앱이 정합니다.
 
 ## Recipe — 컴포넌트 anatomy
 

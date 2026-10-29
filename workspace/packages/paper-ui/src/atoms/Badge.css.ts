@@ -1,12 +1,12 @@
 import { geometry } from "../internal/shape";
 
-import { tokens, CONTROL_SIZES, TEXT_VARIANTS, type ControlSize, type TextVariant } from "../tokens";
+import { tokens, CONTROL_SIZES, type ControlSize } from "../tokens";
 import { layered } from "../tokens/layers.css";
 
 const { style, styleVariants } = layered("components");
 
-// geometry 만. 색은 resolveAccent(accent, variant) 가 붙이는 pui-a-{accent}-{variant}
-// 클래스가 정한다. Badge 는 gate(pui-interactive)를 안 붙여 hover 색이 뜨지 않는다 —
+// geometry 만. 색은 resolveAccent(accent, variant) 가 붙이는 accentVariantClass 가
+// 정한다. Badge 는 gate(interactiveClass)를 안 붙여 hover 색이 뜨지 않는다 —
 // 표시용이지 누르는 자리가 아니다. 크기(height·paddingInline·fontSize)는 badgeSize.
 export const badgeRoot = style({
   display: "inline-flex",
@@ -15,7 +15,6 @@ export const badgeRoot = style({
   borderRadius: tokens.shape.radius.control,
   borderWidth: tokens.shape.stroke.border,
   borderStyle: "solid",
-  whiteSpace: "nowrap",
 });
 
 // 알약 — 모서리를 높이의 절반까지. 배지는 낱말 하나를 담는 라벨이라 알약이 자연스러운
@@ -56,8 +55,4 @@ export const badgeSize = styleVariants(
       },
     ]),
   ) as Record<ControlSize, { height: string; paddingInline: string }>,
-);
-
-export const badgeFontSize = styleVariants(
-  Object.fromEntries(TEXT_VARIANTS.map((variant) => [variant, { fontSize: tokens.typography.role[variant].size }])) as Record<TextVariant, { fontSize: string }>,
 );

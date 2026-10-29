@@ -94,7 +94,7 @@ export default [
   // inspector만 source layer를 그대로 보여주는 자리라 아래에서 따로 연다.
   {
     files: [
-      "packages/paper-ui/src/{primitives,atoms,provider,resolvers}/**/*.{ts,tsx}",
+      "packages/paper-ui/src/{primitives,atoms,resolvers,theme}/**/*.{ts,tsx}",
       "app/src/**/*.{ts,tsx}",
     ],
     rules: {
@@ -156,11 +156,21 @@ export default [
   },
 
   // ── 규칙 3 — inline style 로 토큰 주입 금지 ─────────────────────────────
+  // 패키지의 .ts/.tsx 는 토큰·internal·styles 에서 온 값을 `style` 로 넘기지 않는다. 아래 모듈은 실행 중에 정해지는
+  // 값(위치·눌림 style·원본 변수 운반)을 만들어 규칙이 따라가지 않는다 — 이유를 함께 적는다.
   {
-    files: ["packages/paper-ui/src/**/*.tsx"],
-    ignores: ["**/*.test.tsx"],
+    files: ["packages/paper-ui/src/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.{ts,tsx}", "**/*.css.ts"],
     plugins: { paper },
-    rules: { "paper/inline-token": "error" },
+    rules: {
+      "paper/inline-token": ["error", {
+        runtime: {
+          "internal/aria/**": "anchored position and Aria press styles",
+          "internal/measure.ts": "measured lengths of the moment",
+          "theme/source-carry.ts": "the Overlay's opener source carry",
+        },
+      }],
+    },
   },
 
   // ── 규칙 4 — 길이는 token source에만 ─────────────────────────────────────
@@ -190,6 +200,15 @@ export default [
     ignores: ["packages/paper-ui/src/tokens/layers.css.ts"],
     plugins: { paper },
     rules: { "paper/layered-styles": "error" },
+  },
+
+  // ── 규칙 7 — 앱과 테스트는 패키지 내부 class 이름을 쓰지 않는다 ───────────────
+  // 공유 축의 class 는 패키지의 typed map 이 고른다. 앱과 테스트가 `pui-` 이름을 문자열로 알면 그 이름이
+  // 약속이 되어 버린다. 변수(--pui-*)와 속성(data-pui-*)은 이름을 따로 약속하므로 통과한다.
+  {
+    files: ["app/src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
+    plugins: { paper },
+    rules: { "paper/internal-class": "error" },
   },
 
 ];

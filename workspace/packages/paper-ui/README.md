@@ -17,18 +17,18 @@ under TypeScript `moduleResolution` `bundler`, `node16` or `nodenext`.
 
 ## Getting started
 
-The package has three entries, and every name comes from exactly one of them:
+The package has four entries, and every name comes from exactly one of them:
 
 | Entry | Holds |
 |---|---|
 | `@studio-baeks/paper-ui` | Components, hooks, `PaperProvider` and their prop types. A client entry (`"use client"`). |
 | `@studio-baeks/paper-ui/tokens` | `tokens` and the vocabulary constants and types. No React and no CSS, so server components and `.css.ts` stylesheets can import it. |
+| `@studio-baeks/paper-ui/theme-boot` | `themeBootScript`, `THEME_STORAGE_KEY` and `THEME_ATTRIBUTE`: the script that applies the theme before first paint. No React and no CSS. |
 | `@studio-baeks/paper-ui/styles.css` | The one stylesheet. |
 
 Import the stylesheet once at your entry point. It is the only way styles load:
 neither the components nor `PaperProvider` import CSS. That single line puts every
-CSS variable — colour, size, type — on `:root` and brings in the utility classes
-and the component styles.
+CSS variable — colour, size, type — on `:root` and brings in the component styles.
 
 ```ts
 import "@studio-baeks/paper-ui/styles.css";
@@ -44,7 +44,7 @@ and disabled too. Put element resets in a layer declared before `pui` — `@laye
 in a stylesheet that loads before this one — or they will override the components as well.
 
 Then wrap the app. `PaperProvider` renders no DOM wrapper, so it cannot affect
-your layout; the theme goes on `<html data-theme>`.
+your layout; the theme goes on `<html data-pui-theme>`.
 
 ```tsx
 import { PaperProvider, Stack, Text, Button } from "@studio-baeks/paper-ui";
@@ -61,13 +61,47 @@ export const App = () => (
 
 The provider takes exactly one setting: the theme. Pass `defaultTheme` as
 `light`, `dark`, or `system` (the default, which follows
-`prefers-color-scheme`). A choice the user makes is kept in localStorage and
-wins on the next visit. For a toggle of your own, `useTheme()` returns the
-user's own choice (`theme`, which may be `system`) alongside the `resolved`
-value that is actually applied.
+`prefers-color-scheme`). A choice the user makes is kept in localStorage under
+`storageKey` (`pui-theme` by default; `null` stores nothing) and wins on the
+next visit. For a toggle of your own, `useTheme()` returns the user's own choice
+(`theme`, which may be `system`) alongside the `resolved` value that is actually
+applied. `<html data-pui-theme>` is the one truth for the mode: any theme manager
+may write it, and `useResolvedTheme()` reads it with or without a provider.
+
+To apply the stored or OS theme before the first paint, put the boot script first
+in `<head>` with the same options the provider gets. With Vite:
+
+```ts
+import { themeBootScript } from "@studio-baeks/paper-ui/theme-boot";
+
+// vite.config.ts → plugins
+{
+  name: "theme-boot",
+  transformIndexHtml: () => [{ tag: "script", children: themeBootScript(), injectTo: "head-prepend" }],
+}
+```
+
+A subtree takes its own mode through `<Box theme="light | dark | inverse">`.
 
 There is no `primaryColor`. A brand has no colour to pick here — the identity is
 white, black, and whitespace.
+
+## Fonts
+
+The weight ladder (400 · 450 · 500 · 600 · 650 · 700) assumes Pretendard Variable, so the
+font is part of the Typography contract rather than an option. The package bundles no font
+files. Load the two stylesheets whose URLs it exports as `FONT_STYLESHEETS` from
+`@studio-baeks/paper-ui/tokens`:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/D2Coding@5ac6fc6fada70f1d8a8561cec826722574c51a6e/D2Coding.css" />
+```
+
+Without the font the ladder folds onto the weights the system font has: on Windows
+(Segoe UI, Malgun Gothic) 450 and 500 become 400 and 600 and 650 become 700; on Android
+(Roboto) 450 becomes 500 and 600 and 650 become 700; macOS keeps most steps. Line heights are
+fixed, so geometry stays identical. D2Coding supplies Korean monospace glyphs.
 
 ## Browser support
 
@@ -88,8 +122,11 @@ and nothing else.
 The package stops at primitives and atoms. Product-specific compositions belong
 to the consuming app, where their structure and lifecycle can follow the product.
 Atoms render their own semantic elements; primitives provide layout and text.
-`Box` also exposes typed dimension and overflow props; named `xs`–`xl` values resolve
-to layout tokens, while CSS lengths remain available for application-specific layout.
+`Box` also exposes typed dimension and overflow props; a named size (`md`, `measure.md`,
+`container.content`, `full`) and an overflow keyword become classes, so a consumer's
+className can override them, and only a CSS length that is not a name goes inline.
+Stack, Inline and Grid, not Box, take the `gap` family and share one `align` / `justify`
+vocabulary.
 
 ## How it decides
 

@@ -5,12 +5,12 @@
 
 import { Link, useLocation } from "react-router-dom";
 
-import { Box, Inline, Text, useTheme, type Theme, type ResolvedTheme } from "@studio-baeks/paper-ui";
-import { tokens } from "@studio-baeks/paper-ui/tokens";
+import { Box, Inline, Text, useTheme } from "@studio-baeks/paper-ui";
+import { tokens, type ColorMode } from "@studio-baeks/paper-ui/tokens";
 
 import { Logo } from "./Logo";
 import { SITE_NAV } from "./site-map";
-import "./site.css";
+import * as s from "./site.css";
 
 // 테마 토글 — 라이트 ⇄ 다크 둘만 오간다.
 //
@@ -19,12 +19,12 @@ import "./site.css";
 // 않는다** — 3단 순환이면 어느 방향으로 가든 매번 중간에 한 번 더 눌러야 하고, 그 중간
 // 상태가 지금 화면과 같은 색이면 눌러도 아무 일이 안 일어난 것처럼 보인다. 그래서
 // **해석된 테마(resolved)의 반대로 곧장 간다.**
-const THEME_GLYPH: Record<ResolvedTheme, string> = { light: "☀", dark: "☾" };
-const THEME_LABEL: Record<ResolvedTheme, string> = { light: "라이트", dark: "다크" };
+const THEME_GLYPH: Record<ColorMode, string> = { light: "☀", dark: "☾" };
+const THEME_LABEL: Record<ColorMode, string> = { light: "라이트", dark: "다크" };
 
 const ThemeToggle = () => {
   const { resolved, setTheme } = useTheme();
-  const next: Theme = resolved === "dark" ? "light" : "dark";
+  const next: ColorMode = resolved === "dark" ? "light" : "dark";
   return (
     <button
       type="button"
@@ -41,7 +41,7 @@ const ThemeToggle = () => {
 const isActive = (pathname: string, to: string) =>
   to === "/" ? pathname === "/" : pathname.startsWith(to);
 
-export const NAV_HEIGHT = "52px";
+export const NAV_HEIGHT = s.NAV_HEIGHT;
 
 // 브랜드 — 손글씨 로고. 홈으로 가는 통로.
 const Brand = ({ height = 26 }: { height?: number }) => (
@@ -55,16 +55,16 @@ export const SiteNav = () => {
   const { pathname } = useLocation();
   const active = SITE_NAV.find((n) => isActive(pathname, n.to))?.to;
   return (
-    <Box as="header" style={{ position: "sticky", top: 0, zIndex: tokens.layout.elevation.sticky.z, height: NAV_HEIGHT, background: tokens.color.bg.canvas, borderBottom: `${tokens.shape.stroke.border} solid ${tokens.color.border.base}` }}>
-      <Inline align="center" gap="lg" style={{ maxWidth: tokens.layout.container.content, height: "100%", paddingInline: tokens.shape.inset.lg, marginInline: "auto" }}>
+    <Box as="header" className={s.gnb}>
+      <Inline className={s.gnbRow}>
         <Brand />
-        <Box as="nav" aria-label="주요 메뉴" style={{ display: "flex", alignItems: "center", gap: tokens.layout.gap.sm, flex: 1 }}>
+        <Box as="nav" aria-label="주요 메뉴" className={s.gnbLinks}>
           {SITE_NAV.map((n) => <Link key={n.to} to={n.to} aria-current={active === n.to ? "page" : undefined} style={{ color: active === n.to ? tokens.color.ink.primary : tokens.color.ink.secondary, textDecoration: "none", padding: `${tokens.shape.inset.xs} ${tokens.shape.inset.sm}` }}>{n.label}</Link>)}
         </Box>
-        <Inline gap="sm" align="center">
+        <Inline gap="sm" align="center" className={s.gnbTools}>
           <ThemeToggle />
           <Box surface="sunken" radius="full" paddingX="sm" paddingY="xs" style={{ border: `${tokens.shape.stroke.border} solid ${tokens.color.border.base}` }}>
-            <Text variant="caption" as="span" ink="soft" style={{ fontVariantNumeric: "tabular-nums" }}>v0.1.0</Text>
+            <Text variant="caption" as="span" ink="secondary" numeric>v0.1.0</Text>
           </Box>
         </Inline>
       </Inline>

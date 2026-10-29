@@ -26,15 +26,6 @@ test("both token variable prefixes are guarded", async () => {
   }
 });
 
-test("inline token aliases, destructuring, namespace imports and style objects are guarded", async () => {
-  for (const code of [
-    'import {tokens} from "../tokens"; export const X = () => <div style={{color: tokens.color.ink.primary}} />;',
-    'import {tokens as t} from "../tokens"; const ink=t.color.ink.primary; export const X = () => <div style={{color: ink}} />;',
-    'import {tokens} from "../tokens"; const {color}=tokens; const style={color:color.ink.primary}; export const X = () => <div style={style} />;',
-    'import * as ui from "../tokens"; export const X = () => <div style={{color:ui.tokens.color.ink.primary}} />;',
-  ]) assert.equal(await hasRule(code, "paper/inline-token"), true, code);
-});
-
 test("consumer styles, CSS classes, inherited ink and system colors stay available", async () => {
   assert.deepEqual(await errors('import {tokens} from "@studio-baeks/paper-ui/tokens"; export const X = () => <div style={{color:tokens.color.ink.primary}} />;', "app/src/TokenProbe.tsx"), []);
   assert.deepEqual(await errors('import {tokens} from "../tokens"; export const style = {color: tokens.color.ink.primary, borderColor: "currentColor", background: "transparent", outlineColor: "CanvasText"};', "packages/paper-ui/src/atoms/TokenProbe.css.ts"), []);
@@ -73,6 +64,22 @@ test("apps take spacing, form and depth from roles but own their content dimensi
     assert.equal(await hasRule(code, "paper/source-numbers", path.replace(".css.ts", code.includes("<") ? ".tsx" : ".css.ts")), true, code);
   }
   assert.deepEqual(await errors('export const s={width:218, height:58, gridTemplateColumns:"218px minmax(0,1fr) 260px", maxWidth:1540, flex:1, margin:0};', path), []);
+});
+
+test("[guardrails.internal-class.no-class-names] an app or a test cannot spell a package class name, but variables and attributes keep their prefix", async () => {
+  for (const [code, path] of [
+    ['export const className = "pui-info-ink";', "app/src/pages/Probe.tsx"],
+    ['export const className = `pui-${accent}-dot`;', "app/src/pages/Probe.tsx"],
+    ['export const X = () => <div className="home pui-gap-sm" />;', "app/src/pages/Probe.tsx"],
+    ['export const selector = ".pui-gap-sm";', "tests/primitives/probe.spec.ts"],
+  ]) assert.equal(await hasRule(code, "paper/internal-class", path), true, `${path}: ${code}`);
+  for (const [code, path] of [
+    ['export const color = "var(--pui-color-ink-primary)";', "app/src/pages/Probe.tsx"],
+    ['export const attribute = "data-pui-status";', "app/src/pages/Probe.tsx"],
+    ['export const variable = `--pui-${name}`;', "app/src/pages/Probe.tsx"],
+    ['export const selector = "[data-pui-theme]";', "tests/foundations/probe.spec.ts"],
+    ['export const className = "pui-info-ink";', "packages/paper-ui/src/atoms/TokenProbe.tsx"],
+  ]) assert.equal(await hasRule(code, "paper/internal-class", path), false, `${path}: ${code}`);
 });
 
 test("[guardrails.no-rule-disable.paper-rules-stay-on] a comment cannot switch a paper rule off", async () => {

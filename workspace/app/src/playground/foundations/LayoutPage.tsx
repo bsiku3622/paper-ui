@@ -2,7 +2,7 @@ import { Text, useResolvedTheme } from "@studio-baeks/paper-ui";
 import { tokens, BREAKPOINTS, ELEVATIONS, SPACES, type Depth, type Elevation } from "@studio-baeks/paper-ui/tokens";
 
 import { LAYOUT_SOURCE } from "../../../../packages/paper-ui/src/tokens/layout";
-import { Board, BoardGroup, BoardRow, Cell, FoundationSection, Meter, TokenCell, ValueCell, resolved } from "./kit";
+import { Board, BoardGroup, BoardRow, Cell, FoundationSection, Meter, TokenCell, ValueCell, mediaValue, resolved } from "./kit";
 import * as s from "./foundations.css";
 
 const layout = tokens.layout;
@@ -24,7 +24,7 @@ const ELEVATION_USE: Record<Elevation, string> = {
 // A raised card on the page canvas carrying the level's shadow, in the current theme.
 const ElevationCard = ({ level }: { level: Elevation }) => (
   <div className={s.elevationStage}>
-    <div className={s.elevationCard} style={{ boxShadow: layout.elevation[level].shadow }}><Text variant="caption" ink="soft">{level}</Text></div>
+    <div className={s.elevationCard} style={{ boxShadow: layout.elevation[level].shadow }}><Text variant="caption" ink="secondary">{level}</Text></div>
   </div>
 );
 
@@ -46,7 +46,7 @@ export const LayoutPage = () => {
               <BoardRow key={name}>
                 <TokenCell name={`layout.breakpoint.${name}`} />
                 <Meter value={LAYOUT_SOURCE.breakpoint[name]} max={maxBreakpoint} />
-                <ValueCell>{layout.breakpoint[name]}</ValueCell>
+                <ValueCell>{mediaValue(layout.breakpoint[name])}</ValueCell>
               </BoardRow>
             ))}
           </BoardGroup>
