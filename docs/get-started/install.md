@@ -38,7 +38,7 @@ import "@studio-baeks/paper-ui/styles.css";
 pui.reset < pui.theme < pui.base < pui.utilities < pui.components
 ```
 
-`reset`에는 box-sizing과 body 여백, `theme`에는 CSS 변수, `base`에는 문서 바탕(body의 면과 글자, 포커스 링, Text 역할)이 있습니다. `utilities`에는 면·잉크·간격·높이·등장과 반복(`presence` · `loop`)처럼 공유 축의 이름이 고르는 class가, `components`에는 Primitive와 Atom의 스타일과 reduced motion 정책이 있습니다. `@keyframes`와 `@property`만 레이어 밖에 섭니다.
+`reset`에는 box-sizing과 body 여백, 부품 button의 reset(`bareButton`), `theme`에는 CSS 변수, `base`에는 문서 바탕(body의 면과 글자, 포커스 링, Text 역할)이 있습니다. `utilities`에는 면·잉크·간격·높이·등장과 반복(`presence` · `loop`)처럼 공유 축의 이름이 고르는 class가, `components`에는 Primitive와 Atom의 스타일과 reduced motion 정책이 있습니다. 그래서 타입 preset과 크기 · 색이 button reset을 이깁니다. `@keyframes`와 `@property`만 레이어 밖에 섭니다.
 
 [contract:install.layers.app-css-wins]: #
 앱의 CSS는 레이어 밖에 두는 것이 기본입니다. 레이어 밖의 CSS는 로드 순서와 특정도에 상관없이 패키지 CSS를 이깁니다. 그래서 앱이 컴포넌트에 넘긴 className은 스타일시트가 어떤 순서로 실리든 hover·disabled 같은 상태 규칙까지 덮습니다. `!important`는 반대로 레이어 안의 것이 이깁니다. 사용자가 움직임을 줄였을 때(reduced motion) 패키지가 거는 `!important`는 앱의 `!important`보다 강합니다.
@@ -64,7 +64,7 @@ paper-ui는 브라우저에서 렌더하는 앱(CSR)과 서버에서 HTML을 먼
 ## 지원 브라우저
 
 [contract:install.browsers.baseline]: #
-paper-ui는 Chrome·Edge 125, Firefox 121, Safari 16.4(iOS 포함) 이상을 지원합니다. 하한을 정하는 기능은 `round()` · `:has()` · `:dir()`입니다. 버튼의 좌우 여백, Field·Select의 키보드 포커스 링, 오른쪽에서 왼쪽으로 쓰는 화면의 Switch가 이 세 기능에 기댑니다. 하한보다 새로운 CSS 기능은 enhancement로만 쓰고, 그 기능이 없는 하한 브라우저에서는 움직임만 빠집니다.
+paper-ui는 Chrome·Edge 125, Firefox 121, Safari 16.4(iOS 포함) 이상을 지원합니다. Chrome · Edge의 하한은 `round()`, Firefox의 하한은 `:has()`가 정하고, 버튼의 좌우 여백과 빈 선택을 보여 주는 Select가 이 두 기능에 기댑니다. Safari의 하한은 hover tint의 전이를 주는 `@property`가 들어온 판입니다. 하한보다 새로운 CSS 기능은 enhancement로만 쓰고, 그 기능이 없는 하한 브라우저에서는 움직임만 빠집니다.
 
 ## 첫 화면
 

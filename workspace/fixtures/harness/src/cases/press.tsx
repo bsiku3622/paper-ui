@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Floating, Pressable, Selectable, mergeProps, usePressable } from "@studio-baeks/paper-ui";
+import { Button, Floating, Pressable, Selectable, mergeProps, usePressable } from "@studio-baeks/paper-ui";
 
 const useCounts = () => {
   const [counts, setCounts] = useState({ clicks: 0, presses: 0 });
@@ -52,7 +52,7 @@ const PressedTrigger = () => {
   return (
     <Floating>
       <Pressable as={Floating.Trigger} data-testid="pressable-trigger" {...counted} onClick={onClick} onPress={onPress}>Pressable Trigger</Pressable>
-      <Floating.Content aria-label="Panel" anchored={false}>Panel</Floating.Content>
+      <Floating.Content aria-label="Panel">Panel</Floating.Content>
     </Floating>
   );
 };
@@ -67,7 +67,29 @@ const DivTrigger = () => {
   return (
     <Floating>
       <Floating.Trigger as="div" data-testid="div-trigger" {...counted} onClick={onClick}>Div Trigger</Floating.Trigger>
-      <Floating.Content aria-label="Div panel" anchored={false}><Floating.Close>Close</Floating.Close></Floating.Content>
+      <Floating.Content aria-label="Div panel"><Floating.Close>Close</Floating.Close></Floating.Content>
+    </Floating>
+  );
+};
+
+// The Atom over each kind of target: a plain Button, and a Button that takes the look of a Paper part. The Atom has no
+// press of its own to count, so these count their clicks.
+const AtomButton = () => {
+  const { counted, onClick } = useCounts();
+  return <Button data-testid="atom-button" {...counted} onClick={onClick}>Atom Button</Button>;
+};
+
+const AtomSelectable = () => {
+  const { counted, onClick } = useCounts();
+  return <Button as={Selectable} variant="ghost" data-testid="atom-selectable" {...counted} onClick={onClick}>Atom Selectable</Button>;
+};
+
+const AtomTrigger = () => {
+  const { counted, onClick } = useCounts();
+  return (
+    <Floating>
+      <Button as={Floating.Trigger} variant="hairline" data-testid="atom-trigger" {...counted} onClick={onClick}>Atom Trigger</Button>
+      <Floating.Content aria-label="Atom panel">Atom panel</Floating.Content>
     </Floating>
   );
 };
@@ -85,5 +107,8 @@ export const PressCase = () => (
     <PressedTrigger />
     <DivSelectable />
     <DivTrigger />
+    <AtomButton />
+    <AtomSelectable />
+    <AtomTrigger />
   </>
 );

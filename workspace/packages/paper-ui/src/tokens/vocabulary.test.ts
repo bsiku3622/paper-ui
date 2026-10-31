@@ -16,8 +16,8 @@ const keysOf = (tree: object): string[] => Object.keys(tree);
 describe("vocabulary", () => {
   it("[foundations.vocabulary.one-pair-per-axis] exports every constant once and nothing else", () => {
     expect(constants.map(([name]) => name).sort()).toEqual([
-      "ACCENTS", "ACCENT_TONES", "ALIGNS", "BORDER_LEVELS", "BREAKPOINTS", "COLOR_MODES", "CONTAINERS", "CONTROL_FONT_SIZES", "CONTROL_PRESETS", "CONTROL_SHAPES",
-      "CONTROL_SIZES", "DEPTHS", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "ICON_SIZES", "INKS", "INK_LEVELS", "JUSTIFIES", "JUSTIFY_ITEMS", "MEASURES", "MOTION_ROLES", "ORIENTATIONS",
+      "ACCENTS", "ACCENT_TONES", "ALIGNS", "BORDER_LEVELS", "BREAKPOINTS", "CHOICE_STATUSES", "COLOR_MODES", "CONTAINERS", "CONTROL_FONT_SIZES", "CONTROL_PRESETS", "CONTROL_SHAPES",
+      "CONTROL_SIZES", "DEPTHS", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "ICON_SIZES", "INKS", "INK_LEVELS", "JUSTIFIES", "JUSTIFY_ITEMS", "LINK_UNDERLINES", "MEASURES", "MOTION_ROLES", "ORIENTATIONS",
       "SELECTABLE_VARIANTS", "SPACES", "STATE_NAMES", "STATUSES", "SURFACE_FILLS", "SURFACE_RADII", "SURFACE_THEMES", "TEXT_FAMILIES", "TEXT_VARIANTS", "THEME_PREFERENCES", "VARIANTS",
     ]);
   });
@@ -40,6 +40,8 @@ describe("vocabulary", () => {
     expect(vocabulary.BORDER_LEVELS).toEqual(keysOf(COLOR_VALUES.border));
     expect(vocabulary.ACCENTS).toEqual(keysOf(COLOR_VALUES.accent));
     expect(vocabulary.STATUSES).toEqual(keysOf(STATUS_PALETTE));
+    expect(vocabulary.CHOICE_STATUSES).toEqual(["error"]);
+    for (const status of vocabulary.CHOICE_STATUSES) expect(vocabulary.STATUSES).toContain(status);
     expect(vocabulary.DEPTHS).toEqual(keysOf(COLOR_VALUES.shadow));
     for (const values of [COLOR_VALUES, COLOR_VALUES_DARK]) {
       for (const accent of vocabulary.ACCENTS) expect(vocabulary.ACCENT_TONES, accent).toEqual(keysOf(values.accent[accent]));
@@ -76,6 +78,7 @@ describe("vocabulary", () => {
     expect(vocabulary.CONTROL_PRESETS).toEqual(keysOf(TYPOGRAPHY.preset));
     expect(vocabulary.CONTROL_SIZES).toEqual(keysOf(TYPOGRAPHY.preset.field));
     expect(vocabulary.EMPHASES).toEqual(["regular", "medium", "semibold", "bold"]);
+    expect(vocabulary.LINK_UNDERLINES).toEqual(["always", "hover"]);
     for (const emphasis of vocabulary.EMPHASES) expect(keysOf(TYPOGRAPHY_SOURCE.weight), emphasis).toContain(emphasis);
     for (const fontSize of vocabulary.CONTROL_FONT_SIZES) expect(vocabulary.TEXT_VARIANTS, fontSize).toContain(fontSize);
   });
@@ -108,6 +111,7 @@ describe("vocabulary", () => {
 
   it("[foundations.vocabulary.one-pair-per-axis] types each constant and its type as one pair", () => {
     expectTypeOf<vocabulary.Status>().toEqualTypeOf<(typeof vocabulary.STATUSES)[number]>();
+    expectTypeOf<vocabulary.ChoiceStatus>().toEqualTypeOf<(typeof vocabulary.CHOICE_STATUSES)[number]>();
     expectTypeOf<vocabulary.Accent>().toEqualTypeOf<(typeof vocabulary.ACCENTS)[number]>();
     expectTypeOf<vocabulary.AccentTone>().toEqualTypeOf<(typeof vocabulary.ACCENT_TONES)[number]>();
     expectTypeOf<vocabulary.Variant>().toEqualTypeOf<(typeof vocabulary.VARIANTS)[number]>();
@@ -127,6 +131,7 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.ControlFontSize>().toEqualTypeOf<(typeof vocabulary.CONTROL_FONT_SIZES)[number]>();
     expectTypeOf<vocabulary.ControlPreset>().toEqualTypeOf<(typeof vocabulary.CONTROL_PRESETS)[number]>();
     expectTypeOf<vocabulary.Emphasis>().toEqualTypeOf<(typeof vocabulary.EMPHASES)[number]>();
+    expectTypeOf<vocabulary.LinkUnderline>().toEqualTypeOf<(typeof vocabulary.LINK_UNDERLINES)[number]>();
     expectTypeOf<vocabulary.Space>().toEqualTypeOf<(typeof vocabulary.SPACES)[number]>();
     expectTypeOf<vocabulary.Dimension>().toEqualTypeOf<(typeof vocabulary.DIMENSIONS)[number]>();
     expectTypeOf<vocabulary.Measure>().toEqualTypeOf<(typeof vocabulary.MEASURES)[number]>();

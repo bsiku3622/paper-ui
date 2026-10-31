@@ -23,7 +23,6 @@ export const targetReach = (visual: string) => `calc((min(${visual}, ${SHAPE.tar
 export const strokeRing = (color: string): string => `inset 0 0 0 ${stroke.border} ${color}`;
 
 export const SHAPE_RECIPES = {
-  button: { spinner: ANATOMY.inline.spinner },
   badge: { height: ANATOMY.badge.height, inset: ANATOMY.badge.inset, gap: SPACE.xs, dot: ANATOMY.inline.dot },
   checkbox: {
     radius: radius.selection,
@@ -48,14 +47,12 @@ export const SHAPE_RECIPES = {
   // The arrow is a trailing icon: it sits at the input inset, and the value stops a control gap
   // before it — the mirror of a Field's leading icon.
   select: {
-    arrow: control.icon,
     arrowInset: control.inset.input,
     paddingEnd: controlSizes((size) => `calc(${control.inset.input[size]} + ${control.icon[size]} + ${control.gap})`),
   },
   // One row of a textarea is exactly a Field of the same size: the first line sits where the
   // Field's line would.
   textarea: {
-    minHeight: SHAPE.dimension.height.sm,
     paddingBlock: controlSizes((size) => {
       const line = TYPOGRAPHY.preset.textarea[size].leading;
       return `calc((${control.height[size]} - ${line}) / 2 - ${stroke.border})`;

@@ -80,7 +80,7 @@ dp·em·색    CSS 값       var() 참조                  숫자 없는 완성�
 
 - **Color**는 의미 역할 전체를 light·dark 두 벌로 굽습니다. `<html>`에 속성이 없으면 OS 설정이 모드를 정하고, 테마 스코프(`[data-pui-theme]`)는 자기 요소에 그 모드의 고유 역할을 겁니다. 포커스 링 색과 그림자 색처럼 지면에 그려지는 역할은 스코프의 자식부터 바뀝니다. opacity는 테마와 무관한 값으로 한 번만 굽습니다.
 - **Typography**는 Palette를 굽고, 글자 역할과 control preset은 Palette 변수를 조합한 class입니다.
-- **Shape·Layout**은 원본만 굽습니다. 역할은 원본 변수의 별칭이거나 쓰이는 요소에서 계산되는 `calc()` 식이라, 하위 트리에서 원본 하나를 덮으면 그 위의 역할이 그 자리에서 모두 다시 계산됩니다. 그림자의 기하는 모드마다 달라 모드별 원본 변수로 굽고, 그림자 값은 쓰이는 요소에서 기하 변수와 그림자 색을 이어 붙여 조립합니다.
+- **Shape·Layout**은 원본만 굽습니다. 역할은 원본 변수의 별칭이거나 쓰이는 요소에서 계산되는 `calc()` 식이라, 하위 트리에서 원본 하나를 덮으면 그 위의 역할이 그 자리에서 모두 다시 계산됩니다. 그림자의 기하는 모드마다 달라 모드별 원본 변수로 굽고, 그림자 값은 쓰이는 요소에서 기하 변수와 그림자 색을 이어 붙여 조립합니다. Portal로 옮겨진 층(Floating의 panel과 backdrop)에는 열린 자리가 덮어쓴 원본이 root에 얹혀 따라갑니다. 실행 중에 숫자가 필요한 배치 값은 gap 단계 이름으로 받아 쓰이는 자리에서 잽니다.
 - **Motion**은 변수로 굽지 않습니다. duration·easing은 한 변수로 줄여 쓰기 어려워, stylesheet가 빌드 때 `transition()`으로 transition 문자열을 조립하고, 변위는 Shape·Layout 변수를 가리킵니다. 등장·퇴장과 반복은 `presence`·`loop` class로 겁니다.
 
 ## 상태 recipe
@@ -96,13 +96,17 @@ hover · 눌림 · 선택 · 비활성 · 키보드 포커스가 어떻게 보�
 | `stateStyle.tinted` · `item` | 면 위 tint — hover · 눌림 · 선택 |
 | `stateStyle.field` | 입력 상자의 status별 경계와 hover 경계 |
 | `stateStyle.dropTarget` | drop 대상의 경계 |
-| `linkStyle` | Link Atom 밖에서 그리는 링크 — prose의 `a` |
+| `stateStyle.hoverUnderline` | 가리킬 때만 뜨는 밑줄 — `underline="hover"`인 Link |
+| `linkStyle` | Link Atom을 그릴 수 없는 자리의 링크 — stylesheet가 닿는 `a` |
 
 [contract:foundations.state.recipes]: #
 조각은 plain 객체이고 `/tokens`로 나갑니다. 어떤 조각도 transition을 정하지 않아, 요소가 쓰는 속성에 맞춰 `transition()`으로 직접 묶습니다. 색을 칠하는 조각(`tinted` · `item` · `field` · `dropTarget`)은 paint 층과 패키지 밖의 앱이 spread하고, forced-colors에서 칠하는 색은 시스템 색(`SYSTEM_COLORS`)뿐입니다. 우선순위는 비활성 > 눌림 > 선택 > hover입니다. hover는 포인터가 올라갈 수 있는 환경(`@media (hover: hover)`)에서 막히지 않은 대상에만 뜨고, 가장 약한 상태라 selector에 특정도를 더하지 않습니다.
 
 [contract:foundations.state.tint-property]: #
 tint는 `--pui-state-tint` 하나입니다. `styles/states.css.ts`가 `<color>`, 상속 없음, 초기값 투명으로 등록해 전이할 수 있고, 규칙은 이 변수만 바꾸므로 면 색은 건드리지 않습니다. `@property`를 쓰지 못하는 브라우저에서는 tint는 뜨되 번지지 않습니다. 키보드 링의 baseline(`:where(:focus-visible)`)도 같은 파일에 있고, 그 규칙은 [Shape](shape.md#stroke--focus)가 정합니다.
+
+[contract:foundations.state.source-scan]: #
+상태가 적히는 곳은 정해져 있고, 패키지 소스 전체를 훑는 테스트(`styles/states.test.ts`)가 지킵니다. `:hover` · `:active` · `:focus-visible` selector는 상태 recipe(`tokens/state-recipes.ts`), 링 baseline(`styles/states.css.ts`), paint 층(`primitives/paint/`와 accent × variant 지도 `styles/color.css.ts`)에만 있고, 상태 · 값 · 표지 속성(`data-*`)의 철자는 `tokens/state.ts`에만 있습니다. 나머지는 recipe와 selector helper를 부르므로, 컴포넌트가 다는 이름과 stylesheet가 읽는 이름이 어긋날 수 없습니다.
 
 ## 공개 어휘
 
@@ -112,12 +116,13 @@ prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상
 
 | 짝 (상수 · 타입) | 정의 위치 | 쓰는 prop · tokens 경로 |
 |---|---|---|
-| `STATUSES` · `Status` | `tokens/colors.ts` | Field · Textarea의 `status` |
+| `STATUSES` · `Status` | `tokens/colors.ts` | Field · Textarea · Select의 `status` |
+| `CHOICE_STATUSES` · `ChoiceStatus` | `tokens/colors.ts` | Checkbox · Radio · Switch의 `status` — `STATUSES`의 부분집합(`error`) |
 | `ACCENTS` · `Accent` | `tokens/colors.ts` | Button · IconButton · Badge의 `accent`, `tokens.color.accent.<accent>` |
 | `ACCENT_TONES` · `AccentTone` | `tokens/colors.ts` | `tokens.color.accent.<accent>.<tone>` |
 | `VARIANTS` · `Variant` | `tokens/color-recipes.ts` | Button · IconButton · Badge의 `variant` |
 | `SELECTABLE_VARIANTS` · `SelectableVariant` | `tokens/color-recipes.ts` | 선택된 상태를 soft 면으로 알릴 수 있는 variant — `VARIANTS`의 부분집합 |
-| `SURFACE_FILLS` · `SurfaceFill` | `tokens/colors.ts` | Surface의 `fill`, Field의 `fill`, `tokens.color.bg.<fill>` |
+| `SURFACE_FILLS` · `SurfaceFill` | `tokens/colors.ts` | Surface의 `fill`, Field · Textarea · Select의 `fill`(raised · sunken), `tokens.color.bg.<fill>` |
 | `INK_LEVELS` · `InkLevel` | `tokens/colors.ts` | `tokens.color.ink.<level>` |
 | `INKS` · `Ink` | `tokens/colors.ts` | Text · Icon의 `ink` — `INK_LEVELS`와 `STATUSES`, 그리고 `inherit` |
 | `BORDER_LEVELS` · `BorderLevel` | `tokens/colors.ts` | `tokens.color.border.<level>` |
@@ -171,6 +176,8 @@ export const panel = style([elevation.overlay, {
 예시처럼 stylesheet를 `.css.ts`로 쓰는 앱은 `@vanilla-extract/css`와 번들러 플러그인(예: `@vanilla-extract/vite-plugin`)을 직접 설치합니다. 패키지는 빌드할 때만 vanilla-extract를 쓰고, 배포본은 완성된 CSS(`styles.css`)만 담기 때문입니다.
 
 안쪽 여백은 `tokens.shape.inset`, 형제 사이와 margin·위치 offset은 `tokens.layout.gap`에서 고르고, position·z·그림자는 `elevation` class 하나로 한 번에 붙입니다. `elevation`은 class 지도라 `/tokens`가 아니라 컴포넌트 entry(`@studio-baeks/paper-ui`)에서 나옵니다. 미디어 쿼리는 CSS 변수를 읽지 못하므로 `tokens.layout.breakpoint`는 `"48em"` 같은 값입니다. 사이드바 폭이나 그리드 트랙처럼 그 화면에만 있는 치수는 앱이 직접 씁니다.
+
+스타일을 고르는 순서는 하나입니다. 먼저 Primitive와 Atom의 prop으로 고릅니다. prop에 없는 정적인 값, 상태 selector, 미디어 쿼리는 `.css.ts`의 `style()`과 `styleVariants()`로 쓰고, 하위 요소는 `globalStyle(`${scoped} …`)`처럼 자기 class 아래의 selector로 고릅니다. 분기점은 `tokens.layout.breakpoint`, 페이지 틀은 `container.content`와 `layout.gutter`, 읽기 폭은 `shape.measure`에서 가져옵니다. inline style은 위치, 퍼센트, 항목마다 다른 표시 값처럼 실행 중에 정해지는 값에만 쓰고 토큰을 넣는 데 쓰지 않습니다. 이름을 손으로 지은 전역 class는 만들지 않고, 글자는 `Text` 역할이나 `typographyRule` · `codeRule` · `emphasisRule`로, 불투명도는 `tokens.color.opacity` 역할로 고릅니다. 앱이 직접 쓰는 길이는 폭, 높이, 그리드 트랙처럼 그 화면의 치수뿐입니다.
 
 ## 규칙은 빌드가 지킨다
 

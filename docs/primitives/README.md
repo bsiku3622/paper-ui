@@ -18,7 +18,7 @@ Primitive는 두 차수로 나뉩니다. **1차**는 바탕입니다 — Box · 
 Atom과 호출자 말고는 아무도 Press에 닿지 않습니다. 부품에 press가 필요하면 호출자가 `<Pressable as={Selectable}>`처럼 올리고, press 한 번이 늘 click 한 번이라([Press](press.md)) 그 요소의 press 장치는 하나입니다.
 
 [contract:primitives.orders.colour]: #
-색 규칙은 [Paint](paint.md) 층(`primitives/paint/`)에만 있습니다. `primitives/` 아래에서 `tokens.color`를 읽는 stylesheet는 그 폴더와 Icon의 잉크뿐이고, Box의 stylesheet도 읽지 않습니다.
+색 규칙은 [Paint](paint.md) 층(`primitives/paint/`)에만 있습니다. `primitives/` 아래에서 `tokens.color`를 읽는 stylesheet는 그 폴더와 Icon의 잉크뿐이고, Box의 stylesheet도 읽지 않습니다. Atom의 stylesheet(`atoms/`와 그 recipe)도 읽지 않고, 선택 표식 · 선 · 링크 · 스피너의 색은 그 폴더의 `recipes.css.ts`(`markPaint` · `linePaint` · `linkPaint` · `spinnerPaint`)에서 빌려 씁니다.
 
 | 분류 | 차수 | 컴포넌트 | Hook | 문서 |
 | --- | --- | --- | --- | --- |
@@ -50,10 +50,10 @@ Box · Surface · Paint · Pressable · Stack · Inline · Grid · Text는 `as`�
 | input · select · textarea · fieldset · optgroup · option | 없음 | native `disabled` | native `disabled` |
 | a[href] | tabIndex 0 | `aria-disabled`, tabIndex −1, 클릭 차단 | `data-disabled`만 |
 | 그 밖의 태그(div …) | `role="button"`, tabIndex 0 | `aria-disabled`, tabIndex −1, 클릭 차단 | `data-disabled`만 |
-| Paper 부품 | `type`은 줄 때만 | `disabled` | `disabled` |
+| Paper 부품 · pressable Atom | `type`은 줄 때만 | `disabled` | `disabled` |
 | 그 밖의 컴포넌트 | `type`은 줄 때만 | `aria-disabled`, tabIndex −1, 클릭 차단 | `disabled` |
 
-`focusable`을 주면 비활성 control이 Tab 정지에 남습니다. button은 native `disabled` 대신 `aria-disabled`를 달고, 다른 태그와 컴포넌트는 tabIndex 0을 유지합니다(로딩 중인 Button처럼 포커스를 잃으면 안 되는 대상). native input · select는 언제나 native `disabled`입니다. 클릭 차단은 대상의 `onClick`과 조상의 handler가 클릭을 듣기 전에 멈추므로, 비활성 링크 컴포넌트는 이동하지 않습니다. 호출자가 준 `role` · `tabIndex`는 투영을 이깁니다. hover는 CSS이고 비활성 대상에는 뜨지 않으며, hover만 따로 끄는 스위치는 없습니다. Atom의 모습을 부품에 입히는 길은 `<Button as={부품}>`입니다.
+`focusable`을 주면 비활성 control이 Tab 정지에 남습니다. button은 native `disabled` 대신 `aria-disabled`를 달고, 다른 태그와 컴포넌트는 tabIndex 0을 유지하며, Paper 부품도 `disabled`를 받는 대신 `aria-disabled`와 클릭 차단으로 막힙니다(로딩 중인 Button처럼 포커스를 잃으면 안 되는 대상). native input · select는 언제나 native `disabled`입니다. 클릭 차단은 대상의 `onClick`과 조상의 handler가 클릭을 듣기 전에 멈추고 가운데 버튼 클릭도 함께 막으므로, 비활성 링크 컴포넌트는 이동하지 않습니다. 브라우저 컨텍스트 메뉴의 '새 탭에서 열기'는 막지 못합니다. 호출자가 준 `role` · `tabIndex`는 투영을 이깁니다. hover는 CSS이고 비활성 대상에는 뜨지 않으며, hover만 따로 끄는 스위치는 없습니다. Atom의 모습을 부품에 입히는 길은 `<Button as={부품}>`입니다. 반대로 부품이나 Pressable의 `as`에 Button · IconButton을 주면(`<Floating.Trigger as={Button}>`) 한 요소에 press 장치가 둘이 되므로, 개발 모드 오류를 한 번 내고 Button이 부품을 받는 모양을 안내합니다.
 
 Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close는 press 장치가 없는 부품이라, `role="button"`을 받은 태그 위에서는 button의 키를 스스로 갖습니다. Enter와 Space가 클릭을 냅니다. 비활성이면 받지 않고, 안쪽 입력에서 올라온 키는 그 입력의 것이며, 호출자의 `onKeyDown`이 먼저 실행되어 `preventDefault()`를 부르면 누르지 않습니다. Pressable의 키는 press가, Draggable · Draggable.Handle · Droppable의 키는 키보드 끌기가 맡습니다. a[href]와 native 태그, 컴포넌트 대상은 자기 키를 그대로 씁니다.
 
@@ -100,7 +100,7 @@ DOM에 닿는 hook은 `{ <부분>Props, ...상태 }` 한 꼴로 돌려줍니다.
 | useRovingFocusItem | itemProps | data-roving-item(값은 항목의 value) |
 | useFormFieldControl | controlProps | id · disabled · required · aria-invalid · aria-describedby, 값이 있는 키만 |
 | FormField | (wrapper) | data-disabled · data-invalid · data-required, 부분은 data-part |
-| Floating.Content | (panel) | data-placement |
+| Floating.Content | (panel) | data-presentation · data-placement(popover) · data-presence(`entering` · `exiting`, 서 있는 동안은 없음) |
 
 이름도 한 규칙을 따릅니다. 입력에는 `is` · `should`를 붙이지 않고(`disabled` · `selected` · `flip` · `focusable` · `textInput` · `cancelOnPointerExit` · `closeOnInteractOutside`), 출력은 `is*`입니다(`isActive` · `isSelected` · `isOpen` · `isFocusVisible` · `isDragging` · `isDropTarget`). 제어 상태는 `x` · `defaultX` · `onXChange` 셋이 한 벌입니다. 공개 hook마다 `XOptions`와 `XResult`가 있고, `XState`는 children 함수가 받는 읽기 전용 스냅샷의 이름입니다. press · drop · drag · 포커스 이벤트의 타입(`PressEvent` · `DropEvent` · `TransferDragEvent` · `Placement` …)도 Paper가 선언해 `@studio-baeks/paper-ui`에서 내보냅니다.
 
@@ -112,10 +112,10 @@ DOM에 닿는 hook은 `{ <부분>Props, ...상태 }` 한 꼴로 돌려줍니다.
 | --- | --- | --- |
 | data-active | 누르는 동안 | Pressable · usePressable |
 | data-focused | focus가 있는 동안 | Pressable · useFocusRing |
-| data-focus-visible | focus를 보여줘야 하는 동안(키보드로 옮긴 focus) | Pressable · useFocusRing |
+| data-focus-visible | focus를 보여줘야 하는 동안(키보드로 옮긴 focus) | Pressable · useFocusRing, 그리고 링을 그리는 Atom의 틀(Field · Select의 wrapper, Textarea 자신) |
 | data-selected | 선택된 동안 | Selectable · SelectableGroup.Item · useSelectable |
 | data-disabled | 비활성인 동안 | [공통 계약](#공통-계약)의 투영을 따르는 모든 부품과 VisuallyHidden · FormField · usePressable · useDraggable · useDroppable |
-| data-invalid | `invalid`인 동안 | FormField |
+| data-invalid | `invalid`인 동안 | FormField, 그리고 오류인 Field · Textarea · Select의 틀 |
 | data-required | 필수인 동안 | FormField |
 | data-dragging | 끄는 동안 | Draggable · Draggable.Handle · useDraggable |
 | data-drop-target | 끌던 것이 위에 있는 동안 | Droppable · useDroppable |

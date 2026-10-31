@@ -19,7 +19,7 @@ test("the Layout page reads each breakpoint in em beside its px at the default r
 
 test("[foundations.layout.breakpoint-em] a breakpoint follows the browser's default font size, and so does the container", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 });
-  const sidebar = page.locator(".home-mockup-side");
+  const sidebar = page.getByTestId("home-mockup-side");
   const column = page.getByTestId("home-column");
 
   await page.goto("/");
@@ -55,7 +55,8 @@ test("[foundations.layout.elevation-unit] the GNB is sticky at the sticky tier, 
   await page.goto("/demo");
   // The finished task leaves the list, so the click is not followed by a state check.
   await page.getByRole("checkbox", { name: "랜딩 페이지 정보 구조 확정 완료 처리" }).click();
-  const toast = page.getByRole("status");
+  // The notice is the plate inside the live region the page mounts from the start.
+  const toast = page.getByRole("status").locator(":scope > *");
   await expect(toast).toBeVisible();
   await expect(toast).toHaveCSS("z-index", z("toast"));
   await expectStyle(toast, { boxShadow: ELEVATION.shadow.toast });
@@ -68,6 +69,8 @@ test("[foundations.layout.elevation-nesting] the Floating example's popover stan
   // React Aria stacks an anchored panel at 100000; the tier decides instead.
   await expect(popover).toHaveCSS("z-index", z("overlay"));
   await expectStyle(popover, { boxShadow: ELEVATION.shadow.overlay });
+  // The panel rises into place first: Playwright's click retries on a moving target and its scrolling chases the panel, which a real mouse does not do.
+  await expect(popover).not.toHaveAttribute("data-presence", /.*/);
   await popover.getByRole("button", { name: "확인 창 열기", exact: true }).click();
   const confirm = page.getByRole("dialog", { name: "중첩 확인", exact: true });
   const scrim = confirm.locator("xpath=..");
@@ -82,7 +85,7 @@ test("[foundations.layout.elevation-nesting] the Floating example's popover stan
 
 test("[foundations.layout.elevation-nesting] a modal Floating stands at the modal tier, and one nested in it a nudge above", async ({ page }) => {
   await openPlayground(page, "floating", "Floating");
-  await page.getByRole("switch", { name: "modal", exact: true }).check();
+  await page.getByRole("combobox", { name: "presentation", exact: true }).selectOption("modal");
   await page.getByRole("button", { name: "설정 열기", exact: true }).click();
   const outer = page.getByRole("dialog", { name: "설정", exact: true });
   await expect(outer.locator("xpath=..")).toHaveCSS("z-index", z("modal"));
@@ -133,7 +136,7 @@ test("[foundations.layout.elevation-nesting] a previewed Surface at the toast ti
   await page.getByRole("combobox", { name: "elevation", exact: true }).selectOption("toast");
   const sample = page.getByTestId("surface-example");
   await expect(sample).toHaveCSS("z-index", z("toast"));
-  await expect(page.locator(".preview-stage")).toHaveCSS("isolation", "isolate");
+  await expect(page.locator("[data-preview-background]")).toHaveCSS("isolation", "isolate");
   // Scroll the sample to the top of the window, where the sticky GNB is; the GNB is what a point there hits.
   const box = (await sample.boundingBox())!;
   await page.evaluate((y) => window.scrollBy(0, y), box.y + box.height / 2 - 20);
@@ -146,10 +149,8 @@ test("[foundations.layout.elevation-nesting] a previewed Surface at the toast ti
 
 test("[foundations.layout.elevation-nesting] a sticky rail that rides up under the GNB at the end of a page stays under it", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 400 });
-  const rails = [
-    { path: "/docs/primitives/float", heading: "Float", anchor: () => page.getByRole("navigation", { name: "문서 목차" }) },
-    { path: "/playground/button", heading: "Button", anchor: () => page.getByText("Props", { exact: true }) },
-  ];
+  // The sidebars are not here: they scroll inside themselves (tests/app/shell.spec.ts), so they never ride up.
+  const rails = [{ path: "/playground/button", heading: "Button", anchor: () => page.getByText("Props", { exact: true }) }];
   for (const { path, heading, anchor } of rails) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: heading, exact: true }).first()).toBeVisible();

@@ -1,7 +1,15 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
+import { tokens } from "../../packages/paper-ui/src/tokens";
+import { accentProfile } from "../../packages/paper-ui/src/tokens/color-recipes";
+import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { openHarness, openPlayground } from "../support/harness";
 import { tab } from "../support/keyboard";
+import { expectStyle } from "../support/style";
+
+// The tint a hoverable Paint lays over its face, as the computed background image.
+const tint = (color: string) => ({ backgroundImage: `linear-gradient(${color}, ${color})` });
+const solid = accentProfile("primary", "solid");
 
 const dragBy = async (page: Page, locator: ReturnType<Page["locator"]>, x: number, y: number, release = true) => {
   await locator.scrollIntoViewIfNeeded();
@@ -30,6 +38,20 @@ test("[primitives.pressable.input-paths] press normalizes mouse, Enter, and Spac
   await expect(button).toBeDisabled();
 });
 
+test("[atoms.button.target] the Floating example's trigger and close are hairline Buttons at control height, and still open and close the panel", async ({ page }) => {
+  await openPlayground(page, "floating", "Floating");
+  const trigger = page.getByRole("button", { name: "설정 열기", exact: true });
+  await expectStyle(trigger, { height: tokens.shape.control.height.md, borderTopStyle: "solid", borderTopWidth: tokens.shape.stroke.border, borderTopColor: accentProfile("primary", "hairline").border });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "설정", exact: true });
+  await expect(dialog).toBeVisible();
+  const close = page.getByRole("button", { name: "설정 닫기", exact: true });
+  await expectStyle(close, { height: tokens.shape.control.height.md, borderTopStyle: "solid", borderTopWidth: tokens.shape.stroke.border });
+  await close.click();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("[primitives.selectable.input-paths] selection survives press releases and follows keyboard input", async ({ page }) => {
   await openPlayground(page, "selectable", "Selectable");
   const button = page.getByTestId("select-example");
@@ -43,19 +65,22 @@ test("[primitives.selectable.input-paths] selection survives press releases and 
 test("[primitives.paint.hover] a hoverable Paint takes its tint under a pointer that can hover, and a blocked one does not", async ({ page }) => {
   await openPlayground(page, "paint", "Paint");
   const element = page.getByTestId("paint-example");
+  // Without hoverable there is no tint layer to take, whatever the pointer does.
   await expect(element).toHaveCSS("background-image", "none");
-  // Without hoverable the tint is never taken.
   await element.hover();
   await expect(element).toHaveCSS("background-image", "none");
   await page.getByRole("switch", { name: "hoverable", exact: true }).check();
-  await element.hover();
-  await expect(element).not.toHaveCSS("background-image", "none");
   await page.mouse.move(0, 0);
-  await expect(element).toHaveCSS("background-image", "none");
+  await expectStyle(element, tint("transparent"));
+  await element.hover();
+  if (!("tint" in solid.hover)) throw new Error("a solid face answers a hover with a tint");
+  await expectStyle(element, tint(solid.hover.tint));
+  await page.mouse.move(0, 0);
+  await expectStyle(element, tint("transparent"));
   // A target that is blocked does not take it either.
   await page.getByRole("switch", { name: "aria-disabled", exact: true }).check();
   await element.hover();
-  await expect(element).toHaveCSS("background-image", "none");
+  await expectStyle(element, tint("transparent"));
 });
 
 test.describe("on a pointer that cannot hover", () => {
@@ -68,7 +93,7 @@ test.describe("on a pointer that cannot hover", () => {
     const element = page.getByTestId("paint-example");
     await page.getByRole("switch", { name: "hoverable", exact: true }).check();
     await element.tap();
-    await expect(element).toHaveCSS("background-image", "none");
+    await expectStyle(element, tint("transparent"));
   });
 });
 
@@ -216,7 +241,7 @@ test("[primitives.floating.portal] popover portals, anchors, dismisses and resto
 
 test("[primitives.floating.nesting] [primitives.floating.focus-restore] nested modal closes only the top panel, contains focus and restores each trigger", async ({ page }) => {
   await page.goto("/playground/floating");
-  await page.getByRole("switch", { name: "modal", exact: true }).check();
+  await page.getByRole("combobox", { name: "presentation", exact: true }).selectOption("modal");
   const trigger = page.getByRole("button", { name: "설정 열기", exact: true });
   await trigger.click();
   const outer = page.getByRole("dialog", { name: "설정", exact: true });
@@ -252,6 +277,76 @@ test("[primitives.floating.dismiss] outside dismissal can be disabled while Esca
   await dialog.getByRole("textbox", { name: "표시 이름", exact: true }).focus();
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
+});
+
+// The distance from the trigger to the panel across the side the panel settled on, once it has stopped rising into place.
+const gapOf = async (trigger: Locator, panel: Locator) => {
+  await expect(panel).not.toHaveAttribute("data-presence", /.*/);
+  const [from, to] = [(await trigger.boundingBox())!, (await panel.boundingBox())!];
+  return (await panel.getAttribute("data-placement")) === "top" ? from.y - (to.y + to.height) : to.y - (from.y + from.height);
+};
+
+test("[primitives.floating.geometry] a popover keeps the sm gap from its trigger, and the step that offset names", async ({ page }) => {
+  await page.goto("/playground/floating");
+  const trigger = page.getByRole("button", { name: "설정 열기", exact: true });
+  const panel = page.getByRole("dialog", { name: "설정", exact: true });
+  // A closed panel is hidden from the role query as soon as it starts leaving; it is gone when it is out of the page.
+  const gone = page.locator("[data-presentation]");
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  expect(await gapOf(trigger, panel)).toBeCloseTo(SHAPE_SOURCE.space.sm, 1);
+  await page.keyboard.press("Escape");
+  await expect(gone).toHaveCount(0);
+  await page.getByRole("combobox", { name: "offset", exact: true }).selectOption("md");
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  expect(await gapOf(trigger, panel)).toBeCloseTo(SHAPE_SOURCE.space.md, 1);
+  await page.keyboard.press("Escape");
+  await expect(gone).toHaveCount(0);
+  await page.getByRole("combobox", { name: "offset", exact: true }).selectOption("none");
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  expect(await gapOf(trigger, panel)).toBeCloseTo(0, 1);
+});
+
+test("[primitives.floating.geometry] a popover pushed against the viewport edge keeps the gutter from it", async ({ page }) => {
+  await page.goto("/playground/floating");
+  const trigger = page.getByRole("button", { name: "설정 열기", exact: true });
+  await trigger.evaluate((element) => { Object.assign(element.style, { position: "fixed", top: "120px", insetInlineEnd: "0" }); });
+  await trigger.click();
+  const panel = page.getByRole("dialog", { name: "설정", exact: true });
+  await expect(panel).toBeVisible();
+  await expect(panel).not.toHaveAttribute("data-presence", /.*/);
+  const right = await panel.evaluate((element) => element.getBoundingClientRect().right);
+  const edge = await page.evaluate(() => document.documentElement.clientWidth);
+  expect(edge - right).toBeCloseTo(SHAPE_SOURCE.space.lg, 1);
+});
+
+test("[primitives.floating.presentation] a popover says where it settled beside its trigger, and a modal is placed against nothing", async ({ page }) => {
+  await page.goto("/playground/floating");
+  await page.getByRole("button", { name: "설정 열기", exact: true }).click();
+  const panel = page.getByRole("dialog", { name: "설정", exact: true });
+  await expect(panel).toHaveAttribute("data-presentation", "popover");
+  await expect(panel).toHaveAttribute("data-placement", /^(top|bottom)$/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-presentation]")).toHaveCount(0);
+  await page.getByRole("combobox", { name: "presentation", exact: true }).selectOption("modal");
+  await page.getByRole("button", { name: "설정 열기", exact: true }).click();
+  await expect(panel).toHaveAttribute("data-presentation", "modal");
+  await expect(panel).not.toHaveAttribute("data-placement", /.*/);
+});
+
+test("[primitives.draggable.keyboard-step] an arrow key moves the box by a step of the gap scale, sm unless keyboardStep names another", async ({ page }) => {
+  await openPlayground(page, "draggable", "Draggable");
+  const handle = page.getByRole("button", { name: "패널 이동", exact: true });
+  const position = page.getByTestId("position");
+  await handle.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(position).toHaveText(`x: ${SHAPE_SOURCE.space.sm}, y: 0`);
+  await page.getByRole("combobox", { name: "keyboardStep", exact: true }).selectOption("md");
+  await handle.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(position).toHaveText(`x: ${SHAPE_SOURCE.space.sm}, y: ${SHAPE_SOURCE.space.md}`);
 });
 
 test("hook composition keeps press and focus behavior on one node", async ({ page }) => {
