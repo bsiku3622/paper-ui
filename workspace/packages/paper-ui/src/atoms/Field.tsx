@@ -22,9 +22,9 @@ import {
 } from "react";
 
 import { joinClass } from "../internal/joinClass";
-import { resolveControlFontSize, resolvePreset, resolveSurface } from "../resolvers";
-import type { Status, ControlFontSize, ControlShape, ControlSize, Surface } from "../tokens";
-import { Icon } from "../primitives";
+import { resolveControlFontSize, resolvePreset, resolveFill } from "../resolvers";
+import type { Status, ControlFontSize, ControlShape, ControlSize, SurfaceFill } from "../tokens";
+import { Icon, useFormFieldControl } from "../primitives";
 import { textNumericClass } from "../styles/typography.css";
 import { fieldWrap, fieldInput, fieldInputLeading, fieldSize, fieldStatus, fieldAlign, fieldAdornment, fieldAction, fieldPill } from "./Field.css";
 
@@ -34,7 +34,7 @@ export type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className"
   size?: ControlSize;
   // 면의 깊이 — raised 가 기본, sunken 은 canvas 안에서 살짝 눌린 검색·필터 입력에 적합하다. 다크에서는
   // sunken 이 canvas 와 같은 단계라 canvas 위에서는 border 가 구분하고, raised 위에서는 두 모드 모두 물러나 보인다.
-  surface?: Extract<Surface, "raised" | "sunken">;
+  fill?: Extract<SurfaceFill, "raised" | "sunken">;
   fontSize?: ControlFontSize;
   // 실루엣 — Button·Badge 와 같은 어휘. pill 은 알약(검색창 결).
   shape?: ControlShape;
@@ -74,7 +74,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   {
     status,
     size = "md",
-    surface = "raised",
+    fill = "raised",
     fontSize,
     shape = "rounded",
     numeric,
@@ -88,7 +88,11 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
     value,
     defaultValue,
     onChange,
+    id,
     disabled,
+    required,
+    "aria-invalid": ariaInvalid,
+    "aria-describedby": describedBy,
     className,
     style,
     "data-testid": testid,
@@ -96,6 +100,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   },
   ref,
 ) {
+  const { controlProps } = useFormFieldControl({ id, disabled, required, "aria-invalid": ariaInvalid, "aria-describedby": describedBy, status });
   const innerRef = useRef<HTMLInputElement | null>(null);
   const setRef = useCallback(
     (el: HTMLInputElement | null) => {
@@ -130,14 +135,14 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
     onClear?.();
   };
 
-  const showClear = !!clearable && hasValue && !disabled;
+  const showClear = !!clearable && hasValue && !controlProps.disabled;
 
   return (
     // 래퍼는 위젯이 아니라 여백 클릭을 안쪽 input 으로 넘기는 표현용 컨테이너다 —
     // 진짜 컨트롤은 input 이라 role·키보드를 붙이는 게 오히려 틀리다.
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- 여백 클릭만 안쪽 input 으로 넘긴다
     <div
-      className={joinClass(fieldWrap, resolveSurface(surface), fieldSize[size], resolvePreset("field", size), resolveControlFontSize(fontSize), numeric && textNumericClass, shape === "pill" && fieldPill, status && fieldStatus[status], className)}
+      className={joinClass(fieldWrap, resolveFill(fill), fieldSize[size], resolvePreset("field", size), resolveControlFontSize(fontSize), numeric && textNumericClass, shape === "pill" && fieldPill, status && fieldStatus[status], className)}
       style={style}
       data-testid={testid}
       data-status={status}
@@ -163,10 +168,9 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         value={value}
         defaultValue={defaultValue}
         onChange={handleChange}
-        disabled={disabled}
-        aria-invalid={status === "error" || undefined}
         className={joinClass(fieldInput, fieldInputLeading[size], align && fieldAlign[align])}
         {...rest}
+        {...controlProps}
       />
       {showClear ? (
         <button type="button" className={fieldAction} onClick={clear} aria-label="지우기">

@@ -15,6 +15,14 @@ export const named = <T extends object>(code: string, value: T): T => {
   return value;
 };
 
+const CLASS_CODES = new Map<string, string>();
+
+// A class string the page builds with a function, with the call the code panel shows for it.
+export const classNamed = (code: string, value: string): string => {
+  CLASS_CODES.set(value, code);
+  return value;
+};
+
 // Props that reach the element through `{...expression}`: the printer writes the expression instead
 // of the keys it produced.
 export const spreadOf = <E extends ReactElement>(element: E, code: string, keys: readonly string[]): E => {
@@ -30,7 +38,7 @@ export const sourceOf = codeOf;
 const isComponent = (value: unknown): boolean =>
   typeof value === "function" || (typeof value === "object" && value !== null && "$$typeof" in value);
 
-// Every component the package exports, and its compound statics (Overlay.Content, Select.Option).
+// Every component the package exports, and its compound statics (Floating.Content, Select.Option).
 export const componentNames = (parts: Readonly<Record<string, ElementType>> = {}): Map<unknown, string> => {
   const names = new Map<unknown, string>();
   for (const [key, value] of Object.entries(paperUi)) {
@@ -100,7 +108,9 @@ const attributes = (element: ReactElement, name: string, options: PrintOptions):
     if (prop === "ref" && codeOf(value) === undefined) continue;
     if (prop === "className") {
       const kept = String(value).split(/\s+/).filter((token) => token && !options.ignoreClasses?.has(token));
-      if (kept.length) out.push(`className=${quote(kept.join(" "))}`);
+      const call = CLASS_CODES.get(kept.join(" "));
+      if (call) out.push(`className={${call}}`);
+      else if (kept.length) out.push(`className=${quote(kept.join(" "))}`);
       continue;
     }
     if (value === false) { if (own[prop] === true) out.push(`${prop}={false}`); continue; }
@@ -171,8 +181,8 @@ const interpret = (raw: string): AttrValue => {
   return { expression: raw };
 };
 
-// The first `<name …>` in the code. A name is followed by whitespace, `>` or `/`, so Overlay does
-// not match Overlay.Content.
+// The first `<name …>` in the code. A name is followed by whitespace, `>` or `/`, so Floating does
+// not match Floating.Content.
 export const parseOpeningTag = (code: string, name: string): OpeningTag | undefined => {
   let start = code.indexOf(`<${name}`);
   while (start >= 0 && !/[\s>/]/.test(code[start + name.length + 1] ?? "")) start = code.indexOf(`<${name}`, start + 1);

@@ -10,6 +10,7 @@ import {
   Field,
   Inline,
   Stack,
+  Surface,
   Text,
 } from "@studio-baeks/paper-ui";
 import { tokens, type Status } from "@studio-baeks/paper-ui/tokens";
@@ -48,16 +49,16 @@ const FILTERS: { label: string; accent: "info" | "success" | "warning" | "error"
 const AppMockup = () => {
   const [tab, setTab] = useState("all");
   return (
-    <div className="home-mockup">
+    <Surface elevation="overlay" className="home-mockup">
       <div className="home-mockup-bar">
         <Inline gap="xs">
           {[0, 1, 2].map((i) => (
-            <Box key={i} surface="sunken" radius="full" style={{ width: "0.6rem", height: "0.6rem" }} />
+            <Surface key={i} fill="sunken" radius="full" style={{ width: "0.6rem", height: "0.6rem" }} />
           ))}
         </Inline>
-        <Box surface="canvas" radius="full" paddingX="sm" style={{ marginInline: "auto", border: `${tokens.shape.stroke.border} solid ${tokens.color.border.base}` }}>
+        <Surface fill="canvas" radius="full" paddingX="sm" style={{ marginInline: "auto", border: `${tokens.shape.stroke.border} solid ${tokens.color.border.base}` }}>
           <Text variant="caption" as="span" ink="tertiary">app.studio-baeks.dev / issues</Text>
-        </Box>
+        </Surface>
       </div>
 
       <div className="home-mockup-body">
@@ -71,7 +72,7 @@ const AppMockup = () => {
 
           <div className="home-nav">
             {NAV.map((n) => (
-              <div key={n.label} className="home-navitem" data-active={n.active}>
+              <div key={n.label} className="home-navitem" data-selected={n.active || undefined}>
                 <Dot ink={n.active ? "primary" : "tertiary"} size="xs" />
                 {n.label}
               </div>
@@ -125,7 +126,7 @@ const AppMockup = () => {
           </Box>
         </main>
       </div>
-    </div>
+    </Surface>
   );
 };
 
@@ -134,7 +135,7 @@ export const Home = () => (
     <SiteNav />
 
     <Box paddingX="xl">
-      <Box data-testid="home-column" maxWidth="container.content" width="full" style={{ marginInline: "auto" }}>
+      <Box data-testid="home-column" maxWidth="container.content" width="full" style={{ marginInline: "auto", isolation: "isolate" }}>
         {/* ── Hero ─────────────────────────────────────────────── */}
         <div className="home-hero">
           <Inline gap="sm" align="center" style={{ marginBottom: tokens.layout.gap.lg }}>

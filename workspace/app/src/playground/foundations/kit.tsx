@@ -1,11 +1,11 @@
 // Foundations kit — Typography, Shape, Layout and Motion are drawn with this board, in the order the
 // system is built: its source values, the roles that select from them, then the presets or recipes
 // that combine roles into components. Color keeps its own form (AGENTS.md). The display parts at the
-// end — Swatch, Chip, StepGrid and Meter — are how every page paints a value read from a source.
+// end — Swatch, Chip, StepGrid, Meter, Travel and Curve — are how every page paints a value read from a source.
 
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-import { Box, Stack, Text } from "@studio-baeks/paper-ui";
+import { Stack, Surface, Text } from "@studio-baeks/paper-ui";
 
 import * as s from "./kit.css";
 
@@ -24,14 +24,14 @@ export const FoundationSection = ({ title, description, children }: { title: str
 
 // `template` is the board's column tracks; header, groups and rows inherit them.
 export const Board = ({ columns, template, minWidth, children }: { columns: Column[]; template: string; minWidth?: string; children: ReactNode }) => (
-  <Box className={s.board} surface="raised" border radius="lg" padding="md">
+  <Surface className={s.board} fill="raised" border radius="lg" padding="md">
     <div className={s.grid} style={{ gridTemplateColumns: `0 ${template} 0`, minWidth }}>
       <div className={s.header}>
         {columns.map((column) => <Text key={column.label} className={s.align[column.align ?? "start"]} variant="label" ink="primary">{column.label}</Text>)}
       </div>
       {children}
     </div>
-  </Box>
+  </Surface>
 );
 
 export const BoardGroup = ({ label, children }: { label?: string; children: ReactNode }) => (
@@ -114,11 +114,11 @@ export const Ladder = ({ values }: { values: string[] }) => (
 
 // One palette step, painted with its generated colour.
 export const Swatch = ({ color, label }: { color: string; label: string }) => (
-  <Box className={s.swatch} border radius="sm" title={`${label} · ${color}`} aria-label={`${label} ${color}`} style={{ background: color }} />
+  <Surface className={s.swatch} border radius="sm" title={`${label} · ${color}`} aria-label={`${label} ${color}`} style={{ background: color }} />
 );
 
 // A semantic role as it renders now, painted through its token.
-export const Chip = ({ path }: { path: s.ChipRole }) => <Box className={`${s.chipBox} ${s.chip[path]}`} border radius="sm" />;
+export const Chip = ({ path }: { path: s.ChipRole }) => <Surface className={`${s.chipBox} ${s.chip[path]}`} border radius="sm" />;
 
 export const StepGrid = ({ steps, children, ...rest }: { steps: number; children: ReactNode; "data-testid"?: string }) => (
   <div className={s.stepGrid} style={{ [s.stepsProperty]: steps } as CSSProperties} {...rest}>{children}</div>
@@ -128,3 +128,18 @@ export const StepGrid = ({ steps, children, ...rest }: { steps: number; children
 export const Meter = ({ value, max }: { value: number; max: number }) => (
   <div className={s.bar} style={{ width: `${Math.round((value / max) * 1000) / 10}%` }} />
 );
+
+// A dot that crosses its track while the pointer is over it, with the given timing.
+export const Travel = ({ duration, easing }: { duration: string; easing: string }) => (
+  <div className={s.travelTrack} title="포인터를 올리면 움직입니다">
+    <span className={s.travelDot} style={{ transitionDuration: duration, transitionTimingFunction: easing }} />
+  </div>
+);
+
+// The easing drawn as its curve on a 64 × 32 plot.
+export const Curve = ({ easing }: { easing: string }) => {
+  const points = /cubic-bezier\(([^)]+)\)/.exec(easing)?.[1]?.split(",").map(Number) ?? [0, 0, 1, 1];
+  const [x1 = 0, y1 = 0, x2 = 1, y2 = 1] = points;
+  const d = `M0 32 C ${x1 * 64} ${32 - y1 * 32}, ${x2 * 64} ${32 - y2 * 32}, 64 0`;
+  return <svg className={s.curve} viewBox="-2 -6 68 44" aria-hidden="true"><path d={d} /></svg>;
+};

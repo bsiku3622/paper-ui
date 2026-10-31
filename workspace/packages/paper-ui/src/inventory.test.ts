@@ -4,21 +4,21 @@ import { describe, expect, it } from "vitest";
 
 import * as pkg from "./index";
 import * as tokensEntry from "./tokens/public";
-import { INVENTORY, PRIMITIVE_GROUPS } from "./inventory";
+import { INVENTORY, PRIMITIVE_GROUPS, PRIMITIVE_ORDERS } from "./inventory";
 
 const exported = pkg as unknown as Record<string, unknown>;
 const primitives = Object.values(INVENTORY.primitives);
 const components: readonly string[] = [...primitives.flatMap((group) => group.components), ...INVENTORY.atoms];
 const functions: readonly string[] = [
-  ...primitives.flatMap((group) => group.hooks),
+  ...primitives.flatMap((group) => [...group.hooks, ...("functions" in group ? group.functions : [])]),
   ...Object.values(INVENTORY.utilities).flat(),
-  ...INVENTORY.classes,
 ];
-const listed: readonly string[] = [...components, ...functions];
+const classes: readonly string[] = INVENTORY.classes;
+const listed: readonly string[] = [...components, ...functions, ...classes];
 
 describe("INVENTORY", () => {
   it("lists exactly the value exports of '.'", () => {
-    expect(Object.keys(pkg).sort()).toEqual([...listed, "INVENTORY", "PRIMITIVE_GROUPS"].sort());
+    expect(Object.keys(pkg).sort()).toEqual([...listed, "INVENTORY", "PRIMITIVE_ORDERS", "PRIMITIVE_GROUPS"].sort());
   });
 
   it("lists exactly the value exports of '/tokens' as foundations", () => {
@@ -30,8 +30,10 @@ describe("INVENTORY", () => {
     expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([]);
   });
 
-  it("keeps PRIMITIVE_GROUPS the order of the primitive categories", () => {
+  it("keeps PRIMITIVE_GROUPS the order of the primitive categories, the first order before the second", () => {
     expect(Object.keys(INVENTORY.primitives)).toEqual([...PRIMITIVE_GROUPS]);
+    expect([...PRIMITIVE_GROUPS]).toEqual([...PRIMITIVE_ORDERS.first, ...PRIMITIVE_ORDERS.second]);
+    expect(exported.PRIMITIVE_ORDERS).toBe(PRIMITIVE_ORDERS);
   });
 
   it("lists a function or a forwardRef object for every component", () => {
@@ -54,6 +56,14 @@ describe("INVENTORY", () => {
 
   it("lists a function for every hook and utility", () => {
     for (const name of functions) expect(typeof exported[name], name).toBe("function");
+  });
+
+  it("lists a class function or a map of class names for every class", () => {
+    for (const name of classes) {
+      const value = exported[name];
+      const isMap = typeof value === "object" && value !== null && Object.values(value).every((entry) => typeof entry === "string" && entry !== "");
+      expect(typeof value === "function" || isMap, name).toBe(true);
+    }
   });
 
   it("renders as='section' as a <section> for every polymorphic entry", () => {

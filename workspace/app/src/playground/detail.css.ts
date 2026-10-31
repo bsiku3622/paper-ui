@@ -2,7 +2,7 @@
 
 import { globalStyle } from "@vanilla-extract/css";
 
-import { SURFACES, tokens } from "@studio-baeks/paper-ui/tokens";
+import { SURFACE_FILLS, focusRing, tokens } from "@studio-baeks/paper-ui/tokens";
 
 const BP = tokens.layout.breakpoint;
 
@@ -27,6 +27,7 @@ globalStyle(".preview-stage", {
   borderRadius: tokens.shape.radius.surface.lg,
   border: `${tokens.shape.stroke.border} solid ${tokens.color.border.base}`,
   overflow: "auto",
+  isolation: "isolate",
 });
 globalStyle(".preview-stage--track", { background: tokens.color.control.track });
 
@@ -34,7 +35,6 @@ globalStyle(".preview-surface-switcher", {
   position: "absolute",
   top: tokens.layout.gap.sm,
   left: tokens.layout.gap.sm,
-  zIndex: tokens.layout.elevation.raised.z,
   display: "flex",
   gap: tokens.layout.gap.xs,
 });
@@ -49,14 +49,11 @@ globalStyle(".preview-surface-button", {
   color: tokens.color.ink.primary,
   cursor: "pointer",
 });
-for (const surface of SURFACES) globalStyle(`.preview-surface-button[data-bg="${surface}"]`, { background: tokens.color.bg[surface] });
+for (const surface of SURFACE_FILLS) globalStyle(`.preview-surface-button[data-bg="${surface}"]`, { background: tokens.color.bg[surface] });
 globalStyle('.preview-surface-button[data-bg="track"]', { background: tokens.color.control.track });
 globalStyle('.preview-surface-button[aria-pressed="true"]', { borderColor: tokens.color.border.strong });
 globalStyle(".preview-surface-button:hover", { borderColor: tokens.color.border.hover });
-globalStyle(".preview-surface-button:focus-visible", {
-  outline: `${tokens.shape.focus.width} solid ${tokens.color.interaction.focus}`,
-  outlineOffset: tokens.shape.focus.offset,
-});
+globalStyle(".preview-surface-button:focus-visible", focusRing);
 
 // 자체 면과 외곽 형상이 사용성의 일부인 미리보기(지금은 Draggable의 무대)는 카드에
 // 다시 가두지 않고 실제 페이지에 놓였을 때의 직각 silhouette를 그대로 평가한다.
@@ -122,7 +119,6 @@ globalStyle(".code-actions", {
   position: "absolute",
   top: tokens.layout.gap.sm,
   right: tokens.layout.gap.sm,
-  zIndex: tokens.layout.elevation.raised.z,
   display: "flex",
   alignItems: "center",
   gap: tokens.layout.gap.xs,

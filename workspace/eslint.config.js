@@ -4,12 +4,19 @@ import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import paper from "./eslint-rules/paper.js";
 
-const rawSourcePatterns = ["palette", "color-ladder", "colors", "shape", "shape-recipes", "layout"]
+const rawSourcePatterns = ["palette", "color-ladder", "colors", "shape", "shape-recipes", "layout", "motion"]
   .flatMap((name) => ["", ".ts", ".js"].map((extension) => `**/tokens/${name}${extension}`));
 const rawBarrelRestriction = {
   regex: String.raw`(?:^|/)(?:tokens(?:/index(?:\.[tj]s)?)?|@studio-baeks/paper-ui)$`,
-  importNames: ["COLOR_VALUES", "COLOR_VALUES_DARK", "PALETTE", "SHAPE_SOURCE", "SHAPE_VALUES", "SHAPE_RECIPES", "SPACE", "ANATOMY", "LAYOUT_SOURCE", "LAYOUT_VALUES"],
+  importNames: ["COLOR_VALUES", "COLOR_VALUES_DARK", "PALETTE", "SHAPE_SOURCE", "SHAPE_VALUES", "SHAPE_RECIPES", "SPACE", "ANATOMY", "LAYOUT_SOURCE", "LAYOUT_VALUES", "MOTION", "MOTION_LOOPS", "MOTION_REDUCED"],
   message: "Raw source를 barrel로 우회하지 말고 semantic tokens를 사용하세요.",
+};
+
+// React Aria is an implementation detail of the package: every import of it lives in src/internal/aria, behind
+// Paper's own names and types. Nothing else imports it, and nothing imports @react-stately at all.
+const ariaBoundary = {
+  group: ["@react-aria/*", "@react-stately/*", "@react-types/*", "react-aria", "react-aria/*", "react-aria-components", "react-aria-components/*", "react-stately", "react-stately/*"],
+  message: "React Aria 는 packages/paper-ui/src/internal/aria 안에서만 import 한다. 밖에서는 Paper 의 hook · 타입을 쓴다.",
 };
 
 // 절대 규칙을 문서가 아니라 빌드가 지킨다.
@@ -75,6 +82,14 @@ export default [
     },
   },
 
+  // ── React Aria 경계 ─────────────────────────────────────────────────────────
+  // 아래 규칙 2 의 블록들은 같은 규칙의 옵션을 바꾸므로 ariaBoundary 를 patterns 에 함께 싣는다.
+  {
+    files: ["**/*.{js,mjs,cjs,ts,tsx}"],
+    ignores: ["packages/paper-ui/src/internal/aria/**"],
+    rules: { "no-restricted-imports": ["error", { patterns: [ariaBoundary] }] },
+  },
+
   // ── 규칙 1 — raw 색·크기 값 금지 ─────────────────────────────────────────
   // OKLCH source는 L0 palette, generated HEX token은 L1 generator에만. 소비처에 raw HEX를
   // 쓰면 같은 색의 정본이 두 곳이 된다.
@@ -102,6 +117,7 @@ export default [
         "error",
         {
           patterns: [
+            ariaBoundary,
             rawBarrelRestriction,
             {
               group: rawSourcePatterns,
@@ -123,12 +139,12 @@ export default [
       "no-restricted-imports": [
         "error",
         {
-          patterns: [rawBarrelRestriction, {
+          patterns: [ariaBoundary, rawBarrelRestriction, {
             group: [
               ...rawSourcePatterns,
-              ...["colors", "palette", "color-recipes", "shape", "shape-recipes", "layout", "typography"].map((name) => `!../../../../packages/paper-ui/src/tokens/${name}`),
+              ...["colors", "palette", "color-recipes", "shape", "shape-recipes", "layout", "typography", "motion"].map((name) => `!../../../../packages/paper-ui/src/tokens/${name}`),
             ],
-            message: "규칙 2 — inspector에서 허용한 source(colors·palette·color-recipes·shape·shape-recipes·layout·typography) 외의 raw VALUES는 직접 import하지 않는다.",
+            message: "규칙 2 — inspector에서 허용한 source(colors·palette·color-recipes·shape·shape-recipes·layout·typography·motion) 외의 raw VALUES는 직접 import하지 않는다.",
           }],
         },
       ],
@@ -145,7 +161,7 @@ export default [
       "no-restricted-imports": [
         "error",
         {
-          patterns: [{
+          patterns: [ariaBoundary, {
             group: rawSourcePatterns,
             message:
               "규칙 2 — palette·ladder·raw VALUES는 소비처에서 import하지 않는다. tokens 배럴의 semantic var 참조를 쓰라.",
@@ -167,7 +183,7 @@ export default [
         runtime: {
           "internal/aria/**": "anchored position and Aria press styles",
           "internal/measure.ts": "measured lengths of the moment",
-          "theme/source-carry.ts": "the Overlay's opener source carry",
+          "theme/source-carry.ts": "the Floating's opener source carry",
         },
       }],
     },
