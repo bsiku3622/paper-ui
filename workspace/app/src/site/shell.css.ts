@@ -33,6 +33,9 @@ export const frame = style({
   boxSizing: "border-box",
 });
 
+// The wordmark is a block, so the line box around it adds nothing to its height.
+export const logoMark = style({ display: "block" });
+
 // ── Header ───────────────────────────────────────────────────────────────────
 // One row of the frame; below md the links drop to a second row under the brand instead of breaking per
 // character, and the header leaves the top of the screen with the rest of the page.
@@ -66,16 +69,14 @@ export const brand = style({ gridArea: "brand", display: "inline-flex" });
 export const headerNav = style({ gridArea: "nav" });
 export const headerTools = style({ gridArea: "tools", justifySelf: "end" });
 
-// A link of the chrome. `bar` is a link of the navigation bar; `plain` carries no mark of its own, for a
-// brand or a link set in a Text.
+// How a Link of the chrome is inked. `bar` is a link of the navigation bar; `plain` is the brand and the skip link.
 export const navLink = styleVariants({
   bar: {
     padding: `${tokens.shape.inset.xs} ${tokens.shape.inset.sm}`,
     color: tokens.color.ink.secondary,
-    textDecoration: "none",
     selectors: { '&[aria-current="page"]': { color: tokens.color.ink.primary } },
   },
-  plain: { color: tokens.color.ink.primary, textDecoration: "none" },
+  plain: { color: tokens.color.ink.primary },
 });
 
 // The first Tab on every page. It appears at the top left once it has focus.
@@ -86,8 +87,6 @@ export const skipLink = style({
   paddingBlock: tokens.shape.inset.sm,
   paddingInline: tokens.shape.inset.md,
   borderRadius: tokens.shape.radius.control,
-  color: tokens.color.ink.primary,
-  textDecoration: "none",
 });
 
 // ── Sidebar and content ──────────────────────────────────────────────────────

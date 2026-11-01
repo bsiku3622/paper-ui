@@ -12,7 +12,8 @@ import {
 } from "react";
 
 import { joinClass } from "../internal/joinClass";
-import { Icon, mergeProps } from "../primitives";
+import { Icon } from "../primitives/Icon";
+import { mergeProps } from "../primitives/composition";
 import { fieldPaint, selectArrowPaint, selectEmptyPaint } from "../primitives/paint/recipes.css";
 import { resolveControlFontSize, resolveFill, resolvePreset } from "../resolvers";
 import { CONTROL_ICON, type ControlFontSize, type ControlShape, type ControlSize, type Status, type SurfaceFill } from "../tokens";
@@ -46,7 +47,7 @@ const SelectRoot = forwardRef<HTMLSelectElement, SelectProps>(function SelectRoo
       className={joinClass(inputFrame, fieldPaint, selectEmptyPaint, selectWrap, resolveFill(fill), selectSize[size], resolvePreset("field", size), resolveControlFontSize(fontSize), shape === "pill" && inputFramePill, className)}
       {...frameProps}
     >
-      <select ref={ref} className={selectRoot} {...mergeProps(focusHandlers, rest, controlProps)}>
+      <select ref={ref} className={selectRoot} {...mergeProps(rest, focusHandlers, controlProps)}>
         {children}
       </select>
       <Icon size={CONTROL_ICON[size]} className={joinClass(selectArrow, selectArrowPaint, selectArrowSize[size])}><path d="m6 9 6 6 6-6" /></Icon>

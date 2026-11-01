@@ -2,11 +2,12 @@
 
 import { globalStyle, style, styleVariants } from "@vanilla-extract/css";
 
-import { SURFACE_FILLS, codeRule, focusRing, tokens } from "@studio-baeks/paper-ui/tokens";
+import { SURFACE_FILLS, codeRule, tokens } from "@studio-baeks/paper-ui/tokens";
 
-import { narrow, navHeight } from "../site/shell.css";
+import { navHeight } from "../site/shell.css";
 
 const BP = tokens.layout.breakpoint;
+const narrow = `screen and (max-width: ${BP.md})`;
 
 export const detailBody = style({
   display: "grid",
@@ -65,9 +66,8 @@ export const surfaceButton = styleVariants(
     ...face,
     selectors: {
       '&[aria-pressed="true"]': { borderColor: tokens.color.border.strong },
-      "&:hover": { borderColor: tokens.color.border.hover },
-      "&:focus-visible": focusRing,
     },
+    "@media": { "(hover: hover)": { selectors: { "&:hover": { borderColor: tokens.color.border.hover } } } },
   }),
 );
 

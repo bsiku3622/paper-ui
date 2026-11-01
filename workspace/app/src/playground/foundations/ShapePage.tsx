@@ -1,17 +1,17 @@
-import { Badge, Button, Checkbox, Field, Icon, Radio, Select, Spinner, Switch, Textarea } from "@studio-baeks/paper-ui";
+import { Badge, Button, Checkbox, Field, Icon, Marker, Radio, Select, Spinner, Switch, Text, Textarea } from "@studio-baeks/paper-ui";
 import { tokens, CONTROL_SIZES, DIMENSIONS, ICON_SIZES, MEASURES, SPACES, type ControlSize } from "@studio-baeks/paper-ui/tokens";
+import { SHAPE_RECIPES, SHAPE_SOURCE } from "@paper-ui/inspect/shape";
 
-import { SHAPE_SOURCE } from "../../../../packages/paper-ui/src/tokens/shape";
-import { SHAPE_RECIPES } from "../../../../packages/paper-ui/src/tokens/shape-recipes";
 import { Board, BoardGroup, BoardRow, Cell, Computed, FoundationSection, Ladder, MatrixCell, Meter, TokenCell, ValueCell, resolved } from "./kit";
+import { PlusIcon } from "../../compositions/icons";
 import { leafPaths, valueAt } from "./paths";
-import { TARGET_NOTES } from "./shape-roles";
+import { ROLE_ALIASES, ROLE_FORMULAS, TARGET_NOTES } from "./shape-roles";
 import * as s from "./foundations.css";
 
 const shape = tokens.shape;
 const r = SHAPE_RECIPES;
 const maxOf = (scale: Record<string, number>) => Math.max(...Object.values(scale));
-const Plus = () => <Icon size="caption"><path d="M12 5v14M5 12h14" /></Icon>;
+const Plus = () => <PlusIcon size="caption" />;
 
 const SOURCE_COLUMNS = [{ label: "Token" }, { label: "Specimen" }, { label: "Value", align: "end" as const }];
 const SOURCE_TEMPLATE = "minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr)";
@@ -87,6 +87,15 @@ const ShapeSource = () => (
         <ValueCell>{SHAPE_SOURCE.control.buttonInsetRatio}</ValueCell>
       </BoardRow>
     </BoardGroup>
+    <BoardGroup label="Selection — Checkbox와 Radio의 상자. 스위치 트랙 폭은 이 값의 2배이고, 컨트롤 높이와 따로 움직입니다">
+      {CONTROL_SIZES.map((size) => (
+        <BoardRow key={size}>
+          <TokenCell name={`shape.selection.size.${size}`} />
+          <Cell><Checkbox size={size} defaultChecked aria-label={`selection ${size}`} /></Cell>
+          <ValueCell>{resolved(shape.selection.size[size])}</ValueCell>
+        </BoardRow>
+      ))}
+    </BoardGroup>
     <BoardGroup label="Icon — 옆에 서는 Text 역할 이름">
       {ICON_SIZES.map((size) => (
         <BoardRow key={size}>
@@ -121,6 +130,16 @@ const ShapeSource = () => (
         </BoardRow>
       ))}
       <BoardRow>
+        <TokenCell name="shape.anatomy.checkbox.markShift · x · y" note="돌린 체크의 광학 보정 — 획(emphasis)의 배수" />
+        <Cell><Checkbox size="md" defaultChecked aria-label="Checkbox markShift" /></Cell>
+        <ValueCell>{SHAPE_SOURCE.anatomy.checkbox.markShift.x} · {String(SHAPE_SOURCE.anatomy.checkbox.markShift.y).replace("-", "−")}</ValueCell>
+      </BoardRow>
+      <BoardRow>
+        <TokenCell name="shape.anatomy.marker.height · position · overrun" note="칠의 높이, 글자 상자 안 위치, 좌우로 넘는 길이" />
+        <Cell><Text as="span" variant="body"><Marker>칠</Marker></Text></Cell>
+        <ValueCell>{SHAPE_SOURCE.anatomy.marker.height}% · {SHAPE_SOURCE.anatomy.marker.position}% · {n(SHAPE_SOURCE.anatomy.marker.overrun, "em")}</ValueCell>
+      </BoardRow>
+      <BoardRow>
         <TokenCell name="shape.anatomy.inline.dot" note="글자에 붙는 상태 점" />
         <Cell><Badge accent="info" dot>진행</Badge></Cell>
         <ValueCell>{n(SHAPE_SOURCE.anatomy.inline.dot, "em")}</ValueCell>
@@ -136,29 +155,34 @@ const ShapeSource = () => (
 
 const sizes = (role: Record<ControlSize, string>) => CONTROL_SIZES.map((size) => role[size]);
 
+const ALIAS_VALUES: Record<keyof typeof ROLE_ALIASES, readonly string[]> = {
+  inset: SPACES.map((step) => shape.inset[step]),
+  radius: leafPaths(SHAPE_SOURCE.radius).map((name) => valueAt(shape.radius, name) as string),
+  "control.height": sizes(shape.control.height),
+  "control.icon": sizes(shape.control.icon),
+  "control.gap": [shape.control.gap],
+  target: [shape.target.min],
+};
+
+const FORMULA_VALUES: Record<keyof typeof ROLE_FORMULAS, readonly string[]> = {
+  "control.inset.input": sizes(shape.control.inset.input),
+  "control.inset.button": sizes(shape.control.inset.button),
+};
+
 const ShapeRoles = () => (
   <Board columns={ROLE_COLUMNS} template={ROLE_TEMPLATE} minWidth="36rem">
     <BoardGroup label="Alias — 원본 변수를 그대로 가리킵니다">
-      {([
-        ["shape.inset.xs ~ 3xl", "= shape.space 같은 단계", SPACES.map((step) => shape.inset[step])],
-        ["shape.radius.*", "= shape.radius 원본", leafPaths(SHAPE_SOURCE.radius).map((name) => valueAt(shape.radius, name) as string)],
-        ["shape.control.height", "= 원본 사다리", sizes(shape.control.height)],
-        ["shape.control.icon", "= icon caption · body · subheading", sizes(shape.control.icon)],
-        ["shape.control.gap", "= shape.space.sm", [shape.control.gap]],
-        ["shape.target.min", "= shape.target 원본", [shape.target.min]],
-      ] as const).map(([name, rule, values]) => (
-        <BoardRow key={name}>
-          <TokenCell name={name} />
-          <Cell><span className={s.rule}>{rule}</span></Cell>
-          <ValueCell><Ladder values={[...values]} /></ValueCell>
+      {(Object.keys(ROLE_ALIASES) as (keyof typeof ROLE_ALIASES)[]).map((role) => (
+        <BoardRow key={role}>
+          <TokenCell name={ROLE_ALIASES[role].name} />
+          <Cell><span className={s.rule}>{ROLE_ALIASES[role].rule}</span></Cell>
+          <ValueCell><Ladder values={[...ALIAS_VALUES[role]]} /></ValueCell>
         </BoardRow>
       ))}
     </BoardGroup>
     <BoardGroup label="Formula — 쓰이는 요소에서 계산되어, 원본을 덮으면 따라 바뀝니다">
       {([
-        ["shape.control.inset.input", "(control.height − 컨트롤 글자 줄) / 2", sizes(shape.control.inset.input), "입력값 줄상자 사방에 같은 여백"],
-        ["shape.control.inset.button", `round(nearest, (control.height − 버튼 글자 줄) / 2 × ${SHAPE_SOURCE.control.buttonInsetRatio}, 1px)`, sizes(shape.control.inset.button), "라벨이 상자를 정의하므로 더 넓게"],
-        ["shape.selection.size", "control.height / 2", sizes(shape.selection.size), "그래서 스위치 트랙 폭 = 컨트롤 높이"],
+        ...(Object.keys(ROLE_FORMULAS) as (keyof typeof ROLE_FORMULAS)[]).map((role) => [`shape.${role}`, ROLE_FORMULAS[role].rule, FORMULA_VALUES[role], ROLE_FORMULAS[role].note] as const),
         ["targetReach(shape.selection.size)", "(min(표식, target.min) − target.min) / 2", sizes(r.target.selection), "최소 크기에 못 미치는 표식 밖으로 hit area가 뻗는 거리 — Switch 트랙과 Field 액션도 같은 식"],
       ] as const).map(([name, rule, values, note]) => (
         <BoardRow key={name}>
@@ -192,7 +216,7 @@ export const ShapePage = () => (
     <FoundationSection title="Shape roles" description="컴포넌트와 앱이 고르는 이름입니다. 역할은 자기 변수를 갖지 않습니다 — 원본의 별칭이거나 원본 위의 식입니다.">
       <ShapeRoles />
     </FoundationSection>
-    <FoundationSection title="Recipes" description="역할이 컴포넌트 anatomy가 되는 자리입니다. recipe에는 숫자가 없고, 아래 값은 브라우저가 식을 계산한 결과입니다.">
+    <FoundationSection title="Recipes" description="역할이 컴포넌트 anatomy가 되는 자리입니다. recipe에는 구조 값(절반 /2, 45° 회전)만 쓰고, 광학 보정 비율은 원본 anatomy에 둡니다. 아래 값은 브라우저가 식을 계산한 결과입니다.">
       <Board columns={[{ label: "Recipe" }, ...CONTROL_SIZES.map((size) => ({ label: size, align: "center" as const }))]} template="minmax(9rem, 1fr) repeat(3, minmax(10rem, 1fr))" minWidth="44rem">
         {RECIPES.map((recipe) => (
           <BoardRow key={recipe.name} size="lg">

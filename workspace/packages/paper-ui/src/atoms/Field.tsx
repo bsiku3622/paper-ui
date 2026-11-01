@@ -24,7 +24,10 @@ import {
 import { joinClass } from "../internal/joinClass";
 import { useMessages } from "../internal/locale";
 import { useMergedRef } from "../internal/refs";
-import { Icon, Pressable, Selectable, mergeProps } from "../primitives";
+import { Icon } from "../primitives/Icon";
+import { Pressable } from "../primitives/press/Pressable";
+import { Selectable } from "../primitives/select/Selectable";
+import { mergeProps } from "../primitives/composition";
 import { IconSizeContext } from "../primitives/icon-context";
 import { fieldActionPaint, fieldAdornmentPaint, fieldPaint, fieldPlaceholderPaint } from "../primitives/paint/recipes.css";
 import { resolveControlFontSize, resolvePreset, resolveFill } from "../resolvers";
@@ -125,9 +128,10 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   const [innerHasValue, setInnerHasValue] = useState(() => String(defaultValue ?? "").length > 0);
   const hasValue = value !== undefined ? String(value).length > 0 : innerHasValue;
 
+  // 호출자가 먼저 — 내부 추적은 호출자가 남긴 값을 읽는다.
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (value === undefined) setInnerHasValue(e.currentTarget.value.length > 0);
     onChange?.(e);
+    if (value === undefined) setInnerHasValue(e.currentTarget.value.length > 0);
   };
 
   // native setter + input 이벤트로 controlled·uncontrolled 양쪽에서 onChange 를 발화시킨다.
@@ -137,8 +141,8 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
     setter?.call(el, "");
     el.dispatchEvent(new Event("input", { bubbles: true }));
-    el.focus();
     onClear?.();
+    el.focus();
   };
 
   const isDisabled = controlProps.disabled === true;
@@ -173,7 +177,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
           defaultValue={defaultValue}
           onChange={handleChange}
           className={joinClass(fieldInput, fieldPlaceholderPaint, fieldInputLeading[size], align && fieldAlign[align])}
-          {...mergeProps(focusHandlers, rest, controlProps)}
+          {...mergeProps(rest, focusHandlers, controlProps)}
         />
         {showClear ? (
           <Pressable className={actionClass} onPress={clear} aria-label={clearLabel ?? messages.clear}>

@@ -1,8 +1,6 @@
 import type { StyleRule } from "@vanilla-extract/css";
 
-import { tokens } from "../tokens";
-import { controlSizes } from "../tokens/shape";
-import { SHAPE_RECIPES } from "../tokens/shape-recipes";
+import { SHAPE_RECIPES, controlSizes, tokens } from "../tokens";
 
 export const geometry = SHAPE_RECIPES;
 
@@ -15,6 +13,8 @@ export const controlGeometry = {
   // A square the height of a control, with no inset: the label is an icon.
   iconButton: controlSizes((size) => ({ height: height[size], width: height[size], paddingInline: 0 } satisfies StyleRule)),
   field: controlSizes((size) => ({ height: height[size], paddingInline: tokens.shape.control.inset.input[size] } satisfies StyleRule)),
+  // The line box a Field's value sits in: taller than the glyph line the inset reads, for the caret.
+  fieldInput: controlSizes((size) => ({ lineHeight: tokens.typography.preset.field[size].inputLeading } satisfies StyleRule)),
   select: controlSizes((size) => ({ height: height[size], paddingInline: tokens.shape.control.inset.input[size], paddingInlineEnd: geometry.select.paddingEnd[size] } satisfies StyleRule)),
   // The trailing arrow sits at the input inset.
   selectArrow: controlSizes((size) => ({ insetInlineEnd: geometry.select.arrowInset[size] } satisfies StyleRule)),
@@ -38,6 +38,17 @@ export const controlGeometry = {
       "&::after": { width: geometry.switch.thumb[size], height: geometry.switch.thumb[size], insetInlineStart: geometry.switch.inset },
       "&:checked::after": { insetInlineStart: `calc(${geometry.switch.inset} + ${geometry.switch.travel[size]})` },
     },
+  } satisfies StyleRule)),
+  // A hit area past what is drawn, on an invisible pseudo-element placed from the padding box, so a bordered mark starts
+  // a border further out.
+  selectionReach: controlSizes((size) => ({
+    selectors: { "&::before": { content: "''", position: "absolute", inset: `calc(${geometry.target.selection[size]} - ${tokens.shape.stroke.border})` } },
+  } satisfies StyleRule)),
+  switchReach: controlSizes((size) => ({
+    selectors: { "&::before": { content: "''", position: "absolute", insetBlock: geometry.target.switchBlock[size], insetInline: 0 } },
+  } satisfies StyleRule)),
+  fieldActionReach: controlSizes((size) => ({
+    selectors: { "&::before": { content: "''", position: "absolute", inset: geometry.target.action[size] } },
   } satisfies StyleRule)),
   badge: controlSizes((size) => ({ height: geometry.badge.height[size], paddingInline: geometry.badge.inset[size] } satisfies StyleRule)),
   spinner: controlSizes((size) => ({ width: geometry.spinner.size[size], height: geometry.spinner.size[size] } satisfies StyleRule)),

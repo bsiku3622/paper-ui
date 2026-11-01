@@ -1,7 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+import { tokens } from "../../packages/paper-ui/src/tokens";
 import { pageErrors } from "../support/console";
 import { crawlRoutes, settled } from "../support/crawl";
+import { px, roleDp } from "../support/geometry";
 import { tab } from "../support/keyboard";
 
 // The site shell: one layout route owns the chrome, the landmarks, the title, the frame and the sidebars of every page.
@@ -57,6 +59,12 @@ test("a page's title is its name, and it follows a client-side navigation", asyn
   await expect(page).toHaveTitle("paper-ui");
   await page.goto("/docs/foundations/color");
   await expect(page).toHaveTitle("Color — paper-ui");
+  await page.goto("/docs");
+  await expect(page).toHaveTitle("Overview — paper-ui");
+  for (const [route, title] of [["/docs/foundations", "Foundations"], ["/docs/primitives", "Primitives"], ["/docs/atoms", "Atoms"]] as const) {
+    await page.goto(route);
+    await expect(page).toHaveTitle(`${title} Overview — paper-ui`);
+  }
   await page.goto("/playground/icon-button");
   await expect(page).toHaveTitle("IconButton — paper-ui");
   await page.goto("/playground/foundations/motion");
@@ -80,6 +88,8 @@ test("the Demo is a product of its own: its header is the banner and its stack i
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(main(page)).toBeFocused();
+  await header(page).getByRole("link", { name: "fieldnote" }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("the first Tab shows the skip link at the top left, and Enter moves focus to the main landmark", async ({ page }) => {
@@ -153,6 +163,17 @@ test("the sidebars are one frame: Docs, the Playground, and every page body fill
   expect(new Set(Object.values(widths)).size, JSON.stringify(widths)).toBe(1);
 });
 
+test("Home's content starts where the header's content starts, at every width", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await settled(page);
+    const brand = await header(page).getByRole("link").first().boundingBox();
+    const hero = await page.getByTestId("home-column").locator("> *").first().boundingBox();
+    expect(Math.round(hero!.x), `${width}`).toBe(Math.round(brand!.x));
+  }
+});
+
 test("the head of a Docs page and of a Playground page is a crumb above the title", async ({ page }) => {
   const crumb = (title: string) => main(page).getByRole("heading", { level: 1, name: title, exact: true }).locator("xpath=preceding-sibling::*[1]/*");
   for (const [route, title, expected] of [
@@ -200,7 +221,7 @@ test("at 390 the header is static and the sidebars are closed disclosures above 
   await page.goto("/docs/foundations/color");
   await settled(page);
   await expect(header(page)).toHaveCSS("position", "static");
-  await expect(main(page)).toHaveCSS("padding-left", "16px");
+  await expect(main(page)).toHaveCSS("padding-left", px(roleDp(tokens.layout.gutter)));
   for (const [route, nav, link] of [["/docs/foundations/color", docsNav, "Typography"], ["/playground/button", playgroundNav, "Badge"]] as const) {
     await page.goto(route);
     await settled(page);

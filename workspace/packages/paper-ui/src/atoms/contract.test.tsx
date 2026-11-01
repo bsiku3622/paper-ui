@@ -3,15 +3,17 @@
 // says the same about invalid, about where its attributes go and about the ring; the selection marks (Checkbox, Radio,
 // Switch) are their own frame and say the same about invalid.
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRef, type ReactElement } from "react";
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { createRef, type FocusEvent, type ReactElement } from "react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { INVENTORY } from "../inventory";
-import { FormField, Icon, Text } from "../primitives";
+import { FormField } from "../primitives/field/FormField";
+import { Icon } from "../primitives/Icon";
+import { Text } from "../primitives/Text";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
@@ -20,15 +22,38 @@ import { Field } from "./Field";
 import { IconButton } from "./IconButton";
 import { Label } from "./Label";
 import { Link } from "./Link";
+import { Marker } from "./Marker";
 import { Radio } from "./Radio";
 import { Select } from "./Select";
 import { Spinner } from "./Spinner";
 import { Switch } from "./Switch";
 import { Textarea } from "./Textarea";
 
+// What ran, in order: a caller's handler writes here, and so does the focus judge an input control stands on, through this wrap.
+const ran = vi.hoisted(() => ({ log: [] as string[] }));
+vi.mock("../primitives/a11y/focus", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../primitives/a11y/focus")>();
+  return {
+    ...original,
+    useFocusRing: (options?: Parameters<typeof original.useFocusRing>[0]) => {
+      const ring = original.useFocusRing(options);
+      const { onFocus, onBlur } = ring.focusProps;
+      return {
+        ...ring,
+        focusProps: {
+          ...ring.focusProps,
+          onFocus: (event: FocusEvent<HTMLElement>) => { ran.log.push("judge:focus"); onFocus?.(event); },
+          onBlur: (event: FocusEvent<HTMLElement>) => { ran.log.push("judge:blur"); onBlur?.(event); },
+        },
+      };
+    },
+  };
+});
+
 afterEach(cleanup);
 
-const read = (path: string) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), path), "utf8");
+const here = dirname(fileURLToPath(import.meta.url));
+const read = (path: string) => readFileSync(join(here, path), "utf8");
 
 type Control = { name: string; control: (props: { status?: "error" | "warning"; "aria-invalid"?: boolean }) => ReactElement; frame: (control: HTMLElement) => HTMLElement };
 const own = (control: HTMLElement) => control;
@@ -56,7 +81,7 @@ const stateOf = (input: Pick<Control, "frame">, element: ReactElement) => {
 
 describe("the input family", () => {
   for (const input of INPUTS) {
-    it(`[atoms.field.invalid] ${input.name} has one invalid contract: the field being invalid, the error status and an explicit word each reach aria-invalid and the frame`, () => {
+    it(`[atoms.field.invalid] [primitives.form-field.status-link] [atoms.states.atom-table] [primitives.state.emitters] ${input.name} has one invalid contract: the field being invalid, the error status and an explicit word each reach aria-invalid and the frame`, () => {
       // The field being invalid alone.
       expect(stateOf(input, <FormField label="L" invalid>{input.control({})}</FormField>)).toEqual({ ariaInvalid: "true", status: "error", invalid: true });
       // An error status alone, in a field that is not invalid (the regression of a status the field overwrote).
@@ -99,6 +124,52 @@ describe("the input family", () => {
   }
 });
 
+describe("a caller's handlers on an input control", () => {
+  type Handlers = { onFocus?: (event: FocusEvent<HTMLElement>) => void; onBlur?: (event: FocusEvent<HTMLElement>) => void };
+  const CONTROLS: Array<[name: string, control: (handlers: Handlers) => ReactElement]> = [
+    ["Field", (handlers) => <Field aria-label="control" {...handlers} />],
+    ["Textarea", (handlers) => <Textarea aria-label="control" {...handlers} />],
+    ["Select", (handlers) => <Select aria-label="control" {...handlers}><Select.Option value="a">A</Select.Option></Select>],
+    ["Checkbox", (handlers) => <Checkbox aria-label="control" {...handlers} />],
+    ["Radio", (handlers) => <Radio aria-label="control" {...handlers} />],
+    ["Switch", (handlers) => <Switch aria-label="control" {...handlers} />],
+    ["Link", (handlers) => <Link href="#" aria-label="control" {...handlers} />],
+  ];
+  const focusAndLeave = () => {
+    const control = screen.getByLabelText("control");
+    act(() => control.focus());
+    act(() => control.blur());
+  };
+
+  for (const [name, control] of CONTROLS) {
+    it(`[primitives.composition.compose-handlers] ${name} runs the caller's onFocus and onBlur before its own focus judge`, () => {
+      ran.log.length = 0;
+      render(control({ onFocus: () => ran.log.push("caller:focus"), onBlur: () => ran.log.push("caller:blur") }));
+      focusAndLeave();
+      expect(ran.log).toEqual(["caller:focus", "judge:focus", "caller:blur", "judge:blur"]);
+    });
+
+    it(`[primitives.composition.compose-handlers] ${name}'s focus judge runs even when the caller prevented the default: focus has already moved`, () => {
+      ran.log.length = 0;
+      render(control({ onFocus: (event) => event.preventDefault(), onBlur: (event) => event.preventDefault() }));
+      focusAndLeave();
+      expect(ran.log).toEqual(["judge:focus", "judge:blur"]);
+    });
+  }
+
+  it("[primitives.composition.compose-handlers] Field runs the caller's onChange first, so what it tracks of its value is what the caller left", () => {
+    const type = (element: ReactElement) => {
+      const view = render(element);
+      fireEvent.change(screen.getByLabelText("control"), { target: { value: "x" } });
+      const shown = screen.queryByRole("button", { name: "Clear" }) !== null;
+      view.unmount();
+      return shown;
+    };
+    expect(type(<Field aria-label="control" clearable />)).toBe(true);
+    expect(type(<Field aria-label="control" clearable onChange={(event) => { event.currentTarget.value = ""; }} />)).toBe(false);
+  });
+});
+
 describe("the input family's stylesheets", () => {
   it("[atoms.field.frame] spell no hover, no keyboard-focus selector and no pointer-focus flag of their own: the states come from the frame's attributes and the paint tier", () => {
     for (const file of ["Field.css.ts", "Textarea.css.ts", "Select.css.ts", "recipes/input-frame.css.ts", "Field.tsx", "Textarea.tsx", "Select.tsx", "input-control.ts"]) {
@@ -133,15 +204,77 @@ const TARGETS: Target[] = [
   { name: "Badge", element: (props) => <Badge {...props}>B</Badge>, semantic: (root) => root.querySelector("span")!, visible: same },
   { name: "Spinner", element: (props) => <Spinner {...props} />, semantic: (root) => root.querySelector("span")!, visible: same },
   { name: "Divider", element: (props) => <Divider {...props} />, semantic: (root) => root.querySelector("hr")!, visible: same },
+  { name: "Marker", element: (props) => <Marker {...props}>M</Marker>, semantic: (root) => root.querySelector("mark")!, visible: same },
 ];
 
+// The axes an Atom names, with each at the default the table gives: the two draw the same classes.
+const DEFAULTS: Array<[name: string, plain: ReactElement, explicit: ReactElement]> = [
+  ["Button", <Button>x</Button>, <Button size="md" shape="rounded" accent="primary" variant="solid">x</Button>],
+  ["IconButton", <IconButton aria-label="i"><Icon><path d="M4 12h16" /></Icon></IconButton>, <IconButton aria-label="i" size="md" shape="rounded" accent="primary" variant="solid"><Icon><path d="M4 12h16" /></Icon></IconButton>],
+  ["Field", <Field aria-label="f" />, <Field aria-label="f" size="md" fill="raised" shape="rounded" />],
+  ["Textarea", <Textarea aria-label="t" />, <Textarea aria-label="t" size="md" fill="raised" />],
+  ["Select", <Select aria-label="s"><Select.Option value="a">A</Select.Option></Select>, <Select aria-label="s" size="md" fill="raised" shape="rounded"><Select.Option value="a">A</Select.Option></Select>],
+  ["Checkbox", <Checkbox aria-label="c" />, <Checkbox aria-label="c" size="md" />],
+  ["Radio", <Radio aria-label="r" />, <Radio aria-label="r" size="md" />],
+  ["Switch", <Switch aria-label="w" />, <Switch aria-label="w" size="md" />],
+  ["Badge", <Badge>x</Badge>, <Badge size="md" shape="rounded" accent="primary" variant="soft">x</Badge>],
+];
+
+// What each Atom stands on, as what its source names: the Primitives and hooks of the table, and where its colour comes from.
+const STANDS_ON: Record<string, readonly string[]> = {
+  "button-base.tsx": ["Pressable", 'motion="press"', "useSelectable", "paintClass"],
+  "Link.tsx": ["useFocusRing", "linkPaint"],
+  "Marker.tsx": ["markerPaint"],
+  "Field.tsx": ["inputFrame", "fieldPaint", "<Icon", "<Pressable", "as={Selectable}"],
+  "Textarea.tsx": ["inputFrame", "fieldPaint"],
+  "Select.tsx": ["inputFrame", "fieldPaint", "<Icon"],
+  "input-control.ts": ["useFormFieldControl", "useFocusRing"],
+  "Checkbox.tsx": ["markPaint"],
+  "Radio.tsx": ["markPaint"],
+  "Switch.tsx": ["markPaint"],
+  "Label.tsx": ["<Text"],
+  "Badge.tsx": ["<Paint", 'as="span"'],
+  "Divider.tsx": ["<Box", 'as="hr"', "linePaint"],
+  "Spinner.tsx": ["<Box", 'as="span"', "spinnerPaint"],
+  "Spinner.css.ts": ["loop.spin"],
+};
+
 describe("every Atom", () => {
-  it("[atoms.contract.targets] is covered: the table names the 13 Atoms of the inventory, once each", () => {
+  it("[atoms.contract.common-axes] leaves each shared axis at the default the table names", () => {
+    for (const [name, plain, explicit] of DEFAULTS) {
+      const classes = (element: ReactElement) => {
+        const view = render(element);
+        const box = view.container.firstElementChild!;
+        const found = box.className;
+        view.unmount();
+        return found;
+      };
+      expect(classes(plain), name).toBe(classes(explicit));
+    }
+  });
+
+  it("[foundations.shape.control-geometry] builds no size ladder in its stylesheet: the sizes come from controlGeometry", () => {
+    const sheets = (dir: string) => readdirSync(join(here, dir)).filter((file) => file.endsWith(".css.ts")).map((file) => join(dir, file));
+    const files = [...sheets("."), ...sheets("recipes")];
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) expect(read(file), file).not.toMatch(/CONTROL_SIZES\s*\.\s*map|\bcontrolSizes\s*\(|styleVariants\(\s*geometry\./);
+  });
+
+  it("[atoms.contract.stands-on] stands on the Primitives its row names, and takes its colour from the paint tier", () => {
+    for (const [file, names] of Object.entries(STANDS_ON)) for (const name of names) expect(read(file), `${file}: ${name}`).toContain(name);
+    for (const file of ["Checkbox.tsx", "Radio.tsx", "Switch.tsx", "Field.tsx", "Textarea.tsx", "Select.tsx"]) expect(read(file), file).toMatch(/input-control/);
+  });
+
+  it("[primitives.selectable.native-widgets] leaves a native control's meaning to it: Checkbox, Radio and Switch take no useSelectable", () => {
+    for (const file of ["Checkbox.tsx", "Radio.tsx", "Switch.tsx"]) expect(read(file), file).not.toMatch(/useSelectable/);
+  });
+
+  it("[atoms.contract.targets] [atoms.contract.target-table] is covered: the table names the Atoms of the inventory, once each", () => {
     expect(TARGETS.map((target) => target.name).sort()).toEqual([...INVENTORY.atoms].sort());
   });
 
   for (const target of TARGETS) {
-    it(`[atoms.contract.targets] ${target.name} gives its ref, id, data-* and aria-describedby to the semantic element, and className, style and data-testid to the visible box`, () => {
+    it(`[atoms.contract.targets] [atoms.contract.target-table] ${target.name} gives its ref, id, data-* and aria-describedby to the semantic element, and className, style and data-testid to the visible box`, () => {
       const ref = createRef<never>();
       const view = render(target.element({ ref, id: "the-id", "data-x": "x", "aria-describedby": "help", className: "mine", style: { width: 77 }, "data-testid": "box" }));
       const semantic = target.semantic(view.container);
@@ -160,7 +293,7 @@ describe("every Atom", () => {
     });
   }
 
-  it("[atoms.contract.targets] Select.Option and Select.Group give their ref, attributes, className, style and data-testid to the option and the optgroup", () => {
+  it("[atoms.contract.targets] [atoms.contract.target-table] Select.Option and Select.Group give their ref, attributes, className, style and data-testid to the option and the optgroup", () => {
     const option = createRef<HTMLOptionElement>();
     const group = createRef<HTMLOptGroupElement>();
     render(
@@ -213,7 +346,7 @@ describe("the selection marks", () => {
   for (const mark of MARKS) {
     const stateOfMark = (element: ReactElement) => stateOf({ frame: own }, element);
 
-    it(`[atoms.mark.invalid] ${mark.name} has the input family's invalid contract: the field being invalid, the error status and an explicit word each reach aria-invalid and the input`, () => {
+    it(`[atoms.mark.invalid] [primitives.form-field.status-link] ${mark.name} has the input family's invalid contract: the field being invalid, the error status and an explicit word each reach aria-invalid and the input`, () => {
       expect(stateOfMark(<FormField label="L" invalid>{mark.control({})}</FormField>)).toEqual({ ariaInvalid: "true", status: "error", invalid: true });
       expect(stateOfMark(<FormField label="L" invalid={false}>{mark.control({ status: "error" })}</FormField>)).toEqual({ ariaInvalid: "true", status: "error", invalid: true });
       expect(stateOfMark(<FormField label="L" invalid>{mark.control({ status: "error" })}</FormField>)).toEqual({ ariaInvalid: "true", status: "error", invalid: true });

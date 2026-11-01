@@ -6,7 +6,8 @@
 // The frame is the element that draws the border and the ring. For a Textarea or a selection mark that is the control
 // itself; for Field and Select it is the wrapper around the native control, which keeps the focus handlers and the controlProps.
 
-import { useFocusRing, useFormFieldControl, type FormFieldControlOptions } from "../primitives";
+import { useFocusRing } from "../primitives/a11y/focus";
+import { useFormFieldControl, type FormFieldControlOptions } from "../primitives/field/FormField";
 import { VALUE_ATTRIBUTE, stateAttributes } from "../tokens";
 
 export type InputControlOptions = FormFieldControlOptions & {
@@ -19,7 +20,7 @@ export function useInputControl({ textInput, ...options }: InputControlOptions) 
   const { focusProps, isFocusVisible } = useFocusRing({ textInput });
   return {
     controlProps,
-    // Spread on the native control, ahead of its own props.
+    // Merged on the native control after the caller's props, so the caller's handler runs first.
     focusHandlers: { onFocus: focusProps.onFocus, onBlur: focusProps.onBlur },
     // Spread on the frame: the status it draws (error while invalid), and the states its stylesheet reads.
     frameProps: {

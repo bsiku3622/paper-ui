@@ -2,9 +2,8 @@
 // preset · fontSize 탈출구가 각자 지도 하나로 굳는다. 선언은 tokens/typography-recipes.ts 가 만들고
 // 여기는 그것을 class 로 얹을 뿐이다. 전부 pui.utilities 에 있어서 컴포넌트의 geometry 가 이긴다.
 
-import { tokens, CONTROL_FONT_SIZES, CONTROL_SIZES, type ControlFontSize, type ControlSize } from "../tokens";
+import { tokens, CONTROL_FONT_SIZES, CONTROL_SIZES, presetRule, typographyRule, type ControlFontSize, type ControlSize } from "../tokens";
 import { layered } from "../tokens/layers.css";
-import { presetRule, typographyRule } from "../tokens/typography-recipes";
 
 const { style, styleVariants } = layered("utilities");
 
@@ -14,7 +13,7 @@ const { style, styleVariants } = layered("utilities");
 export const textRoleClass = styleVariants(tokens.typography.role, (_, variant) => ({ ...typographyRule(variant), margin: 0 }));
 
 // family=mono — 역할 위에 교차하는 모디파이어. 서체를 등폭으로 바꾸고 mono 전용
-// 자간을 준다. sans 의 per-variant tracking(display -0.03em 등)을 그대로 얹으면 큰
+// 자간을 준다. sans 의 역할별 tracking을 그대로 얹으면 큰
 // 크기 mono 가 짓눌리므로 버리고, 대신 단일 값 -0.04em — SF Mono·D2Coding 은 advance 가
 // 넓어 UI 에서 벌어져 보여 조인다 (균일 적용이라 tabular 정렬은 유지). letter-spacing 은
 // 요소당 하나라 영어·한글을 한 런에서 따로 못 준다 — 코드·토큰(영어) 기준 단일값.

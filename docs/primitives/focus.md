@@ -21,6 +21,8 @@ Toolbar의 비활성 항목을 건너뛰고 양 끝에서 순환하는 예시입
 </RovingFocus>
 ```
 
+[contract:primitives.roving-focus.root-options]: #
+
 | Root 옵션 | 기본값 | 계약 |
 | --- | --- | --- |
 | orientation | horizontal | horizontal / vertical / both |
@@ -34,10 +36,14 @@ Toolbar의 비활성 항목을 건너뛰고 양 끝에서 순환하는 예시입
 `dir`은 줄 때만 DOM에 쓰고, 가로 방향키는 항목이 서 있는 자리의 방향을 따릅니다 — 가장 가까운 `dir` 속성(`ltr` · `rtl`), 없으면 계산된 `direction`, 그것도 없으면 `ltr`입니다. 그래서 `dir="rtl"`인 조상이나 `<html dir="rtl">` 아래에서는 `dir`을 주지 않아도 ArrowLeft가 다음 항목으로 갑니다. 명시한 `dir`은 물려받은 방향보다 앞섭니다.
 
 [contract:primitives.roving-focus.registry]: #
-등록은 RovingFocus root 하나가 가진 항목 목록이 유일한 정본입니다. 이미 등록된 value로 다른 항목이 오면 등록을 거절하고(개발 오류 한 번, 먼저 등록된 쪽이 이깁니다) 거절된 항목은 Tab 진입점이 되지 않으므로 Tab 정지는 늘 하나입니다. 중복 항목을 떼어도 원래 항목의 탐색과 선택은 그대로입니다. SelectableGroup은 같은 목록을 읽어 선택값을 정리합니다. children 함수는 `{ currentValue, isDisabled }`(`RovingFocusState`)를 받습니다.
+등록은 RovingFocus root 하나가 가진 항목 목록이 유일한 정본입니다. 이미 등록된 value로 다른 항목이 오면 등록을 거절하고(개발 오류 한 번, 먼저 등록된 쪽이 이깁니다) 거절된 항목은 Tab 진입점이 되지 않으므로 Tab 정지는 늘 하나입니다. 중복 항목을 떼어도 원래 항목의 탐색과 선택은 그대로이고, 먼저 등록된 쪽이 떠나면 거절된 항목이 그 value를 이어받아 남은 항목의 Tab 정지와 선택이 사라지지 않습니다. `disabled`만 바뀐 항목은 떠난 것이 아니라서 자리를 지킵니다. SelectableGroup은 같은 목록을 읽어 선택값을 정리합니다. children 함수는 `{ currentValue, isDisabled }`(`RovingFocusState`)를 받습니다.
 
 [contract:primitives.roving-focus.keys]: #
 [contract:primitives.roving-focus.removal]: #
-Value는 그룹 안에서 고유해야 합니다. Home·End는 첫·마지막 활성 항목으로 이동하고 순서는 현재 DOM을 따릅니다. 현재 항목이 제거되거나 비활성화되면 다음 이웃, 마지막 항목이었다면 이전 이웃으로 이동합니다. 모두 사라지면 root로 옮깁니다. 이미 바깥으로 옮긴 focus는 되돌리지 않습니다. CurrentValue를 외부에서 바꿔도 DOM focus를 강제로 빼앗지 않습니다.
+Value는 그룹 안에서 고유해야 합니다. Home·End는 첫·마지막 활성 항목으로 이동하고 순서는 현재 DOM을 따릅니다. 현재 항목이 제거되거나 비활성화되면 다음 이웃, 마지막 항목이었다면 이전 이웃으로 이동합니다. 모두 사라지면 root로 옮깁니다. 이미 바깥으로 옮긴 focus는 되돌리지 않습니다.
 
+[contract:primitives.roving-focus.external-current-keeps-focus]: #
+`currentValue`를 바깥에서 바꾸면 Tab 진입점만 새 항목으로 옮겨지고, DOM focus는 있던 자리에 그대로 있습니다 — 그룹 밖의 요소에 있던 focus도, 그룹 안 항목에 있던 focus도 빼앗지 않습니다.
+
+[contract:primitives.roving-focus.item-hook]: #
 useRovingFocusItem({ value, disabled })은 root 안에서 `itemProps`와 `isCurrent`를 반환합니다. itemProps에는 ref·tabIndex·onFocus·onKeyDown·data-roving-item(값은 항목의 value)이 들어 있어 실제 focus 대상에 펼치고, 외부 ref와는 `mergeRefs`로, 외부 handler와는 `composeEventHandlers`로 잇습니다. isCurrent는 그룹의 Tab 진입점인 항목에서 true입니다. root 밖에서 쓰면 개발 오류입니다. 기본 Item과 disabled를 받는 custom component에는 비활성 상태를 전달하며, 일반 div 같은 custom control의 실행 차단은 해당 구현이 담당합니다. 자손 입력에서 발생한 방향키와 수정키 조합은 가로채지 않습니다. 등록하지 않은 자손의 Tab 진입은 바꾸지 않습니다. Aria-activedescendant·typeahead·위젯별 선택 정책은 상위 컴포넌트가 연결합니다.

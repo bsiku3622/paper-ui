@@ -1,9 +1,8 @@
-// The paints other primitives and Atoms borrow. Colour lives in the paint tier and nowhere else, so a
+// The paints other primitives and Atoms borrow. Colour lives in the Paint primitives and nowhere else, so a
 // part that needs a colour takes the class from here instead of reading tokens.color itself.
 
-import { ENABLED_SELECTOR, SYSTEM_COLORS, VALUE_ATTRIBUTE, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
+import { ENABLED_SELECTOR, SYSTEM_COLORS, VALUE_ATTRIBUTE, markForcedProfile, markProfile, outlinedControlProfile, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
 import { layered } from "../../tokens/layers.css";
-import { markForcedProfile, markProfile, outlinedControlProfile } from "../../tokens/color-recipes";
 
 const { style, styleVariants } = layered("components");
 
@@ -40,6 +39,8 @@ const disabled = stateSelector("disabled");
 const checkedOrMixed = "&:is(:checked, :indeterminate)";
 // A Checkbox is unchecked when it is neither checked nor mixed. A Radio is never mixed: its :indeterminate means its group has no choice yet.
 const unchecked = "&:where(:not(:checked, :indeterminate))";
+// A Radio and a Switch have no mixed state. Zero specificity, so a disabled mark still wins over an error one.
+const off = "&:where(:not(:checked))";
 const forcedMark = markForcedProfile.checked;
 
 export const markPaint = styleVariants({
@@ -74,7 +75,7 @@ export const markPaint = styleVariants({
     selectors: {
       "&:checked": { borderColor: markProfile.checked.face },
       "&:checked::after": { backgroundColor: markProfile.checked.face },
-      [`&:not(:checked)${errored}`]: { borderColor: markProfile.invalid.ring },
+      [`${off}${errored}`]: { borderColor: markProfile.invalid.ring },
     },
     "@media": {
       [FORCED]: {
@@ -84,7 +85,7 @@ export const markPaint = styleVariants({
         selectors: {
           "&:checked": { borderColor: forcedMark.ring },
           "&:checked::after": { backgroundColor: forcedMark.ring },
-          [`&:not(:checked)${errored}`]: { borderColor: markForcedProfile.rest.ring },
+          [`${off}${errored}`]: { borderColor: markForcedProfile.rest.ring },
           [`&${disabled}`]: { borderColor: markForcedProfile.disabled.ring },
           [`&:checked${disabled}::after`]: { backgroundColor: markForcedProfile.disabled.ring },
         },
@@ -99,7 +100,7 @@ export const markPaint = styleVariants({
       // The ring fades out rather than leaving: a transparent shadow has something to fade to and paints nothing on the track's rim.
       "&:checked": { backgroundColor: markProfile.checked.face, boxShadow: strokeRing(markProfile.checked.ring) },
       "&:checked::after": { backgroundColor: markProfile.checked.knob },
-      [`&:not(:checked)${errored}`]: { boxShadow: strokeRing(markProfile.invalid.ring) },
+      [`${off}${errored}`]: { boxShadow: strokeRing(markProfile.invalid.ring) },
     },
     "@media": {
       [FORCED]: {
@@ -110,13 +111,29 @@ export const markPaint = styleVariants({
           "&::after": { backgroundColor: markForcedProfile.rest.knob },
           "&:checked": { backgroundColor: forcedMark.face, boxShadow: strokeRing(forcedMark.ring) },
           "&:checked::after": { backgroundColor: forcedMark.knob },
-          [`&:not(:checked)${errored}`]: { boxShadow: strokeRing(markForcedProfile.rest.ring) },
+          [`${off}${errored}`]: { boxShadow: strokeRing(markForcedProfile.rest.ring) },
           [`&${disabled}`]: { boxShadow: strokeRing(markForcedProfile.disabled.ring) },
           [`&:checked${disabled}`]: { backgroundColor: markForcedProfile.disabled.face, boxShadow: strokeRing(markForcedProfile.disabled.ring) },
         },
       },
     },
   },
+});
+
+// The highlighter: its pigment, laid as an image so the band keeps its own height, and the ink on it. It is decoration and
+// says no state, so under forced colours the OS's Mark pair stands in for both.
+const pigment = tokens.color.marker.fill;
+export const markerPaint = style({
+  backgroundColor: "transparent",
+  backgroundImage: `linear-gradient(${pigment}, ${pigment})`,
+  color: tokens.color.marker.ink,
+  "@media": { [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.mark, backgroundImage: "none", color: SYSTEM_COLORS.markText } },
+});
+
+// The dot beside a Badge's letters takes their ink. A background is painted away under forced colours, so the dot keeps the OS's text colour there.
+export const dotPaint = style({
+  background: "currentColor",
+  "@media": { [FORCED]: { forcedColorAdjust: "none", background: SYSTEM_COLORS.canvasText } },
 });
 
 // A link's ink. Where it is underlined is the Link's own anatomy.

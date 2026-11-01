@@ -7,7 +7,7 @@ import { forwardRef, useEffect, useLayoutEffect, useRef, type InputHTMLAttribute
 
 import { joinClass } from "../internal/joinClass";
 import { useMergedRef } from "../internal/refs";
-import { mergeProps } from "../primitives";
+import { mergeProps } from "../primitives/composition";
 import { markPaint } from "../primitives/paint/recipes.css";
 import type { ChoiceStatus, ControlSize } from "../tokens";
 import { useInputControl } from "./input-control";
@@ -18,7 +18,7 @@ const useIsomorphicLayoutEffect = typeof document === "undefined" ? useEffect : 
 
 export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "className" | "size"> & {
   status?: ChoiceStatus;
-  // 크기 3 단 (sm·md·lg). 변 15·16·18. 큰 폼에서 라벨과 함께 커진다.
+  // 크기 3 단 (sm·md·lg). 큰 폼에서 라벨과 함께 커진다.
   size?: ControlSize;
   // 부분 선택 — "전체 선택"의 일부만 켜진 상태. DOM 프로퍼티라 ref 로만 세운다.
   indeterminate?: boolean;
@@ -43,7 +43,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       ref={setRef}
       className={joinClass(selectionBox, markPaint.checkbox, checkboxRoot, selectionSize[size], selectionReach[size], checkboxSize[size], className)}
       {...frameProps}
-      {...mergeProps(focusHandlers, rest, controlProps)}
+      {...mergeProps(rest, focusHandlers, controlProps)}
     />
   );
 });

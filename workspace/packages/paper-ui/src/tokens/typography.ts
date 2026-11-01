@@ -8,7 +8,7 @@
 // 구조 —
 //   TYPOGRAPHY_SOURCE          fontSize · weight · leading · tracking · family 원본값 (dp · em)
 //   TYPOGRAPHY_VALUES          원본을 굽는 트리 → --pui-typography-palette-* (tokens/variables.css.ts)
-//   TYPOGRAPHY                 tokens.typography = palette · role · preset 의 var() 참조
+//   TYPOGRAPHY                 palette · role · preset 의 var() 참조 — 공개되는 tokens.typography 는 role · preset 뿐이다
 //   ROLE_SPEC · PRESET_SPEC    역할과 preset 이 Palette 에서 고르는 값
 //   CODE_SPEC                  코드 블록이 Palette 에서 고르는 값
 //   FONT_STYLESHEETS           서체를 불러오는 주소
@@ -37,7 +37,7 @@ import { buildVarTree, em, keys, lengths, mapValues, rem } from "./helpers";
 
 const FAMILY = {
   sans: "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-  // 시스템 mono 를 앞에 — SF Mono(macOS)·Cascadia(Windows)는 x-height 가 커서
+  // 시스템 mono 를 앞에 — SF Mono(macOS)·Consolas(Windows)는 x-height 가 커서
   // Pretendard 옆에서 크기·무게가 맞는다. 라틴·숫자는 여기서 그린다. 한글은 이들에
   // 글리프가 없어 뒤의 CJK mono(D2Coding)로 떨어진다 — 한글도 등폭이 된다.
   // (Pretendard 는 proportional 이라 mono 스택에서 뺐다 — 넣으면 한글이 sans 로 샌다.

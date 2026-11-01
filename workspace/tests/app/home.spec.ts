@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 import { tokens } from "../../packages/paper-ui/src/tokens";
+import { TYPOGRAPHY } from "../../packages/paper-ui/src/tokens/typography";
 import { tab } from "../support/keyboard";
+import { colors, contrast } from "../support/contrast";
 import { expectStyle, profile } from "../support/style";
 
 test("[atoms.link.target] the hero Buttons that are links carry no underline, and the demo link is a Link with an arrow icon that underlines under the pointer", async ({ page }) => {
@@ -12,6 +14,15 @@ test("[atoms.link.target] the hero Buttons that are links carry no underline, an
   await expectStyle(demo, { color: tokens.color.interaction.link, textDecorationLine: "none" });
   await demo.hover();
   await expectStyle(demo, { textDecorationLine: "underline" });
+});
+
+test("the footer's links are Link Atoms in a quiet ink: no mark at rest, an underline on hover", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator("footer").getByRole("link", { name: "원칙", exact: true });
+  await page.mouse.move(0, 0);
+  await expectStyle(link, { color: tokens.color.ink.secondary, textDecorationLine: "none" });
+  await link.hover();
+  await expectStyle(link, { textDecorationLine: "underline" });
 });
 
 // The landing page draws its own parts from roles: the brand label is not a status, the mockup's mark is a wash on the
@@ -25,14 +36,25 @@ test("the brand label is a neutral badge, and the mockup's mark and current item
   const side = page.getByTestId("home-mockup-side");
   const mark = side.getByText("S", { exact: true });
   await expectStyle(mark.locator(".."), { backgroundColor: tokens.color.accent.primary.solid, color: tokens.color.accent.primary.wash });
-  await expectStyle(mark, { color: tokens.color.accent.primary.wash, fontWeight: tokens.typography.palette.weight.bold });
+  await expectStyle(mark, { color: tokens.color.accent.primary.wash, fontWeight: TYPOGRAPHY.palette.weight.bold });
 
   const current = side.locator("[data-selected]");
   await expect(current).toHaveCount(1);
   await expect(current).toHaveText("이슈");
-  await expectStyle(current, { backgroundColor: tokens.color.interaction.selected, color: tokens.color.ink.primary, fontWeight: tokens.typography.palette.weight.medium });
-  await expectStyle(side.getByText("보드", { exact: true }), { fontWeight: tokens.typography.palette.weight.regular, color: tokens.color.ink.secondary });
+  await expectStyle(current, { backgroundColor: tokens.color.interaction.selected, color: tokens.color.ink.primary, fontWeight: TYPOGRAPHY.palette.weight.medium });
+  await expectStyle(side.getByText("보드", { exact: true }), { fontWeight: TYPOGRAPHY.palette.weight.regular, color: tokens.color.ink.secondary });
 });
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`the mockup's mark is a wash on the primary solid, readable at 4.5:1 (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/");
+    const plate = page.getByTestId("home-mockup-side").getByText("S", { exact: true }).locator("..");
+    await expectStyle(plate, { backgroundColor: tokens.color.accent.primary.solid, color: tokens.color.accent.primary.wash });
+    const { background, color } = await colors(plate);
+    expect(contrast(background, color)).toBeGreaterThanOrEqual(4.5);
+  });
+}
 
 test("the mockup's filter is a roving group: one tab stop, arrow keys move focus, and aria-pressed says which is selected", async ({ page }) => {
   await page.goto("/");

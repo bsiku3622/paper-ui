@@ -8,7 +8,7 @@
 // Motion 은 마지막 층이고 자기 길이를 갖지 않는다.
 //
 // paper-ui 는 조용한 밀도의 시스템 — 모션도 짧고 차분하다(100~200ms). 튀는 전이는
-// 없다. hover 는 거의 즉각, 상태 전이는 130ms, 떠오르는 overlay 만 살짝 길게.
+// 없다. hover 는 거의 즉각, 상태 전이는 base, 떠오르는 overlay 만 살짝 길게.
 //
 // 컴포넌트는 duration · easing · loop 원본에 닿지 않는다. 역할(role)을 고르고
 // transition(role, …속성) 으로 조립하거나, 조립된 class(styles/motion.css.ts) 를 쓴다.
@@ -35,7 +35,7 @@ export const EASING = {
   standard: "cubic-bezier(0.4, 0, 0.2, 1)", // 대부분의 상태 전이
   decelerate: "cubic-bezier(0, 0, 0.2, 1)", // 등장 (끝에서 부드럽게 멈춤)
   accelerate: "cubic-bezier(0.4, 0, 1, 1)", // 퇴장
-  overshoot: "cubic-bezier(0.22, 1, 0.36, 1)", // 떠오르는 overlay (살짝 튀어 안착)
+  overshoot: "cubic-bezier(0.22, 1, 0.36, 1)", // 떠오르는 overlay (이름과 달리 목표를 지나치지 않는다 — 빠르게 떠서 부드럽게 멈춘다)
 } as const;
 
 // ───── loop — 반복 (spinner 등, 전이와 별도 축) ─────────────────────────────
@@ -83,7 +83,7 @@ export type MotionRole = (typeof MOTION_ROLES)[number];
 // 역할을 쓰는 곳. 문서와 Playground 가 이 목록을 읽는다.
 export const MOTION_CONSUMERS = {
   press: ["Button", "IconButton"],
-  hover: ["Button", "IconButton", "Field", "Surface"],
+  hover: ["Button", "IconButton", "Field", "Select", "Textarea", "Surface"],
   state: ["Button", "IconButton", "Field", "Select", "Textarea", "Checkbox", "Radio", "Switch"],
   enter: ["Floating"],
   exit: ["Floating"],

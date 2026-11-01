@@ -13,7 +13,7 @@
 import { forwardRef, type TextareaHTMLAttributes } from "react";
 
 import { joinClass } from "../internal/joinClass";
-import { mergeProps } from "../primitives";
+import { mergeProps } from "../primitives/composition";
 import { fieldPaint, fieldPlaceholderPaint } from "../primitives/paint/recipes.css";
 import { resolveControlFontSize, resolveFill, resolvePreset } from "../resolvers";
 import type { ControlFontSize, ControlSize, Status, SurfaceFill } from "../tokens";
@@ -42,7 +42,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       rows={rows}
       className={joinClass(inputFrame, fieldPaint, fieldPlaceholderPaint, textareaRoot, resolveFill(fill), textareaSize[size], resolvePreset("textarea", size), resolveControlFontSize(fontSize), className)}
       {...frameProps}
-      {...mergeProps(focusHandlers, rest, controlProps)}
+      {...mergeProps(rest, focusHandlers, controlProps)}
     />
   );
 });

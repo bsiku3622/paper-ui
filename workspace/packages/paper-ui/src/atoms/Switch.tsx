@@ -4,7 +4,7 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
 
 import { joinClass } from "../internal/joinClass";
-import { mergeProps } from "../primitives";
+import { mergeProps } from "../primitives/composition";
 import { markPaint } from "../primitives/paint/recipes.css";
 import type { ChoiceStatus, ControlSize } from "../tokens";
 import { useInputControl } from "./input-control";
@@ -29,7 +29,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       ref={ref}
       className={joinClass(markPaint.switch, switchRoot, switchSize[size], switchReach[size], className)}
       {...frameProps}
-      {...mergeProps(focusHandlers, rest, controlProps)}
+      {...mergeProps(rest, focusHandlers, controlProps)}
     />
   );
 });

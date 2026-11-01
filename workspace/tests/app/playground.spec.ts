@@ -38,6 +38,11 @@ test("the sidebar lists the Playground in the inventory's order, with Utilities 
   expect(text.indexOf("Utilities")).toBeLessThan(text.indexOf("Atoms"));
 });
 
+test("a component page titles its sections with headings, like the Overview and the Foundations pages", async ({ page }) => {
+  await page.goto("/playground/button");
+  for (const name of ["코드", "Props"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+});
+
 test("every sidebar page opens on its own name and marks itself current, without an error", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = pageErrors(page);
@@ -158,6 +163,21 @@ test("the preview background switch is one group with one choice", async ({ page
   await expect(group.getByRole("button", { pressed: true })).toHaveCount(1);
 });
 
+test("the preview background swatches draw their ring from Pressable: for the keyboard and not for the pointer", async ({ page }) => {
+  await openPlayground(page, "button", "Button");
+  const group = page.getByRole("group", { name: "미리보기 배경" });
+  const sunken = group.getByRole("button", { name: "sunken background" });
+  await sunken.click();
+  await expect(sunken).toBeFocused();
+  await expect(sunken).not.toHaveAttribute("data-focus-visible", /.*/);
+  await expect(sunken).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("ArrowRight");
+  const track = group.getByRole("button", { name: "track background" });
+  await expect(track).toBeFocused();
+  await expect(track).toHaveAttribute("data-focus-visible", "true");
+  await expect(track).toHaveCSS("outline-style", "solid");
+});
+
 test("the Theme page shows the hooks: the scope's resolved theme and the page's own", async ({ page }) => {
   await openPlayground(page, "theme", "Theme");
   await expect(page.getByText("useResolvedTheme(): dark", { exact: true })).toBeVisible();
@@ -187,4 +207,26 @@ test("the Motion page lists the theme role as instant, with a Surface that swaps
   await expect(row.locator("[data-pui-theme]")).toHaveCount(0);
   await row.getByRole("button", { name: "전환" }).click();
   await expect(row.locator("[data-pui-theme]")).toHaveCount(1);
+});
+
+test("[app.playground.code-panel] the code panel copies what it prints, applies an edit to the controls, and a reset puts the defaults and their code back", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await openPlayground(page, "checkbox", "Checkbox");
+  const printed = page.getByTestId("code-block").locator("pre");
+  const initial = await printed.innerText();
+  // Copy: the button says it has, and the clipboard holds the printed code.
+  await page.getByRole("button", { name: "복사", exact: true }).click();
+  await expect(page.getByRole("button", { name: "복사됨", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(initial);
+  // Edit and apply: code that can be read moves the controls and the preview with it.
+  await page.getByRole("button", { name: "코드 편집" }).click();
+  await page.getByRole("textbox", { name: "컴포넌트 코드 편집" }).fill('<Inline as="label" gap="sm" align="center">\n  <Checkbox size="lg" />\n  <Text variant="body" as="span">저장</Text>\n</Inline>');
+  await expect(control(page, "size")).toHaveValue("lg");
+  // Reset: the controls are the defaults again, and so is the printed code.
+  await page.getByRole("button", { name: "초기화", exact: true }).click();
+  await expect(control(page, "size")).toHaveValue("__pui_default__");
+  await page.getByRole("button", { name: "코드 편집 닫기" }).click();
+  await expect(printed).toHaveText(initial);
+  // The default labels name what the component does without a prop.
+  await expect(control(page, "size").locator("option").first()).toHaveText(/^default \(/);
 });

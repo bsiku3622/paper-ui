@@ -1,6 +1,6 @@
-// The inventory of the package: which names exist, in which category, in which order. The docs, the
-// Playground and the app's site map read this list, and inventory.test.ts holds it to the real exports.
-// It imports nothing, so a script or the app's site map can read it without loading a component.
+// The inventory of the package: which names exist, in which category, in which order. The app's site map, the
+// Playground and the docs generators (app/src/docs/generated) read this list, and inventory.test.ts holds it to the
+// real exports. It imports nothing, so a script can read it without loading a component.
 
 // The two orders of the Primitives. The first is the ground: its members do not lean on each other. The second
 // is Box plus one capability, and Atoms bundle them. A group belongs to the order that lists it.
@@ -26,7 +26,7 @@ export const INVENTORY = {
     Field: { components: ["FormField"], hooks: ["useFormField", "useFormFieldControl"] },
     Layout: { components: ["Stack", "Inline", "Grid"], hooks: [] },
   },
-  atoms: ["Button", "IconButton", "Field", "Textarea", "Select", "Checkbox", "Switch", "Radio", "Label", "Badge", "Spinner", "Divider", "Link"],
+  atoms: ["Button", "IconButton", "Field", "Textarea", "Select", "Checkbox", "Switch", "Radio", "Label", "Badge", "Spinner", "Divider", "Link", "Marker"],
   anatomy: { Select: ["Option", "Group"] },
   utilities: {
     Composition: ["mergeProps", "mergeRefs", "composeEventHandlers"],
@@ -43,6 +43,7 @@ export const INVENTORY = {
     "SPACES", "DIMENSIONS", "MEASURES", "ICON_SIZES", "CONTROL_SHAPES", "SURFACE_RADII",
     "ELEVATIONS", "BREAKPOINTS", "CONTAINERS", "ALIGNS", "JUSTIFIES", "JUSTIFY_ITEMS", "ORIENTATIONS",
     "MOTION_ROLES",
+    "sourceVars",
   ],
   polymorphic: [
     "Box", "Surface", "Paint", "Stack", "Inline", "Grid", "Text", "VisuallyHidden",
