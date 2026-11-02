@@ -75,7 +75,7 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 | `interaction.focus` | blue.600 | blue.400 |
 | `interaction.link` | blue.700 | blue.300 |
 | `overlay.scrim` | alpha30.neutral.950 | alpha60.neutral.950 |
-| `shadow.floating` · `lifted` | alpha10.neutral.950 · alpha10.neutral.950 | alpha60.neutral.950 · alpha45.neutral.950 |
+| `shadow.floating` · `lifted` · `resting` | alpha10.neutral.950 · alpha10.neutral.950 · alpha10.neutral.950 | alpha60.neutral.950 · alpha45.neutral.950 · alpha15.neutral.0 |
 | `marker.fill` | marker | marker |
 | `marker.ink` | neutral.950 | neutral.950 |
 <!-- /generated:color-roles -->
@@ -99,7 +99,7 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 `interaction`의 상태 역할은 뜻이 서로 다릅니다. `active`는 중립 항목이 눌리는 동안의 면, `selected`는 중립 항목이 선택된 면, `focus`는 입력이 향하는 자리 — 키보드 포커스 링과 drop 대상의 경계 — 입니다. 항목은 이 면을 `tokens/color-recipes.ts`의 `itemProfile`(hover는 `bgHover.onSurface`, 눌림은 `active`, 선택은 `selected`)에서 읽고, 눌림이 선택을, 선택이 hover를 이깁니다.
 
 [contract:foundations.color.link]: #
-링크의 색은 `interaction.link`입니다. 지금은 `accent.info.ink`와 같은 blue.700 · blue.300을 고르지만 뜻이 다른 역할입니다. info는 상태를 알리고 link는 눌러서 이동할 수 있다는 표시라, 상태색을 바꿔도 링크가 따라 움직이지 않습니다. 링크는 모든 면 위에서 4.5:1 이상입니다.
+링크의 색은 `interaction.link`입니다. 지금은 blue.700 · blue.300을 고르고, 다크에서는 `accent.info.ink`와 같은 단계지만 뜻이 다른 역할입니다. info는 상태를 알리고 link는 눌러서 이동할 수 있다는 표시라, 상태색을 바꿔도 링크가 따라 움직이지 않습니다. 링크는 모든 면 위에서 4.5:1 이상입니다.
 
 ## 테마 스코프
 
@@ -132,13 +132,13 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 ## 대비 계약
 
 [contract:foundations.color.contrast-contract]: #
-글자는 4.5:1입니다. 컨트롤과 그 상태를 알리는 표식은 3:1입니다 — 선택 상자와 라디오의 경계, 스위치 트랙의 테와 켜진 트랙, 체크 면과 그 위의 표식, 포커스 링, 오류 경계. 선택 표식은 꺼져 있을 때 이 테가 유일한 단서이므로 테에 `ink.tertiary`를 씁니다. 3:1을 지키는 가장 옅은 기존 역할이고(라이트 `neutral.650`이 면 위에서 4.80~5.32, 다크 `neutral.500`이 5.85~6.55), 경계 역할은 라이트에서 2.0을 넘지 못해 쓸 수 없습니다. 표식만을 위한 역할은 없습니다 — neutral.600 같은 원본 단계를 따로 드러내면 컨트롤 전용 색이나 Color 페이지의 새 행이 됩니다. 켜진 Switch는 primary solid 트랙과 `bg.raised` 손잡이이고, 켜짐은 면(최소 15:1)이 알립니다.
+글자는 4.5:1입니다. 컨트롤과 그 상태를 알리는 표식은 3:1입니다 — 스위치의 켜진 트랙, 체크 면과 그 위의 표식, 포커스 링, 오류 경계. 꺼진 선택 표식은 입력칸과 같은 선(`border.base`)을 두르고 자기 면이 없습니다. 입력칸은 연한데 표식만 진하면 한 화면에서 어긋나기 때문입니다. Switch만 손잡이가 앉을 `control.track` 트랙을 남깁니다. 켜진 Switch는 primary solid 트랙과 `bg.raised` 손잡이이고, 켜짐은 면(최소 15:1)이 알립니다.
 
 [contract:foundations.color.non-text-contrast]: #
-단위 테스트(`tokens/color.test.ts`)가 두 테마의 모든 면(raised · canvas · sunken) 위에서 표식의 꺼진 테(`ink.tertiary`), 켜진 면(`accent.primary.solid`), 포커스 링, 오류 테(`accent.error.ink`)가 3:1 이상임을, 꺼진 트랙이 켜진 트랙과 3:1 이상 갈리고 켜진 트랙 위의 손잡이(`bg.raised`)와 체크(`accent.primary.wash`)가 3:1 이상임을 지킵니다. 다크 `accent.ink`는 모든 다크 면 위에서 4.5:1 이상으로 라이트와 같고, hover · selected · active의 tint를 면에 깐 자리 위의 `ink.primary`도 4.5:1 이상입니다.
+단위 테스트(`tokens/color.test.ts`)가 두 테마의 모든 면(raised · canvas · sunken) 위에서 표식의 켜진 면(`accent.primary.solid`), 포커스 링, 오류 테(`accent.error.ink`)가 3:1 이상임을, 꺼진 트랙이 켜진 트랙과 3:1 이상 갈리고 켜진 트랙 위의 손잡이(`bg.raised`)와 체크(`accent.primary.wash`)가 3:1 이상임을 지킵니다. 다크 `accent.ink`는 모든 다크 면 위에서 4.5:1 이상으로 라이트와 같고, hover · selected · active의 tint를 면에 깐 자리 위의 `ink.primary`도 4.5:1 이상입니다.
 
 [contract:foundations.color.non-text-exceptions]: #
-명시된 예외는 셋입니다. 첫째는 입력 경계(`border.base`)입니다. 회색 선은 한 벌이라는 결정에 따라 컨트롤 전용 경계색을 두지 않으므로, 라벨 · placeholder · hover 경계 · 포커스 링이 입력의 존재를 보완하고 `prefers-contrast: more`에서 3:1로 오릅니다. 둘째는 옅게 깔린 selected 면(accent `soft`, `interaction.selected`)입니다. `aria-pressed` · `aria-current`와 `ink.primary`가 선택을 보완하고 `prefers-contrast: more`에서 `ink.primary` 안쪽 테를 얻습니다. selected · active 면 위의 글자는 `ink.primary`만 씁니다. 셋째는 꺼진 Switch의 손잡이입니다. `control.track` 위의 `bg.raised` 손잡이는 라이트 1.26:1, 다크 1.68:1입니다. 트랙의 `ink.tertiary` 안쪽 테가 3:1로 컨트롤을 알리고 켜진 트랙이 꺼진 트랙과 3:1 이상 갈리므로, 켜짐과 꺼짐은 트랙이 말하고 손잡이의 자리가 보탭니다. 단위 테스트는 세 예외가 실제로 3:1 아래임을 확인해 목록이 거짓이 되지 않게 합니다.
+명시된 예외는 셋입니다. 첫째는 입력과 꺼진 선택 표식의 경계(`border.base`)입니다. 회색 선은 한 벌이라는 결정에 따라 컨트롤 전용 경계색을 두지 않으므로, 라벨 · placeholder · hover 경계 · 포커스 링이 입력의 존재를 보완하고 `prefers-contrast: more`에서 3:1로 오릅니다. 꺼진 표식은 옆의 라벨과 포커스 링이 보완합니다. 둘째는 옅게 깔린 selected 면(accent `soft`, `interaction.selected`)입니다. `aria-pressed` · `aria-current`와 `ink.primary`가 선택을 보완하고 `prefers-contrast: more`에서 `ink.primary` 안쪽 테를 얻습니다. selected · active 면 위의 글자는 `ink.primary`만 씁니다. 셋째는 꺼진 Switch의 손잡이입니다. `control.track` 위의 `bg.raised` 손잡이는 라이트 1.26:1, 다크 1.68:1입니다. 켜진 트랙이 꺼진 트랙과 3:1 이상 갈리므로, 켜짐과 꺼짐은 트랙이 말하고 손잡이의 자리가 보탭니다. 단위 테스트는 세 예외가 실제로 3:1 아래임을 확인해 목록이 거짓이 되지 않게 합니다.
 
 ## Forced colors
 
@@ -158,13 +158,13 @@ Windows 고대비처럼 OS가 색을 정하는 모드(`forced-colors: active`)�
 | --- | --- | --- | --- |
 | `solid` | 채운 면, 상태 점 | 600 (primary 950) | 600 (primary 50) |
 | `wash` | solid 위 글자 | 50 (primary 0) | 50 (primary 950) |
-| `ink` | soft·hairline·ghost 위 글자와 의미색 글자 (링크는 `interaction.link`) | 700 (primary 900) | 300 (primary 100) |
-| `soft` | soft variant의 옅은 면 | 150 (primary 200) | 925 (primary 875) |
+| `ink` | soft·hairline·ghost 위 글자와 의미색 글자 (링크는 `interaction.link`) | 650 (primary 900) | 300 (primary 100) |
+| `soft` | soft variant의 옅은 면 | 100 (primary 200) | 925 (primary 875) |
 | `subtle` | muted variant의 글자 | 700 (primary 700) | 400 (primary 500) |
 <!-- /generated:color-tones -->
 
 [contract:foundations.color.tone-steps]: #
-tone마다 고르는 단계는 `ACCENT_TONE_STEPS`(상태색)와 `PRIMARY_TONE_STEPS`(primary)의 [light, dark] 쌍입니다. 이 표를 벗어나는 조합은 `STATUS_EXCEPTIONS`에 status 이름으로 적고, pigment 이름으로는 분기하지 않습니다.
+tone마다 고르는 단계는 `ACCENT_TONE_STEPS`(상태색)와 `PRIMARY_TONE_STEPS`(primary)의 [light, dark] 쌍입니다. 이 표를 벗어나는 조합은 `STATUS_EXCEPTIONS`에 status 이름으로 적고, pigment 이름으로는 분기하지 않습니다. light `error`의 `ink`는 표보다 한 단 밝은 red.600입니다. soft 면에 hover tint가 얹혀도 4.5:1을 넘는 600은 빨강뿐이기 때문입니다.
 
 [contract:foundations.color.warning-solid-white-label]: #
 light `warning`은 의도된 예외입니다. `STATUS_EXCEPTIONS.warning`이 light의 `solid`를 amber.400, `wash`를 흰색(neutral.0)으로 바꿔 면 위의 흰 글자 대비가 4.5:1에 못 미치지만(hover에서는 tint가 면을 어둡게 해 조금 오르지만 역시 못 미칩니다), 중간 밝기의 주황 채움이 시각적으로 맞다고 판단해 남겨 두었습니다. 이 이유로 4.5:1 아래에 두는 조합은 이것 하나입니다.
@@ -188,13 +188,17 @@ Atom은 색을 직접 고르지 않고 `accent`와 `variant` 두 축을 말합�
 |---|---|---|---|---|
 | `solid` | `solid` | `wash` | `bgHover.onPrimarySolid`(primary) 또는 `onAccentSolid` tint | 없음 |
 | `soft` | `soft` | `ink` | `bgHover.onSurface` tint | 없음 |
-| `hairline` | `bg.raised` + `border.base` | `ink`(primary는 `ink.primary`) | `border.hover` | 그 accent의 `soft` 면, 경계는 투명 |
-| `ghost` | 투명 | `ink` | `bgHover.onSurface` tint | 그 accent의 `soft` 면 |
-| `muted` | 투명 | `subtle` | `bgHover.onSurface` tint | 그 accent의 `soft` 면, 글자는 `ink` |
+| `hairline` | `fill` + `border.base` 실선 | `ink` | `border.hover` | 그 accent의 `soft` 면, 경계는 투명 |
+| `dashed` | `fill` + `border.base` 점선 | `subtle` | `border.hover` | 없음 |
+| `ghost` | `fill` | `ink` | `bgHover.onSurface` tint | 그 accent의 `soft` 면 |
+| `muted` | `fill` | `subtle` | `bgHover.onSurface` tint | 그 accent의 `soft` 면, 글자는 `ink` |
 
-선택된 상태를 soft 면으로 알릴 수 있는 variant는 `SELECTABLE_VARIANTS`(`hairline` · `ghost` · `muted`)입니다. 면이 없거나 옅어서 선택된 모습이 따로 필요한 variant들이고, `solid`와 `soft`는 이미 면이 있어 selected가 없습니다. 선택은 `data-selected`나 `aria-current`가 알리고 `Paint`의 `selected`가 `data-selected`를 답니다. 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다. tint는 면(`backgroundColor`)을 바꾸지 않고 면 위에 깔린 한 겹 `--pui-state-tint`를 옮기는 것이라, 전이가 면 위에서 합성됩니다([상태와 피드백](../atoms/states.md#tint와-색-profile)).
+[contract:foundations.color.variant-fill]: #
+`solid`와 `soft`만 면을 스스로 칠합니다. 나머지 넷(`FILLABLE_VARIANTS`)은 선과 글자만 정하고, 면은 `fill`이 Surface와 같은 사다리(raised · canvas · sunken)에서 고르며, 안 주면 놓인 곳이 비칩니다. 입력의 틀은 `hairline`과 `ghost`(`INPUT_VARIANTS`)만 받고, 글자를 넣는 칸이라 `fill` 기본값이 raised입니다.
 
-각 variant의 글자는 자기 면 위에서(면이 투명한 variant는 세 지면 위에서) 두 테마 모두 4.5:1 이상이고, hover tint를 얹어도 같습니다. 예외는 [Accent](#accent)에 적은 둘뿐입니다.
+선택된 상태를 soft 면으로 알릴 수 있는 variant는 `SELECTABLE_VARIANTS`(`hairline` · `ghost` · `muted`)입니다. 면이 없거나 옅어서 선택된 모습이 따로 필요한 variant들이고, `solid`와 `soft`는 이미 면이 있어, `dashed`는 넣을 자리를 말하는 표시라 selected가 없습니다. 선택은 `data-selected`나 `aria-current`가 알리고 `Paint`의 `selected`가 `data-selected`를 답니다. 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다. tint는 면(`backgroundColor`)을 바꾸지 않고 면 위에 깔린 한 겹 `--pui-state-tint`를 옮기는 것이라, 전이가 면 위에서 합성됩니다([상태와 피드백](../atoms/states.md#tint와-색-profile)).
+
+각 variant의 글자는 자기 면 위에서(`fill`로 면을 고르는 variant는 세 지면 위에서) 두 테마 모두 4.5:1 이상이고, hover tint를 얹어도 같습니다. 예외는 [Accent](#accent)에 적은 둘뿐입니다.
 
 [contract:foundations.color.variant-solid]: #
 `solid`의 `wash` 글자는 `solid` 면 위에서 4.5:1 이상입니다. 예외는 light `warning`의 solid 하나입니다.
@@ -203,10 +207,13 @@ Atom은 색을 직접 고르지 않고 `accent`와 `variant` 두 축을 말합�
 `soft`의 `ink` 글자는 `soft` 면 위에서 4.5:1 이상입니다.
 
 [contract:foundations.color.variant-hairline]: #
-`hairline`의 글자는 `bg.raised` 위에서 4.5:1 이상입니다. hover는 tint가 아니라 경계라 글자 대비는 그대로입니다.
+`hairline`의 글자는 세 지면 어디서나 4.5:1 이상입니다. hover는 tint가 아니라 경계라 글자 대비는 그대로입니다.
+
+[contract:foundations.color.variant-dashed]: #
+`dashed`의 `subtle` 글자는 세 지면 어디서나 4.5:1 이상입니다. hover는 `hairline`처럼 경계라 글자 대비는 그대로입니다.
 
 [contract:foundations.color.variant-ghost]: #
-`ghost`의 `ink` 글자는 면이 투명하므로 세 지면 어디서나 4.5:1 이상이고, hover tint를 지면에 얹어도 같습니다.
+`ghost`의 `ink` 글자는 세 지면 어디서나 4.5:1 이상이고, hover tint를 지면에 얹어도 같습니다.
 
 [contract:foundations.color.variant-muted]: #
 `muted`의 `subtle` 글자는 세 지면 어디서나 4.5:1 이상이고, hover tint를 얹어도 같습니다. 예외는 다크 `error`의 raised 위 hover 하나입니다.

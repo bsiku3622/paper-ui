@@ -35,6 +35,7 @@ const roleRows = (): string[][] =>
       `\`${role}\``,
       `${sizeOf(spec.size as keyof typeof S.fontSize)} / ${leadingOf(spec.leading as keyof typeof S.leading)}`,
       String(weightOf(spec.weight)),
+      String(weightOf(spec.strong)),
       spec.tracking,
       TEXT_INK[role],
       ROLE_TAGS[role],
@@ -55,15 +56,14 @@ const presetRows = (): string[][] => {
   ];
   const inputLine = ({ inputLeading }: Step) => (inputLeading === undefined ? "" : ` · 입력 줄상자 ${S.leading[inputLeading]}`);
   return [
-    row("button.medium", PRESET_SPEC.button.medium),
-    row("button.strong", PRESET_SPEC.button.strong),
+    row("button", PRESET_SPEC.button),
     row("field", PRESET_SPEC.field, inputLine),
     row("textarea", PRESET_SPEC.textarea),
     ["`badge`", `${presetCell(PRESET_SPEC.badge)} (크기 무관)`, "", "", PRESET_USES.badge],
   ];
 };
 
-const controlSizes = () => CONTROL_SIZES.map((size) => S.fontSize[PRESET_SPEC.button.medium[size].size]).join(" · ");
+const controlSizes = () => CONTROL_SIZES.map((size) => S.fontSize[PRESET_SPEC.button[size].size]).join(" · ");
 const roleSize = (role: keyof typeof ROLE_SPEC) => (ROLE_SPEC[role].size === "hero" ? `${FLUID.min}–${FLUID.max} 유동` : String(S.fontSize[ROLE_SPEC[role].size as keyof typeof S.fontSize]));
 
 export const LADDER_BLOCK: GeneratedBlock = {
@@ -75,7 +75,7 @@ export const LADDER_BLOCK: GeneratedBlock = {
 export const TYPOGRAPHY_BLOCKS: GeneratedBlock[] = [
   LADDER_BLOCK,
   { id: "typography-palette", files: ["docs/foundations/typography.md"], render: () => table(["축", "값"], paletteRows()) },
-  { id: "typography-roles", files: ["docs/foundations/typography.md"], render: () => table(["역할", "크기 / 행간", "굵기", "자간", "기본 잉크", "기본 태그", "쓰는 곳"], roleRows()) },
+  { id: "typography-roles", files: ["docs/foundations/typography.md"], render: () => table(["역할", "크기 / 행간", "굵기", "강조", "자간", "기본 잉크", "기본 태그", "쓰는 곳"], roleRows()) },
   {
     id: "typography-presets",
     files: ["docs/foundations/typography.md"],

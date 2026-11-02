@@ -1,4 +1,4 @@
-import { Text, elevation, useResolvedTheme } from "@studio-baeks/paper-ui";
+import { Surface, Text, elevation, useResolvedTheme } from "@studio-baeks/paper-ui";
 import { tokens, BREAKPOINTS, ELEVATIONS, SPACES, type Depth, type Elevation } from "@studio-baeks/paper-ui/tokens";
 import { ELEVATION_NEST_LIMIT, LAYOUT, LAYOUT_SOURCE } from "@paper-ui/inspect/layout";
 
@@ -14,12 +14,12 @@ const { section } = LAYOUT_SOURCE;
 const { tier, nudge } = LAYOUT_SOURCE.elevation;
 const tierSpan = tier.sticky.z - tier.lifted.z;
 
-// The levels that cast a given depth of shadow, in elevation order; the first one stands for the depth.
+// The levels that cast a given depth of shadow, in elevation order; the first one stands for the depth. Resting has none.
 const levelsOf = (depth: Depth) => ELEVATIONS.filter((level) => tier[level].depth === depth);
 
 const ELEVATION_USE: Record<Elevation, string> = {
   lifted: "살짝 들린 작은 것 — 스위치 손잡이",
-  sticky: "sticky 헤더·사이드바 — 그림자 대신 경계선",
+  sticky: "sticky 헤더·사이드바 — 경계선이나 제자리 그림자로 나눕니다",
   overlay: "팝오버·메뉴",
   modal: "대화상자 — 아래에 scrim",
   toast: "가장 위 알림",
@@ -30,6 +30,12 @@ const ELEVATION_USE: Record<Elevation, string> = {
 const ElevationCard = ({ level }: { level: Elevation }) => (
   <div className={s.elevationStage}>
     <div className={`${s.elevationCard} ${elevation[level]}`}><Text variant="caption" ink="secondary">{level}</Text></div>
+  </div>
+);
+
+const RestingCard = () => (
+  <div className={s.elevationStage}>
+    <Surface fill="raised" shadow className={s.elevationCard}><Text variant="caption" ink="secondary">resting</Text></Surface>
   </div>
 );
 
@@ -54,6 +60,13 @@ export const LayoutPage = () => {
                 <ValueCell>{mediaValue(layout.breakpoint[name])}</ValueCell>
               </BoardRow>
             ))}
+          </BoardGroup>
+          <BoardGroup label="Viewport — 창의 높이입니다">
+            <BoardRow>
+              <TokenCell name="layout.viewport" note={'창만큼 서는 면과 화면을 채우는 틀 — Box의 height="viewport"'} />
+              <Meter value={1} max={1} />
+              <ValueCell><Computed value={layout.viewport} /></ValueCell>
+            </BoardRow>
           </BoardGroup>
           <BoardGroup label="Section — 페이지의 한 구간이 열고 닫는 거리, 뷰포트 높이를 따라 자라는 선언된 유동 단계입니다">
             <BoardRow>
@@ -82,13 +95,16 @@ export const LayoutPage = () => {
             </BoardRow>
           </BoardGroup>
           <BoardGroup label={`Shadow geometry — x y blur spread (px), 지금 테마(${theme})의 기하 · 색은 Color의 shadow 색`}>
-            {(Object.keys(LAYOUT_SOURCE.shadow[theme]) as Depth[]).map((depth) => (
-              <BoardRow key={depth}>
-                <TokenCell name={`layout.shadow.${depth}`} note={`${levelsOf(depth).join(" · ")} tier`} />
-                <ElevationCard level={levelsOf(depth)[0]!} />
-                <ValueCell>{geometry(LAYOUT_SOURCE.shadow[theme][depth])}</ValueCell>
-              </BoardRow>
-            ))}
+            {(Object.keys(LAYOUT_SOURCE.shadow[theme]) as Depth[]).map((depth) => {
+              const [level] = levelsOf(depth);
+              return (
+                <BoardRow key={depth}>
+                  <TokenCell name={`layout.shadow.${depth}`} note={level ? `${levelsOf(depth).join(" · ")} tier` : "tier 없음 · shadow prop"} />
+                  {level ? <ElevationCard level={level} /> : <RestingCard />}
+                  <ValueCell>{geometry(LAYOUT_SOURCE.shadow[theme][depth])}</ValueCell>
+                </BoardRow>
+              );
+            })}
           </BoardGroup>
         </Board>
       </FoundationSection>

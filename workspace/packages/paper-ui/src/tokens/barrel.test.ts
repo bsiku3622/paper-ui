@@ -14,7 +14,7 @@ import * as vocabulary from "./vocabulary";
 // Composition functions: they take a name or a role and return a declaration, a class-free style fragment or a string.
 const FUNCTIONS = [
   "elevationStack", "elevationCast", "elevationStyle", "accentProfile", "controlSizes", "strokeRing", "typographyRule", "monoRule", "codeRule", "presetRule", "emphasisRule",
-  "stateSelector", "stateAttributes", "transition", "isStylesheetLoaded", "unknownSourceVariables",
+  "stateSelector", "stateAttributes", "transition", "isStylesheetLoaded", "unknownSourceVariables", "overridesRule",
 ];
 
 // Names the package spells: attributes, selectors, queries, the system colours a component may ask for.
@@ -26,13 +26,14 @@ const NAMES = [
 // Composition: plain objects whose leaves refer to roles. A leaf is a variable reference, a formula or style
 // function over references, or a keyword (none, underline, a system colour) with no number in it.
 const COMPOSITION = [
-  "ELEVATION", "SHAPE_RECIPES", "markProfile", "markForcedProfile", "outlinedControlProfile", "itemProfile", "focusRing", "stateStyle", "linkStyle", "STATE_TINT",
+  "ELEVATION", "restingCast", "SHAPE_RECIPES", "markProfile", "markForcedProfile", "outlinedControlProfile", "itemProfile", "focusRing", "stateStyle", "linkStyle", "STATE_TINT",
 ];
 
 // Value roles: the few places a number is the role itself, with the reason.
 const VALUE_ROLES: Record<string, string> = {
   "tokens.layout.breakpoint": "a media query cannot read a variable, so a breakpoint is its value, in em",
   "tokens.layout.section": "the declared fluid exception: a distance that follows the viewport height",
+  "tokens.layout.viewport": "the whole height of the window: an extent the browser measures, with no source value behind it",
   "tokens.motion": "a role holds its time and curve as values; only its displacement points at Shape and Layout variables",
   MOTION: "the motion roles themselves, read by styles/motion.css.ts",
   MOTION_LOOPS: "the loops' frames, time and curve, read by styles/motion.css.ts",

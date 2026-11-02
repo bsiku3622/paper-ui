@@ -55,8 +55,8 @@ export const paletteValue = (path: PalettePath): PaletteToken => {
 export const ACCENT_TONE_STEPS = {
   solid: ["600", "600"],
   wash: ["50", "50"],
-  ink: ["700", "300"],
-  soft: ["150", "925"],
+  ink: ["650", "300"],
+  soft: ["100", "925"],
   subtle: ["700", "400"],
 } as const satisfies Record<AccentTone, readonly [light: AccentStep, dark: AccentStep]>;
 
@@ -72,8 +72,10 @@ type ToneException = { accent: AccentStep } | { neutral: PaletteStep };
 type StatusExceptions = { [S in Status]?: { [M in ColorMode]?: Partial<Record<AccentTone, ToneException>> } };
 
 // Where a status leaves the tone table. Light warning is deliberate: amber.400 is the solid that
-// reads as a middle-bright orange, and white stays on it as the wash.
+// reads as a middle-bright orange, and white stays on it as the wash. Light error keeps a brighter ink: red.600 is the
+// one 600 that still reads at 4.5:1 on its soft face with the hover tint over it.
 export const STATUS_EXCEPTIONS = {
+  error: { light: { ink: { accent: "600" } } },
   warning: { light: { solid: { accent: "400" }, wash: { neutral: "0" } } },
 } as const satisfies StatusExceptions;
 
@@ -143,6 +145,9 @@ const selection = (mode: ColorMode) => {
     shadow: {
       floating: pick("alpha10.neutral.950", "alpha60.neutral.950"),
       lifted: pick("alpha10.neutral.950", "alpha45.neutral.950"),
+      // Dark has no darker place for a shadow to fall, so there the resting depth is a one-pixel line. White at a low alpha
+      // reads about as strong as a border on either dark face.
+      resting: pick("alpha10.neutral.950", "alpha15.neutral.0"),
     },
     // The highlighter. The pigment is as bright as paper, so the ink on it stays dark in both modes.
     marker: {
@@ -173,7 +178,8 @@ export const BORDER_LEVELS = keys(COLOR_VALUES.border);
 export type BorderLevel = keyof typeof COLOR_VALUES.border;
 export const DIVIDER_LEVELS = ["base", "strong"] as const satisfies readonly BorderLevel[];
 export type DividerLevel = (typeof DIVIDER_LEVELS)[number];
-// How deep a shadow reads: lifted is a small rise off the page, floating is a layer above it.
+// How deep a shadow reads: resting is a face that stays in place and keeps its edge with a shadow, lifted is a small rise
+// off the page, floating is a layer above it.
 export const DEPTHS = keys(COLOR_VALUES.shadow);
 export type Depth = keyof typeof COLOR_VALUES.shadow;
 
