@@ -31,6 +31,9 @@ import { parseDoc } from "./parse";
 const DOCS_DIR = fileURLToPath(new URL("../../../../docs", import.meta.url));
 const FILES = readdirSync(DOCS_DIR, { recursive: true, encoding: "utf-8" }).filter((path) => path.endsWith(".md")).map((path) => path.split("\\").join("/")).sort();
 const read = (file: string) => readFileSync(join(DOCS_DIR, file), "utf-8");
+const TRANSLATED = (file: string) => file.startsWith("en/");
+const ORIGINALS = FILES.filter((file) => !TRANSLATED(file));
+const TRANSLATIONS = FILES.filter(TRANSLATED).map((file) => file.slice("en/".length));
 
 type Node = { type: string; url?: string; value?: string; children?: Node[] };
 const walk = (node: Node, visit: (node: Node) => void) => {
@@ -40,7 +43,6 @@ const walk = (node: Node, visit: (node: Node) => void) => {
 const textOf = (node: Node): string => node.value ?? node.children?.map(textOf).join("") ?? "";
 const tree = (markdown: string) => unified().use(remarkParse).use(remarkGfm).parse(markdown) as unknown as Node;
 
-// The destinations of the links, as the page renders them: a `[contract:…]: #` definition is a marker, not a link.
 const linksOf = (markdown: string): string[] => {
   const urls: string[] = [];
   walk(tree(markdown), (node) => {
@@ -49,7 +51,6 @@ const linksOf = (markdown: string): string[] => {
   return urls;
 };
 
-// The heading ids rehype-slug gives the rendered body: github-slugger over each heading's text, in order.
 const headingIdsOf = (markdown: string): Set<string> => {
   const slugger = new GithubSlugger();
   const ids = new Set<string>();
@@ -75,25 +76,28 @@ describe("docs/", () => {
     for (const file of FILES) expect(parseDoc(read(file)).title, file).not.toBe("");
   });
 
-  it("is listed in DOC_GROUPS one to one, in group order", async () => {
+  it("is listed in DOC_GROUPS one to one, in group order, and every translation has its original", async () => {
     const docs = await collectDocs({ dir: DOCS_DIR, groups: DOC_GROUPS });
-    expect(docs.map((doc) => doc.file).sort()).toEqual(FILES);
+    expect(docs.map((doc) => doc.file).sort()).toEqual(ORIGINALS);
+    expect(docs.filter((doc) => doc.titleEn !== undefined).map((doc) => doc.file).sort()).toEqual(TRANSLATIONS.sort());
     expect(docs.map((doc) => doc.group)).toEqual(DOC_GROUPS.flatMap((group) => group.docs.map(() => group.id)));
     expect(new Set(docs.map((doc) => doc.slug)).size).toBe(docs.length);
   });
 
-  it("links to docs and headings that exist", async () => {
+  it.each(["originals", "translations"] as const)("links to docs and headings that exist, in the %s", async (which) => {
     const docs = await collectDocs({ dir: DOCS_DIR, groups: DOC_GROUPS });
-    const headingIds = new Map(docs.map((doc) => [doc.slug, headingIdsOf(parseDoc(read(doc.file)).body)]));
+    const english = which === "translations";
+    const shown = (doc: (typeof docs)[number]) => (english && doc.titleEn !== undefined ? `en/${doc.file}` : doc.file);
+    const headingIds = new Map(docs.map((doc) => [doc.slug, headingIdsOf(parseDoc(read(shown(doc))).body)]));
     const broken: string[] = [];
-    for (const doc of docs) {
-      for (const url of linksOf(parseDoc(read(doc.file)).body)) {
+    for (const doc of docs.filter((one) => !english || one.titleEn !== undefined)) {
+      for (const url of linksOf(parseDoc(read(shown(doc))).body)) {
         const target = resolveDocHref(doc.file, url);
         const [slug, hash] = target.kind === "anchor" ? [doc.slug, target.hash] : target.kind === "doc" ? [target.slug, target.hash] : [];
         if (slug === undefined) continue;
         const ids = headingIds.get(slug);
-        if (!ids) broken.push(`${doc.file}: ${url} points at no doc`);
-        else if (hash && !ids.has(decodeURIComponent(hash))) broken.push(`${doc.file}: ${url} points at no heading`);
+        if (!ids) broken.push(`${shown(doc)}: ${url} points at no doc`);
+        else if (hash && !ids.has(decodeURIComponent(hash))) broken.push(`${shown(doc)}: ${url} points at no heading`);
       }
     }
     expect(broken).toEqual([]);
@@ -108,7 +112,6 @@ describe("docs/", () => {
         if (target.kind !== "app") continue;
         const matches = matchRoutes(routes, new URL(target.path, "http://paper.test").pathname);
         const leaf = matches?.at(-1);
-        // The catch-all sends an unknown path home, so reaching it means no route has the path.
         if (!matches || !leaf || leaf.route.path === "*") broken.push(`${doc.file}: ${url} matches no route`);
         else if (Object.keys(leaf.params).length > 0 && !resolveHandle(matches.map((match) => ({ handle: match.route.handle, params: match.params }))).title) broken.push(`${doc.file}: ${url} names nothing the route knows`);
       }
@@ -117,16 +120,14 @@ describe("docs/", () => {
   });
 });
 
-// The prose of the docs, with the generated blocks and the code fences left out: a generated table states its
-// own values, and a fence is code, not prose.
 const GENERATED = /<!-- generated:[\w.-]+ -->[\s\S]*?<!-- \/generated:[\w.-]+ -->/g;
 const FENCE = /^```[\s\S]*?^```/gm;
 const proseOf = (markdown: string) => parseDoc(markdown).body.replace(GENERATED, "").replace(FENCE, "");
-const PROSE = FILES.map((file) => [file, proseOf(read(file))] as const);
+const PROSE = ORIGINALS.map((file) => [file, proseOf(read(file))] as const);
+const ALL_PROSE = FILES.map((file) => [file, proseOf(read(file))] as const);
 
 const PACKAGE_DIR = fileURLToPath(new URL("../../../packages/paper-ui/", import.meta.url));
 
-// Every number the sources state, in the units the docs write them: a length in dp or em, a duration in ms.
 const sourceNumbers = (): number[] => {
   const numbers: number[] = [];
   const visit = (value: unknown): void => {
@@ -147,7 +148,7 @@ describe("docs metadata", () => {
   });
 
   it("the prose states no hex colour", () => {
-    const hits = PROSE.flatMap(([file, text]) => [...text.matchAll(/(?<![\w/&])#(?:[0-9a-fA-F]{3}){1,2}(?![\w-])/g)].map(([hex]) => `${file}: ${hex}`));
+    const hits = ALL_PROSE.flatMap(([file, text]) => [...text.matchAll(/(?<![\w/&])#(?:[0-9a-fA-F]{3}){1,2}(?![\w-])/g)].map(([hex]) => `${file}: ${hex}`));
     expect(hits).toEqual([]);
   });
 

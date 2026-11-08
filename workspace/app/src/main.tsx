@@ -1,20 +1,28 @@
 import "@studio-baeks/paper-ui/styles.css";
 
-import { StrictMode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 
 import { PaperProvider } from "@studio-baeks/paper-ui";
 
 import { routes } from "./routes";
+import { SiteLocaleProvider, useSiteLocale } from "./site/locale";
 import { THEME } from "./theme";
 
 const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
 
+const Paper = ({ children }: { children: ReactNode }) => {
+  const { locale } = useSiteLocale();
+  return <PaperProvider {...THEME} locale={locale}>{children}</PaperProvider>;
+};
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <PaperProvider {...THEME}>
-      <RouterProvider router={router} />
-    </PaperProvider>
+    <SiteLocaleProvider>
+      <Paper>
+        <RouterProvider router={router} />
+      </Paper>
+    </SiteLocaleProvider>
   </StrictMode>,
 );

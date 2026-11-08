@@ -19,7 +19,6 @@ import { CODE_SCALE_NOTES, PRESET_NOTES, PRESET_PATHS, SIZE_LEADING } from "./ty
 const NON_ACCENT = Object.fromEntries(Object.entries(COLOR_SELECTION.light).filter(([branch]) => branch !== "accent")) as Omit<typeof COLOR_SELECTION.light, "accent">;
 const THEMES = ["light", "dark"] as const;
 
-// What the Color page used to do: find the first Palette Token whose HEX equals the role's.
 const reverseLookup = (hex: string): string => {
   const visit = (value: unknown, path: string[]): string | undefined => {
     if (typeof value === "string") return value.toLowerCase() === hex.toLowerCase() ? path.join(".") : undefined;
@@ -37,7 +36,10 @@ describe("Color inspector", () => {
   it("notes every role the selection table has, and only those", () => {
     const roles = leafPaths(NON_ACCENT);
     expect(Object.keys(ROLE_NOTES).sort()).toEqual([...roles].sort());
-    for (const role of roles) expect(ROLE_NOTES[role].length, role).toBeGreaterThan(0);
+    for (const role of roles) {
+      expect(ROLE_NOTES[role].ko.length, role).toBeGreaterThan(0);
+      expect(ROLE_NOTES[role].en, role).toMatch(/^[^\uAC00-\uD7A3]+$/);
+    }
   });
 
   it("shows every role in exactly one group, in selection order", () => {
@@ -77,7 +79,7 @@ describe("Typography inspector", () => {
 describe("Shape inspector", () => {
   it("notes every target value the source has, and only those", () => {
     expect(Object.keys(TARGET_NOTES)).toEqual(Object.keys(SHAPE_SOURCE.target));
-    for (const [name, note] of Object.entries(TARGET_NOTES)) expect(note.length, name).toBeGreaterThan(0);
+    for (const [name, note] of Object.entries(TARGET_NOTES)) expect(note.ko.length, name).toBeGreaterThan(0);
   });
 
   it("shows every role in tokens.shape on a board, and no role that isn't there", () => {
@@ -93,13 +95,14 @@ describe("Motion inspector", () => {
   it("notes every role the vocabulary has, in its order, and every loop", () => {
     expect(Object.keys(MOTION_NOTES)).toEqual([...MOTION_ROLES]);
     expect(Object.keys(LOOP_NOTES)).toEqual(Object.keys(LOOP));
-    for (const role of MOTION_ROLES) expect(MOTION_NOTES[role].length, role).toBeGreaterThan(0);
+    for (const role of MOTION_ROLES) expect(MOTION_NOTES[role].ko.length, role).toBeGreaterThan(0);
   });
 
   it("follows a role's note with the components that use it, or with the app's screens for a role no component takes", () => {
     for (const role of MOTION_ROLES) {
       const users = MOTION_CONSUMERS[role].length > 0 ? MOTION_CONSUMERS[role] : [`앱 화면(${role} class)`];
-      expect(roleNote(role), role).toBe([MOTION_NOTES[role], ...users].join(" · "));
+      expect(roleNote(role), role).toBe([MOTION_NOTES[role].ko, ...users].join(" · "));
+      expect(roleNote(role, "en"), role).not.toMatch(/[\uAC00-\uD7A3]/);
     }
   });
 
@@ -111,7 +114,6 @@ describe("Motion inspector", () => {
   it("lists the properties each role drives in the package stylesheets", () => {
     const root = fileURLToPath(new URL("../../../../packages/paper-ui/src", import.meta.url));
     const driven: Record<string, string[]> = {};
-    // A property is a quoted CSS name, or the registered tint property by its constant.
     const property = /"([^"]+)"|(STATE_TINT_PROPERTY)/g;
     for (const file of readdirSync(root, { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".css.ts"))) {
       for (const [, role = "", properties = ""] of readFileSync(`${root}/${file}`, "utf8").matchAll(/\btransition\("(\w+)"((?:,\s*(?:"[^"]+"|STATE_TINT_PROPERTY))+)\)/g)) {
