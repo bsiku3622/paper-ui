@@ -82,12 +82,13 @@ export const sidebarFrame = style([
   frame,
   {
     display: "grid",
-    gridTemplateColumns: `${tokens.shape.dimension.width.lg} minmax(0, 1fr)`,
-    columnGap: tokens.layout.gap["2xl"],
+    gridTemplateColumns: `${tokens.shape.dimension.width.lg} auto minmax(0, 1fr)`,
     isolation: "isolate",
     "@media": { [narrow]: { gridTemplateColumns: "minmax(0, 1fr)", columnGap: 0, paddingInline: 0 } },
   },
 ]);
+
+export const sidebarRule = style({ "@media": { [narrow]: { display: "none" } } });
 
 const rowInset = tokens.shape.control.inset.button.sm;
 
@@ -98,6 +99,7 @@ export const sidebar = style({
   overflowY: "auto",
   marginInlineStart: `calc((${rowInset} + ${tokens.shape.inset.xs}) * -1)`,
   paddingInline: tokens.shape.inset.xs,
+  paddingInlineEnd: tokens.shape.inset.md,
   paddingBlockStart: tokens.shape.inset.xl,
   paddingBlockEnd: tokens.shape.inset.xl,
   "@media": {
@@ -107,6 +109,7 @@ export const sidebar = style({
 
 export const content = style({
   minWidth: 0,
+  paddingInlineStart: tokens.layout.gap["2xl"],
   paddingBlockStart: tokens.shape.inset["2xl"],
   paddingBlockEnd: tokens.shape.inset["3xl"],
   "@media": { [narrow]: { paddingInline: tokens.layout.gutter, paddingBlockStart: tokens.shape.inset.xl } },
