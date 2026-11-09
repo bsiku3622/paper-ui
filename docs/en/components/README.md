@@ -42,7 +42,9 @@ export function Shell({ upload }: { upload: () => void }) {
 
 The root is a `<nav>` named by `label`, and it forwards its ref. A `Sidebar.Group` with a title is a `role="group"` named by that title; without a title it is only a wrapper that stacks its items and has no role.
 
-`Sidebar.Item` stands on Button, so `as` takes a router Link, `a` or `button`. When `current` it carries `aria-current="page"`, the `muted` variant and strong text; otherwise it is `ghost`. `icon` goes first and `badge` at the end of the line. `accent`, `variant` and `shape` (rounded by default) can be overridden.
+A `Sidebar.Group` with `collapsible` keeps its title as plain text and puts a small ghost icon button (xs) at the end of the title row to fold it. The title is required, and its absence is an error in development. The button is named by the title (`aria-labelledby`) and joined to the item list by `aria-expanded` and `aria-controls`; the chevron inside points down when open and toward the inline end when folded (mirrored in RTL), and it turns under reduced motion too. The title row is as tall as that button, and the title text starts on the same line as the items' text. A folded list is `hidden`, so its items leave the tab order and the accessibility tree. `open`, `defaultOpen` (open by default) and `onOpenChange` work controlled or uncontrolled. A Group without `collapsible` stays a titled `role="group"`.
+
+`Sidebar.Item` stands on Button, so `as` takes a router Link, `a` or `button`. When `current` it carries `aria-current="page"`, the `muted` variant and strong text; otherwise it is `ghost` at regular weight. Its size follows the Sidebar's `size` (`sm`, 36, by default). `icon` goes first and `badge` at the end of the line. `accent`, `variant` and `shape` (rounded by default) can be overridden.
 
 At or above the breakpoint it is a rail. It sticks below `offset`, its height is the viewport minus `offset`, and it scrolls inside when it overflows. One `border.base` line hangs on its end edge, with the scrollbar inside it. Its width is `width` (a Dimension, `lg` by default).
 
@@ -52,8 +54,6 @@ The drawer calls `onOpenChange(false)` on Escape, on a press of the scrim and on
 
 `offset` is the height of the bar above it (a CSS length) and is 0 when omitted. It is written as one CSS variable, and the rail's sticky position, the drawer's top and the scrim's edge all read that one variable, so they cannot disagree.
 
-On a touch screen (a phone, upright or on its side) items stand at the lg control height (44px) and the icon is one step larger. Text size stays. No prop is changed from JavaScript: one CSS media query changes the control size variables, so it is right from the first paint. The condition is a coarse pointer under the Layout `sm` breakpoint in width, or under `sm` in height.
-
 | prop | values | default |
 | --- | --- | --- |
 | `label` | required. The name of the `<nav>` | — |
@@ -61,3 +61,6 @@ On a touch screen (a phone, upright or on its side) items stand at the lg contro
 | `collapseBelow` | `sm` · `md` · `lg` · `xl` · `never` · `always` | `md` |
 | `offset` | height of the bar above (a CSS length) | none (0) |
 | `width` | Dimension | `lg` |
+| `size` | Control size of every `Sidebar.Item`. The rail pads `sm` | `sm` |
+| `Sidebar.Group` `collapsible` | An icon button at the end of the title row folds it. `title` required | no |
+| `Sidebar.Group` `open` · `defaultOpen` · `onOpenChange` | The fold state when `collapsible`. Controlled or uncontrolled | open |

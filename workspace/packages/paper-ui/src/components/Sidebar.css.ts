@@ -1,6 +1,6 @@
 import { createVar, fallbackVar, type StyleRule } from "@vanilla-extract/css";
 
-import { controlSizeVars, controlVars } from "../primitives/control/Control.css";
+import { controlVars } from "../primitives/control/Control.css";
 import { sidebarFace } from "../primitives/paint/recipes.css";
 import { BREAKPOINTS, elevationStack, lineRule, tokens, transition, type Breakpoint } from "../tokens";
 import { layered } from "../tokens/layers.css";
@@ -8,7 +8,6 @@ import { layered } from "../tokens/layers.css";
 const { style, styleVariants } = layered("components");
 
 const below = (breakpoint: Breakpoint) => `not all and (min-width: ${tokens.layout.breakpoint[breakpoint]})`;
-const touch = `(pointer: coarse) and (max-width: ${tokens.layout.breakpoint.sm}), (pointer: coarse) and (max-height: ${tokens.layout.breakpoint.sm})`;
 
 const offsetVar = createVar();
 const towardStart = createVar();
@@ -26,7 +25,7 @@ export const sidebarRail = style({
   display: "flex",
   flexDirection: "column",
   gap: tokens.layout.gap.xs,
-  padding: tokens.layout.gap.md,
+  padding: tokens.layout.gap.sm,
   overflowY: "auto",
   ...lineRule({ side: "end" }),
 });
@@ -65,9 +64,6 @@ export const sidebarScrim = style({
   ...elevationStack("overlay"),
 });
 
-export const sidebarDensity = style({
-  "@media": { [touch]: { selectors: { "&&": { vars: controlSizeVars.lg } } } },
-});
 
 export const sidebarItem = style({ textAlign: "start" });
 export const sidebarBadge = style({ display: "inline-flex", flexShrink: 0, marginInlineStart: "auto" });
@@ -76,9 +72,16 @@ export const sidebarGroup = style({
   display: "flex",
   flexDirection: "column",
   gap: tokens.layout.gap.xs,
-  selectors: { "& + &": { marginBlockStart: tokens.layout.gap.sm } },
+  selectors: { "& + &": { marginBlockStart: tokens.layout.gap.sm }, "&[hidden]": { display: "none" } },
 });
-export const sidebarGroupTitle = style({ paddingBlock: tokens.layout.gap.xs, paddingInline: controlVars.buttonInset });
+export const sidebarGroupTitle = style({ boxSizing: "border-box", minInlineSize: 0, minBlockSize: tokens.shape.control.height.xs, alignContent: "center", paddingInline: controlVars.buttonInset });
 
 export const sidebarDivider = style({ marginBlock: tokens.layout.gap.sm });
 export const sidebarFooter = style({ marginBlockStart: "auto", display: "flex", flexDirection: "column", gap: tokens.layout.gap.xs, selectors: { "&[hidden]": { display: "none" } } });
+
+export const sidebarGroupHead = style({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: tokens.layout.gap.xs });
+export const sidebarGroupChevron = style({
+  flexShrink: 0,
+  transition: transition("state", "transform"),
+  selectors: { '[aria-expanded="false"] &': { transform: "rotate(-90deg)" }, '[aria-expanded="false"]:dir(rtl) &': { transform: "rotate(90deg)" } },
+});
