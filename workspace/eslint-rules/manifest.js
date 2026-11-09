@@ -51,6 +51,7 @@ export const RUNTIME_STYLE = {
 
 export const APP_DIMENSION_MODULES = [];
 
+
 export const TOOLING = [
   { file: "app/vite/theme-boot.ts", imports: `${SRC}/theme/boot.ts`, reason: "vite.config.ts is loaded before Vite resolves anything, so the boot plugin imports the boot script by relative path." },
 ];
