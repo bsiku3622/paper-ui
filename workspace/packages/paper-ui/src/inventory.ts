@@ -22,8 +22,8 @@ export const INVENTORY = {
     Layout: { components: ["Stack", "Inline", "Grid"], hooks: [] },
   },
   atoms: ["Button", "IconButton", "Field", "Textarea", "Select", "Checkbox", "Switch", "Radio", "Label", "Badge", "Spinner", "Divider", "Link", "Marker", "SegmentControl", "Slider"],
-  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table"],
-  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"] },
+  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog"],
+  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"] },
   utilities: {
     Composition: ["mergeProps", "mergeRefs", "composeEventHandlers"],
     Theme: ["PaperProvider", "useTheme", "useResolvedTheme"],
@@ -36,7 +36,7 @@ export const INVENTORY = {
     "COLOR_MODES", "THEME_PREFERENCES", "SURFACE_THEMES", "SYSTEM_COLORS",
     "TEXT_VARIANTS", "TEXT_FAMILIES", "CONTROL_SIZES", "CONTROL_ANATOMIES", "CONTROL_FONT_SIZES", "CONTROL_PRESETS", "EMPHASES", "LINK_UNDERLINES",
     "STATE_NAMES", "stateSelector", "PREVIEW_STATES", "previewAttributes", "focusRing", "stateStyle", "linkStyle", "STATE_TINT", "STATE_TINT_PROPERTY",
-    "SPACES", "DENSITIES", "DIMENSIONS", "MEASURES", "ICON_SIZES", "CONTROL_SHAPES", "SURFACE_RADII", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS",
+    "SPACES", "DENSITIES", "DIALOG_SIZES", "DIMENSIONS", "MEASURES", "ICON_SIZES", "CONTROL_SHAPES", "SURFACE_RADII", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS",
     "ELEVATIONS", "BREAKPOINTS", "CONTAINERS", "ALIGNS", "JUSTIFIES", "JUSTIFY_ITEMS", "ORIENTATIONS",
     "MOTION_ROLES",
     "sourceVars",
@@ -44,6 +44,6 @@ export const INVENTORY = {
   polymorphic: [
     "Box", "Surface", "Paint", "Control", "Stack", "Inline", "Grid", "Text", "VisuallyHidden",
     "Pressable", "Selectable", "SelectableGroup", "SelectableGroup.Item", "Floating.Trigger", "Floating.Content", "Floating.Close", "Draggable", "Draggable.Handle", "Droppable", "RovingFocus", "RovingFocus.Item",
-    "Button", "IconButton", "Link", "Sidebar.Item",
+    "Button", "IconButton", "Link", "Sidebar.Item", "Dialog.Trigger", "Dialog.Close",
   ],
 } as const;

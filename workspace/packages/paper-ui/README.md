@@ -70,7 +70,7 @@ may write it, and `useResolvedTheme()` reads it with or without a provider.
 `locale` (a BCP 47 tag) and `messages` set the language of the words Atoms say for
 themselves. The locale is the one given, else `<html lang>`, else `en`; Paper never
 reads the browser's language. `messages` overrides the catalog key by key
-(`clear`, `showPassword`, `loading`; English and Korean ship). `<html lang>` and
+(`clear`, `showPassword`, `loading`, `close`; English and Korean ship). `<html lang>` and
 `<html dir>` are written only when a `locale` is passed, and put back when the
 provider goes.
 
@@ -149,7 +149,7 @@ Under `prefers-contrast: more` the `pui.theme` selectors redeclare the border ro
 | Primitives, first order | `Box · Text · Icon · FocusScope · VisuallyHidden · Portal · LiveRegion` (and `announce · clearAnnouncements`) |
 | Primitives, second order | `Surface · Paint · Control · Pressable · Selectable · SelectableGroup · Floating · Draggable · Droppable · RovingFocus · FormField · Stack · Inline · Grid` |
 | Atoms | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider` |
-| Components | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table` |
+| Components | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog` |
 | `/tokens` | `tokens`, and the vocabulary: one constant and one type for each axis (`ACCENTS` · `Accent`, `VARIANTS` · `Variant`, `SPACES` · `Space` …) |
 <!-- /generated:inventory.package -->
 

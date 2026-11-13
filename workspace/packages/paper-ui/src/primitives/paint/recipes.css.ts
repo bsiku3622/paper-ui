@@ -324,3 +324,5 @@ export const tableSortPaint = style({
   selectors: { '[aria-sort="ascending"] > &, [aria-sort="descending"] > &': { color: tokens.color.ink.primary } },
   "@media": { "(hover: hover)": { selectors: { [`&${pointedAt}`]: { color: tokens.color.ink.primary } } } },
 });
+
+export const panelIconPaint = style({ color: tokens.color.ink.secondary });

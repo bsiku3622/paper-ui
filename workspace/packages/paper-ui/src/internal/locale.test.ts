@@ -23,8 +23,8 @@ describe("resolveLocale", () => {
 describe("resolveMessages", () => {
   it("[primitives.locale.messages] has the same keys in every catalog, in English and Korean", () => {
     expect(Object.keys(MESSAGES.ko).sort()).toEqual(Object.keys(MESSAGES.en).sort());
-    expect(MESSAGES.en).toEqual({ clear: "Clear", showPassword: "Show password", loading: "Loading" });
-    expect(MESSAGES.ko).toEqual({ clear: "지우기", showPassword: "비밀번호 보기", loading: "불러오는 중" });
+    expect(MESSAGES.en).toEqual({ clear: "Clear", showPassword: "Show password", loading: "Loading", close: "Close" });
+    expect(MESSAGES.ko).toEqual({ clear: "지우기", showPassword: "비밀번호 보기", loading: "불러오는 중", close: "닫기" });
   });
 
   it("[primitives.locale.messages] matches the language subtag before the first dash or underscore, case apart", () => {

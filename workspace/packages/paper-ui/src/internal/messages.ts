@@ -2,11 +2,12 @@ export type PaperMessages = {
   clear: string;
   showPassword: string;
   loading: string;
+  close: string;
 };
 
 export const MESSAGES = {
-  en: { clear: "Clear", showPassword: "Show password", loading: "Loading" },
-  ko: { clear: "지우기", showPassword: "비밀번호 보기", loading: "불러오는 중" },
+  en: { clear: "Clear", showPassword: "Show password", loading: "Loading", close: "Close" },
+  ko: { clear: "지우기", showPassword: "비밀번호 보기", loading: "불러오는 중", close: "닫기" },
 } satisfies Record<string, PaperMessages>;
 
 const catalogs: Record<string, PaperMessages> = MESSAGES;

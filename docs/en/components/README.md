@@ -1,6 +1,6 @@
 # Overview
 
-A Component is a finished part that ties Atoms and Primitives together to do one job. Where an Atom is a control with one role, a Component only means something as a set: a sidebar whose items, groups and drawer move under one contract, or a date choice whose grid and popup move together. Components make no new colour, line or size; they use the Foundations roles and the Atoms' axes, and borrow colour only from the recipes in `primitives/paint/`. The package exposes 6 today.
+A Component is a finished part that ties Atoms and Primitives together to do one job. Where an Atom is a control with one role, a Component only means something as a set: a sidebar whose items, groups and drawer move under one contract, or a date choice whose grid and popup move together. Components make no new colour, line or size; they use the Foundations roles and the Atoms' axes, and borrow colour only from the recipes in `primitives/paint/`. The package exposes 8 today.
 
 | Component | What it does | Docs |
 | --- | --- | --- |
@@ -10,6 +10,8 @@ A Component is a finished part that ties Atoms and Primitives together to do one
 | RangeCalendar | Chooses a period (start and end) on a month grid | [Calendar · DatePicker](date-picker.md#range) |
 | DateRangePicker | A button in the shape of an input frame that opens a RangeCalendar as a popup | [Calendar · DatePicker](date-picker.md#range) |
 | Table | A data table on the native table, with density, numeric columns, selected rows and sortable headers | [Table](table.md) |
+| Panel | A card with a header bar and a body, which can fold | [Panel](panel.md) |
+| Dialog | A modal with a title, a description and actions | [Dialog](dialog.md) |
 
 ## Sidebar
 
