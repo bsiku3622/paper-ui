@@ -25,8 +25,9 @@ import { ThemeCase } from "./cases/theme.js";
 import { TypographyCase } from "./cases/typography.js";
 import { ShapesCase } from "./cases/shapes.js";
 import { SidebarCase } from "./cases/sidebar.js";
+import { TableCase } from "./cases/table.js";
 
-const CASES: Record<CaseName, ComponentType> = { geometry: GeometryCase, control: ControlCase, carry: CarryCase, theme: ThemeCase, layers: LayersCase, layout: LayoutCase, elevation: ElevationCase, typography: TypographyCase, motion: MotionCase, press: PressCase, states: StatesCase, marks: MarksCase, ground: GroundCase, drag: DragCase, overrides: OverridesCase, "provider-overrides": ProviderOverridesCase, exports: ExportsCase, accents: AccentsCase, provider: ProviderCase, shapes: ShapesCase, sidebar: SidebarCase };
+const CASES: Record<CaseName, ComponentType> = { geometry: GeometryCase, control: ControlCase, carry: CarryCase, theme: ThemeCase, layers: LayersCase, layout: LayoutCase, elevation: ElevationCase, typography: TypographyCase, motion: MotionCase, press: PressCase, states: StatesCase, marks: MarksCase, ground: GroundCase, drag: DragCase, overrides: OverridesCase, "provider-overrides": ProviderOverridesCase, exports: ExportsCase, accents: AccentsCase, provider: ProviderCase, shapes: ShapesCase, sidebar: SidebarCase, table: TableCase };
 
 const isCase = (name: string | null): name is CaseName => CASE_NAMES.some((known) => known === name);
 

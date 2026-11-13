@@ -1,6 +1,6 @@
 import { createVar } from "@vanilla-extract/css";
 
-import { CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, SYSTEM_COLORS, VALUE_ATTRIBUTE, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
+import { CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, STATE_TINT_PROPERTY, SYSTEM_COLORS, VALUE_ATTRIBUTE, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
 import { layered } from "../../tokens/layers.css";
 
 const pointedAt = `:is(:hover, ${previewSelector("hover")})`;
@@ -288,3 +288,39 @@ export const calendarRangePaint = style({
 });
 export const datePickerEmptyPaint = style({ color: tokens.color.ink.tertiary });
 export const datePickerIconPaint = style({ color: tokens.color.ink.secondary });
+
+const tableRowSelected = `&${SELECTED_SELECTOR}`;
+export const tableRowPaint = style([stateStyle.tinted, {
+  selectors: { [tableRowSelected]: { vars: { [STATE_TINT_PROPERTY]: tokens.color.interaction.selected } } },
+  "@media": {
+    [FORCED]: { selectors: { [tableRowSelected]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.highlight, backgroundImage: "none", color: SYSTEM_COLORS.highlightText } } },
+  },
+}]);
+export const tableRowItemPaint = style([stateStyle.item, {
+  cursor: "pointer",
+  "@media": { [CONTRAST]: { selectors: { [tableRowSelected]: { boxShadow: "none" } } } },
+}]);
+
+const inSelectedRow = `${tableRowPaint}${SELECTED_SELECTOR} > &`;
+const selectedCellRing = { [CONTRAST]: { selectors: { [inSelectedRow]: { boxShadow: strokeRing(tokens.color.ink.primary) } } } };
+export const tableCellPaint = style({ "@media": selectedCellRing });
+
+export const tableStickyPaint = style({});
+export const tableHeaderPaint = style({
+  color: tokens.color.ink.tertiary,
+  selectors: {
+    '&[scope="row"]': { color: tokens.color.ink.primary },
+    [`${tableStickyPaint} > thead > tr > &`]: { backgroundColor: tokens.color.bg.raised },
+  },
+  "@media": {
+    ...selectedCellRing,
+    [FORCED]: {
+      color: SYSTEM_COLORS.canvasText,
+      selectors: { [inSelectedRow]: { color: SYSTEM_COLORS.highlightText }, [`${tableStickyPaint} > thead > tr > &`]: { backgroundColor: SYSTEM_COLORS.canvas } },
+    },
+  },
+});
+export const tableSortPaint = style({
+  selectors: { '[aria-sort="ascending"] > &, [aria-sort="descending"] > &': { color: tokens.color.ink.primary } },
+  "@media": { "(hover: hover)": { selectors: { [`&${pointedAt}`]: { color: tokens.color.ink.primary } } } },
+});

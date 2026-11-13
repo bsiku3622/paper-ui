@@ -3,6 +3,12 @@
 Every published version has a `## <version>` heading below, newest first. The recorded API surface (`api/surface.json`)
 moves only with a version that has one: `pnpm api:update` refuses otherwise.
 
+## 0.1.6
+
+- `Table`, a Component for data tables, built on the native `<table>` so semantics, `colSpan` and column sizing stay the browser's: `Table.Head`, `Table.Body`, `Table.Row`, `Table.Header` and `Table.Cell`. `density` (`compact`, `regular`, `comfortable`, exported as `DENSITIES` and `Density`) sets the cells' block padding to `xs`, `sm` or `md`; a quiet header, one `border.base` line under it and between the rows and none after the last; `numeric` ends the alignment of a column in tabular digits; `inset` sets how far the first and last cell stand from the box's edge, through a variable a surrounding panel can set too. `Table.Row` takes `selected` (`aria-selected` and the selected tint) and `hoverable`; `Table.Header` takes `sort` and `onSort` for a sort button with `aria-sort`; `Table.Cell` takes `truncate`; both take `width`, `minWidth`, `maxWidth` and `hideBelow`. `stickyHeader` with `maxHeight` keeps the header in view. The box scrolls sideways when the table is wider than it, and is focusable only then.
+- A new variant, `framed`: the accent's soft face inside one `border.base` line, with the ink of `soft`. It stands after `soft` in `VARIANTS`. A selected `hairline`, `ghost` or `muted` control (`selected`, `data-selected` or `aria-current`) now takes the same look instead of the soft face alone, so a chosen row no longer reads like a hovered one; a control that had no line gets the room for one while selected and keeps its size. `Sidebar.Item` is `ghost` whether current or not, and `aria-current` draws the current one.
+- A dark first surface stands by its face alone: the dark `resting` depth (the `shadow` prop) draws nothing, where it drew a 1px ring of 10% white. A surface the colour of the ground that needs an edge takes `border`. Light is unchanged.
+
 ## 0.1.5
 
 - A popover opened from a trigger that is still pressed keeps its gap: a pressed Button sinks one step, and the panel used to be placed against the sunk trigger, one pixel lower than its `offset` once the trigger came back up. The panel is now placed again when the trigger's press transition ends.

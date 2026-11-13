@@ -66,6 +66,7 @@ export { Calendar, type CalendarProps } from "./components/Calendar";
 export { DatePicker, type DatePickerProps } from "./components/DatePicker";
 export { RangeCalendar, type RangeCalendarProps, type DateRangeValue } from "./components/RangeCalendar";
 export { DateRangePicker, type DateRangePickerProps } from "./components/DateRangePicker";
+export { Table, type TableProps, type TableSectionProps, type TableRowProps, type TableHeaderProps, type TableCellProps, type TableSort } from "./components/Table";
 
 export { elevation } from "./styles/elevation.css";
 export { presence, loop, reveal, revealAfter } from "./styles/motion.css";

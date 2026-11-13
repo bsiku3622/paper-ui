@@ -51,6 +51,8 @@ export const SHAPE_SOURCE = {
 
 export const SPACES = keys(SHAPE_SOURCE.space);
 export type Space = keyof typeof SHAPE_SOURCE.space;
+export const DENSITIES = ["compact", "regular", "comfortable"] as const;
+export type Density = (typeof DENSITIES)[number];
 export const SURFACE_RADII = [...keys(SHAPE_SOURCE.radius.surface), "full"] as const;
 export type SurfaceRadius = (typeof SURFACE_RADII)[number];
 export const MEASURES = keys(SHAPE_SOURCE.measure);

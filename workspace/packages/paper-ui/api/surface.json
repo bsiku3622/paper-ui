@@ -1,5 +1,5 @@
 {
-  "version": "0.1.5",
+  "version": "0.1.6",
   "entries": {
     ".": {
       "values": [
@@ -46,6 +46,7 @@
         "Stack",
         "Surface",
         "Switch",
+        "Table",
         "Text",
         "Textarea",
         "VisuallyHidden",
@@ -192,6 +193,12 @@
         "StackProps",
         "SurfaceProps",
         "SwitchProps",
+        "TableCellProps",
+        "TableHeaderProps",
+        "TableProps",
+        "TableRowProps",
+        "TableSectionProps",
+        "TableSort",
         "TextDropItem",
         "TextProps",
         "TextareaProps",
@@ -216,6 +223,7 @@
         "CONTROL_PRESETS",
         "CONTROL_SHAPES",
         "CONTROL_SIZES",
+        "DENSITIES",
         "DEPTHS",
         "DIMENSIONS",
         "DIVIDER_LEVELS",
@@ -284,6 +292,7 @@
         "ControlPreset",
         "ControlShape",
         "ControlSize",
+        "Density",
         "Depth",
         "Dimension",
         "DividerLevel",

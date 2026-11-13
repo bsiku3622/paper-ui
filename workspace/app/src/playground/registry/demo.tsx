@@ -16,6 +16,7 @@ export const glyph = {
   file: <Icon><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4" /></Icon>,
   clock: <Icon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>,
   gear: <Icon><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></Icon>,
+  trash: <Icon><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>,
   upload: <Icon><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></Icon>,
   info: [<circle key="ring" cx="12" cy="12" r="9" />, <path key="mark" d="M12 11v5M12 8h.01" />],
 };
