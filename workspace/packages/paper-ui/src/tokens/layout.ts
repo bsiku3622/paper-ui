@@ -24,7 +24,7 @@ export const LAYOUT_SOURCE = {
   },
   shadow: {
     light: { resting: [[0, 0, 2, 0]], lifted: [[0, 0, 2, 0]], floating: [[0, 8, 24, 0], [0, 2, 6, 0]], inset: [[0, 0, 2, 0]] },
-    dark: { resting: [[0, 0, 0, 1]], lifted: [[0, 0, 2, 0]], floating: [[0, 8, 22, -5], [0, 3, 7, -2]], inset: [[0, 0, 2, 0]] },
+    dark: { resting: [[0, 0, 0, 0]], lifted: [[0, 0, 2, 0]], floating: [[0, 8, 22, -5], [0, 3, 7, -2]], inset: [[0, 0, 2, 0]] },
   } satisfies Record<ColorMode, { resting: readonly [ShadowLayer]; lifted: readonly [ShadowLayer]; floating: readonly [ShadowLayer, ShadowLayer]; inset: readonly [ShadowLayer] }>,
 } as const;
 

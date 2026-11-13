@@ -59,7 +59,7 @@ Surface의 `fill` · `border` · `radius` · `elevation`은 각자 지도 하나
 Paint는 accent(의미)와 variant(시각 무게)를 고르면 그 조합의 색을 Box에 입힙니다. 조합은 지도 하나에서 오고, Button과 Badge가 같은 지도를 `paintClass`로 씁니다. 큰 면을 색으로 채우지 않는 것이 정체성이라, 의미가 있는 자리에만 씁니다.
 
 [contract:primitives.paint.classes]: #
-`accent`는 primary(중립)와 info · success · warning · error이고 `variant`는 solid · soft · hairline · dashed · ghost · muted입니다. variant를 생략하면 solid이고, accent를 주지 않으면 아무 것도 칠하지 않습니다. `paintClass`는 Atom이 accent class에 닿는 유일한 길이고, `hoverable`일 때만 hover gate를 함께 붙입니다.
+`accent`는 primary(중립)와 info · success · warning · error이고 `variant`는 solid · soft · framed · hairline · dashed · ghost · muted입니다. variant를 생략하면 solid이고, accent를 주지 않으면 아무 것도 칠하지 않습니다. `paintClass`는 Atom이 accent class에 닿는 유일한 길이고, `hoverable`일 때만 hover gate를 함께 붙입니다.
 
 [contract:primitives.paint.fill]: #
 `solid`와 `soft`는 자기 면을 칠하고 `fill`을 받지 않습니다. 나머지 넷은 선과 글자만 정하고, 면은 `fill`이 Surface와 같은 class로 고르며, 안 주면 놓인 곳이 비칩니다.
@@ -74,7 +74,7 @@ accent를 입은 상자는 variant와 상관없이 같은 틀을 갖습니다. �
 hover 색은 CSS가 그립니다. `hoverable` Paint는 면 위에 tint 한 겹(`--pui-state-tint`)을 깔고, `@media (hover: hover)` 안에서만, disabled · `aria-disabled` · `data-disabled`가 아닌 대상에만 그 tint를 옮깁니다(hairline과 dashed는 대신 경계를 올립니다). 터치는 hover가 없으므로 탭이 남기는 `:hover`로도 색이 뜨지 않고, 막힌 대상은 포인터가 올라와도 뜨지 않습니다. 어떤 컴포넌트도 hover 속성을 내보내지 않습니다. 표시용(Badge)은 `hoverable`을 주지 않아 색이 뜨지 않습니다.
 
 [contract:primitives.paint.selected]: #
-`selected`는 `data-selected`만 답니다. 선택된 면은 그 속성(또는 `aria-current`)을 읽는 CSS가 입히고, `hairline` · `ghost` · `muted`만 그 accent의 `soft` 면을 입습니다. `solid`와 `soft`는 이미 면이 있어 모습이 그대로입니다. 선택된 `hairline`은 경계가 투명해지고, 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다.
+`selected`는 `data-selected`만 답니다. 선택된 면은 그 속성(또는 `aria-current`)을 읽는 CSS가 입히고, `hairline` · `ghost` · `muted`만 그 accent의 `soft` 면과 `border.base` 선을 입습니다(`framed`와 같은 모습). `solid` · `soft` · `framed`는 이미 면이 있어 모습이 그대로입니다. 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다.
 
 ```tsx
 <Paint accent="info" variant="soft" hoverable padding="md">…</Paint>

@@ -1,4 +1,4 @@
-import { tokens, ACCENTS, STATUSES, VARIANTS, ENABLED_SELECTOR, SELECTED_SELECTOR, previewSelector, STATE_TINT_PROPERTY, SYSTEM_COLORS, accentProfile, itemProfile, lineFrame, stateStyle, strokeRing, type Accent, type Ink, type Status, type Variant } from "../tokens";
+import { tokens, ACCENTS, CONTROL_LINE_ROOM, STATUSES, VARIANTS, ENABLED_SELECTOR, SELECTED_SELECTOR, previewSelector, STATE_TINT_PROPERTY, SYSTEM_COLORS, accentProfile, itemProfile, lineFrame, stateStyle, strokeRing, type Accent, type Ink, type Status, type Variant } from "../tokens";
 import { layered } from "../tokens/layers.css";
 
 const utilities = layered("utilities");
@@ -32,7 +32,7 @@ const accentClass = (accent: Accent, variant: Variant): string => {
     ...lineFrame({ style: spec.borderStyle }),
     selectors: {
       [gated]: stateStyle.tinted,
-      ...(face ? { [selected]: { backgroundColor: face.face, color: face.ink, borderColor: face.border } } : {}),
+      ...(face ? { [selected]: { backgroundColor: face.face, color: face.ink, borderColor: face.border, vars: CONTROL_LINE_ROOM.line } } : {}),
     },
     "@media": {
       "(hover: hover)": {

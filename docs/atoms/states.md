@@ -104,7 +104,7 @@ Checkbox · Radio · Switch는 포인터로 누르는 동안(`:active`) 표식 �
 
 | Atom | 링 주인 | hover | active(눌림) | selected | disabled | invalid | forced colors | target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Button | 자신(자신의 곡률) | variant profile의 tint, hairline · dashed는 `border.hover` | 1px 변위 | `selected`(hairline · ghost · muted) · `aria-current` → soft 면 | `opacity.disabled` · `not-allowed`. 링크형은 `aria-disabled` · Tab 제외, 로딩은 포커스 유지 | — | hover는 Highlight 경계, selected는 Highlight 면, 비활성은 GrayText, 링은 Highlight | 높이 30 이상 |
+| Button | 자신(자신의 곡률) | variant profile의 tint, hairline · dashed는 `border.hover` | 1px 변위 | `selected`(hairline · ghost · muted) · `aria-current` → soft 면 + `border.base` 선 | `opacity.disabled` · `not-allowed`. 링크형은 `aria-disabled` · Tab 제외, 로딩은 포커스 유지 | — | hover는 Highlight 경계, selected는 Highlight 면, 비활성은 GrayText, 링은 Highlight | 높이 30 이상 |
 | IconButton | Button과 같음 | Button과 같음 | Button과 같음 | Button과 같음 | Button과 같음 | — | Button과 같음 | 정사각형, 한 변이 컨트롤 높이 |
 | Field | 틀(wrapper) | `variant="hairline"`에 status가 없을 때만 `border.hover` | — | — | 틀이 `opacity.disabled` · `not-allowed`, 보기 버튼은 그려진 채 반응 없음 | `status` · `aria-invalid` → 상태 잉크 경계 | 경계 CanvasText, hover는 Highlight | 지우기 · 보기 버튼 24px |
 | Textarea | 자신 | Field와 같음 | — | — | Field와 같음 | Field와 같음 | Field와 같음 | 컨트롤 전체 |

@@ -95,7 +95,7 @@
             0,
             0,
             0,
-            1
+            0
           ]
         ],
         "lifted": [
@@ -159,7 +159,7 @@
     },
     "dark": {
       "resting": {
-        "0": "0px 0px 0px 1px"
+        "0": "0px 0px 0px 0px"
       },
       "lifted": {
         "0": "0px 0px 2px 0px"

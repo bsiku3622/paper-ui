@@ -3,6 +3,7 @@ import { COLOR, STATUSES, SYSTEM_COLORS, type Accent, type AccentTone, type Stat
 export const VARIANTS = [
   "solid",
   "soft",
+  "framed",
   "hairline",
   "dashed",
   "ghost",
@@ -33,6 +34,7 @@ type VariantRecipe = {
 export const VARIANT_RECIPE = {
   solid: { face: "solid", ink: "wash", border: "none", hover: "tint" },
   soft: { face: "soft", ink: "ink", border: "none", hover: "tint" },
+  framed: { face: "soft", ink: "ink", border: "solid", hover: "tint" },
   hairline: { face: "none", ink: "ink", border: "solid", hover: "border", selected: "soft" },
   dashed: { face: "none", ink: "subtle", border: "dashed", hover: "border" },
   ghost: { face: "none", ink: "ink", border: "none", hover: "tint", selected: "soft" },
@@ -93,6 +95,6 @@ export const accentProfile = (accent: Accent, variant: Variant): AccentProfile =
     border: recipe.border === "none" ? "transparent" : outlinedControlProfile.border,
     borderStyle: recipe.border === "dashed" ? "dashed" : "solid",
     hover: recipe.hover === "tint" ? { tint: hoverTint(accent, recipe.face) } : { border: outlinedControlProfile.hoverBorder },
-    ...(recipe.selected ? { selected: { face: tones[recipe.selected], ink: tones.ink, border: "transparent" } } : {}),
+    ...(recipe.selected ? { selected: { face: tones[recipe.selected], ink: tones.ink, border: outlinedControlProfile.border } } : {}),
   };
 };

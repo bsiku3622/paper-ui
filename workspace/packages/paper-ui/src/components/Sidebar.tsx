@@ -151,7 +151,7 @@ const SidebarItemImpl = forwardRef<HTMLElement, Omit<SidebarItemProps, "as" | "r
       fullWidth
       justify="start"
       gap="sm"
-      variant={variant ?? (current ? "muted" : "ghost")}
+      variant={variant ?? "ghost"}
       aria-current={current ? "page" : undefined}
       className={joinClass(sidebarItem, className)}
       onClick={(event: MouseEvent<HTMLElement>) => { (onClick as ((event: MouseEvent<HTMLElement>) => void) | undefined)?.(event); dismiss(); }}

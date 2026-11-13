@@ -99,6 +99,7 @@ const DetailView = ({ entry }: { entry: Entry }) => {
   const [draft, setDraft] = useState<string>();
   const [codeError, setCodeError] = useState<string>();
   const { probes, folded } = useFoldedSurfaces();
+  const theme = useResolvedTheme();
   const subject = entry.subject(state, harness, locale);
   const code = draft ?? codeOf(entry, state, harness, locale);
   const selectPreviewBackground = (background: PreviewBackground) => {
@@ -137,7 +138,7 @@ const DetailView = ({ entry }: { entry: Entry }) => {
                   {Stage ? <Stage subject={subject} state={state} harness={harness} /> : subject}
                 </Surface>
               ) : (
-                <Surface fill={previewBackground} shadow={entry.preview !== "flush"} className={joinClass(s.previewStage, entry.preview === "flush" && s.previewStageFlush)} data-preview-background={previewBackground}>
+                <Surface fill={previewBackground} shadow={entry.preview !== "flush"} border={entry.preview !== "flush" && theme === "dark" && previewBackground !== "raised"} className={joinClass(s.previewStage, entry.preview === "flush" && s.previewStageFlush)} data-preview-background={previewBackground}>
                   {Stage ? <Stage subject={subject} state={state} harness={harness} /> : subject}
                 </Surface>
               )}

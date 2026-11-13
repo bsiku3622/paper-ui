@@ -66,9 +66,11 @@ describe("An elevation is applied as one unit", () => {
     expect(ELEVATION.shadow.sticky).toBe("none");
   });
 
-  it("[foundations.layout.resting-shadow] gives the resting depth to no tier, and brings no position and no z with it", () => {
+  it("[foundations.layout.resting-shadow] gives the resting depth to no tier, brings no position and no z with it, and draws nothing in dark", () => {
     for (const { tier, depth } of tiers) expect(depth, tier).not.toBe("resting");
     expect(restingCast).toEqual({ boxShadow: castShadow("resting") });
+    expect(LAYOUT_SOURCE.shadow.dark.resting).toEqual([[0, 0, 0, 0]]);
+    expect(LAYOUT_SOURCE.shadow.light.resting).not.toEqual(LAYOUT_SOURCE.shadow.dark.resting);
   });
 
   it("[foundations.layout.elevation-unit] keeps the unit out of the public roles", () => {

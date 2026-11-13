@@ -84,7 +84,7 @@ One column is one state, and the [Verification](#verification) below points to t
 
 | Atom | ring owner | hover | active (pressed) | selected | disabled | invalid | forced colors | target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Button | itself (its own curvature) | the variant profile's tint; hairline · dashed use `border.hover` | 1px displacement | `selected` (hairline · ghost · muted) · `aria-current` → soft surface | `opacity.disabled` · `not-allowed`. The link form uses `aria-disabled` and is excluded from Tab; loading keeps focus | — | hover is a Highlight boundary, selected a Highlight surface, disabled GrayText, the ring Highlight | height 30 or more |
+| Button | itself (its own curvature) | the variant profile's tint; hairline · dashed use `border.hover` | 1px displacement | `selected` (hairline · ghost · muted) · `aria-current` → soft surface + `border.base` line | `opacity.disabled` · `not-allowed`. The link form uses `aria-disabled` and is excluded from Tab; loading keeps focus | — | hover is a Highlight boundary, selected a Highlight surface, disabled GrayText, the ring Highlight | height 30 or more |
 | IconButton | same as Button | same as Button | same as Button | same as Button | same as Button | — | same as Button | square, one side is the control height |
 | Field | the frame (wrapper) | `border.hover` only when `variant="hairline"` and there is no status | — | — | the frame has `opacity.disabled` · `not-allowed`; the reveal button stays drawn and does not react | `status` · `aria-invalid` → state-ink boundary | boundary CanvasText, hover Highlight | clear · reveal buttons 24px |
 | Textarea | itself | same as Field | — | — | same as Field | same as Field | same as Field | the whole control |

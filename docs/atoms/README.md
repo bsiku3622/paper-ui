@@ -12,7 +12,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | --- | --- | --- |
 | `size` | xs · sm · md · lg · xl, 기본 md | Shape control 사다리(높이 32 · 36 · 40 · 44 · 48). xs는 아이콘이 줄지어 서는 도구막대의 자리 |
 | `accent` | primary · info · success · warning · error | Color accent |
-| `variant` | solid · soft · hairline · dashed · ghost · muted | Color [accent × variant](../foundations/color.md#accent--variant) |
+| `variant` | solid · soft · framed · hairline · dashed · ghost · muted | Color [accent × variant](../foundations/color.md#accent--variant) |
 | `variant` (입력) | hairline · ghost, 기본 hairline. Field · Textarea · Select가 같은 축을 씀 | ghost는 선 없음, hairline은 Color `border.base` 경계. 상태의 선은 ghost에서도 남음 |
 | `variant` (고르는 줄) | track · outline · underline, 기본 track. SegmentControl만 받음 | track은 Color `control.track` 홈 위의 `control.thumb` 칸, outline은 입력 틀과 같은 `control.field` 면 · `border.base` 선에 고른 칸의 `control.chosen` 면, underline은 면 없이 `border.base` 선 위의 `ink.primary` 막대 |
 | `status` (입력) | info · success · warning · error, 생략하면 중립. Field · Textarea · Select가 같은 축을 씀 | Color accent `ink` 경계 |
@@ -99,7 +99,7 @@ Marker는 장식입니다. 포커스를 받지 않고 상태를 말하지 않습
 ## Button · IconButton · Spinner · Link
 
 [contract:atoms.button.selected]: #
-Button의 `selected`는 hairline · ghost · muted에서만 줄 수 있고(타입이 막습니다), role이 정하는 aria 속성 하나(기본 aria-pressed, `tab`은 aria-selected, `switch`는 aria-checked)와 `data-selected`로 선택을 알립니다. 선택된 면은 prop이 아니라 그 속성을 읽는 CSS가 입히며 그 accent의 `soft` 면입니다. `selected`를 주지 않은 Button은 aria-pressed를 달지 않고, 현재 항목은 `aria-current`가 같은 선택된 면을 입힙니다. 토글은 `<Button as={Selectable}>`이, 여럿 중 하나는 `<Button as={SelectableGroup.Item}>`이 맡습니다. Selectable에는 `selected`와 `onSelectedChange`가 그대로 건너가 제어되고, SelectableGroup.Item의 선택은 그룹이 정합니다.
+Button의 `selected`는 hairline · ghost · muted에서만 줄 수 있고(타입이 막습니다), role이 정하는 aria 속성 하나(기본 aria-pressed, `tab`은 aria-selected, `switch`는 aria-checked)와 `data-selected`로 선택을 알립니다. 선택된 모습은 prop이 아니라 그 속성을 읽는 CSS가 입히며, 그 accent의 `soft` 면을 `border.base` 선 한 줄이 두른 것입니다(`framed`와 같은 모습). 선이 없던 ghost · muted는 선택되는 동안 선의 자리를 얻고 크기는 그대로입니다. `selected`를 주지 않은 Button은 aria-pressed를 달지 않고, 현재 항목은 `aria-current`가 같은 선택된 모습을 입힙니다. 토글은 `<Button as={Selectable}>`이, 여럿 중 하나는 `<Button as={SelectableGroup.Item}>`이 맡습니다. Selectable에는 `selected`와 `onSelectedChange`가 그대로 건너가 제어되고, SelectableGroup.Item의 선택은 그룹이 정합니다.
 
 [contract:atoms.button.loading]: #
 Button의 loading은 포커스를 잃지 않습니다. native `disabled`를 달지 않고 `aria-busy` · `aria-disabled` · `data-disabled`를 달며, 누름과 암묵적 제출(Enter)은 막힙니다. 스피너는 장식(`<Spinner size="inline" ink="inherit" decorative />`)이고 알림은 컨트롤이 aria-busy로 맡습니다. loading이 시작될 때 포커스가 그 Button에 있으면 `loadingLabel`(기본은 locale의 '불러오는 중' · 'Loading')을 한 번 알립니다. disabled는 native button을 비활성화합니다. 둘이 겹치면 disabled가 이깁니다.

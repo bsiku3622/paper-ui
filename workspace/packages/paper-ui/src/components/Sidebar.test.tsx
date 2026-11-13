@@ -46,17 +46,15 @@ function Shell({ onOpenChange }: { onOpenChange?: (open: boolean) => void }) {
 }
 
 describe("Sidebar", () => {
-  it("[components.sidebar.current] marks the current item with aria-current and the muted face, and every other item stays ghost", () => {
+  it("[components.sidebar.current] marks the current item with aria-current on the same ghost variant every item has, so its selected look draws it", () => {
     render(<Shell />);
     const current = screen.getByRole("link", { name: "대시보드" });
     const other = screen.getByRole("link", { name: "파일" });
     expect(current.getAttribute("aria-current")).toBe("page");
     expect(other.hasAttribute("aria-current")).toBe(false);
-    const muted = paintClass({ accent: "primary", variant: "muted", hoverable: true }).split(" ");
     const ghost = paintClass({ accent: "primary", variant: "ghost", hoverable: true }).split(" ");
-    const onlyMuted = muted.filter((name) => !ghost.includes(name));
-    expect(onlyMuted.length).toBeGreaterThan(0);
-    expect(onlyMuted.every((name) => current.classList.contains(name) && !other.classList.contains(name))).toBe(true);
+    expect(ghost.length).toBeGreaterThan(0);
+    expect(ghost.every((name) => current.classList.contains(name) && other.classList.contains(name))).toBe(true);
   });
 
   it("[components.sidebar.landmark] is a navigation named by label, whose group is named by its title", () => {

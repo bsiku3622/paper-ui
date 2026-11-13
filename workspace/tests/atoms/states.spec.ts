@@ -57,6 +57,20 @@ test("[atoms.button.tint] a selected Button wears its selected face, and a hover
   }
 });
 
+test("[atoms.button.selected] a selected ghost Button draws a line it did not have and keeps its box: the inset gives the line its room", async ({ page }) => {
+  const [rest, chosen] = [page.getByTestId("ghost"), page.getByTestId("selected-ghost")];
+  const read = (button: Locator) => button.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { line: parseFloat(style.borderLeftWidth), inset: parseFloat(style.paddingLeft), height: element.getBoundingClientRect().height };
+  });
+  const [off, on] = [await read(rest), await read(chosen)];
+  expect(off.line).toBe(0);
+  expect(on.line).toBe(roleDp(tokens.shape.stroke.border));
+  expect(on.inset + on.line).toBe(off.inset + off.line);
+  expect(on.height).toBe(off.height);
+  await expectStyle(chosen, { borderTopStyle: "solid", borderTopColor: tokens.color.border.base, backgroundColor: tokens.color.accent.primary.soft });
+});
+
 test("[atoms.button.selected] [atoms.states.atom-table] announces its selection with aria-pressed and data-selected, and leaves a current item to aria-current", async ({ page }) => {
   for (const id of ["selected-ghost", "selected-hairline"]) {
     await expect(page.getByTestId(id)).toHaveAttribute("aria-pressed", "true");

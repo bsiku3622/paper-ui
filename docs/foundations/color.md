@@ -197,15 +197,16 @@ Atom은 색을 직접 고르지 않고 `accent`와 `variant` 두 축을 말합�
 |---|---|---|---|---|
 | `solid` | `solid` | `wash` | `bgHover.onPrimarySolid`(primary) 또는 `onAccentSolid` tint | 없음 |
 | `soft` | `soft` | `ink` | `bgHover.onSurface` tint | 없음 |
-| `hairline` | `fill` + `border.base` 실선 | `ink` | `border.hover` | 그 accent의 `soft` 면, 경계는 투명 |
+| `framed` | `soft` + `border.base` 실선 | `ink` | `bgHover.onSurface` tint | 없음 |
+| `hairline` | `fill` + `border.base` 실선 | `ink` | `border.hover` | 그 accent의 `soft` 면, 선은 그대로 |
 | `dashed` | `fill` + `border.base` 점선 | `subtle` | `border.hover` | 없음 |
-| `ghost` | `fill` | `ink` | `bgHover.onSurface` tint | 그 accent의 `soft` 면 |
-| `muted` | `fill` | `subtle` | `bgHover.onSurface` tint | 그 accent의 `soft` 면, 글자는 `ink` |
+| `ghost` | `fill` | `ink` | `bgHover.onSurface` tint | 그 accent의 `soft` 면 + `border.base` 실선 |
+| `muted` | `fill` | `subtle` | `bgHover.onSurface` tint | 그 accent의 `soft` 면 + `border.base` 실선, 글자는 `ink` |
 
 [contract:foundations.color.variant-fill]: #
-`solid`와 `soft`만 면을 스스로 칠합니다. 나머지 넷(`FILLABLE_VARIANTS`)은 선과 글자만 정하고, 면은 `fill`이 Surface와 같은 사다리(raised · canvas · sunken)에서 고르며, 안 주면 놓인 곳이 비칩니다. 입력의 틀은 `hairline`과 `ghost`(`INPUT_VARIANTS`)만 받고, 기본은 `hairline`입니다. `fill`을 주지 않으면 `control.field` 흰 면입니다([Atoms](../atoms/README.md)).
+`solid` · `soft` · `framed`는 면을 스스로 칠합니다. 나머지 넷(`FILLABLE_VARIANTS`)은 선과 글자만 정하고, 면은 `fill`이 Surface와 같은 사다리(raised · canvas · sunken)에서 고르며, 안 주면 놓인 곳이 비칩니다. 입력의 틀은 `hairline`과 `ghost`(`INPUT_VARIANTS`)만 받고, 기본은 `hairline`입니다. `fill`을 주지 않으면 `control.field` 흰 면입니다([Atoms](../atoms/README.md)).
 
-선택된 상태를 soft 면으로 알릴 수 있는 variant는 `SELECTABLE_VARIANTS`(`hairline` · `ghost` · `muted`)입니다. 면이 없거나 옅어서 선택된 모습이 따로 필요한 variant들이고, `solid`와 `soft`는 이미 면이 있어, `dashed`는 넣을 자리를 말하는 표시라 selected가 없습니다. 선택은 `data-selected`나 `aria-current`가 알리고 `Paint`의 `selected`가 `data-selected`를 답니다. 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다. tint는 면(`backgroundColor`)을 바꾸지 않고 면 위에 깔린 한 겹 `--pui-state-tint`를 옮기는 것이라, 전이가 면 위에서 합성됩니다([상태와 피드백](../atoms/states.md#tint와-색-profile)).
+선택된 상태를 알릴 수 있는 variant는 `SELECTABLE_VARIANTS`(`hairline` · `ghost` · `muted`)입니다. 선택되면 셋 다 `framed`와 같은 모습(그 accent의 `soft` 면을 지면의 선 한 줄이 두른 것)이 됩니다. 면만 깔면 포인터가 올라간 모습과 구별되지 않아서 선이 함께 섭니다. 선이 없던 컨트롤은 선택되는 동안 선의 자리를 얻고, 크기는 그대로입니다. 면이 없어서 선택된 모습이 따로 필요한 variant들이고, `solid` · `soft` · `framed`는 이미 면이 있어, `dashed`는 넣을 자리를 말하는 표시라 selected가 없습니다. 선택은 `data-selected`나 `aria-current`가 알리고 `Paint`의 `selected`가 `data-selected`를 답니다. 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다. tint는 면(`backgroundColor`)을 바꾸지 않고 면 위에 깔린 한 겹 `--pui-state-tint`를 옮기는 것이라, 전이가 면 위에서 합성됩니다([상태와 피드백](../atoms/states.md#tint와-색-profile)).
 
 각 variant의 글자는 자기 면 위에서(`fill`로 면을 고르는 variant는 세 지면 위에서) 두 테마 모두 4.5:1 이상이고, hover tint를 얹어도 같습니다. 예외는 [Accent](#accent)에 적은 둘뿐입니다.
 
@@ -214,6 +215,9 @@ Atom은 색을 직접 고르지 않고 `accent`와 `variant` 두 축을 말합�
 
 [contract:foundations.color.variant-soft]: #
 `soft`의 `ink` 글자는 `soft` 면 위에서 4.5:1 이상입니다.
+
+[contract:foundations.color.variant-framed]: #
+`framed`는 `soft` 면을 `border.base` 선 한 줄이 두른 것이고, 글자는 `soft`처럼 `ink`라 그 면 위에서 4.5:1 이상입니다. 고른 항목과, 입력칸처럼 보여야 하는 버튼에 씁니다. 다크에서는 선이 면과 같은 회색이라 면만 보입니다.
 
 [contract:foundations.color.variant-hairline]: #
 `hairline`의 글자는 세 지면 어디서나 4.5:1 이상입니다. hover는 tint가 아니라 경계라 글자 대비는 그대로입니다.

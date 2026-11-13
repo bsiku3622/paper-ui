@@ -151,20 +151,23 @@ An Atom does not choose a color directly but speaks of two axes, `accent` and `v
 |---|---|---|---|---|
 | `solid` | `solid` | `wash` | `bgHover.onPrimarySolid` (primary) or an `onAccentSolid` tint | none |
 | `soft` | `soft` | `ink` | `bgHover.onSurface` tint | none |
-| `hairline` | `fill` + `border.base` solid line | `ink` | `border.hover` | that accent's `soft` surface, border transparent |
+| `framed` | `soft` + `border.base` solid line | `ink` | `bgHover.onSurface` tint | none |
+| `hairline` | `fill` + `border.base` solid line | `ink` | `border.hover` | that accent's `soft` surface, the line stays |
 | `dashed` | `fill` + `border.base` dashed line | `subtle` | `border.hover` | none |
-| `ghost` | `fill` | `ink` | `bgHover.onSurface` tint | that accent's `soft` surface |
-| `muted` | `fill` | `subtle` | `bgHover.onSurface` tint | that accent's `soft` surface, text in `ink` |
+| `ghost` | `fill` | `ink` | `bgHover.onSurface` tint | that accent's `soft` surface + `border.base` solid line |
+| `muted` | `fill` | `subtle` | `bgHover.onSurface` tint | that accent's `soft` surface + `border.base` solid line, text in `ink` |
 
-Only `solid` and `soft` paint their surface themselves. The other four (`FILLABLE_VARIANTS`) decide only the line and the text; the surface is chosen by `fill` from the same ladder as Surface (raised · canvas · sunken), and if it is not given, whatever the element sits on shows through. An input frame accepts only `hairline` and `ghost` (`INPUT_VARIANTS`), and the default is `hairline`. If `fill` is not given, it is the white `control.field` surface ([Atoms](../atoms/README.md)).
+`solid`, `soft` and `framed` paint their surface themselves. The other four (`FILLABLE_VARIANTS`) decide only the line and the text; the surface is chosen by `fill` from the same ladder as Surface (raised · canvas · sunken), and if it is not given, whatever the element sits on shows through. An input frame accepts only `hairline` and `ghost` (`INPUT_VARIANTS`), and the default is `hairline`. If `fill` is not given, it is the white `control.field` surface ([Atoms](../atoms/README.md)).
 
-The variants that can show the selected state with a soft surface are `SELECTABLE_VARIANTS` (`hairline` · `ghost` · `muted`). These are the variants that have no surface or only a pale one and so need a separate selected look; `solid` and `soft` already have a surface, and `dashed` is a mark that says where something goes, so it has no selected state. Selection is reported by `data-selected` or `aria-current`, and `Paint`'s `selected` sets `data-selected`. Hover on a selected surface does not raise the border and only lays on the tint. The tint does not change the surface (`backgroundColor`) but moves a layer, `--pui-state-tint`, laid over the surface, so the transition is composited over the surface ([States and feedback](../atoms/states.md#tint-and-color-profiles)).
+The variants that can show the selected state are `SELECTABLE_VARIANTS` (`hairline` · `ghost` · `muted`). Selected, all three look like `framed`: that accent's `soft` surface inside one line of the ground. A surface alone would not differ from the look under a pointer, so the line stands with it. A control that had no line gets the room for one while it is selected, and its size stays the same. These are the variants that have no surface and so need a separate selected look; `solid`, `soft` and `framed` already have a surface, and `dashed` is a mark that says where something goes, so it has no selected state. Selection is reported by `data-selected` or `aria-current`, and `Paint`'s `selected` sets `data-selected`. Hover on a selected surface does not raise the border and only lays on the tint. The tint does not change the surface (`backgroundColor`) but moves a layer, `--pui-state-tint`, laid over the surface, so the transition is composited over the surface ([States and feedback](../atoms/states.md#tint-and-color-profiles)).
 
 The text of each variant is at least 4.5:1 on its own surface (for a variant that picks its surface with `fill`, on all three grounds) in both themes, and the same holds with the hover tint laid on. The only exceptions are the two written in [Accent](#accent).
 
 The `wash` text of `solid` is at least 4.5:1 on the `solid` surface. The only exception is the solid of light `warning`.
 
 The `ink` text of `soft` is at least 4.5:1 on the `soft` surface.
+
+`framed` is the `soft` surface inside one `border.base` line, and its text is `ink` as in `soft`, so it is at least 4.5:1 on that surface. It is for a chosen item, and for a button that should read like an input. In dark the line is the same grey as the surface, so only the surface shows.
 
 The text of `hairline` is at least 4.5:1 on all three grounds. Hover is a border, not a tint, so the text contrast stays the same.
 

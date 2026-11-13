@@ -65,6 +65,20 @@ describe("muted color profile", () => {
     }
   });
 
+  it("[foundations.color.profile-shape] frames the soft face of every framed accent in the same line, and a selected thing looks the same", () => {
+    for (const accent of ACCENTS) {
+      const profile = accentProfile(accent, "framed");
+      const tones = tokens.color.accent[accent];
+      expect(profile.face).toBe(tones.soft);
+      expect(profile.border).toBe(tokens.color.border.base);
+      expect(profile.borderStyle).toBe("solid");
+      expect(profile.hover).toEqual({ tint: tokens.color.interaction.bgHover.onSurface });
+      expect(profile.ink).toBe(tones.ink);
+      const { selected } = accentProfile(accent, "ghost");
+      expect({ face: selected!.face, ink: selected!.ink, border: selected!.border }).toEqual({ face: profile.face, ink: profile.ink, border: profile.border });
+    }
+  });
+
   it("[foundations.color.profile-shape] dashes the same line for every dashed accent, with the quiet ink", () => {
     for (const accent of ACCENTS) {
       const profile = accentProfile(accent, "dashed");
@@ -107,7 +121,7 @@ describe("variant recipe", () => {
     }
   });
 
-  it("[foundations.color.profile-shape] [foundations.color.profile-fields] gives a selected face to the selectable variants only, and it is the accent's soft face", () => {
+  it("[foundations.color.profile-shape] [foundations.color.profile-fields] gives a selected face to the selectable variants only: the accent's soft face inside the ground's line", () => {
     expect(SELECTABLE_VARIANTS).toEqual(["hairline", "ghost", "muted"]);
     expect(Object.keys(VARIANT_RECIPE)).toEqual([...VARIANTS]);
     for (const variant of VARIANTS) {
@@ -115,7 +129,7 @@ describe("variant recipe", () => {
       for (const accent of ACCENTS) {
         const { selected } = accentProfile(accent, variant);
         const tones = tokens.color.accent[accent];
-        if ((SELECTABLE_VARIANTS as readonly string[]).includes(variant)) expect(selected, `${accent} ${variant}`).toEqual({ face: tones.soft, ink: tones.ink, border: "transparent" });
+        if ((SELECTABLE_VARIANTS as readonly string[]).includes(variant)) expect(selected, `${accent} ${variant}`).toEqual({ face: tones.soft, ink: tones.ink, border: tokens.color.border.base });
         else expect(selected, `${accent} ${variant}`).toBeUndefined();
       }
     }
@@ -216,13 +230,14 @@ const holds = (variant: Variant) => {
 describe("the variants read in both themes, at rest and hovered", () => {
   it("[foundations.color.variant-solid] puts the wash on the solid face at 4.5:1 for every accent but the documented exception", () => holds("solid"));
   it("[foundations.color.variant-soft] puts the ink on the soft face at 4.5:1 for every accent", () => holds("soft"));
+  it("[foundations.color.variant-framed] puts the ink on the soft face at 4.5:1 for every accent, as soft does", () => holds("framed"));
   it("[foundations.color.variant-hairline] puts the ink on every surface at 4.5:1 for every accent", () => holds("hairline"));
   it("[foundations.color.variant-dashed] puts the subtle ink on every surface at 4.5:1 for every accent", () => holds("dashed"));
   it("[foundations.color.variant-ghost] puts the ink on every surface at 4.5:1 for every accent, and with the hover tint over it", () => holds("ghost"));
   it("[foundations.color.variant-muted] puts the subtle ink on every surface at 4.5:1 for every accent, and with the hover tint over it", () => holds("muted"));
 
-  it("[foundations.color.variant-solid] [foundations.color.variant-soft] [foundations.color.variant-hairline] [foundations.color.variant-dashed] [foundations.color.variant-ghost] [foundations.color.variant-muted] leaves no accent × variant unexamined", () => {
-    expect([...VARIANTS]).toEqual(["solid", "soft", "hairline", "dashed", "ghost", "muted"]);
+  it("[foundations.color.variant-solid] [foundations.color.variant-soft] [foundations.color.variant-framed] [foundations.color.variant-hairline] [foundations.color.variant-dashed] [foundations.color.variant-ghost] [foundations.color.variant-muted] leaves no accent × variant unexamined", () => {
+    expect([...VARIANTS]).toEqual(["solid", "soft", "framed", "hairline", "dashed", "ghost", "muted"]);
     for (const mode of COLOR_MODES) for (const accent of ACCENTS) for (const variant of VARIANTS) expect(readable(accent, variant, mode).length, `${mode} ${accent} ${variant}`).toBeGreaterThan(0);
   });
 

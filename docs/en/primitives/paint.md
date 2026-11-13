@@ -49,7 +49,7 @@ A `hoverable` Surface is an item. When the pointer is over it, the `interaction.
 
 Paint puts the colour of an accent (meaning) and variant (visual weight) combination on a Box. The combinations come from one map, and Button and Badge use the same map through `paintClass`. Not filling large surfaces with colour is part of the identity, so use it only where there is meaning.
 
-`accent` is primary (neutral) and info · success · warning · error, and `variant` is solid · soft · hairline · dashed · ghost · muted. Omitting the variant gives solid, and without an accent nothing is painted. `paintClass` is the only way an Atom reaches the accent classes, and it attaches the hover gate only when `hoverable`.
+`accent` is primary (neutral) and info · success · warning · error, and `variant` is solid · soft · framed · hairline · dashed · ghost · muted. Omitting the variant gives solid, and without an accent nothing is painted. `paintClass` is the only way an Atom reaches the accent classes, and it attaches the hover gate only when `hoverable`.
 
 `solid` and `soft` paint their own surface and do not take `fill`. The other four decide only the line and the text; the surface is chosen by `fill` with the same classes as Surface, and without it whatever lies underneath shows through.
 
@@ -59,7 +59,7 @@ A box with an accent has the same frame regardless of the variant. The line of a
 
 The hover colour is drawn by CSS. A `hoverable` Paint lays one layer of tint (`--pui-state-tint`) over the surface and moves that tint only inside `@media (hover: hover)` and only on targets that are not disabled · `aria-disabled` · `data-disabled` (hairline and dashed raise the boundary instead). Touch has no hover, so the `:hover` a tap leaves does not show colour either, and a blocked target shows nothing even when the pointer is over it. No component exports a hover attribute. Display-only components (Badge) are not given `hoverable`, so no colour appears.
 
-`selected` only sets `data-selected`. A selected surface is dressed by CSS that reads that attribute (or `aria-current`), and only `hairline` · `ghost` · `muted` take the `soft` surface of that accent. `solid` and `soft` already have a surface, so their look stays as it is. A selected `hairline` has its boundary turn transparent, and hover on a selected surface adds only the tint without raising the boundary.
+`selected` only sets `data-selected`. A selected surface is dressed by CSS that reads that attribute (or `aria-current`), and only `hairline` · `ghost` · `muted` take the `soft` surface of that accent with a `border.base` line (the look of `framed`). `solid`, `soft` and `framed` already have a surface, so their look stays as it is. Hover on a selected surface adds only the tint without raising the boundary.
 
 ```tsx
 <Paint accent="info" variant="soft" hoverable padding="md">…</Paint>

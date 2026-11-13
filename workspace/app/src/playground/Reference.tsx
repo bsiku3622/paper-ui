@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
-import { Link, Stack, Surface, Text } from "@studio-baeks/paper-ui";
+import { Link, Stack, Surface, Text, useResolvedTheme } from "@studio-baeks/paper-ui";
 import type { SurfaceFill } from "@studio-baeks/paper-ui/tokens";
 
 import { joinClass } from "../joinClass";
@@ -107,6 +107,7 @@ export type SheetGround = SurfaceFill | "track";
 export const VariantSheet = ({ entry, harness, ground }: { entry: Entry; harness: unknown; ground: SheetGround }) => {
   const { locale } = useSiteLocale();
   const w = useWords(REFERENCE_WORDS);
+  const theme = useResolvedTheme();
   const { sheet, Stage } = entry;
   if (!sheet) return null;
   const base = normalized(entry, initialState(entry, locale));
@@ -116,7 +117,7 @@ export const VariantSheet = ({ entry, harness, ground }: { entry: Entry; harness
     return <div className={r.drawing}>{Stage ? <Stage subject={subject} state={state} harness={harness} /> : subject}</div>;
   };
   const { matrix, strips = [] } = sheet;
-  const card = ground === "track" ? { className: joinClass(r.sheet, previewStageTrack) } : { fill: ground, shadow: true, className: r.sheet };
+  const card = ground === "track" ? { className: joinClass(r.sheet, previewStageTrack) } : { fill: ground, shadow: true, border: theme === "dark" && ground !== "raised", className: r.sheet };
   const rows = matrix ? axisValues(entry, matrix.rows) : [];
   const columns = matrix ? axisValues(entry, matrix.columns) : [];
   return (
