@@ -50,7 +50,7 @@ export function History({ jobs }: { jobs: { id: string; file: string; started: s
 ## 모양
 
 [contract:components.table.look]: #
-머리 칸은 본문 크기에 중간 굵기, `ink.tertiary` 글자색이고 줄바꿈하지 않습니다. 선은 `border.base` 한 줄이 머리 아래와 행 사이에만 있고 마지막 행 뒤에는 없습니다. 머리의 면, 줄무늬 행, 세로선은 없으며 칸은 세로 가운데에 맞춥니다. 글자는 본문 역할이고, 칸 좌우 여백은 `md`입니다.
+머리 칸은 본문 크기에 중간 굵기, `ink.secondary` 글자색이고 줄바꿈하지 않습니다. 머리글은 읽어야 표를 쓸 수 있는 글자라, 물러나는 `ink.tertiary`를 쓰지 않습니다. 선은 `border.base` 한 줄이 머리 아래와 행 사이에만 있고 마지막 행 뒤에는 없습니다. 머리의 면, 줄무늬 행, 세로선은 없으며 칸은 세로 가운데에 맞춥니다. 글자는 본문 역할이고, 칸 좌우 여백은 `md`입니다.
 
 [contract:components.table.numeric]: #
 `numeric`을 `Table.Header`와 `Table.Cell`에 주면 그 칸은 끝에 맞추고, 숫자 폭을 같게(`tabular-nums`) 하며, 줄바꿈하지 않습니다. 열 하나를 이어서 맞추려면 머리와 칸 모두에 줍니다. 끝 맞춤이 아닌 다른 정렬 축은 일부러 없습니다.

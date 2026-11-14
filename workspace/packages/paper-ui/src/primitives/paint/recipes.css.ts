@@ -1,6 +1,6 @@
 import { createVar } from "@vanilla-extract/css";
 
-import { CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, STATE_TINT_PROPERTY, SYSTEM_COLORS, VALUE_ATTRIBUTE, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
+import { ACCENTS, CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, STATE_TINT_PROPERTY, SYSTEM_COLORS, VALUE_ATTRIBUTE, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
 import { layered } from "../../tokens/layers.css";
 
 const pointedAt = `:is(:hover, ${previewSelector("hover")})`;
@@ -282,6 +282,22 @@ export const sliderOriginPaint = style({
   },
 });
 
+// The groove is the element's own background in Firefox and ::-webkit-progress-bar elsewhere; an indeterminate bar has no value part, so the element is the fill and the groove part stays clear, or a translucent colour would be laid twice.
+const progressFace = (fill: string, track: string) => ({
+  backgroundColor: track,
+  selectors: {
+    "&::-webkit-progress-bar": { backgroundColor: track },
+    "&::-webkit-progress-value": { backgroundColor: fill },
+    "&::-moz-progress-bar": { backgroundColor: fill },
+    "&:indeterminate": { backgroundColor: fill },
+    "&:indeterminate::-webkit-progress-bar": { backgroundColor: "transparent" },
+  },
+});
+export const progressPaint = styleVariants(Object.fromEntries(ACCENTS.map((accent) => [accent, {
+  ...progressFace(tokens.color.accent[accent].solid, tokens.color.control.track),
+  "@media": { [FORCED]: { forcedColorAdjust: "none", ...progressFace(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace) } },
+}])) as Record<(typeof ACCENTS)[number], object>);
+
 export const calendarRangePaint = style({
   backgroundColor: tokens.color.accent.primary.soft,
   "@media": { [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.canvas } },
@@ -307,7 +323,7 @@ export const tableCellPaint = style({ "@media": selectedCellRing });
 
 export const tableStickyPaint = style({});
 export const tableHeaderPaint = style({
-  color: tokens.color.ink.tertiary,
+  color: tokens.color.ink.secondary,
   selectors: {
     '&[scope="row"]': { color: tokens.color.ink.primary },
     [`${tableStickyPaint} > thead > tr > &`]: { backgroundColor: tokens.color.bg.raised },

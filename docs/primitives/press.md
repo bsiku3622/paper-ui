@@ -5,6 +5,7 @@ Press Primitive는 누르기를 맡는 2차 primitive입니다. 마우스 · 터
 | 컴포넌트 | Hook | 책임 | 기본값 |
 | --- | --- | --- | --- |
 | Pressable | usePressable | onPress lifecycle, disabled, focusable, motion, native button props | native button, type=button, motion none. active / focus-visible 상태, 키보드 링 |
+| FileTrigger | — | 누르면 파일 선택창을 여는 부품. 숨은 file input, onFiles, accept · multiple · capture · disabled | native button + 보이지 않는 file input. press 장치는 없고 호출자가 올림 |
 
 ## Press
 
@@ -43,6 +44,63 @@ Atom의 모습을 행동에 입히는 길도 같은 `as`이고 방향은 하나�
 const { pressProps, isActive } = usePressable({ onPress: save });
 
 return <button {...pressProps} type="button">{isActive ? "저장 중…" : "저장"}</button>;
+```
+
+## FileTrigger
+
+[contract:primitives.filetrigger.target]: #
+FileTrigger는 누르면 파일 선택창을 여는 부품입니다. native button 하나와 그 곁의 숨은 file input(`hidden` · `tabIndex=-1`)을 그립니다. 포커스와 키보드는 button이 받고, input은 Tab 순서와 접근성 트리에 들지 않습니다. ref와 native 속성은 button이 받고, `as`로 다른 태그를 줄 수도 있습니다. 선택창을 여는 일은 press이므로 Press에 서고, Pressable 위에 서는 다른 부품처럼 press 장치는 호출자가 올립니다.
+
+[contract:primitives.filetrigger.open]: #
+button을 누르면(마우스 · 터치 · Enter · Space · 보조 기술 어느 입력이든 click 한 번) input의 선택창이 한 번 열립니다. 호출자의 `onClick`이 먼저 실행되고 `preventDefault()`를 부르면 열지 않습니다. 선택창은 사용자의 입력이 만든 click 안에서만 열리므로 button의 click 말고 다른 길로 여는 방법은 없습니다.
+
+[contract:primitives.filetrigger.files]: #
+고르면 `onFiles`가 고른 `File`의 진짜 배열(`Array.isArray`가 참인 `File[]`)을 한 번 받습니다. 곧바로 input을 비우므로 같은 파일을 연달아 두 번 골라도 두 번 다 `onFiles`가 불립니다. 선택창을 고르지 않고 닫으면(빈 선택) `onFiles`는 불리지 않습니다. 비운 뒤에도 `File` 객체는 그대로 쓸 수 있습니다. 같은 이유로 `name`은 받지 않습니다 — 비운 input은 폼에 아무것도 싣지 못하므로, 폼으로 파일을 보내는 자리는 `Field type="file"`입니다.
+
+[contract:primitives.filetrigger.input-props]: #
+`accept` · `multiple` · `capture`(`user` · `environment`)는 input으로 가고, 나머지 속성과 className · style은 button으로 갑니다. 폴더 고르기(`webkitdirectory`)는 지원하지 않습니다.
+
+[contract:primitives.filetrigger.disabled]: #
+`disabled`는 button과 input에 함께 걸리고 `data-disabled`를 답니다. 막힌 press는 선택창을 열지 않습니다. `focusable`로 Tab 정지에 남긴 비활성(로딩 중인 Button)도 click 차단이 먼저 멈춰 열지 않습니다.
+
+[contract:primitives.filetrigger.bubbling]: #
+선택창을 여는 click은 input에서 시작해 위로 올라가므로, 가만두면 클릭을 듣는 부모(행 전체를 누르는 카드)가 한 번 누른 것을 두 번 듣습니다. input이 그 click을 자기 자리에서 멈춥니다. Pressable 위에서는 마우스로 누른 click이 원래 부모에 닿지 않으므로([부모로 올라가는 이벤트](#부모로-올라가는-이벤트)) 이 일은 부품 혼자 설 때 보입니다.
+
+[contract:primitives.filetrigger.press]: #
+FileTrigger에는 press 장치가 없습니다. 눌림의 모습과 키보드 링이 필요하면 `<Pressable as={FileTrigger}>`로, Atom의 모습까지 필요하면 `<Button as={FileTrigger}>` · `<IconButton as={FileTrigger}>`로 올립니다. press 한 번은 늘 click 한 번이라 선택창은 한 번만 열립니다.
+
+```tsx
+import { Button, FileTrigger, IconButton, Icon } from "@studio-baeks/paper-ui";
+
+const upload = (files: File[]) => files.forEach((file) => console.log(file.name));
+
+export const Uploads = () => (
+  <>
+    <Button as={FileTrigger} accept=".gcode,.g" multiple onFiles={upload}>업로드</Button>
+    <IconButton as={FileTrigger} aria-label="파일 올리기" onFiles={upload}>
+      <Icon><path d="M12 5v14M5 12h14" /></Icon>
+    </IconButton>
+  </>
+);
+```
+
+끌어 놓는 자리는 [Droppable](drag.md)이 맡고 FileTrigger는 누르는 쪽만 맡습니다. 두 길이 같은 한 함수로 끝나게 하면 됩니다 — 끌어 놓은 `FileDropItem`은 `getFile()`로 `File`이 되고, 선택창은 이미 `File[]`을 줍니다.
+
+```tsx
+import { Button, Droppable, FileTrigger, type DropEvent } from "@studio-baeks/paper-ui";
+
+const upload = (files: File[]) => files.forEach((file) => console.log(file.name));
+
+const drop = async ({ items }: DropEvent) => {
+  const files = await Promise.all(items.flatMap((item) => (item.kind === "file" ? [item.getFile()] : [])));
+  upload(files);
+};
+
+export const UploadZone = () => (
+  <Droppable onDrop={drop}>
+    <Button as={FileTrigger} accept=".gcode" multiple onFiles={upload}>업로드</Button>
+  </Droppable>
+);
 ```
 
 ## 부모로 올라가는 이벤트

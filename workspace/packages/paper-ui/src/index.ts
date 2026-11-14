@@ -14,6 +14,7 @@ export { Paint, paintClass, type PaintProps } from "./primitives/paint/Paint";
 export { Control, controlClass, type ControlProps } from "./primitives/control/Control";
 
 export { Pressable, type PressableProps, type PressableState } from "./primitives/press/Pressable";
+export { FileTrigger, type FileTriggerProps } from "./primitives/press/FileTrigger";
 export { usePressable, type PressableResult } from "./primitives/press/usePressable";
 
 export { Selectable, type SelectableProps, type SelectableState } from "./primitives/select/Selectable";
@@ -60,6 +61,7 @@ export { Radio, type RadioProps } from "./atoms/Radio";
 export { Spinner, type SpinnerProps } from "./atoms/Spinner";
 export { SegmentControl, type SegmentControlProps, type SegmentControlItemProps } from "./atoms/SegmentControl";
 export { Slider, type SliderProps } from "./atoms/Slider";
+export { Progress, type ProgressProps } from "./atoms/Progress";
 
 export { Sidebar, type SidebarProps, type SidebarItemProps, type SidebarGroupProps, type SidebarDividerProps, type SidebarFooterProps } from "./components/Sidebar";
 export { Calendar, type CalendarProps } from "./components/Calendar";

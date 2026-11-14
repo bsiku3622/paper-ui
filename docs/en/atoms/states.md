@@ -100,6 +100,7 @@ One column is one state, and the [Verification](#verification) below points to t
 | Marker | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable | the OS's Mark · MarkText | not applicable |
 | SegmentControl | the segment (Item) | in track, the text of an unchosen segment becomes `ink.primary`; in outline, an unchosen segment gets the hover tint | — | in track, the `control.thumb` segment slides over the chosen segment; in outline, the chosen segment gets the `control.chosen` surface and a leading check | `opacity.disabled` · `not-allowed` | — | ButtonFace track (the frame for outline) · ButtonText rim, the chosen segment a Highlight surface · HighlightText text | the whole segment |
 | Slider | itself | none | — | — | `opacity.disabled` · `not-allowed` | `status="error"` → an error-ink inner rim on the bar | ButtonFace bar · Highlight fill · ButtonText knob rim | 24px above and below the bar |
+| Progress | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable | ButtonFace groove · Highlight fill | not applicable |
 
 ## Focus and transition
 

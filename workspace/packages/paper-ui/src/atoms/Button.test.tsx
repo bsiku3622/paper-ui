@@ -4,11 +4,14 @@ import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { Draggable } from "../primitives/drag/Draggable";
 import { Floating } from "../primitives/float/Floating";
+import { FileTrigger } from "../primitives/press/FileTrigger";
 import { Pressable } from "../primitives/press/Pressable";
 import { Selectable } from "../primitives/select/Selectable";
 import { SelectableGroup } from "../primitives/select/SelectableGroup";
 import type { ControlFontSize } from "../tokens";
+import { Icon } from "../primitives/Icon";
 import { Button, type ButtonProps } from "./Button";
+import { IconButton } from "./IconButton";
 import { controlSize } from "../primitives/control/Control.css";
 
 const announcer = vi.hoisted(() => ({ announce: vi.fn(), clearAnnouncer: vi.fn() }));
@@ -304,5 +307,35 @@ describe("Button · fontSize", () => {
     // @ts-expect-error display does not fit a control box
     const tooBig = <Button fontSize="display">크게</Button>;
     expect(tooBig).toBeTruthy();
+  });
+});
+
+describe("Button · FileTrigger", () => {
+  it("[atoms.button.target] is dressed by Button and by IconButton and keeps the part's chooser: the same native button and hidden input, and the files reach onFiles", () => {
+    const onFiles = vi.fn();
+    const { container } = render(<>
+      <Button as={FileTrigger} accept=".gcode" multiple onFiles={onFiles}>Upload</Button>
+      <IconButton as={FileTrigger} aria-label="Upload file" onFiles={onFiles}><Icon><path d="M4 12h16" /></Icon></IconButton>
+    </>);
+    expect(screen.getAllByRole("button").map((button) => button.tagName)).toEqual(["BUTTON", "BUTTON"]);
+    const inputs = container.querySelectorAll<HTMLInputElement>("input[type=file]");
+    expect(inputs).toHaveLength(2);
+    expect(inputs[0]!.accept).toBe(".gcode");
+    expect(inputs[0]!.multiple).toBe(true);
+    const file = new File(["g"], "a.gcode");
+    Object.defineProperty(inputs[1]!, "files", { value: [file], configurable: true });
+    fireEvent.change(inputs[1]!);
+    expect(onFiles).toHaveBeenCalledWith([file]);
+  });
+
+  it("[atoms.button.target] opens the chooser once for one press, and a disabled Button opens nothing", () => {
+    const open = vi.spyOn(HTMLInputElement.prototype, "click");
+    const view = render(<Button as={FileTrigger}>Upload</Button>);
+    fireEvent.click(screen.getByRole("button"));
+    expect(open).toHaveBeenCalledTimes(1);
+    view.rerender(<Button as={FileTrigger} disabled>Upload</Button>);
+    fireEvent.click(screen.getByRole("button"));
+    expect(open).toHaveBeenCalledTimes(1);
+    open.mockRestore();
   });
 });

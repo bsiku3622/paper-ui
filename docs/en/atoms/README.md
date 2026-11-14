@@ -1,6 +1,6 @@
 # Overview
 
-An Atom is a finished control that does one job. It draws on top of Primitives by choosing roles from Foundations, and an app builds screens by composing Atoms. The package publishes 16 of them.
+An Atom is a finished control that does one job. It draws on top of Primitives by choosing roles from Foundations, and an app builds screens by composing Atoms. The package publishes 17 of them.
 
 ## Common axes
 
@@ -42,6 +42,7 @@ Atoms speak with the same few axes. Every value of an axis comes from Foundation
 | Marker | native attributes · ref | mark. The fill is `marker.fill` and the text is `marker.ink`, and the size and weight of the text follow the surrounding text |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props; SegmentControl.Item takes value · disabled | track / md / pill. `role=radiogroup` and the height is the control height. In track, segments sit inside the track at inset xs; in outline, segments fill the frame and draw the same line between segments; in underline, a bar slides along a line under the group, with no surface. The text of an unchosen segment is `ink.secondary` because it is a choice to be read, and the chosen segment is `ink.primary`. The text decides the width, and with fullWidth the segments share the width equally |
 | Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 to 100. input type=range. The bar has the same height as the Switch track, and the knob is a circle whose diameter is the bar height (a white surface with an emphasis rim). Dragging and keyboard are native |
+| Progress | accent · size (sm · md · lg, the bar's thickness) · value · max · required aria-label · native progress props | primary / md. A native `progress`, and `max` is 1 as natively. Without a value the whole bar pulses as an open-ended progress. The groove is `control.track` and the fill is the accent's solid face |
 
 Select.Option and Select.Group are the anatomy of Select, so they are not counted separately. They are used only through the single path `Select.Option` · `Select.Group` and are not exported separately. SegmentControl.Item is the same. Where each Atom's dimensions come from is in the recipe table of [Shape](../foundations/shape.md#recipe--component-anatomy).
 
@@ -62,6 +63,7 @@ An Atom stands on Primitives, hooks and shared recipes, and where a native contr
 | Badge | `Paint as="span"` · `controlClass` | `paintClass` (applied by Paint) |
 | Divider | `Box as="hr"` | `linePaint` |
 | Spinner | `Box as="span"` · `loop.spin` · `controlClass` | `spinnerPaint` |
+| Progress | native `progress` · `loop.pulse` | `progressPaint` |
 
 Spinner has no hidden label element and names itself with `aria-label`. A progressbar takes its name from the author's text, and since this is progress without a value, there is no body text to point to separately.
 
@@ -69,7 +71,26 @@ Spinner has no hidden label element and names itself with `aria-label`. A progre
 
 Button, IconButton and Link have `as` (`<Button as={RouterLink} to="/docs">`, `<Link as={RouterLink} to="/demo">`). It is not a hole through to a raw tag but an axis that changes the role in the same place. If something looks like a button but what it does is navigate, it should be a link, and wrapping a `<Button>` in a `<Link>` puts a `<button>` inside an `<a>` and gives two Tab stops. Making only one tag be drawn is the job of `as`. When the tag differs, `type` and `disabled` differ too, so a button that has become an `<a>` expresses inactivity with `aria-disabled`, `tabIndex=-1` and click blocking. The reset needed for the link look (no underline) is owned by Button's stylesheet.
 
-Button and IconButton are always drawn as one [Pressable](../primitives/press.md), and `as` is that Pressable's target. Whether the target is a tag, a router Link or a behavior part, the press machinery is put on that element exactly once. The one and only way to put an Atom's look on a behavior is `<Button as={part}>`: `<Button as={Floating.Trigger}>` · `<Button as={Floating.Close}>` · `<Button as={Selectable}>` · `<Button as={SelectableGroup.Item}>`, and the part's behavior (opening, selecting) still happens just once. On this path, use the part's props as they are. `<Button as={Pressable}>` draws one Pressable. The opposite direction, `<Floating.Trigger as={Button}>`, puts two press machines on one element, so it is a development-mode error, and `<Button as={Draggable.Handle}>` is an error too (the handle's keyboard drag reads a click that reaches the handle as a cancel). A disabled link target does not navigate.
+Button and IconButton are always drawn as one [Pressable](../primitives/press.md), and `as` is that Pressable's target. Whether the target is a tag, a router Link or a behavior part, the press machinery is put on that element exactly once. The one and only way to put an Atom's look on a behavior is `<Button as={part}>`: `<Button as={Floating.Trigger}>` · `<Button as={Floating.Close}>` · `<Button as={Selectable}>` · `<Button as={SelectableGroup.Item}>` · `<Button as={FileTrigger}>`, and the part's behavior (opening, selecting) still happens just once. On this path, use the part's props as they are. `<Button as={Pressable}>` draws one Pressable. The opposite direction, `<Floating.Trigger as={Button}>`, puts two press machines on one element, so it is a development-mode error, and `<Button as={Draggable.Handle}>` is an error too (the handle's keyboard drag reads a click that reaches the handle as a cancel). A disabled link target does not navigate.
+
+## Progress
+
+Progress is a native `progress`. The browser owns the value (`value`), the bound (`max`) and the role, and `max` defaults to 1 as natively. Assistive technology reads that value as it is, and className · style · data-testid, the ref and the native attributes all go to that element. The reason for choosing the native element over a role element that reads a value is that all three engines draw the same look through `::-webkit-progress-bar` · `::-webkit-progress-value` · `::-moz-progress-bar`: the groove and the fill both have the `radius.full` curve.
+
+Without a `value` it is progress with no known end (`:indeterminate`), and the fill covers the whole bar and pulses with `loop.pulse`. With reduced motion it follows the pulse of `LOOP_REDUCED`. A sliding piece would need a new keyframe, and the pulse alone reads as "no known end", so there is none. `value={0}` is zero, not unknown.
+
+| Axis | Values | Source |
+| --- | --- | --- |
+| `accent` | primary · info · success · warning · error, default primary | Color accent `solid`: a status colour only when the bar carries a meaning (error for a CPU above 80%, say) |
+| `size` | sm · md · lg, default md | The bar's thickness, not the control height ladder of the common axes. One step each of the length scale: xs (4) · sm (8) · md (12) |
+
+`aria-label` is required in the types (as with IconButton). Even with visible text beside the bar, give the same text as `aria-label` so the bar says what it is the progress of when read alone.
+
+The groove is `control.track` and the fill is the accent's `solid` face, both painted by `progressPaint`. The primary fill is above 3:1 against the groove in both themes. The solid of a status colour is the palette's value as it is, so in dark it is 2.2 to 2.7:1 against the groove and light warning is 2.6:1: the bar adds no colour, and the text beside it says the meaning of the status too.
+
+The fill's width moves with the `state` role. Firefox does not transition the width of `::-moz-progress-bar`, so the fill stands at once there, while Chromium and WebKit transition it.
+
+Under forced colors the fill is `Highlight` and the groove `ButtonFace`, drawn like Slider. `prefers-contrast: more` fixes nothing separately.
 
 ## Marker
 
@@ -115,7 +136,7 @@ Field and Textarea pass `ref` and native attributes to the inner native control,
 | Spinner | span | the same span | the same span |
 | Field | the inner input | the visible div wrapper | wrapper |
 | Select | ref and form attributes go to the invisible native select; id · aria · data-* · handlers go to the button (combobox) | the visible span wrapper | wrapper |
-| Textarea · Checkbox · Radio · Switch · Slider · Badge · Label · Divider | each native element (label for Label, hr for Divider) | the same element | the same element |
+| Textarea · Checkbox · Radio · Switch · Slider · Progress · Badge · Label · Divider | each native element (label for Label, hr for Divider) | the same element | the same element |
 | SegmentControl | the radiogroup div | the same div | the same div |
 | Select.Option · Select.Group | the option · optgroup inside the native select | the same element | the same element |
 

@@ -39,14 +39,14 @@ The system stacks in three parts, and the docs and the playground are organised 
 |  | A11y 4 | `FocusScope · VisuallyHidden · Portal · LiveRegion` |
 | Primitives, second order | Paint 2 | `Surface · Paint` |
 |  | Control 1 | `Control` |
-|  | Press 1 | `Pressable` |
+|  | Press 2 | `Pressable · FileTrigger` |
 |  | Select 2 | `Selectable · SelectableGroup` |
 |  | Float 1 | `Floating` |
 |  | Drag 2 | `Draggable · Droppable` |
 |  | Focus 1 | `RovingFocus` |
 |  | Field 1 | `FormField` |
 |  | Layout 3 | `Stack · Inline · Grid` |
-| Atoms | 16 | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider` |
+| Atoms | 17 | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider · Progress` |
 | Components | 8 | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog` |
 <!-- /generated:inventory.en -->
 

@@ -1,6 +1,6 @@
 # Overview
 
-Atom은 한 가지 역할을 하는 완성 컨트롤입니다. Primitive 위에서 Foundations의 역할을 골라 그리고, 앱은 Atom을 조합해 화면을 만듭니다. 패키지는 16개를 공개합니다.
+Atom은 한 가지 역할을 하는 완성 컨트롤입니다. Primitive 위에서 Foundations의 역할을 골라 그리고, 앱은 Atom을 조합해 화면을 만듭니다. 패키지는 17개를 공개합니다.
 
 ## 공통 축
 
@@ -50,6 +50,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | Marker | native 속성 · ref | mark. 칠은 `marker.fill`, 글자는 `marker.ink`이고 글자의 크기와 굵기는 둘러싼 글자를 따름 |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props, SegmentControl.Item은 value · disabled | track / md / pill. `role=radiogroup`이고 높이는 컨트롤 높이. track은 칸이 트랙 안쪽으로 inset xs에 앉고, outline은 칸이 틀 안을 채우며 칸 사이에 같은 선을 그음. underline은 면 없이 묶음 아래 선 위로 고른 칸의 막대가 미끄러짐. 고르지 않은 칸의 글자는 읽어야 할 선택지라 `ink.secondary`, 고른 칸은 `ink.primary`. 글자가 폭을 정하고, fullWidth면 칸이 폭을 같게 나눔 |
 | Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 ~ 100. input type=range. 막대는 Switch 트랙과 같은 높이, 손잡이는 지름이 막대 높이인 원(흰 면에 emphasis 테). 끌기와 키보드는 native |
+| Progress | accent · size(sm · md · lg, 막대 두께) · value · max · 필수 aria-label · native progress props | primary / md. native `progress`, `max`는 native처럼 1. 값이 없으면 막대 전체가 맥동하는 미정 진행. 홈은 `control.track`, 채움은 accent의 solid 면 |
 
 [contract:atoms.select.anatomy]: #
 Select.Option과 Select.Group은 Select의 anatomy라 따로 세지 않습니다. 이 둘은 `Select.Option` · `Select.Group` 하나의 경로로만 쓰고, 따로 export하지 않습니다. SegmentControl.Item도 같습니다. 각 Atom의 치수가 어디서 나오는지는 [Shape](../foundations/shape.md#recipe--컴포넌트-anatomy)의 recipe 표에 있습니다.
@@ -74,6 +75,7 @@ Atom은 Primitive와 hook, 공용 recipe 위에 서고, native control이 있는
 | Badge | `Paint as="span"` · `controlClass` | `paintClass`(Paint가 입힘) |
 | Divider | `Box as="hr"` | `linePaint` |
 | Spinner | `Box as="span"` · `loop.spin` · `controlClass` | `spinnerPaint` |
+| Progress | native `progress` · `loop.pulse` | `progressPaint` |
 
 Spinner는 숨은 라벨 요소를 두지 않고 `aria-label`로 스스로 이름을 붙입니다. progressbar의 이름은 만든 사람의 글에서 받고, 값이 없는 진행이라 따로 가리킬 본문이 없기 때문입니다.
 
@@ -83,7 +85,7 @@ Spinner는 숨은 라벨 요소를 두지 않고 `aria-label`로 스스로 이�
 Button · IconButton · Link에는 `as`가 있습니다(`<Button as={RouterLink} to="/docs">`, `<Link as={RouterLink} to="/demo">`). raw 태그를 뚫는 구멍이 아니라 같은 자리의 역할을 바꾸는 축입니다. 버튼처럼 생겼지만 하는 일이 이동이라면 그것은 링크여야 하고, 그렇다고 `<Link>`로 `<Button>`을 감싸면 `<a>` 안에 `<button>`이 들어가 Tab 정지가 둘이 됩니다. 태그 하나만 그리게 하는 것이 `as`의 몫입니다. 태그가 갈리면 `type`과 `disabled`도 갈리므로, `<a>`가 된 버튼은 `aria-disabled`와 `tabIndex=-1`, 클릭 차단으로 비활성을 표현합니다. 링크 모양에 필요한 리셋(밑줄 없음)은 Button의 stylesheet가 소유합니다.
 
 [contract:atoms.button.target]: #
-Button과 IconButton은 늘 [Pressable](../primitives/press.md) 하나로 그려지고, `as`는 그 Pressable의 대상입니다. 태그든 라우터 Link든 행동 부품이든 눌림 장치는 그 요소에 한 벌만 얹힙니다. Atom의 모습을 행동에 입히는 길은 `<Button as={부품}>`이 하나뿐이고 — `<Button as={Floating.Trigger}>` · `<Button as={Floating.Close}>` · `<Button as={Selectable}>` · `<Button as={SelectableGroup.Item}>` — 부품의 동작(열기, 선택)은 그대로 한 번만 일어납니다. 이 길에서는 부품의 prop을 그대로 씁니다. `<Button as={Pressable}>`은 Pressable 하나를 그립니다. 반대 방향인 `<Floating.Trigger as={Button}>`은 한 요소에 press 장치가 둘이 되므로 개발 모드 오류이고, `<Button as={Draggable.Handle}>`도 오류입니다(손잡이의 키보드 끌기는 손잡이에 닿는 click을 취소로 읽습니다). 비활성 링크 대상은 이동하지 않습니다.
+Button과 IconButton은 늘 [Pressable](../primitives/press.md) 하나로 그려지고, `as`는 그 Pressable의 대상입니다. 태그든 라우터 Link든 행동 부품이든 눌림 장치는 그 요소에 한 벌만 얹힙니다. Atom의 모습을 행동에 입히는 길은 `<Button as={부품}>`이 하나뿐이고 — `<Button as={Floating.Trigger}>` · `<Button as={Floating.Close}>` · `<Button as={Selectable}>` · `<Button as={SelectableGroup.Item}>` · `<Button as={FileTrigger}>` — 부품의 동작(열기, 선택)은 그대로 한 번만 일어납니다. 이 길에서는 부품의 prop을 그대로 씁니다. `<Button as={Pressable}>`은 Pressable 하나를 그립니다. 반대 방향인 `<Floating.Trigger as={Button}>`은 한 요소에 press 장치가 둘이 되므로 개발 모드 오류이고, `<Button as={Draggable.Handle}>`도 오류입니다(손잡이의 키보드 끌기는 손잡이에 닿는 click을 취소로 읽습니다). 비활성 링크 대상은 이동하지 않습니다.
 
 ## Marker
 
@@ -146,7 +148,7 @@ Field · Textarea는 `ref`와 native 속성을 안쪽 native control에, `classN
 | Spinner | span | 같은 span | 같은 span |
 | Field | 안쪽 input | 보이는 div wrapper | wrapper |
 | Select | ref · 폼 속성은 보이지 않는 native select, id · aria · data-* · 핸들러는 버튼(combobox) | 보이는 span wrapper | wrapper |
-| Textarea · Checkbox · Radio · Switch · Slider · Badge · Label · Divider | 각 native element(Label은 label, Divider는 hr) | 같은 element | 같은 element |
+| Textarea · Checkbox · Radio · Switch · Slider · Progress · Badge · Label · Divider | 각 native element(Label은 label, Divider는 hr) | 같은 element | 같은 element |
 | SegmentControl | radiogroup div | 같은 div | 같은 div |
 | Select.Option · Select.Group | native select 안의 option · optgroup | 같은 element | 같은 element |
 
@@ -217,6 +219,33 @@ Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출�
 
 [contract:atoms.slider.origin]: #
 `origin`을 주면 채움이 그 값의 자리에서 손잡이까지 이어지고, 손잡이가 어느 쪽에 있든 그 사이만 칠합니다. -100 ~ 100처럼 0이 "바꾸지 않음"인 값은 `origin={0}`으로 가운데에서 채웁니다. 주지 않으면 채움은 `min`에서 시작합니다.
+
+## Progress
+
+[contract:atoms.progress.native]: #
+Progress는 native `progress`입니다. 값(`value`)과 상한(`max`)과 역할은 브라우저가 맡고, `max`의 기본은 native처럼 1입니다. 보조 기술은 그 값을 그대로 읽고, className · style · data-testid와 ref · native 속성은 모두 그 요소가 받습니다. 값을 읽는 role 요소 대신 native를 고른 까닭은 세 엔진이 `::-webkit-progress-bar` · `::-webkit-progress-value` · `::-moz-progress-bar`로 같은 모습을 그리기 때문입니다 — 홈과 채움의 곡률은 둘 다 `radius.full`입니다.
+
+[contract:atoms.progress.indeterminate]: #
+`value`를 주지 않으면 얼마나 걸릴지 모르는 진행(`:indeterminate`)이고, 채움이 막대 전체를 덮은 채 `loop.pulse`로 맥동합니다. 움직임을 줄인 환경에서는 `LOOP_REDUCED`의 맥박을 따릅니다. 미끄러지는 조각은 새 keyframe이 필요한데 맥동만으로 "끝을 모르는 진행"이 읽혀 두지 않았습니다. `value={0}`은 미정이 아니라 0입니다.
+
+[contract:atoms.progress.axes]: #
+
+| 축 | 값 | 출처 |
+| --- | --- | --- |
+| `accent` | primary · info · success · warning · error, 기본 primary | Color accent `solid` — 상태색은 막대가 뜻을 질 때만(80%를 넘는 CPU의 error처럼) |
+| `size` | sm · md · lg, 기본 md | 막대의 두께이고 공통 축의 컨트롤 높이 사다리가 아닙니다. 길이 scale의 한 단계씩 — xs(4) · sm(8) · md(12) |
+
+[contract:atoms.progress.name]: #
+`aria-label`은 타입에서 필수입니다(IconButton처럼). 곁에 보이는 글이 있어도 같은 글을 `aria-label`로 주어, 막대가 혼자 읽혀도 무엇의 진행인지 말하게 합니다.
+
+[contract:atoms.progress.fill]: #
+홈은 `control.track`, 채움은 accent의 `solid` 면이고 둘 다 `progressPaint`가 입힙니다. primary 채움은 두 테마에서 홈과 3:1을 넘습니다. 상태색의 solid는 팔레트의 값 그대로라 다크에서 홈과 2.2 ~ 2.7:1이고 라이트 warning은 2.6:1입니다 — 막대는 색을 더하지 않고, 상태의 뜻은 곁의 글이 함께 말합니다.
+
+[contract:atoms.progress.motion]: #
+채움의 너비는 `state` 역할로 움직입니다. Firefox는 `::-moz-progress-bar`의 너비를 전이하지 않아 채움이 즉시 서고, Chromium과 WebKit은 전이합니다.
+
+[contract:atoms.progress.forced-colors]: #
+forced colors에서는 채움이 `Highlight`, 홈이 `ButtonFace`로 Slider와 같이 그려집니다. `prefers-contrast: more`는 따로 고치는 것이 없습니다.
 
 [contract:atoms.checkbox.indeterminate]: #
 Checkbox의 `indeterminate`는 속성이 아니라 DOM 프로퍼티라 layout effect가 input에 직접 세웁니다. 넘어온 ref는 그대로 두므로 값이 바뀌어도 callback ref는 다시 불리지 않습니다.

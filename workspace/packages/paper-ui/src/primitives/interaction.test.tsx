@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Box } from "./Box";
 import { Icon } from "./Icon";
 import { Surface } from "./paint/Surface";
+import { FileTrigger } from "./press/FileTrigger";
 import { Pressable, type PressableState } from "./press/Pressable";
 import { Selectable } from "./select/Selectable";
 import { Draggable } from "./drag/Draggable";
@@ -1816,5 +1817,119 @@ describe("what the root of a Floating takes", () => {
     render(<Parent />);
     expect(atEffect).toBeNull();
     expect(screen.getByRole("dialog", { name: "Panel" })).toBeTruthy();
+  });
+});
+
+describe("file trigger", () => {
+  const hidden = (view: { container: HTMLElement }) => view.container.querySelector("input[type=file]") as HTMLInputElement;
+  const choose = (input: HTMLInputElement, files: File[]) => {
+    Object.defineProperty(input, "files", { value: files, configurable: true });
+    fireEvent.change(input);
+  };
+
+  it("[primitives.filetrigger.target] is one native button and a hidden file input that leaves the Tab order and the tree", () => {
+    const ref = createRef<HTMLButtonElement>();
+    const view = render(<FileTrigger ref={ref}>Upload</FileTrigger>);
+    const button = screen.getByRole("button", { name: "Upload" });
+    expect(button.tagName).toBe("BUTTON");
+    expect(button.getAttribute("type")).toBe("button");
+    expect(ref.current).toBe(button);
+    const input = hidden(view);
+    expect(input.hidden).toBe(true);
+    expect(input.tabIndex).toBe(-1);
+    expect(view.container.querySelectorAll("input")).toHaveLength(1);
+  });
+
+  it("[primitives.filetrigger.open] opens the chooser once for a click and for the keys a button answers to, and only through the button", () => {
+    const open = vi.spyOn(HTMLInputElement.prototype, "click");
+    const view = render(<FileTrigger>Upload</FileTrigger>);
+    fireEvent.click(screen.getByRole("button"));
+    expect(open).toHaveBeenCalledTimes(1);
+    view.rerender(<FileTrigger as="div">Upload</FileTrigger>);
+    const target = screen.getByRole("button");
+    expect(target.tagName).toBe("DIV");
+    fireEvent.keyDown(target, { key: "Enter" });
+    fireEvent.keyDown(target, { key: " " });
+    expect(open).toHaveBeenCalledTimes(3);
+    open.mockRestore();
+  });
+
+  it("[primitives.filetrigger.open] runs the caller's onClick first and lets it keep the chooser shut", () => {
+    const open = vi.spyOn(HTMLInputElement.prototype, "click");
+    const seen: string[] = [];
+    render(<FileTrigger onClick={(event) => { seen.push("caller"); event.preventDefault(); }}>Upload</FileTrigger>);
+    fireEvent.click(screen.getByRole("button"));
+    expect(seen).toEqual(["caller"]);
+    expect(open).not.toHaveBeenCalled();
+    open.mockRestore();
+  });
+
+  it("[primitives.filetrigger.files] hands onFiles a real array of the chosen files, empties the input so the same file can be chosen again, and ignores an empty choice", () => {
+    const onFiles = vi.fn();
+    const view = render(<FileTrigger onFiles={onFiles} multiple>Upload</FileTrigger>);
+    const input = hidden(view);
+    const first = new File(["a"], "a.gcode");
+    const second = new File(["b"], "b.gcode");
+    choose(input, [first, second]);
+    expect(onFiles).toHaveBeenCalledTimes(1);
+    const given = onFiles.mock.calls[0]![0] as unknown;
+    expect(Array.isArray(given)).toBe(true);
+    expect(given).toEqual([first, second]);
+    expect(input.value).toBe("");
+    choose(input, [first]);
+    expect(onFiles).toHaveBeenCalledTimes(2);
+    choose(input, []);
+    expect(onFiles).toHaveBeenCalledTimes(2);
+  });
+
+  it("[primitives.filetrigger.input-props] passes accept, multiple and capture to the input and everything else to the button", () => {
+    const view = render(<FileTrigger accept=".gcode,.g" multiple capture="environment" aria-label="Upload" data-x="x" className="mine">Go</FileTrigger>);
+    const input = hidden(view);
+    expect(input.accept).toBe(".gcode,.g");
+    expect(input.multiple).toBe(true);
+    expect(input.getAttribute("capture")).toBe("environment");
+    const button = screen.getByRole("button");
+    expect(button.getAttribute("data-x")).toBe("x");
+    expect(button.classList.contains("mine")).toBe(true);
+    expect(input.hasAttribute("data-x")).toBe(false);
+    expect(input.classList.contains("mine")).toBe(false);
+    expect(input.hasAttribute("name")).toBe(false);
+  });
+
+  it("[primitives.filetrigger.disabled] disables the button and the input together, and a blocked press opens nothing", () => {
+    const open = vi.spyOn(HTMLInputElement.prototype, "click");
+    const view = render(<FileTrigger disabled>Upload</FileTrigger>);
+    const button = screen.getByRole("button") as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    expect(button.hasAttribute("data-disabled")).toBe(true);
+    expect(hidden(view).disabled).toBe(true);
+    fireEvent.click(button);
+    expect(open).not.toHaveBeenCalled();
+    view.rerender(<Pressable as={FileTrigger} disabled focusable>Upload</Pressable>);
+    const kept = screen.getByRole("button");
+    expect(kept.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(kept);
+    expect(open).not.toHaveBeenCalled();
+    open.mockRestore();
+  });
+
+  it("[primitives.filetrigger.bubbling] keeps the chooser's own click from reaching a parent that listens for clicks", () => {
+    const parent = vi.fn();
+    const view = render(<div onClick={parent}><FileTrigger>Upload</FileTrigger></div>);
+    fireEvent.click(hidden(view));
+    expect(parent).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button"));
+    expect(parent).toHaveBeenCalledTimes(1);
+  });
+
+  it("[primitives.filetrigger.press] gets its press from Pressable like the other parts: one press opens the chooser once", () => {
+    const open = vi.spyOn(HTMLInputElement.prototype, "click");
+    render(<Pressable as={FileTrigger} accept=".cfg">Upload</Pressable>);
+    const button = screen.getByRole("button");
+    fireEvent.pointerDown(button, { pointerId: 1, pointerType: "mouse", button: 0, buttons: 1 });
+    fireEvent.pointerUp(button, { pointerId: 1, pointerType: "mouse", button: 0 });
+    fireEvent.click(button);
+    expect(open).toHaveBeenCalledTimes(1);
+    open.mockRestore();
   });
 });

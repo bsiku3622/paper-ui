@@ -26,7 +26,7 @@ A component does not choose time and curve separately but only what situation th
 | --- | --- | --- | --- | --- | --- |
 | `press` | fast | standard | down by `stroke.border` | The moment a button is pressed | Button · IconButton |
 | `hover` | fast | standard | — | Hover tint · border · text color that change as the pointer passes | Button · IconButton · Field · Select · Textarea · Surface |
-| `state` | base | standard | — | A state that stays, like on or selected, transitions of surfaces and backgrounds, the Switch knob | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl |
+| `state` | base | standard | — | A state that stays, like on or selected, transitions of surfaces and backgrounds, the Switch knob | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress |
 | `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | A floating overlay | Floating |
 | `exit` | fast | accelerate | — | A disappearing overlay | Floating |
 | `reveal` | scene | emphasized | `gap.lg` · blur `gap.sm` | A block that first enters the screen — titles · sections · cards | App screens — the `reveal` class |

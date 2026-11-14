@@ -24,6 +24,7 @@ import { Marker } from "./Marker";
 import { Radio } from "./Radio";
 import { SegmentControl } from "./SegmentControl";
 import { Select } from "./Select";
+import { Progress } from "./Progress";
 import { Slider } from "./Slider";
 import { Spinner } from "./Spinner";
 import { Switch } from "./Switch";
@@ -197,6 +198,7 @@ const TARGETS: Target[] = [
   { name: "Marker", element: (props) => <Marker {...props}>M</Marker>, semantic: (root) => root.querySelector("mark")!, visible: same },
   { name: "SegmentControl", element: (props) => <SegmentControl aria-label="g" {...props}><SegmentControl.Item value="a">A</SegmentControl.Item></SegmentControl>, semantic: (root) => root.querySelector("[role=radiogroup]")!, visible: same },
   { name: "Slider", element: (props) => <Slider aria-label="v" {...props} />, semantic: (root) => root.querySelector("input")!, visible: same },
+  { name: "Progress", element: (props) => <Progress aria-label="p" value={1} {...props} />, semantic: (root) => root.querySelector("progress")!, visible: same },
 ];
 
 const DEFAULTS: Array<[name: string, plain: ReactElement, explicit: ReactElement]> = [
@@ -211,6 +213,7 @@ const DEFAULTS: Array<[name: string, plain: ReactElement, explicit: ReactElement
   ["Badge", <Badge>x</Badge>, <Badge size="md" shape="pill" accent="primary" variant="soft">x</Badge>],
   ["SegmentControl", <SegmentControl aria-label="g"><SegmentControl.Item value="a">A</SegmentControl.Item></SegmentControl>, <SegmentControl aria-label="g" size="md" shape="pill"><SegmentControl.Item value="a">A</SegmentControl.Item></SegmentControl>],
   ["Slider", <Slider aria-label="v" />, <Slider aria-label="v" size="md" />],
+  ["Progress", <Progress aria-label="p" />, <Progress aria-label="p" size="md" accent="primary" />],
 ];
 
 const STANDS_ON: Record<string, readonly string[]> = {
@@ -231,6 +234,7 @@ const STANDS_ON: Record<string, readonly string[]> = {
   "Spinner.css.ts": ["loop.spin"],
   "SegmentControl.tsx": ["SelectableGroup", "<Pressable", "controlClass", "segmentPaint"],
   "Slider.tsx": ["useInputControl", "controlClass", "sliderPaint"],
+  "Progress.tsx": ["<progress", "progressPaint", "loop.pulse"],
 };
 
 describe("every Atom", () => {

@@ -250,7 +250,8 @@ test("[atoms.segment.radiogroup] keeps its chip over the chosen item when its va
 test("[app.playground.reference] an Atom page sets out its props with their types and defaults, and every crossing of its axes as a picture on the preview's ground", async ({ page }) => {
   await openPlayground(page, "button", "Button");
   await expect(page.getByRole("heading", { level: 2, name: "Props 표", exact: true })).toBeVisible();
-  const row = (prop: string) => page.getByRole("main").locator("code").filter({ hasText: new RegExp(`^${prop}$`) }).locator("xpath=../..");
+  const props = page.getByRole("table", { name: "Props 표", exact: true });
+  const row = (prop: string) => props.getByRole("row").filter({ has: page.locator("code", { hasText: new RegExp(`^${prop}$`) }) });
   await expect(row("variant")).toContainText(VARIANTS.join(" · "));
   await expect(row("variant")).toContainText("solid");
   await expect(row("loading")).toContainText("boolean");

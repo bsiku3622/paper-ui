@@ -1,4 +1,4 @@
-import { Badge, Button, Checkbox, Divider, Label, Marker, Radio, Spinner, Switch, Text } from "@studio-baeks/paper-ui";
+import { Badge, Button, Checkbox, Divider, Label, Marker, Progress, Radio, Spinner, Switch, Text } from "@studio-baeks/paper-ui";
 import type { CSSProperties, ReactNode } from "react";
 import { CONTROL_SIZES } from "@studio-baeks/paper-ui/tokens";
 
@@ -53,6 +53,10 @@ export const MarksCase = () => (
         <Divider orientation="vertical" data-testid="divider-vertical" />
       </div>
       <Spinner data-testid="spinner" />
+      <div style={{ width: 160 }}>
+        <Progress aria-label="progress" value={40} max={100} data-testid="progress" />
+        <Progress aria-label="progress pending" data-testid="progress-pending" />
+      </div>
       <Badge data-testid="badge">Badge</Badge>
       <Badge variant="ghost" data-testid="badge-ghost">Ghost</Badge>
       <Label data-testid="label">Label</Label>

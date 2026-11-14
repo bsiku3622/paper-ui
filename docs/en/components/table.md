@@ -47,7 +47,7 @@ export function History({ jobs }: { jobs: { id: string; file: string; started: s
 
 ## Look
 
-A header cell is body size, medium weight, `ink.tertiary` and does not wrap. One `border.base` line runs under the header and between the rows, and none after the last row. There is no header face, no zebra and no vertical line, and cells sit at the vertical middle. The text is the body role, and the cells' left and right padding is `md`.
+A header cell is body size, medium weight, `ink.secondary` and does not wrap. A header has to be read to use the table, so it does not take the receding `ink.tertiary`. One `border.base` line runs under the header and between the rows, and none after the last row. There is no header face, no zebra and no vertical line, and cells sit at the vertical middle. The text is the body role, and the cells' left and right padding is `md`.
 
 `numeric` on `Table.Header` and `Table.Cell` ends the alignment of the cell, sets digits to one width (`tabular-nums`) and stops wrapping. To align a column, give it to the header and to its cells. There is deliberately no other alignment axis.
 

@@ -37,7 +37,7 @@ Motion은 값이 시간에 따라 어떻게 바뀌는지를 정하는 시스템�
 | --- | --- | --- | --- | --- | --- |
 | `press` | fast | standard | `stroke.border` 만큼 아래로 | 버튼을 누르는 순간 | Button · IconButton |
 | `hover` | fast | standard | — | 포인터가 지나갈 때 바뀌는 hover tint·테두리·글자색 | Button · IconButton · Field · Select · Textarea · Surface |
-| `state` | base | standard | — | 켜짐·선택처럼 머무는 상태, 면·배경의 전이, 스위치 손잡이 | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl |
+| `state` | base | standard | — | 켜짐·선택처럼 머무는 상태, 면·배경의 전이, 스위치 손잡이 | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress |
 | `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | 떠오르는 overlay | Floating |
 | `exit` | fast | accelerate | — | 사라지는 overlay | Floating |
 | `reveal` | scene | emphasized | `gap.lg` · 흐림 `gap.sm` | 화면에 처음 들어오는 덩어리 — 제목·섹션·카드 | 앱 화면 — `reveal` class |

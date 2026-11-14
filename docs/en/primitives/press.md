@@ -5,6 +5,7 @@ The Press Primitive is the second-order primitive that owns pressing. It unifies
 | Component | Hook | Responsibility | Default |
 | --- | --- | --- | --- |
 | Pressable | usePressable | onPress lifecycle, disabled, focusable, motion, native button props | native button, type=button, motion none. active / focus-visible state, keyboard ring |
+| FileTrigger | — | A part that opens the file chooser when pressed. A hidden file input, onFiles, accept · multiple · capture · disabled | native button plus an invisible file input. It has no press mechanism; the caller lifts it |
 
 ## Press
 
@@ -36,6 +37,56 @@ An example that connects press behaviour to a button implemented directly. press
 const { pressProps, isActive } = usePressable({ onPress: save });
 
 return <button {...pressProps} type="button">{isActive ? "Saving…" : "Save"}</button>;
+```
+
+## FileTrigger
+
+FileTrigger is a part that opens the file chooser when pressed. It draws one native button and, beside it, a hidden file input (`hidden` · `tabIndex=-1`). Focus and the keyboard belong to the button, and the input is in neither the Tab order nor the accessibility tree. The button receives the ref and native attributes, and `as` can give it another tag. Opening the chooser is a press, so it stands in Press, and like the other parts that sit on Pressable, the caller lifts the press mechanism onto it.
+
+Pressing the button (one click, from mouse, touch, Enter, Space or assistive technology) opens the input's chooser once. The caller's `onClick` runs first, and if it calls `preventDefault()` nothing opens. A chooser opens only inside a click made by the user's input, so a click on the button is the only way to open it.
+
+When files are chosen, `onFiles` receives a real array of `File` (a `File[]` for which `Array.isArray` is true) once. The input is emptied right away, so choosing the same file twice in a row calls `onFiles` both times. Closing the chooser without choosing (an empty choice) does not call `onFiles`. The `File` objects stay usable after the input is emptied. For the same reason there is no `name`: an emptied input sends nothing with a form, so a place that submits files with a form uses `Field type="file"`.
+
+`accept` · `multiple` · `capture` (`user` · `environment`) go to the input, and the other attributes with className and style go to the button. Choosing a folder (`webkitdirectory`) is not supported.
+
+`disabled` applies to the button and the input together and sets `data-disabled`. A blocked press does not open the chooser. A disabled one kept in the Tab order with `focusable` (a loading Button) does not open either, because click blocking stops first.
+
+The click that opens the chooser starts at the input and travels up, so left alone a parent that listens for clicks (a card pressed as a whole row) would hear one press twice. The input stops that click where it is. On Pressable a mouse click does not reach the parent anyway ([Events that reach the parent](#events-that-reach-the-parent)), so this shows when the part stands alone.
+
+FileTrigger has no press mechanism. For the pressed look and the keyboard ring lift it with `<Pressable as={FileTrigger}>`, and for an Atom's look with `<Button as={FileTrigger}>` · `<IconButton as={FileTrigger}>`. One press is always one click, so the chooser opens once.
+
+```tsx
+import { Button, FileTrigger, IconButton, Icon } from "@studio-baeks/paper-ui";
+
+const upload = (files: File[]) => files.forEach((file) => console.log(file.name));
+
+export const Uploads = () => (
+  <>
+    <Button as={FileTrigger} accept=".gcode,.g" multiple onFiles={upload}>Upload</Button>
+    <IconButton as={FileTrigger} aria-label="Upload files" onFiles={upload}>
+      <Icon><path d="M12 5v14M5 12h14" /></Icon>
+    </IconButton>
+  </>
+);
+```
+
+[Droppable](drag.md) owns the drop side and FileTrigger owns only the pressing side. Let both paths end in the same function: a dropped `FileDropItem` becomes a `File` with `getFile()`, and the chooser already gives a `File[]`.
+
+```tsx
+import { Button, Droppable, FileTrigger, type DropEvent } from "@studio-baeks/paper-ui";
+
+const upload = (files: File[]) => files.forEach((file) => console.log(file.name));
+
+const drop = async ({ items }: DropEvent) => {
+  const files = await Promise.all(items.flatMap((item) => (item.kind === "file" ? [item.getFile()] : [])));
+  upload(files);
+};
+
+export const UploadZone = () => (
+  <Droppable onDrop={drop}>
+    <Button as={FileTrigger} accept=".gcode" multiple onFiles={upload}>Upload</Button>
+  </Droppable>
+);
 ```
 
 ## Events that reach the parent

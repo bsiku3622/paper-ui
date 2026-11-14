@@ -62,7 +62,8 @@ const playbackRate = async (page: Page, rate: number) => {
   await cdp.send("Animation.setPlaybackRate", { playbackRate: rate });
 };
 
-type Row = { atom: string; target: (page: Page) => Locator; pseudo?: "::after"; properties: Record<string, MotionRole> };
+// A native progress draws its fill in the engine's own shadow part, which computed style cannot reach, so progress.spec watches that transition run instead.
+type Row = { atom: string; target: (page: Page) => Locator; pseudo?: "::after"; properties: Record<string, MotionRole>; measuredIn?: string };
 
 const BUTTON = { [STATE_TINT_PROPERTY]: "hover", "border-color": "hover", "background-color": "state", color: "state", transform: "press" } as const;
 
@@ -79,6 +80,7 @@ const ATOM_TRANSITIONS: Row[] = [
   { atom: "SegmentControl", target: (page) => page.getByTestId("segment-motion").locator("span[aria-hidden=true]"), properties: { transform: "state", width: "state" } },
   { atom: "Switch", target: (page) => page.getByRole("switch"), properties: { "background-color": "state", "box-shadow": "state" } },
   { atom: "Switch", target: (page) => page.getByRole("switch"), pseudo: "::after", properties: { "inset-inline-start": "state" } },
+  { atom: "Progress", target: (page) => page.getByRole("progressbar"), properties: { width: "state" }, measuredIn: "atoms/progress.spec.ts" },
 ];
 
 const labelOf = (row: Row) => `${row.atom}${row.pseudo ? ` ${row.pseudo}` : ""}`;
@@ -96,7 +98,7 @@ test.describe("with motion", () => {
 
   test("[foundations.motion.consumers] every Atom transitions each property with its role's duration and easing, and nothing else", async ({ page }) => {
     await openHarness(page, "motion");
-    for (const row of ATOM_TRANSITIONS) {
+    for (const row of ATOM_TRANSITIONS.filter((candidate) => candidate.measuredIn === undefined)) {
       const actual = await transitionsOf(row.target(page), row.pseudo);
       expect(Object.keys(actual).sort(), labelOf(row)).toEqual(Object.keys(row.properties).sort());
       for (const [property, role] of Object.entries(row.properties)) {
@@ -264,7 +266,7 @@ test.describe("with reduced motion", () => {
 
   test("[foundations.motion.reduced] [foundations.motion.reduced-layers] ends every transition at once, the Switch thumb's included", async ({ page }) => {
     await openHarness(page, "motion");
-    for (const row of ATOM_TRANSITIONS) {
+    for (const row of ATOM_TRANSITIONS.filter((candidate) => candidate.measuredIn === undefined)) {
       const actual = await transitionsOf(row.target(page), row.pseudo);
       for (const property of Object.keys(row.properties)) expect(actual[property]!.duration, `${labelOf(row)} ${property}`).toBeCloseTo(reduced, 3);
     }

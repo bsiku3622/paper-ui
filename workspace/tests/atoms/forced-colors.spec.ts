@@ -5,6 +5,7 @@ import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { strokeRing } from "../../packages/paper-ui/src/tokens/shape-recipes";
 import { px } from "../support/geometry";
 import { openHarness } from "../support/harness";
+import { paintedAt } from "../support/pixels";
 import { tab } from "../support/keyboard";
 import { expectStyle } from "../support/style";
 
@@ -125,6 +126,23 @@ test.describe("the selection marks", () => {
     expect((await painted(page.getByTestId("checkbox-error"))).borderTopColor).toBe(buttonText);
     expect((await painted(page.getByTestId("radio-error"))).borderTopColor).toBe(buttonText);
     expect((await painted(page.getByTestId("switch-error"))).boxShadow).toContain(buttonText);
+  });
+
+  test("[atoms.progress.forced-colors] a Progress is a Highlight fill in a ButtonFace groove, and an open-ended one is Highlight all through", async ({ page }) => {
+    // Forced colours paint a system colour with some alpha over the canvas, so the bar is compared with a swatch of the same colour as it lands.
+    const swatch = async (name: string) => {
+      await page.evaluate((name) => {
+        const probe = document.createElement("div");
+        probe.id = `swatch-${name}`;
+        Object.assign(probe.style, { width: "40px", height: "8px", backgroundColor: name });
+        document.body.append(probe);
+      }, name);
+      return (await paintedAt(page, page.locator(`#swatch-${name}`), [0.5]))[0]!;
+    };
+    const [highlight, buttonFace] = [await swatch("Highlight"), await swatch("ButtonFace")];
+    expect(await paintedAt(page, page.getByTestId("progress"), [0.2, 0.9])).toEqual([highlight, buttonFace]);
+    await page.getByTestId("progress-pending").evaluate((element) => { element.style.animation = "none"; });
+    expect(await paintedAt(page, page.getByTestId("progress-pending"), [0.1, 0.5, 0.9])).toEqual([highlight, highlight, highlight]);
   });
 
   test("[atoms.mark.forced-colors] a Spinner's tail is CanvasText, and a Divider is a visible solid border, one stroke wide", async ({ page }) => {

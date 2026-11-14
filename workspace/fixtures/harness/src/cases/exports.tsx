@@ -1,6 +1,6 @@
 import {
-  Badge, Box, Button, Calendar, DateRangePicker, RangeCalendar, Checkbox, Control, DatePicker, Divider, Draggable, Droppable, Field, Floating, FocusScope, FormField, Grid, Icon, IconButton, INVENTORY, PRIMITIVE_GROUPS, PRIMITIVE_ORDERS, Inline, Label, Link, Marker, LiveRegion, Paint, PaperProvider, Portal, Pressable,
-  Radio, RovingFocus, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Text, Textarea, VisuallyHidden,
+  Badge, Box, Button, Calendar, FileTrigger, DateRangePicker, RangeCalendar, Checkbox, Control, DatePicker, Divider, Draggable, Droppable, Field, Floating, FocusScope, FormField, Grid, Icon, IconButton, INVENTORY, PRIMITIVE_GROUPS, PRIMITIVE_ORDERS, Inline, Label, Link, Marker, LiveRegion, Paint, PaperProvider, Portal, Pressable,
+  Progress, Radio, RovingFocus, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Text, Textarea, VisuallyHidden,
   announce, clearAnnouncements, composeEventHandlers, controlClass, elevation, loop, mergeProps, mergeRefs, paintClass, presence, reveal, revealAfter, surfaceClass,
   useDraggable, useDroppable, useFloating, useFloatingContext, useFocusRing, useFocusWithin, useFormField, useFormFieldControl, usePressable, useResolvedTheme, useRovingFocusItem, useSelectable, useSelectableGroup, useTheme,
 } from "@studio-baeks/paper-ui";
@@ -27,6 +27,7 @@ const COMPONENTS: Record<ComponentName, ReactNode> = {
   Paint: <Paint accent="primary" variant="hairline" padding="sm">Paint</Paint>,
   Control: <Control>control</Control>,
   Pressable: <Pressable>Pressable</Pressable>,
+  FileTrigger: <FileTrigger>FileTrigger</FileTrigger>,
   Selectable: <Selectable>Selectable</Selectable>,
   SelectableGroup: (
     <SelectableGroup aria-label="SelectableGroup" defaultSelectedValues={["a"]}>
@@ -68,6 +69,7 @@ const COMPONENTS: Record<ComponentName, ReactNode> = {
   Spinner: <Spinner />,
   SegmentControl: <SegmentControl aria-label="SegmentControl" defaultValue="a"><SegmentControl.Item value="a">A</SegmentControl.Item></SegmentControl>,
   Slider: <Slider aria-label="Slider" />,
+  Progress: <Progress aria-label="Progress" value={1} />,
   Calendar: <Calendar aria-label="Calendar" defaultValue="2026-11-20" />,
   DatePicker: <DatePicker aria-label="DatePicker" defaultValue="2026-11-20" />,
   Table: <Table aria-label="Table"><Table.Body><Table.Row><Table.Cell>Cell</Table.Cell></Table.Row></Table.Body></Table>,

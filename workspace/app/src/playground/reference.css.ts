@@ -23,5 +23,8 @@ export const rowHead = style({ justifySelf: "start" });
 export const strip = style({ display: "flex", flexWrap: "wrap", alignItems: "flex-end", columnGap: tokens.layout.gap.lg, rowGap: tokens.layout.gap.md });
 export const stripCell = style({ display: "flex", flexDirection: "column", alignItems: "center", gap: tokens.layout.gap.sm });
 
+// Mono text breaks anywhere, and a table column shrinks to its shortest break, so a name or a value would be cut mid-word.
+export const word = style({ whiteSpace: "nowrap" });
+
 export const drawing = style({ display: "flex", justifyContent: "center" });
 globalStyle(`${drawing} > *`, { minWidth: "max-content" });

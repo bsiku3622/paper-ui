@@ -1,14 +1,13 @@
 import { Fragment } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
-import { Link, Stack, Surface, Text, useResolvedTheme } from "@studio-baeks/paper-ui";
+import { Link, Stack, Surface, Table, Text, useResolvedTheme } from "@studio-baeks/paper-ui";
 import type { SurfaceFill } from "@studio-baeks/paper-ui/tokens";
 
 import { joinClass } from "../joinClass";
 import { pick as inLocale, useSiteLocale, useWords, type SiteLocale } from "../site/locale";
 import { SectionHeading } from "../site/SectionHeading";
 import { previewStageTrack } from "./detail.css";
-import { Board, BoardRow, Cell, TokenCell, ValueCell } from "./foundations/kit";
 import { initialState, normalized, type Control, type Entry, type SheetAxis, type State } from "./registry";
 import * as r from "./reference.css";
 
@@ -59,7 +58,9 @@ const restingOf = (control: Control, defaults: Readonly<Record<string, unknown>>
 export const PropsTable = ({ entry }: { entry: Entry }) => {
   const { locale } = useSiteLocale();
   const w = useWords(REFERENCE_WORDS);
-  const own = entry.controls.filter((control, index, all) => control.target === undefined && all.findIndex((other) => other.target === undefined && other.prop === control.prop) === index);
+  const root = entry.controls.filter((control, index, all) => control.target === undefined && all.findIndex((other) => other.target === undefined && other.prop === control.prop) === index);
+  // A component whose props all sit on a part (Dialog.Content) would show an empty table, so the parts' props stand in.
+  const own = root.length > 0 ? root : entry.controls.filter((control, index, all) => all.findIndex((other) => other.prop === control.prop) === index);
   return (
     <Stack as="section" gap="sm">
       <Stack gap="xs">
@@ -68,18 +69,34 @@ export const PropsTable = ({ entry }: { entry: Entry }) => {
           {w.note}<Link as={RouterLink} to="/docs/atoms">{w.atomsDocs}</Link>{w.noteEnd}
         </Text>
       </Stack>
-      <Board columns={[{ label: "Prop", track: "minmax(8rem, 1fr)" }, { label: w.type, track: "minmax(0, 2fr)" }, { label: w.default, track: "max-content", align: "end" }]}>
-        {own.map((control) => {
-          const example = exampleOf(control, locale);
-          return (
-            <BoardRow key={control.key} size="md">
-              <TokenCell name={control.prop} note={example === undefined ? undefined : w.example(example)} />
-              <Cell><Text variant="caption" family="mono" ink="secondary">{typeOf(control)}</Text></Cell>
-              <ValueCell>{restingOf(control, entry.defaults)}</ValueCell>
-            </BoardRow>
-          );
-        })}
-      </Board>
+      <Surface fill="raised" border radius="lg">
+        <Table aria-label={w.props} inset="lg">
+          <Table.Head>
+            <Table.Row>
+              <Table.Header>Prop</Table.Header>
+              <Table.Header minWidth="md">{w.type}</Table.Header>
+              <Table.Header>{w.default}</Table.Header>
+            </Table.Row>
+          </Table.Head>
+          <Table.Body>
+            {own.map((control) => {
+              const example = exampleOf(control, locale);
+              return (
+                <Table.Row key={control.key}>
+                  <Table.Cell>
+                    <Stack gap="xs">
+                      <Text as="code" className={r.word} variant="caption" family="mono" ink="primary">{control.prop}</Text>
+                      {example === undefined ? null : <Text variant="caption" ink="secondary">{w.example(example)}</Text>}
+                    </Stack>
+                  </Table.Cell>
+                  <Table.Cell><Text variant="caption" family="mono" ink="secondary">{typeOf(control)}</Text></Table.Cell>
+                  <Table.Cell><Text className={r.word} variant="caption" family="mono" ink="primary">{restingOf(control, entry.defaults)}</Text></Table.Cell>
+                </Table.Row>
+              );
+            })}
+          </Table.Body>
+        </Table>
+      </Surface>
     </Stack>
   );
 };

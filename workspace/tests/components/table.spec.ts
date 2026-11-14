@@ -32,7 +32,7 @@ test.beforeEach(async ({ page }) => {
 test("[components.table.look] draws a quiet header, one line under it and between the rows, none after the last, and no vertical line or zebra", async ({ page }) => {
   const head = page.getByTestId("history").getByRole("columnheader", { name: "File" });
   expect(await style(head, "color", "fontWeight", "whiteSpace", "verticalAlign", "borderBottomWidth", "borderBottomStyle", "borderBottomColor", "backgroundColor")).toEqual({
-    color: await resolved(page, LIGHT.ink.tertiary),
+    color: await resolved(page, LIGHT.ink.secondary),
     fontWeight: String(TYPOGRAPHY_SOURCE.weight.medium),
     whiteSpace: "nowrap",
     verticalAlign: "middle",
