@@ -30,8 +30,9 @@ import { PanelCase } from "./cases/panel.js";
 import { DialogCase } from "./cases/dialog.js";
 import { ProgressCase } from "./cases/progress.js";
 import { FileCase } from "./cases/file.js";
+import { FileDropCase } from "./cases/filedrop.js";
 
-const CASES: Record<CaseName, ComponentType> = { geometry: GeometryCase, control: ControlCase, carry: CarryCase, theme: ThemeCase, layers: LayersCase, layout: LayoutCase, elevation: ElevationCase, typography: TypographyCase, motion: MotionCase, press: PressCase, states: StatesCase, marks: MarksCase, ground: GroundCase, drag: DragCase, overrides: OverridesCase, "provider-overrides": ProviderOverridesCase, exports: ExportsCase, accents: AccentsCase, provider: ProviderCase, shapes: ShapesCase, sidebar: SidebarCase, table: TableCase, panel: PanelCase, dialog: DialogCase, progress: ProgressCase, file: FileCase };
+const CASES: Record<CaseName, ComponentType> = { geometry: GeometryCase, control: ControlCase, carry: CarryCase, theme: ThemeCase, layers: LayersCase, layout: LayoutCase, elevation: ElevationCase, typography: TypographyCase, motion: MotionCase, press: PressCase, states: StatesCase, marks: MarksCase, ground: GroundCase, drag: DragCase, overrides: OverridesCase, "provider-overrides": ProviderOverridesCase, exports: ExportsCase, accents: AccentsCase, provider: ProviderCase, shapes: ShapesCase, sidebar: SidebarCase, table: TableCase, panel: PanelCase, dialog: DialogCase, progress: ProgressCase, file: FileCase, filedrop: FileDropCase };
 
 const isCase = (name: string | null): name is CaseName => CASE_NAMES.some((known) => known === name);
 

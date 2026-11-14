@@ -84,22 +84,17 @@ export const Uploads = () => (
 );
 ```
 
-끌어 놓는 자리는 [Droppable](drag.md)이 맡고 FileTrigger는 누르는 쪽만 맡습니다. 두 길이 같은 한 함수로 끝나게 하면 됩니다 — 끌어 놓은 `FileDropItem`은 `getFile()`로 `File`이 되고, 선택창은 이미 `File[]`을 줍니다.
+끌어 놓는 자리는 [FileDrop](drag.md#filedrop)이 맡고 FileTrigger는 누르는 쪽만 맡습니다. 두 부품에 같은 `onFiles`와 `accept`를 건네면 두 길이 한 함수로 끝납니다.
 
 ```tsx
-import { Button, Droppable, FileTrigger, type DropEvent } from "@studio-baeks/paper-ui";
+import { Button, FileDrop, FileTrigger } from "@studio-baeks/paper-ui";
 
 const upload = (files: File[]) => files.forEach((file) => console.log(file.name));
 
-const drop = async ({ items }: DropEvent) => {
-  const files = await Promise.all(items.flatMap((item) => (item.kind === "file" ? [item.getFile()] : [])));
-  upload(files);
-};
-
 export const UploadZone = () => (
-  <Droppable onDrop={drop}>
+  <FileDrop accept=".gcode" multiple onFiles={upload}>
     <Button as={FileTrigger} accept=".gcode" multiple onFiles={upload}>업로드</Button>
-  </Droppable>
+  </FileDrop>
 );
 ```
 

@@ -51,7 +51,7 @@ export const DIR_NOTES: Record<string, string> = {
   "packages/paper-ui/src/internal/aria": "React Aria 어댑터 — `@react-aria/*`(와 Calendar의 `@react-stately/*`)를 import하는 유일한 자리",
   "packages/paper-ui/src/primitives": "두 차수 — 1차 바탕(Box · Text · Icon · polymorphic · composition)과 2차 Box + 능력 하나",
   "packages/paper-ui/src/primitives/a11y": "1차 A11y — FocusScope · VisuallyHidden · Portal · LiveRegion",
-  "packages/paper-ui/src/primitives/drag": "2차 Drag — Draggable · Droppable",
+  "packages/paper-ui/src/primitives/drag": "2차 Drag — Draggable · Droppable · FileDrop",
   "packages/paper-ui/src/primitives/field": "2차 Field — FormField와 입력 연결",
   "packages/paper-ui/src/primitives/float": "2차 Float — Floating과 중첩 elevation(nestElevation)",
   "packages/paper-ui/src/primitives/focus": "2차 Focus — RovingFocus",

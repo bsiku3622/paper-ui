@@ -70,22 +70,17 @@ export const Uploads = () => (
 );
 ```
 
-[Droppable](drag.md) owns the drop side and FileTrigger owns only the pressing side. Let both paths end in the same function: a dropped `FileDropItem` becomes a `File` with `getFile()`, and the chooser already gives a `File[]`.
+[FileDrop](drag.md#filedrop) owns the drop side and FileTrigger owns only the pressing side. Give both the same `onFiles` and `accept` and the two paths end in one function.
 
 ```tsx
-import { Button, Droppable, FileTrigger, type DropEvent } from "@studio-baeks/paper-ui";
+import { Button, FileDrop, FileTrigger } from "@studio-baeks/paper-ui";
 
 const upload = (files: File[]) => files.forEach((file) => console.log(file.name));
 
-const drop = async ({ items }: DropEvent) => {
-  const files = await Promise.all(items.flatMap((item) => (item.kind === "file" ? [item.getFile()] : [])));
-  upload(files);
-};
-
 export const UploadZone = () => (
-  <Droppable onDrop={drop}>
+  <FileDrop accept=".gcode" multiple onFiles={upload}>
     <Button as={FileTrigger} accept=".gcode" multiple onFiles={upload}>Upload</Button>
-  </Droppable>
+  </FileDrop>
 );
 ```
 

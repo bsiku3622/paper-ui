@@ -55,6 +55,7 @@ export type DropOperation = "copy" | "link" | "move" | "cancel";
 export type DragItem = Record<string, string>;
 export type DragTypes = {
   has(type: string | symbol | Array<string | symbol>): boolean;
+  hasFiles: boolean;
 };
 
 export type TextDropItem = {

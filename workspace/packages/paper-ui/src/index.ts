@@ -25,6 +25,7 @@ export { Floating, useFloating, useFloatingContext, type FloatingProps, type Flo
 
 export { Draggable, type DraggableProps, type DraggableHandleProps, type DraggableState } from "./primitives/drag/Draggable";
 export { Droppable, type DroppableProps, type DroppableState } from "./primitives/drag/Droppable";
+export { FileDrop, type FileDropProps, type FileDropState } from "./primitives/drag/FileDrop";
 export { useDraggable, type DraggableResult } from "./primitives/drag/useDraggable";
 export { useDroppable, type DroppableResult } from "./primitives/drag/useDroppable";
 

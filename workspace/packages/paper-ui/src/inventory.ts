@@ -16,7 +16,7 @@ export const INVENTORY = {
     Press: { components: ["Pressable", "FileTrigger"], hooks: ["usePressable"] },
     Select: { components: ["Selectable", "SelectableGroup"], hooks: ["useSelectable", "useSelectableGroup"] },
     Float: { components: ["Floating"], hooks: ["useFloating", "useFloatingContext"] },
-    Drag: { components: ["Draggable", "Droppable"], hooks: ["useDraggable", "useDroppable"] },
+    Drag: { components: ["Draggable", "Droppable", "FileDrop"], hooks: ["useDraggable", "useDroppable"] },
     Focus: { components: ["RovingFocus"], hooks: ["useRovingFocusItem"] },
     Field: { components: ["FormField"], hooks: ["useFormField", "useFormFieldControl"] },
     Layout: { components: ["Stack", "Inline", "Grid"], hooks: [] },
@@ -43,7 +43,7 @@ export const INVENTORY = {
   ],
   polymorphic: [
     "Box", "Surface", "Paint", "Control", "Stack", "Inline", "Grid", "Text", "VisuallyHidden",
-    "Pressable", "FileTrigger", "Selectable", "SelectableGroup", "SelectableGroup.Item", "Floating.Trigger", "Floating.Content", "Floating.Close", "Draggable", "Draggable.Handle", "Droppable", "RovingFocus", "RovingFocus.Item",
+    "Pressable", "FileTrigger", "Selectable", "SelectableGroup", "SelectableGroup.Item", "Floating.Trigger", "Floating.Content", "Floating.Close", "Draggable", "Draggable.Handle", "Droppable", "FileDrop", "RovingFocus", "RovingFocus.Item",
     "Button", "IconButton", "Link", "Sidebar.Item", "Dialog.Trigger", "Dialog.Close",
   ],
 } as const;

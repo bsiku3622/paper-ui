@@ -42,7 +42,7 @@ The system stacks in three parts, and the docs and the playground are organised 
 |  | Press 2 | `Pressable · FileTrigger` |
 |  | Select 2 | `Selectable · SelectableGroup` |
 |  | Float 1 | `Floating` |
-|  | Drag 2 | `Draggable · Droppable` |
+|  | Drag 3 | `Draggable · Droppable · FileDrop` |
 |  | Focus 1 | `RovingFocus` |
 |  | Field 1 | `FormField` |
 |  | Layout 3 | `Stack · Inline · Grid` |

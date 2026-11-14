@@ -27,19 +27,19 @@ Colour rules live only in the [Paint](paint.md) layer (`primitives/paint/`). Und
 | Press | Second | Pressable · FileTrigger | usePressable | [Press](press.md) |
 | Select | Second | Selectable · SelectableGroup | useSelectable · useSelectableGroup | [Select](select.md) |
 | Float | Second | Floating | useFloating · useFloatingContext | [Float](float.md) |
-| Drag | Second | Draggable · Droppable | useDraggable · useDroppable | [Drag](drag.md) |
+| Drag | Second | Draggable · Droppable · FileDrop | useDraggable · useDroppable | [Drag](drag.md) |
 | Focus | Second | RovingFocus | useRovingFocusItem | [Focus](focus.md) |
 | Field | Second | FormField | useFormField · useFormFieldControl | [Field](field.md) |
 | Layout | Second | Stack · Inline · Grid | — | [Layout](layout.md) |
 | Composition tools (outside the categories) | — | — | mergeProps · mergeRefs · composeEventHandlers | [Composition tools](#composition-tools) |
 
-`Draggable.Handle` is part of Draggable's anatomy and is not counted separately. The composition tools and `announce` · `clearAnnouncements` are not components, so they sit outside the twelve categories above. The total is 21.
+`Draggable.Handle` is part of Draggable's anatomy and is not counted separately. The composition tools and `announce` · `clearAnnouncements` are not components, so they sit outside the twelve categories above. The total is 23.
 
 ## Shared contract
 
 The components that choose what to render with `as` are Box · Surface · Paint · Control · Stack · Inline · Grid · Text · VisuallyHidden · Pressable · Selectable · SelectableGroup · SelectableGroup.Item · Floating.Trigger · Floating.Content · Floating.Close · Draggable · Draggable.Handle · Droppable · RovingFocus · RovingFocus.Item · Button · IconButton · Link. Native props and the ref are passed to the same element. The `as` of Pressable may also take a part (`<Pressable as={Selectable}>`). The parts (Pressable · Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · RovingFocus.Item · Draggable · Draggable.Handle · Droppable) and VisuallyHidden also accept `as`. The default tag is button for Pressable · Selectable · Floating.Trigger · Floating.Close · Draggable.Handle · RovingFocus.Item, div for Draggable and Droppable, and span for VisuallyHidden. Icon also passes the SVG ref and native SVG props. None of them adds a nested wrapper. The `as` of every part moves `disabled` onto its target by the same rule (`targetProps` in `internal/render-target.ts` is the only projection).
 
-Targets are of two kinds. A **control** is a target that takes input (Pressable · FileTrigger · Selectable · Floating.Trigger · Floating.Close · Draggable · Draggable.Handle · Droppable · RovingFocus.Item), and a **region** is a target that only occupies space (VisuallyHidden). Disabled always sets `data-disabled`, so every case is styled with the same selector, and the rest depends on what the target is.
+Targets are of two kinds. A **control** is a target that takes input (Pressable · FileTrigger · Selectable · Floating.Trigger · Floating.Close · Draggable · Draggable.Handle · Droppable · FileDrop · RovingFocus.Item), and a **region** is a target that only occupies space (VisuallyHidden). Disabled always sets `data-disabled`, so every case is styled with the same selector, and the rest depends on what the target is.
 
 | Target | control: enabled | control: disabled | region: disabled |
 | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ With `focusable`, a disabled control stays in the Tab order. A button gets `aria
 
 Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · FileTrigger are parts without a press mechanism, so on a tag that received `role="button"` they carry the button's keys themselves: Enter and Space produce a click. They do not react when disabled, a key that bubbled up from an inner input belongs to that input, and the caller's `onKeyDown` runs first and, if it calls `preventDefault()`, nothing is pressed. The keys of Pressable belong to press, and the keys of Draggable · Draggable.Handle · Droppable belong to keyboard dragging. a[href], native tags and component targets keep their own keys.
 
-Some places do not follow the table as it is. The disabled state of the Draggable root and of Droppable stops only dragging and dropping, so there is no click blocking and clicks on the inner content still work. The role and Tab stop of the Draggable root are decided by the way dragging starts (activation). RovingFocus.Item gives no role to a tag that is not a button (the caller decides the role), and its tabIndex is decided by the group's Tab-stop rule.
+Some places do not follow the table as it is. The disabled state of the Draggable root and of Droppable · FileDrop stops only dragging and dropping, so there is no click blocking and clicks on the inner content still work. The role and Tab stop of the Draggable root are decided by the way dragging starts (activation). RovingFocus.Item gives no role to a tag that is not a button (the caller decides the role), and its tabIndex is decided by the group's Tab-stop rule.
 
 This table describes the `disabled` of components. The `disabled` of a hook turns off only that behaviour. `usePressable({ disabled })` stops press and sets `data-disabled` but uses neither native `disabled` nor `aria-disabled`, so blocking the element is up to whoever uses the hook. `useDraggable` and `useDroppable` likewise stop only dragging and dropping. dragProps and dropProps contain an `aria-disabled` for elements built directly with the hook, and handleProps contains native `disabled`; components follow the table above instead of that `aria-disabled`.
 
@@ -115,7 +115,7 @@ The names of state attributes are written in one place only, `tokens/state.ts`, 
 | data-invalid | while `invalid` | FormField, and the frame of a Field · Textarea · Select that is in error |
 | data-required | while required | FormField |
 | data-dragging | while dragging | Draggable · Draggable.Handle · useDraggable |
-| data-drop-target | while something being dragged is over it | Droppable · useDroppable |
+| data-drop-target | while something being dragged is over it | Droppable · FileDrop · useDroppable |
 
 The momentary state while being pressed is `active`. `pressed` means only `aria-pressed`, which announces selection, so the two meanings never overlap on one element. Hover is CSS and is not exported as an attribute.
 

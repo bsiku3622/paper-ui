@@ -34,22 +34,22 @@ Atom과 호출자 말고는 아무도 Press에 닿지 않습니다. 부품에 pr
 | Press | 2차 | Pressable · FileTrigger | usePressable | [Press](press.md) |
 | Select | 2차 | Selectable · SelectableGroup | useSelectable · useSelectableGroup | [Select](select.md) |
 | Float | 2차 | Floating | useFloating · useFloatingContext | [Float](float.md) |
-| Drag | 2차 | Draggable · Droppable | useDraggable · useDroppable | [Drag](drag.md) |
+| Drag | 2차 | Draggable · Droppable · FileDrop | useDraggable · useDroppable | [Drag](drag.md) |
 | Focus | 2차 | RovingFocus | useRovingFocusItem | [Focus](focus.md) |
 | Field | 2차 | FormField | useFormField · useFormFieldControl | [Field](field.md) |
 | Layout | 2차 | Stack · Inline · Grid | — | [Layout](layout.md) |
 | 합성 도구 (분류 밖) | — | — | mergeProps · mergeRefs · composeEventHandlers | [합성 도구](#합성-도구) |
 
-`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, 합성 도구와 `announce` · `clearAnnouncements`는 컴포넌트가 아니라서 위 열두 분류 밖에 따로 둡니다. 합계 22개입니다.
+`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, 합성 도구와 `announce` · `clearAnnouncements`는 컴포넌트가 아니라서 위 열두 분류 밖에 따로 둡니다. 합계 23개입니다.
 <!-- /generated:inventory.primitives -->
 
 ## 공통 계약
 
 [contract:primitives.polymorphic.default-tags]: #
-`as`로 렌더 대상을 고르는 것은 <!-- generated:polymorphic --><!-- 이 블록은 생성됩니다 — pnpm docs:sync -->Box · Surface · Paint · Control · Stack · Inline · Grid · Text · VisuallyHidden · Pressable · FileTrigger · Selectable · SelectableGroup · SelectableGroup.Item · Floating.Trigger · Floating.Content · Floating.Close · Draggable · Draggable.Handle · Droppable · RovingFocus · RovingFocus.Item · Button · IconButton · Link · Sidebar.Item · Dialog.Trigger · Dialog.Close입니다. native props와 ref는 같은 요소로 전달합니다.<!-- /generated:polymorphic --> Pressable의 `as`에는 부품도 올 수 있습니다(`<Pressable as={Selectable}>`). 부품(Pressable · Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · RovingFocus.Item · Draggable · Draggable.Handle · Droppable)과 VisuallyHidden도 `as`를 받고, 기본 태그는 Pressable · Selectable · Floating.Trigger · Floating.Close · Draggable.Handle · RovingFocus.Item이 button, Draggable과 Droppable이 div, VisuallyHidden이 span입니다. Icon도 SVG ref와 native SVG props를 전달합니다. 어느 것도 중첩 wrapper를 더하지 않습니다. 부품의 `as`는 모두 같은 규칙으로 `disabled`를 대상에 옮깁니다(`internal/render-target.ts`의 `targetProps`가 유일한 투영입니다).
+`as`로 렌더 대상을 고르는 것은 <!-- generated:polymorphic --><!-- 이 블록은 생성됩니다 — pnpm docs:sync -->Box · Surface · Paint · Control · Stack · Inline · Grid · Text · VisuallyHidden · Pressable · FileTrigger · Selectable · SelectableGroup · SelectableGroup.Item · Floating.Trigger · Floating.Content · Floating.Close · Draggable · Draggable.Handle · Droppable · FileDrop · RovingFocus · RovingFocus.Item · Button · IconButton · Link · Sidebar.Item · Dialog.Trigger · Dialog.Close입니다. native props와 ref는 같은 요소로 전달합니다.<!-- /generated:polymorphic --> Pressable의 `as`에는 부품도 올 수 있습니다(`<Pressable as={Selectable}>`). 부품(Pressable · Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · RovingFocus.Item · Draggable · Draggable.Handle · Droppable)과 VisuallyHidden도 `as`를 받고, 기본 태그는 Pressable · Selectable · Floating.Trigger · Floating.Close · Draggable.Handle · RovingFocus.Item이 button, Draggable과 Droppable이 div, VisuallyHidden이 span입니다. Icon도 SVG ref와 native SVG props를 전달합니다. 어느 것도 중첩 wrapper를 더하지 않습니다. 부품의 `as`는 모두 같은 규칙으로 `disabled`를 대상에 옮깁니다(`internal/render-target.ts`의 `targetProps`가 유일한 투영입니다).
 
 [contract:primitives.target.projection]: #
-대상은 두 종류입니다. **control**은 입력을 받는 대상(Pressable · FileTrigger · Selectable · Floating.Trigger · Floating.Close · Draggable · Draggable.Handle · Droppable · RovingFocus.Item)이고, **region**은 자리만 차지하는 대상(VisuallyHidden)입니다. 비활성은 모든 경우 `data-disabled`를 달아 같은 selector로 스타일되고, 나머지는 대상이 무엇이냐에 따라 갈립니다.
+대상은 두 종류입니다. **control**은 입력을 받는 대상(Pressable · FileTrigger · Selectable · Floating.Trigger · Floating.Close · Draggable · Draggable.Handle · Droppable · FileDrop · RovingFocus.Item)이고, **region**은 자리만 차지하는 대상(VisuallyHidden)입니다. 비활성은 모든 경우 `data-disabled`를 달아 같은 selector로 스타일되고, 나머지는 대상이 무엇이냐에 따라 갈립니다.
 
 [contract:primitives.target.table]: #
 
@@ -69,7 +69,7 @@ Atom과 호출자 말고는 아무도 Press에 닿지 않습니다. 부품에 pr
 Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · FileTrigger는 press 장치가 없는 부품이라, `role="button"`을 받은 태그 위에서는 button의 키를 스스로 갖습니다. Enter와 Space가 클릭을 냅니다. 비활성이면 받지 않고, 안쪽 입력에서 올라온 키는 그 입력의 것이며, 호출자의 `onKeyDown`이 먼저 실행되어 `preventDefault()`를 부르면 누르지 않습니다. Pressable의 키는 press가, Draggable · Draggable.Handle · Droppable의 키는 키보드 끌기가 맡습니다. a[href]와 native 태그, 컴포넌트 대상은 자기 키를 그대로 씁니다.
 
 [contract:primitives.target.exceptions]: #
-표를 그대로 따르지 않는 곳이 있습니다. Draggable 루트와 Droppable의 비활성은 끌기·놓기만 멈추므로 클릭 차단이 없고, 안쪽 내용의 클릭은 그대로 동작합니다. Draggable 루트의 role과 Tab 정지는 끌기를 시작하는 방식(activation)이 정합니다. RovingFocus.Item은 button이 아닌 태그에 role을 주지 않고(역할은 호출자가 정합니다), tabIndex는 그룹의 Tab 정지 규칙이 정합니다.
+표를 그대로 따르지 않는 곳이 있습니다. Draggable 루트와 Droppable · FileDrop의 비활성은 끌기·놓기만 멈추므로 클릭 차단이 없고, 안쪽 내용의 클릭은 그대로 동작합니다. Draggable 루트의 role과 Tab 정지는 끌기를 시작하는 방식(activation)이 정합니다. RovingFocus.Item은 button이 아닌 태그에 role을 주지 않고(역할은 호출자가 정합니다), tabIndex는 그룹의 Tab 정지 규칙이 정합니다.
 
 [contract:primitives.hooks.disabled]: #
 이 표는 컴포넌트의 `disabled`입니다. Hook의 `disabled`는 그 행동만 끕니다. `usePressable({ disabled })`은 press를 멈추고 `data-disabled`를 달 뿐 native `disabled`도 `aria-disabled`도 쓰지 않으므로, 요소를 막는 일은 hook을 쓰는 쪽이 합니다. `useDraggable` · `useDroppable`도 끌기·놓기만 멈춥니다. dragProps · dropProps에는 hook으로 직접 만든 요소를 위한 `aria-disabled`가, handleProps에는 native `disabled`가 들어 있고, 컴포넌트는 그 `aria-disabled` 대신 위 표를 따릅니다.
@@ -144,7 +144,7 @@ DOM에 닿는 hook은 `{ <부분>Props, ...상태 }` 한 꼴로 돌려줍니다.
 | data-invalid | `invalid`인 동안 | FormField, 그리고 오류인 Field · Textarea · Select의 틀 |
 | data-required | 필수인 동안 | FormField |
 | data-dragging | 끄는 동안 | Draggable · Draggable.Handle · useDraggable |
-| data-drop-target | 끌던 것이 위에 있는 동안 | Droppable · useDroppable |
+| data-drop-target | 끌던 것이 위에 있는 동안 | Droppable · FileDrop · useDroppable |
 
 [contract:primitives.state.active-not-pressed]: #
 눌리는 동안의 순간 상태는 `active`입니다. `pressed`는 선택을 알리는 `aria-pressed`만 뜻하므로 같은 요소에서 두 뜻이 겹치지 않습니다. hover는 CSS이고 attribute로 내보내지 않습니다.
