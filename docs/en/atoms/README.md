@@ -42,7 +42,7 @@ Atoms speak with the same few axes. Every value of an axis comes from Foundation
 | Marker | native attributes · ref | mark. The fill is `marker.fill` and the text is `marker.ink`, and the size and weight of the text follow the surrounding text |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props; SegmentControl.Item takes value · disabled | track / md / pill. `role=radiogroup` and the height is the control height. In track, segments sit inside the track at inset xs; in outline, segments fill the frame and draw the same line between segments; in underline, a bar slides along a line under the group, with no surface. The text of an unchosen segment is `ink.secondary` because it is a choice to be read, and the chosen segment is `ink.primary`. The text decides the width, and with fullWidth the segments share the width equally |
 | Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 to 100. input type=range. The bar has the same height as the Switch track, and the knob is a circle whose diameter is the bar height (a white surface with an emphasis rim). Dragging and keyboard are native |
-| Progress | accent · size (sm · md · lg, the bar's thickness) · value · max · required aria-label · native progress props | primary / md. A native `progress`, and `max` is 1 as natively. Without a value the whole bar pulses as an open-ended progress. The groove is `control.track` and the fill is the accent's solid face |
+| Progress | accent · variant (track · line) · size · value · max · required aria-label · native progress props | primary / track / md. A native `progress`, and `max` is 1 as natively. The bar is as tall as the track of a Slider of the same size, and `line` is a thin line that reads no size. Without a value the whole bar pulses as an open-ended progress. The groove is `control.track` and the fill is the accent's solid face |
 
 Select.Option and Select.Group are the anatomy of Select, so they are not counted separately. They are used only through the single path `Select.Option` · `Select.Group` and are not exported separately. SegmentControl.Item is the same. Where each Atom's dimensions come from is in the recipe table of [Shape](../foundations/shape.md#recipe--component-anatomy).
 
@@ -63,7 +63,7 @@ An Atom stands on Primitives, hooks and shared recipes, and where a native contr
 | Badge | `Paint as="span"` · `controlClass` | `paintClass` (applied by Paint) |
 | Divider | `Box as="hr"` | `linePaint` |
 | Spinner | `Box as="span"` · `loop.spin` · `controlClass` | `spinnerPaint` |
-| Progress | native `progress` · `loop.pulse` | `progressPaint` |
+| Progress | native `progress` · `loop.pulse` · `controlClass` | `progressPaint` |
 
 Spinner has no hidden label element and names itself with `aria-label`. A progressbar takes its name from the author's text, and since this is progress without a value, there is no body text to point to separately.
 
@@ -82,7 +82,26 @@ Without a `value` it is progress with no known end (`:indeterminate`), and the f
 | Axis | Values | Source |
 | --- | --- | --- |
 | `accent` | primary · info · success · warning · error, default primary | Color accent `solid`: a status colour only when the bar carries a meaning (error for a CPU above 80%, say) |
-| `size` | sm · md · lg, default md | The bar's thickness, not the control height ladder of the common axes. One step each of the length scale: xs (4) · sm (8) · md (12) |
+| `size` | xs · sm · md · lg · xl, default md | The control size of the common axes. The bar is as tall as the track of a Slider of the same size (the Switch track's formula, the selection box plus its rim), so a Slider and a Progress side by side are equally tall |
+| `variant` | track · line, default track | `track` is the thick groove of the Slider. `line` is a thin line of one thickness, xs (4) of the length scale, and reads no `size`: for a table row or the edge of a card, where the bar is not the subject |
+
+The bar draws neither a name nor a value; they stand beside it as text. The name and the percent above with the bar under them is the most common form.
+
+```tsx
+import { Inline, Progress, Stack, Text } from "@studio-baeks/paper-ui";
+
+export function JobProgress({ file, done }: { file: string; done: number }) {
+  return (
+    <Stack gap="xs">
+      <Inline justify="between" align="baseline">
+        <Text truncate>{file}</Text>
+        <Text variant="caption" ink="secondary" numeric>{`${done}%`}</Text>
+      </Inline>
+      <Progress aria-label={`${file} progress`} value={done} max={100} />
+    </Stack>
+  );
+}
+```
 
 `aria-label` is required in the types (as with IconButton). Even with visible text beside the bar, give the same text as `aria-label` so the bar says what it is the progress of when read alone.
 

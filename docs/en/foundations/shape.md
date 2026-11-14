@@ -145,6 +145,7 @@ We do not grow targets further on a coarse pointer — in a dense list, overlapp
 | Spinner | The diameter is `control.icon`, the ring thickness is `stroke.emphasis`, and a mask hollows out the center. The tail starts at a gap left by the source `anatomy.spinner.tail`. A spinner placed in a line of text (`spinner.inline`) follows the label text (1em), and the loading mark of a Button is that size. |
 | SegmentControl | The track follows the control height and radius, a segment sits inset inward by `inset.xs` with a corner of `nestedRadius`. The segment's inner padding is `inset.lg` when the text decides the width, and `inset.md` when the width is divided. |
 | Slider | The bar height is the same as the Switch track. The thumb is a circle whose diameter is the bar height, surrounded by a `stroke.emphasis` outline. If the bar falls short of the minimum target, it is widened by empty room above and below. |
+| Progress | The `track` bar is as tall as the Slider bar of the same size (the Switch track). `line` is one thickness, xs of the length scale, and reads no size. The groove and the fill both take `radius.full`. |
 | Marker | The height of the band, its place in the line box and how far it extends beyond the text do not come out of a rule, so they are kept in the source `anatomy.marker`. |
 | Badge | Height and inset do not come out of a rule, so they are kept in the source `anatomy.badge`. The dot is 0.5em of the text from `anatomy.inline`, and the space between dot and text is inset xs. |
 

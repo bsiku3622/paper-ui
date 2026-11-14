@@ -100,6 +100,7 @@ export const BOARDS: readonly BoardSpec[] = [
   { slug: "switch", rows: MARK_ROWS(false), states: MARK, axes: ["status"], draw: drawSwitch },
   { slug: "segment-control", rows: "variant", states: INPUT, axes: ["shape"], draw: drawSegments, previewsParts: true, sizesDown: true },
   { slug: "slider", rows: "status", states: ["rest", "focus", "disabled"], axes: [], width: "6.5rem", named: true },
+  { slug: "progress", rows: "variant", states: [], axes: ["accent"], width: "6.5rem", named: true },
   { slug: "spinner", rows: [{ key: "ring", label: "ring", state: {} }], states: [], axes: [] },
 ];
 

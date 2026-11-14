@@ -58,7 +58,7 @@ export const SHAPE_RECIPES = {
   },
   segment: { inset: SPACE.xs },
   slider: { thumb: bySize("sliderThumb"), rim },
-  progress: { thickness: { sm: SPACE.xs, md: SPACE.sm, lg: SPACE.md } },
+  progress: { track: bySize("trackHeight"), line: SPACE.xs },
   marker: ANATOMY.marker,
   spinner: { size: control.icon, inline: ANATOMY.inline.spinner, stroke: stroke.emphasis, tail: ANATOMY.spinner.tail },
   target: {

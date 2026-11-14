@@ -1,7 +1,7 @@
-import { SHAPE_RECIPES, tokens, transition, type ProgressSize } from "../tokens";
+import { SHAPE_RECIPES, tokens, transition } from "../tokens";
 import { layered } from "../tokens/layers.css";
 
-const { style, styleVariants } = layered("components");
+const { style } = layered("components");
 
 const rounded = { borderRadius: tokens.shape.radius.full } as const;
 
@@ -22,10 +22,4 @@ export const progressRoot = style({
   },
 });
 
-const { thickness } = SHAPE_RECIPES.progress;
-
-export const progressSize = styleVariants({
-  sm: { height: thickness.sm },
-  md: { height: thickness.md },
-  lg: { height: thickness.lg },
-} satisfies Record<ProgressSize, object>);
+export const progressLine = style({ height: SHAPE_RECIPES.progress.line });

@@ -189,6 +189,7 @@ coarse pointer에서 더 키우지 않습니다 — 촘촘한 목록에서 hit a
 | Spinner | 지름은 `control.icon`, 고리의 두께는 `stroke.emphasis`이고 mask가 가운데를 도려냅니다. 꼬리는 원본 `anatomy.spinner.tail`만큼 비운 자리에서 시작합니다. 글줄 안에 놓는 스피너(`spinner.inline`)는 라벨 글자(1em)를 따르고, Button의 loading 표식이 그 크기입니다. |
 | SegmentControl | 트랙은 컨트롤 높이와 모서리를 따르고, 칸은 안쪽으로 `inset.xs` 들어가 앉으며 모서리는 `nestedRadius`입니다. 칸의 안쪽 여백은 글자가 폭을 정하면 `inset.lg`, 폭을 나누면 `inset.md`입니다. |
 | Slider | 막대 높이는 Switch 트랙과 같습니다. 손잡이는 지름이 막대 높이인 원이고 `stroke.emphasis` 테를 두릅니다. 막대가 최소 target에 못 미치면 위아래 빈 자리로 넓힙니다. |
+| Progress | `track`의 막대 높이는 같은 size의 Slider 막대(= Switch 트랙)와 같습니다. `line`은 길이 scale의 xs 한 가지 두께이고 size를 읽지 않습니다. 홈과 채움의 곡률은 `radius.full`입니다. |
 | Marker | 띠의 높이와 줄 상자 안의 자리, 글자 밖으로 나가는 길이는 규칙으로 나오지 않아 원본 `anatomy.marker`에 둡니다. |
 | Badge | 높이와 inset은 규칙으로 나오지 않아 원본 `anatomy.badge`에 둡니다. 점은 `anatomy.inline`의 글자 0.5em이고, 점과 글자 사이는 inset xs입니다. |
 

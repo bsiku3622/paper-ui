@@ -230,11 +230,14 @@
       "rim": 2
     },
     "progress": {
-      "thickness": {
-        "sm": 4,
-        "md": 8,
-        "lg": 12
-      }
+      "track": {
+        "xs": 18,
+        "sm": 20,
+        "md": 20,
+        "lg": 22,
+        "xl": 22
+      },
+      "line": 4
     },
     "marker": {
       "height": "84%",

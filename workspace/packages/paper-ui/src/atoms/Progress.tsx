@@ -1,10 +1,11 @@
 import { forwardRef, type ProgressHTMLAttributes } from "react";
 
 import { joinClass } from "../internal/joinClass";
+import { controlClass } from "../primitives/control/Control";
 import { progressPaint } from "../primitives/paint/recipes.css";
-import type { Accent, ProgressSize } from "../tokens";
+import type { Accent, ControlSize, ProgressVariant } from "../tokens";
 import { loop } from "../styles/motion.css";
-import { progressRoot, progressSize } from "./Progress.css";
+import { progressLine, progressRoot } from "./Progress.css";
 
 export type ProgressProps = Omit<ProgressHTMLAttributes<HTMLProgressElement>, "className" | "children" | "value" | "max" | "aria-label"> & {
   "aria-label": string;
@@ -12,19 +13,20 @@ export type ProgressProps = Omit<ProgressHTMLAttributes<HTMLProgressElement>, "c
   value?: number;
   max?: number;
   accent?: Accent;
-  size?: ProgressSize;
+  size?: ControlSize;
+  variant?: ProgressVariant;
   className?: string;
 };
 
 export const Progress = forwardRef<HTMLProgressElement, ProgressProps>(function Progress(
-  { accent = "primary", size = "md", value, className, ...rest },
+  { accent = "primary", size = "md", variant = "track", value, className, ...rest },
   ref,
 ) {
   return (
     <progress
       ref={ref}
       value={value}
-      className={joinClass(progressRoot, progressSize[size], progressPaint[accent], value === undefined && loop.pulse, className)}
+      className={joinClass(variant === "line" ? progressLine : controlClass({ size, anatomy: "slider" }), progressRoot, progressPaint[accent], value === undefined && loop.pulse, className)}
       {...rest}
     />
   );

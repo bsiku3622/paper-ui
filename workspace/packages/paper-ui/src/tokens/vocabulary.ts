@@ -19,8 +19,8 @@ export type { ControlAnatomy } from "./control-recipes";
 export { LINE_SIDES, LINE_STYLES, LINE_WEIGHTS } from "./line-recipes";
 export type { LineSide, LineStyle, LineWeight } from "./line-recipes";
 
-export { SPACES, DENSITIES, DIALOG_SIZES, PROGRESS_SIZES, DIMENSIONS, MEASURES, ICON_SIZES, CONTROL_SHAPES, SURFACE_RADII } from "./shape";
-export type { Space, Density, DialogSize, ProgressSize, Dimension, Measure, IconSize, ControlShape, SurfaceRadius } from "./shape";
+export { SPACES, DENSITIES, DIALOG_SIZES, PROGRESS_VARIANTS, DIMENSIONS, MEASURES, ICON_SIZES, CONTROL_SHAPES, SURFACE_RADII } from "./shape";
+export type { Space, Density, DialogSize, ProgressVariant, Dimension, Measure, IconSize, ControlShape, SurfaceRadius } from "./shape";
 
 export { ELEVATIONS, BREAKPOINTS, CONTAINERS, ALIGNS, JUSTIFIES, JUSTIFY_ITEMS, ORIENTATIONS } from "./layout";
 export type { Elevation, Breakpoint, Container, Align, Justify, JustifyItem, Orientation } from "./layout";

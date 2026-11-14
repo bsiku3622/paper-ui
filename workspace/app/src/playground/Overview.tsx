@@ -12,7 +12,6 @@ import {
   Label,
   Link,
   Marker,
-  Progress,
   Radio,
   Select,
   Spinner,
@@ -408,13 +407,6 @@ export const Overview = () => {
       </Spec>
       <Spec label="Marker">
         <Text variant="body">{w.markerLead}<Marker>{w.markerWord}</Marker>{w.markerTail}</Text>
-      </Spec>
-      <Spec label="Progress" testid="spec-progress">
-        <Box width="10rem"><Progress size="sm" value={60} max={100} aria-label="progress sm" data-testid="progress-sm" /></Box>
-        <Box width="10rem"><Progress value={60} max={100} aria-label="progress md" data-testid="progress-md" /></Box>
-        <Box width="10rem"><Progress size="lg" value={60} max={100} aria-label="progress lg" data-testid="progress-lg" /></Box>
-        <Box width="10rem"><Progress accent="error" value={92} max={100} aria-label="progress error" data-testid="progress-error" /></Box>
-        <Box width="10rem"><Progress aria-label="progress pending" data-testid="progress-pending" /></Box>
       </Spec>
     </Section>
   </Stack>

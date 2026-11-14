@@ -50,7 +50,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | Marker | native 속성 · ref | mark. 칠은 `marker.fill`, 글자는 `marker.ink`이고 글자의 크기와 굵기는 둘러싼 글자를 따름 |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props, SegmentControl.Item은 value · disabled | track / md / pill. `role=radiogroup`이고 높이는 컨트롤 높이. track은 칸이 트랙 안쪽으로 inset xs에 앉고, outline은 칸이 틀 안을 채우며 칸 사이에 같은 선을 그음. underline은 면 없이 묶음 아래 선 위로 고른 칸의 막대가 미끄러짐. 고르지 않은 칸의 글자는 읽어야 할 선택지라 `ink.secondary`, 고른 칸은 `ink.primary`. 글자가 폭을 정하고, fullWidth면 칸이 폭을 같게 나눔 |
 | Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 ~ 100. input type=range. 막대는 Switch 트랙과 같은 높이, 손잡이는 지름이 막대 높이인 원(흰 면에 emphasis 테). 끌기와 키보드는 native |
-| Progress | accent · size(sm · md · lg, 막대 두께) · value · max · 필수 aria-label · native progress props | primary / md. native `progress`, `max`는 native처럼 1. 값이 없으면 막대 전체가 맥동하는 미정 진행. 홈은 `control.track`, 채움은 accent의 solid 면 |
+| Progress | accent · variant(track · line) · size · value · max · 필수 aria-label · native progress props | primary / track / md. native `progress`, `max`는 native처럼 1. 막대는 같은 size의 Slider 트랙과 같은 높이이고, `line`은 size를 읽지 않는 얇은 줄. 값이 없으면 막대 전체가 맥동하는 미정 진행. 홈은 `control.track`, 채움은 accent의 solid 면 |
 
 [contract:atoms.select.anatomy]: #
 Select.Option과 Select.Group은 Select의 anatomy라 따로 세지 않습니다. 이 둘은 `Select.Option` · `Select.Group` 하나의 경로로만 쓰고, 따로 export하지 않습니다. SegmentControl.Item도 같습니다. 각 Atom의 치수가 어디서 나오는지는 [Shape](../foundations/shape.md#recipe--컴포넌트-anatomy)의 recipe 표에 있습니다.
@@ -75,7 +75,7 @@ Atom은 Primitive와 hook, 공용 recipe 위에 서고, native control이 있는
 | Badge | `Paint as="span"` · `controlClass` | `paintClass`(Paint가 입힘) |
 | Divider | `Box as="hr"` | `linePaint` |
 | Spinner | `Box as="span"` · `loop.spin` · `controlClass` | `spinnerPaint` |
-| Progress | native `progress` · `loop.pulse` | `progressPaint` |
+| Progress | native `progress` · `loop.pulse` · `controlClass` | `progressPaint` |
 
 Spinner는 숨은 라벨 요소를 두지 않고 `aria-label`로 스스로 이름을 붙입니다. progressbar의 이름은 만든 사람의 글에서 받고, 값이 없는 진행이라 따로 가리킬 본문이 없기 때문입니다.
 
@@ -233,7 +233,26 @@ Progress는 native `progress`입니다. 값(`value`)과 상한(`max`)과 역할�
 | 축 | 값 | 출처 |
 | --- | --- | --- |
 | `accent` | primary · info · success · warning · error, 기본 primary | Color accent `solid` — 상태색은 막대가 뜻을 질 때만(80%를 넘는 CPU의 error처럼) |
-| `size` | sm · md · lg, 기본 md | 막대의 두께이고 공통 축의 컨트롤 높이 사다리가 아닙니다. 길이 scale의 한 단계씩 — xs(4) · sm(8) · md(12) |
+| `size` | xs · sm · md · lg · xl, 기본 md | 공통 축의 컨트롤 크기입니다. 막대의 높이는 같은 size의 Slider 트랙(Switch 트랙과 같은 식, 선택 상자 + 테)이라, Slider와 나란히 놓으면 높이가 같습니다 |
+| `variant` | track · line, 기본 track | `track`은 Slider와 같은 굵은 홈입니다. `line`은 길이 scale의 xs(4) 한 가지 두께인 얇은 줄이고 `size`를 읽지 않습니다 — 표의 행이나 카드의 가장자리처럼 막대가 주인공이 아닌 자리에 씁니다 |
+
+이름과 값은 막대가 그리지 않고 곁의 글로 놓습니다. 이름과 퍼센트를 위에, 막대를 아래에 두는 꼴이 가장 흔합니다.
+
+```tsx
+import { Inline, Progress, Stack, Text } from "@studio-baeks/paper-ui";
+
+export function JobProgress({ file, done }: { file: string; done: number }) {
+  return (
+    <Stack gap="xs">
+      <Inline justify="between" align="baseline">
+        <Text truncate>{file}</Text>
+        <Text variant="caption" ink="secondary" numeric>{`${done}%`}</Text>
+      </Inline>
+      <Progress aria-label={`${file} 진행률`} value={done} max={100} />
+    </Stack>
+  );
+}
+```
 
 [contract:atoms.progress.name]: #
 `aria-label`은 타입에서 필수입니다(IconButton처럼). 곁에 보이는 글이 있어도 같은 글을 `aria-label`로 주어, 막대가 혼자 읽혀도 무엇의 진행인지 말하게 합니다.

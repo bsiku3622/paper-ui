@@ -5,7 +5,7 @@ import { accentProfile } from "../../packages/paper-ui/src/tokens/color-recipes"
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { TYPOGRAPHY } from "../../packages/paper-ui/src/tokens/typography";
 import {
-  tokens, CHOICE_STATUSES, CONTROL_SIZES, INPUT_VARIANTS, SEGMENT_VARIANTS, STATUSES, SURFACE_FILLS, TEXT_VARIANTS, VARIANTS, type ControlSize, type TextVariant,
+  tokens, CHOICE_STATUSES, CONTROL_SIZES, INPUT_VARIANTS, PROGRESS_VARIANTS, SEGMENT_VARIANTS, SHAPE_RECIPES, STATUSES, SURFACE_FILLS, TEXT_VARIANTS, VARIANTS, type ControlSize, type TextVariant,
 } from "../../packages/paper-ui/src/tokens";
 import { pageErrors } from "../support/console";
 import { roleDp } from "../support/geometry";
@@ -46,9 +46,10 @@ const BOARDS = {
   Switch: { slug: "switch", rows: 2 },
   SegmentControl: { slug: "segment-control", rows: SEGMENT_VARIANTS.length },
   Slider: { slug: "slider", rows: CHOICE_STATUSES.length + 1 },
+  Progress: { slug: "progress", rows: PROGRESS_VARIANTS.length },
   Spinner: { slug: "spinner", rows: 1 },
 } as const;
-const SIZELESS = ["Label", "Divider", "Link", "Marker", "Progress"];
+const SIZELESS = ["Label", "Divider", "Link", "Marker"];
 
 const board = (page: Page, name: keyof typeof BOARDS) => page.getByTestId(`board-${BOARDS[name].slug}`);
 const cell = (page: Page, name: keyof typeof BOARDS, key: string) => board(page, name).locator(`[data-cell="${key}"]`);
@@ -287,13 +288,13 @@ test("the Link takes the link role and the Icon the body artboard", async ({ pag
   await expectStyle(page.getByTestId("icon"), { width: tokens.shape.icon.size.body, height: tokens.shape.icon.size.body });
 });
 
-test("the Progress specimens stand one step of the length scale apart, and an open-ended one has no value", async ({ page }) => {
+test("the Progress board draws the track as tall as the Slider's at every size, and the line at one thickness", async ({ page }) => {
   await open(page);
-  await expectStyle(page.getByTestId("progress-sm"), { height: tokens.shape.inset.xs });
-  await expectStyle(page.getByTestId("progress-md"), { height: tokens.shape.inset.sm });
-  await expectStyle(page.getByTestId("progress-lg"), { height: tokens.shape.inset.md });
-  await expect(page.getByTestId("progress-pending")).not.toHaveAttribute("value");
-  await expect(page.getByTestId("progress-error")).toHaveAttribute("value", "92");
+  for (const size of CONTROL_SIZES) {
+    await expectStyle(cell(page, "Progress", `rest track ${size}`).getByRole("progressbar"), { height: SHAPE_RECIPES.progress.track[size] });
+    await expectStyle(cell(page, "Slider", `rest none ${size}`).getByRole("slider"), { height: SHAPE_RECIPES.progress.track[size] });
+    await expectStyle(cell(page, "Progress", `rest line ${size}`).getByRole("progressbar"), { height: SHAPE_RECIPES.progress.line });
+  }
 });
 
 test("the specimen groups name their members", async ({ page }) => {
@@ -301,7 +302,6 @@ test("the specimen groups name their members", async ({ page }) => {
   for (const [group, members] of Object.entries({
     "spec-marks": ["mark-checkbox", "mark-checkbox-off", "mark-radio", "mark-radio-off", "mark-switch", "mark-icon", "mark-spinner", "mark-badge", "mark-button"],
     "spec-align": ["align-field", "align-button"],
-    "spec-progress": ["progress-sm", "progress-md", "progress-lg", "progress-error", "progress-pending"],
   })) {
     for (const member of members) await expect(page.getByTestId(group).getByTestId(member), `${group} ${member}`).toHaveCount(1);
   }
@@ -324,7 +324,6 @@ test("every testid on the Overview is one the tests above bind to a value", asyn
     "spec-marks", "mark-checkbox", "mark-checkbox-off", "mark-radio", "mark-radio-off", "mark-switch", "mark-icon", "mark-spinner", "mark-badge", "mark-button",
     "formfield-field",
     "link", "icon",
-    "spec-progress", "progress-sm", "progress-md", "progress-lg", "progress-error", "progress-pending",
   ];
   const present = await page.locator("[data-testid]").evaluateAll((elements) => [...new Set(elements.map((element) => element.getAttribute("data-testid")!))]);
   expect(present.sort()).toEqual([...new Set(bound)].sort());

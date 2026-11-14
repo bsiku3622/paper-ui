@@ -6,13 +6,14 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, expectTypeOf, it } from "vitest";
 
 import { contrast } from "../../../../tests/support/contrast";
+import { controlAnatomy, controlSize } from "../primitives/control/Control.css";
 import { progressPaint } from "../primitives/paint/recipes.css";
 import { loop } from "../styles/motion.css";
-import { ACCENTS, PROGRESS_SIZES, SHAPE_RECIPES, type ProgressSize } from "../tokens";
+import { ACCENTS, CONTROL_SIZES, PROGRESS_VARIANTS, SHAPE_RECIPES, type ProgressVariant } from "../tokens";
 import { COLOR_MODES } from "../tokens/color-modes";
 import { COLOR_VALUES_BY_MODE } from "../tokens/colors";
 import { Progress, type ProgressProps } from "./Progress";
-import { progressSize } from "./Progress.css";
+import { progressLine } from "./Progress.css";
 
 afterEach(cleanup);
 
@@ -39,25 +40,32 @@ describe("Progress", () => {
     expect(bar.classList.contains(loop.pulse)).toBe(false);
   });
 
-  it("[atoms.progress.axes] draws a primary bar of the middle thickness unless told otherwise", () => {
+  it("[atoms.progress.axes] draws a primary track of the middle size unless told otherwise", () => {
     const plain = render(<Progress aria-label="a" value={1} />).container.firstElementChild!.className;
     cleanup();
-    const explicit = render(<Progress aria-label="a" value={1} accent="primary" size="md" />).container.firstElementChild!.className;
+    const explicit = render(<Progress aria-label="a" value={1} accent="primary" size="md" variant="track" />).container.firstElementChild!.className;
     expect(plain).toBe(explicit);
   });
 
-  it("[atoms.progress.axes] takes one paint per accent and one thickness per size, and the thicknesses step up the space scale", () => {
+  it("[atoms.progress.axes] takes one paint per accent, the Slider's track for each control size, and one thin line that reads no size", () => {
     const classes = (props: Partial<ProgressProps>) => {
       const view = render(<Progress aria-label="a" value={1} {...props} />);
-      const found = view.container.firstElementChild!.className;
+      const found = view.container.firstElementChild!.className.split(" ");
       view.unmount();
       return found;
     };
-    for (const accent of ACCENTS) expect(classes({ accent }).split(" ")).toContain(progressPaint[accent]);
-    for (const size of PROGRESS_SIZES) expect(classes({ size }).split(" ")).toContain(progressSize[size]);
-    expect(new Set(PROGRESS_SIZES.map((size) => progressSize[size])).size).toBe(PROGRESS_SIZES.length);
-    expect(new Set(Object.values(SHAPE_RECIPES.progress.thickness)).size).toBe(PROGRESS_SIZES.length);
-    expectTypeOf<ProgressSize>().toEqualTypeOf<"sm" | "md" | "lg">();
+    for (const accent of ACCENTS) expect(classes({ accent })).toContain(progressPaint[accent]);
+    for (const size of CONTROL_SIZES) {
+      expect(classes({ size })).toEqual(expect.arrayContaining(`${controlSize[size]} ${controlAnatomy.slider}`.split(" ")));
+      expect(classes({ size })).not.toContain(progressLine);
+      expect(classes({ size, variant: "line" })).toEqual(classes({ variant: "line" }));
+    }
+    expect(classes({ variant: "line" })).toContain(progressLine);
+    expect(SHAPE_RECIPES.progress.track).toEqual(SHAPE_RECIPES.switch.height);
+    expect(Object.values(SHAPE_RECIPES.progress.track)).not.toContain(SHAPE_RECIPES.progress.line);
+    expect(PROGRESS_VARIANTS).toEqual(["track", "line"]);
+    expectTypeOf<ProgressVariant>().toEqualTypeOf<"track" | "line">();
+    expectTypeOf<NonNullable<ProgressProps["size"]>>().toEqualTypeOf<(typeof CONTROL_SIZES)[number]>();
   });
 
   it("[atoms.progress.name] requires an accessible name the way IconButton does", () => {
