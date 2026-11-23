@@ -6,6 +6,9 @@ import type { AccentPalette, AccentStep, AlphaStep, PaletteStep } from "./palett
 export const STATUSES = ["info", "success", "warning", "error"] as const;
 export type Status = (typeof STATUSES)[number];
 
+export const NOTICE_TONES = ["neutral", ...STATUSES] as const;
+export type NoticeTone = (typeof NOTICE_TONES)[number];
+
 export const CHOICE_STATUSES = ["error"] as const satisfies readonly Status[];
 export type ChoiceStatus = (typeof CHOICE_STATUSES)[number];
 

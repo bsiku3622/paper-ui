@@ -1,6 +1,6 @@
 import { createVar } from "@vanilla-extract/css";
 
-import { ACCENTS, CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, STATE_TINT_PROPERTY, SYSTEM_COLORS, VALUE_ATTRIBUTE, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
+import { ACCENTS, CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, STATE_TINT_PROPERTY, SYSTEM_COLORS, VALUE_ATTRIBUTE, lineFrame, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
 import { layered } from "../../tokens/layers.css";
 
 const pointedAt = `:is(:hover, ${previewSelector("hover")})`;
@@ -165,6 +165,9 @@ export const dotPaint = style({
   background: "currentColor",
   "@media": { [FORCED]: { forcedColorAdjust: "none", background: SYSTEM_COLORS.canvasText } },
 });
+
+// The neutral notice has no accent class, so it gets the transparent frame an accent's soft face already carries; forced colours draw it.
+export const noticeNeutralPaint = style({ ...lineFrame(), borderColor: "transparent" });
 
 export const linkPaint = style({ color: tokens.color.interaction.link });
 

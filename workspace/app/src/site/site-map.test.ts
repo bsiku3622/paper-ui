@@ -18,8 +18,8 @@ describe("slugOf", () => {
 describe("PLAYGROUND_NAV", () => {
   const items = PLAYGROUND_NAV.flatMap((group) => group.sections.flatMap((section) => section.items));
 
-  it("runs Foundations, Primitives, Atoms, Components", () => {
-    expect(PLAYGROUND_NAV.map((group) => group.label)).toEqual(["Foundations", "Primitives", "Atoms", "Components"]);
+  it("runs Foundations, Primitives, Atoms, Molecules, Components", () => {
+    expect(PLAYGROUND_NAV.map((group) => group.label)).toEqual(["Foundations", "Primitives", "Atoms", "Molecules", "Components"]);
   });
 
   it("maps every item to one slug", () => {
@@ -27,14 +27,15 @@ describe("PLAYGROUND_NAV", () => {
     expect(unique(items.map((item) => item.name))).toEqual([]);
   });
 
-  it("lists the Foundations pages, then the primitive categories and Utilities, then the Atoms and the Components of the inventory in order", () => {
-    const [foundations, primitives, atoms, components] = PLAYGROUND_NAV;
+  it("lists the Foundations pages, then the primitive categories and Utilities, then the Atoms, the Molecules and the Components of the inventory in order", () => {
+    const [foundations, primitives, atoms, molecules, components] = PLAYGROUND_NAV;
     expect(foundations?.sections.flatMap((section) => section.items.map((item) => item.slug))).toEqual(FOUNDATIONS.map(({ id }) => `foundations/${id}`));
     expect(primitives?.sections.map((section) => section.label)).toEqual([...PRIMITIVE_GROUPS, "Utilities"]);
     for (const group of PRIMITIVE_GROUPS) {
       expect(primitives?.sections.find((section) => section.label === group)?.items.map((item) => item.name)).toEqual([...INVENTORY.primitives[group].components]);
     }
     expect(atoms?.sections.flatMap((section) => section.items.map((item) => item.name))).toEqual([...INVENTORY.atoms]);
+    expect(molecules?.sections.flatMap((section) => section.items.map((item) => item.name))).toEqual([...INVENTORY.molecules]);
     expect(components?.sections.flatMap((section) => section.items.map((item) => item.name))).toEqual([...INVENTORY.components]);
   });
 

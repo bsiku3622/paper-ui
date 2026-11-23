@@ -1,5 +1,5 @@
-export { STATUSES, CHOICE_STATUSES, ACCENTS, ACCENT_TONES, SURFACE_FILLS, INK_LEVELS, INKS, BORDER_LEVELS, DIVIDER_LEVELS, DEPTHS } from "./colors";
-export type { Status, ChoiceStatus, Accent, AccentTone, SurfaceFill, InkLevel, Ink, BorderLevel, DividerLevel, Depth } from "./colors";
+export { STATUSES, NOTICE_TONES, CHOICE_STATUSES, ACCENTS, ACCENT_TONES, SURFACE_FILLS, INK_LEVELS, INKS, BORDER_LEVELS, DIVIDER_LEVELS, DEPTHS } from "./colors";
+export type { Status, NoticeTone, ChoiceStatus, Accent, AccentTone, SurfaceFill, InkLevel, Ink, BorderLevel, DividerLevel, Depth } from "./colors";
 
 export { COLOR_MODES, THEME_PREFERENCES, SURFACE_THEMES } from "./color-modes";
 export type { ColorMode, ThemePreference, SurfaceTheme } from "./color-modes";
@@ -19,8 +19,8 @@ export type { ControlAnatomy } from "./control-recipes";
 export { LINE_SIDES, LINE_STYLES, LINE_WEIGHTS } from "./line-recipes";
 export type { LineSide, LineStyle, LineWeight } from "./line-recipes";
 
-export { SPACES, DENSITIES, DIALOG_SIZES, PROGRESS_VARIANTS, DIMENSIONS, MEASURES, ICON_SIZES, CONTROL_SHAPES, SURFACE_RADII } from "./shape";
-export type { Space, Density, DialogSize, ProgressVariant, Dimension, Measure, IconSize, ControlShape, SurfaceRadius } from "./shape";
+export { SPACES, DENSITIES, STAT_SIZES, EMPTY_STATE_SIZES, HEADER_LEVELS, DESCRIPTION_LAYOUTS, DIALOG_SIZES, PROGRESS_VARIANTS, DIMENSIONS, MEASURES, ICON_SIZES, CONTROL_SHAPES, SURFACE_RADII } from "./shape";
+export type { Space, Density, StatSize, EmptyStateSize, HeaderLevel, DescriptionLayout, DialogSize, ProgressVariant, Dimension, Measure, IconSize, ControlShape, SurfaceRadius } from "./shape";
 
 export { ELEVATIONS, BREAKPOINTS, CONTAINERS, ALIGNS, JUSTIFIES, JUSTIFY_ITEMS, ORIENTATIONS } from "./layout";
 export type { Elevation, Breakpoint, Container, Align, Justify, JustifyItem, Orientation } from "./layout";

@@ -7,6 +7,7 @@ import {
 import { THEME_ATTRIBUTE, THEME_STORAGE_KEY, themeBootScript, type ThemeBootOptions } from "@studio-baeks/paper-ui/theme-boot";
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { MOLECULE_CASES } from "./molecules.js";
 import { SELECT_OPTIONS } from "./options.js";
 
 type Primitive = (typeof INVENTORY.primitives)[keyof typeof INVENTORY.primitives];
@@ -168,10 +169,15 @@ const ClassProbes = () => (
 const BOOT_OPTIONS: ThemeBootOptions = { storageKey: THEME_STORAGE_KEY, defaultTheme: "system" };
 const BootProbe = () => <div data-boot-attribute={THEME_ATTRIBUTE}>{typeof themeBootScript(BOOT_OPTIONS)}</div>;
 
+const molecules = Object.values(MOLECULE_CASES);
+
 export const ExportsCase = () => (
   <PaperProvider>
     {(Object.keys(COMPONENTS) as ComponentName[]).map((name) => (
       <Probe key={name} name={name}>{COMPONENTS[name]}</Probe>
+    ))}
+    {molecules.map(({ name, Sample }) => (
+      <Probe key={name} name={name}><Sample /></Probe>
     ))}
     <HookProbes />
     <ThemeProbes />

@@ -47,6 +47,7 @@ The system stacks in three parts, and the docs and the playground are organised 
 |  | Field 1 | `FormField` |
 |  | Layout 3 | `Stack · Inline · Grid` |
 | Atoms | 17 | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider · Progress` |
+| Molecules | 1 | `Notice` |
 | Components | 8 | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog` |
 <!-- /generated:inventory.en -->
 

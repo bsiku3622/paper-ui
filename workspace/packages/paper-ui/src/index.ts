@@ -64,6 +64,8 @@ export { SegmentControl, type SegmentControlProps, type SegmentControlItemProps 
 export { Slider, type SliderProps } from "./atoms/Slider";
 export { Progress, type ProgressProps } from "./atoms/Progress";
 
+export { Notice, type NoticeProps } from "./molecules/Notice";
+
 export { Sidebar, type SidebarProps, type SidebarItemProps, type SidebarGroupProps, type SidebarDividerProps, type SidebarFooterProps } from "./components/Sidebar";
 export { Calendar, type CalendarProps } from "./components/Calendar";
 export { DatePicker, type DatePickerProps } from "./components/DatePicker";

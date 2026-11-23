@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { directionOf, localeDirection } from "./direction";
-import { MESSAGES, resolveMessages } from "./messages";
+import { MESSAGES, formatMessage, resolveMessages } from "./messages";
 import { resolveLocale } from "./locale";
 
 describe("resolveLocale", () => {
@@ -23,8 +23,24 @@ describe("resolveLocale", () => {
 describe("resolveMessages", () => {
   it("[primitives.locale.messages] has the same keys in every catalog, in English and Korean", () => {
     expect(Object.keys(MESSAGES.ko).sort()).toEqual(Object.keys(MESSAGES.en).sort());
-    expect(MESSAGES.en).toEqual({ clear: "Clear", showPassword: "Show password", loading: "Loading", close: "Close" });
-    expect(MESSAGES.ko).toEqual({ clear: "지우기", showPassword: "비밀번호 보기", loading: "불러오는 중", close: "닫기" });
+    expect(MESSAGES.en).toMatchObject({ clear: "Clear", showPassword: "Show password", loading: "Loading", close: "Close" });
+    expect(MESSAGES.ko).toMatchObject({ clear: "지우기", showPassword: "비밀번호 보기", loading: "불러오는 중", close: "닫기" });
+  });
+
+  it("[primitives.locale.messages] says every key in both catalogs, with the same {tokens} in both", () => {
+    const tokens = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(([, name]) => name).sort();
+    for (const key of Object.keys(MESSAGES.en) as Array<keyof typeof MESSAGES.en>) {
+      expect(MESSAGES.en[key], key).not.toBe("");
+      expect(MESSAGES.ko[key], key).not.toBe("");
+      expect(tokens(MESSAGES.ko[key]), key).toEqual(tokens(MESSAGES.en[key]));
+    }
+  });
+
+  it("[primitives.locale.messages] fills {tokens} with formatMessage and leaves an unknown one alone", () => {
+    expect(formatMessage(MESSAGES.en.pagerPage, { page: 3 })).toBe("Page 3");
+    expect(formatMessage(MESSAGES.ko.avatarMore, { count: 4 })).toBe("외 4명");
+    expect(formatMessage("{a} and {b}", { a: "x" })).toBe("x and {b}");
+    expect(formatMessage("{constructor}", {})).toBe("{constructor}");
   });
 
   it("[primitives.locale.messages] matches the language subtag before the first dash or underscore, case apart", () => {

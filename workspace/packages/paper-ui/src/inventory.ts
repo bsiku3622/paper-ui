@@ -22,6 +22,9 @@ export const INVENTORY = {
     Layout: { components: ["Stack", "Inline", "Grid"], hooks: [] },
   },
   atoms: ["Button", "IconButton", "Field", "Textarea", "Select", "Checkbox", "Switch", "Radio", "Label", "Badge", "Spinner", "Divider", "Link", "Marker", "SegmentControl", "Slider", "Progress"],
+  molecules: [
+    "Notice",
+  ],
   components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog"],
   anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"] },
   utilities: {
@@ -32,11 +35,11 @@ export const INVENTORY = {
   foundations: [
     "tokens", "transition", "MOTION_CONSUMERS", "FONT_STYLESHEETS",
     "typographyRule", "monoRule", "codeRule", "presetRule", "emphasisRule", "lineRule", "nestedRadius",
-    "STATUSES", "CHOICE_STATUSES", "ACCENTS", "ACCENT_TONES", "VARIANTS", "SELECTABLE_VARIANTS", "FILLABLE_VARIANTS", "INPUT_VARIANTS", "SEGMENT_VARIANTS", "SURFACE_FILLS", "INK_LEVELS", "INKS", "BORDER_LEVELS", "DIVIDER_LEVELS", "DEPTHS",
+    "STATUSES", "NOTICE_TONES", "CHOICE_STATUSES", "ACCENTS", "ACCENT_TONES", "VARIANTS", "SELECTABLE_VARIANTS", "FILLABLE_VARIANTS", "INPUT_VARIANTS", "SEGMENT_VARIANTS", "SURFACE_FILLS", "INK_LEVELS", "INKS", "BORDER_LEVELS", "DIVIDER_LEVELS", "DEPTHS",
     "COLOR_MODES", "THEME_PREFERENCES", "SURFACE_THEMES", "SYSTEM_COLORS",
     "TEXT_VARIANTS", "TEXT_FAMILIES", "CONTROL_SIZES", "CONTROL_ANATOMIES", "CONTROL_FONT_SIZES", "CONTROL_PRESETS", "EMPHASES", "LINK_UNDERLINES",
     "STATE_NAMES", "stateSelector", "PREVIEW_STATES", "previewAttributes", "focusRing", "stateStyle", "linkStyle", "STATE_TINT", "STATE_TINT_PROPERTY",
-    "SPACES", "DENSITIES", "DIALOG_SIZES", "PROGRESS_VARIANTS", "DIMENSIONS", "MEASURES", "ICON_SIZES", "CONTROL_SHAPES", "SURFACE_RADII", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS",
+    "SPACES", "DENSITIES", "STAT_SIZES", "EMPTY_STATE_SIZES", "HEADER_LEVELS", "DESCRIPTION_LAYOUTS", "DIALOG_SIZES", "PROGRESS_VARIANTS", "DIMENSIONS", "MEASURES", "ICON_SIZES", "CONTROL_SHAPES", "SURFACE_RADII", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS",
     "ELEVATIONS", "BREAKPOINTS", "CONTAINERS", "ALIGNS", "JUSTIFIES", "JUSTIFY_ITEMS", "ORIENTATIONS",
     "MOTION_ROLES",
     "sourceVars",

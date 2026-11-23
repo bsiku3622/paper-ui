@@ -6,7 +6,7 @@ const FILES = import.meta.glob<{ default: Spec }>("./entries/*.tsx", { eager: tr
 export type Entry = Spec & {
   slug: string;
   group: string;
-  part: "primitives" | "atoms" | "components";
+  part: "primitives" | "atoms" | "molecules" | "components";
 };
 
 const fileOf = (slug: string): Spec | undefined => FILES[`./entries/${slug}.tsx`]?.default;

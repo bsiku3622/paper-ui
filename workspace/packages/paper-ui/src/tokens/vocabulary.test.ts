@@ -17,8 +17,8 @@ describe("vocabulary", () => {
   it("[foundations.vocabulary.one-pair-per-axis] exports every constant once and nothing else", () => {
     expect(constants.map(([name]) => name).sort()).toEqual([
       "ACCENTS", "ACCENT_TONES", "ALIGNS", "BORDER_LEVELS", "BREAKPOINTS", "CHOICE_STATUSES", "COLOR_MODES", "CONTAINERS", "CONTROL_ANATOMIES", "CONTROL_FONT_SIZES", "CONTROL_PRESETS", "CONTROL_SHAPES",
-      "CONTROL_SIZES", "DENSITIES", "DEPTHS", "DIALOG_SIZES", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "FILLABLE_VARIANTS", "ICON_SIZES", "INKS", "INK_LEVELS", "INPUT_VARIANTS", "JUSTIFIES", "JUSTIFY_ITEMS", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS", "LINK_UNDERLINES", "MEASURES", "MOTION_ROLES", "ORIENTATIONS",
-      "PREVIEW_STATES", "PROGRESS_VARIANTS", "SEGMENT_VARIANTS", "SELECTABLE_VARIANTS", "SPACES", "STATE_NAMES", "STATUSES", "SURFACE_FILLS", "SURFACE_RADII", "SURFACE_THEMES", "TEXT_FAMILIES", "TEXT_VARIANTS", "THEME_PREFERENCES", "VARIANTS",
+      "CONTROL_SIZES", "DENSITIES", "DEPTHS", "DESCRIPTION_LAYOUTS", "DIALOG_SIZES", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "EMPTY_STATE_SIZES", "FILLABLE_VARIANTS", "HEADER_LEVELS", "ICON_SIZES", "INKS", "INK_LEVELS", "INPUT_VARIANTS", "JUSTIFIES", "JUSTIFY_ITEMS", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS", "LINK_UNDERLINES", "MEASURES", "MOTION_ROLES", "NOTICE_TONES", "ORIENTATIONS",
+      "PREVIEW_STATES", "PROGRESS_VARIANTS", "SEGMENT_VARIANTS", "SELECTABLE_VARIANTS", "SPACES", "STATE_NAMES", "STATUSES", "STAT_SIZES", "SURFACE_FILLS", "SURFACE_RADII", "SURFACE_THEMES", "TEXT_FAMILIES", "TEXT_VARIANTS", "THEME_PREFERENCES", "VARIANTS",
     ]);
   });
 
@@ -154,6 +154,11 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.JustifyItem>().toEqualTypeOf<(typeof vocabulary.JUSTIFY_ITEMS)[number]>();
     expectTypeOf<vocabulary.Orientation>().toEqualTypeOf<(typeof vocabulary.ORIENTATIONS)[number]>();
     expectTypeOf<vocabulary.MotionRole>().toEqualTypeOf<(typeof vocabulary.MOTION_ROLES)[number]>();
+    expectTypeOf<vocabulary.NoticeTone>().toEqualTypeOf<(typeof vocabulary.NOTICE_TONES)[number]>();
+    expectTypeOf<vocabulary.StatSize>().toEqualTypeOf<(typeof vocabulary.STAT_SIZES)[number]>();
+    expectTypeOf<vocabulary.EmptyStateSize>().toEqualTypeOf<(typeof vocabulary.EMPTY_STATE_SIZES)[number]>();
+    expectTypeOf<vocabulary.HeaderLevel>().toEqualTypeOf<(typeof vocabulary.HEADER_LEVELS)[number]>();
+    expectTypeOf<vocabulary.DescriptionLayout>().toEqualTypeOf<(typeof vocabulary.DESCRIPTION_LAYOUTS)[number]>();
   });
 
   it("[foundations.vocabulary.one-pair-per-axis] closes the axes at the values the components rely on", () => {
@@ -172,6 +177,11 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.Justify>().toEqualTypeOf<"start" | "center" | "end" | "between">();
     expectTypeOf<vocabulary.JustifyItem>().toEqualTypeOf<"start" | "center" | "end" | "stretch">();
     expectTypeOf<vocabulary.Orientation>().toEqualTypeOf<"horizontal" | "vertical">();
+    expectTypeOf<vocabulary.NoticeTone>().toEqualTypeOf<"neutral" | "info" | "success" | "warning" | "error">();
+    expectTypeOf<vocabulary.StatSize>().toEqualTypeOf<"sm" | "md" | "lg">();
+    expectTypeOf<vocabulary.EmptyStateSize>().toEqualTypeOf<"sm" | "md">();
+    expectTypeOf<vocabulary.HeaderLevel>().toEqualTypeOf<"page" | "section">();
+    expectTypeOf<vocabulary.DescriptionLayout>().toEqualTypeOf<"rows" | "grid">();
     expectTypeOf<vocabulary.ColorMode>().toEqualTypeOf<"light" | "dark">();
     expectTypeOf<vocabulary.ThemePreference>().toEqualTypeOf<"light" | "dark" | "system">();
     expectTypeOf<vocabulary.SurfaceTheme>().toEqualTypeOf<"light" | "dark" | "inverse">();

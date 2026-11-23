@@ -25,6 +25,7 @@ import { collectDocs } from "../../vite/paper-docs";
 import { routes } from "../routes";
 import { resolveHandle } from "../site/handle";
 import { DOC_GROUPS } from "../site/site-core";
+import { slugOf } from "../site/site-map";
 import { resolveDocHref } from "./links";
 import { parseDoc } from "./parse";
 
@@ -189,5 +190,27 @@ describe("docs metadata", () => {
     const STALE = ["variant='quiet'", 'variant="quiet"', "raw HTML above", "Cascadia", "mono·uppercase", "10·13·17", "inputPaddingX", "#2563eb", "네 규칙"];
     const hits = PROSE.flatMap(([file, text]) => STALE.filter((phrase) => text.includes(phrase)).map((phrase) => `${file}: ${phrase}`));
     expect(hits).toEqual([]);
+  });
+});
+
+describe("the Molecules docs", () => {
+  const REGISTRY_ENTRIES = fileURLToPath(new URL("../playground/registry/entries", import.meta.url));
+  const slug = slugOf;
+  const group = DOC_GROUPS.find((entry) => entry.id === "molecules");
+
+  it("[molecules.layer.a11y] gives every Molecule a page with an Accessibility section and at least one contract marker of its own", () => {
+    expect(INVENTORY.molecules.length).toBeGreaterThan(0);
+    for (const name of INVENTORY.molecules) {
+      const file = `molecules/${slug(name)}.md`;
+      const original = read(file);
+      expect(headingIdsOf(original), `${file} has an Accessibility section`).toContain("접근성");
+      expect(original, `${file} has a contract marker`).toMatch(new RegExp(`^\\[contract:molecules\\.${slug(name)}\\.[a-z0-9-]+\\]: #$`, "m"));
+      expect(headingIdsOf(read(`en/${file}`)), `en/${file} has an Accessibility section`).toContain("accessibility");
+    }
+  });
+
+  it("[molecules.layer.inventory] lists a docs page and a Playground entry for every Molecule, and no page without one", () => {
+    expect(group?.docs.filter((doc) => doc !== "README").sort()).toEqual(INVENTORY.molecules.map(slug).sort());
+    expect(readdirSync(REGISTRY_ENTRIES)).toEqual(expect.arrayContaining(INVENTORY.molecules.map((name) => `${slug(name)}.tsx`)));
   });
 });

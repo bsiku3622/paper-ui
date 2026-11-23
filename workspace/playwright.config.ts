@@ -52,7 +52,7 @@ export default defineConfig({
     {
       name: "chromium-forced-colors",
       use: { ...devices["Desktop Chrome"], contextOptions: { forcedColors: "active" } },
-      testMatch: ["atoms/forced-colors.spec.ts"],
+      testMatch: ["atoms/forced-colors.spec.ts", "molecules/*forced-colors.spec.ts"],
     },
     {
       name: "firefox",

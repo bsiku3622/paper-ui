@@ -159,7 +159,7 @@ DOM에 닿는 hook은 `{ <부분>Props, ...상태 }` 한 꼴로 돌려줍니다.
 locale은 Provider의 `locale`, 없으면 `<html lang>`, 그것도 없으면 `en`으로 정해집니다. 밑줄로 쓴 태그(`ko_KR`)는 대시(`ko-KR`)로 읽고, `Intl`이 받지 않는 태그는 영어로 읽습니다. Paper는 브라우저의 언어(`navigator.language`)를 읽지 않습니다. 안쪽 Provider가 `locale`이나 `messages`를 주지 않으면 바깥 Provider의 값을 이어받고, `<html lang>`이 나중에 바뀌면 Provider 없이도 따라갑니다. 서버 렌더는 `<html>`을 읽지 못하므로 받은 `locale`이나 `en`으로 답합니다. 정해진 locale은 React Aria에도 전달되어 방향키와 배치가 페이지의 언어를 따릅니다.
 
 [contract:primitives.locale.messages]: #
-문구 목록은 `PaperMessages`(`clear` · `showPassword` · `loading`)이고 영어와 한국어 목록이 있습니다. locale의 언어 subtag(첫 대시나 밑줄 앞)로 목록을 고르고, 없는 언어는 영어입니다. Provider의 `messages`는 키마다 목록 위에 덮입니다. Atom이 스스로 말하는 문구는 모두 prop이고 이 목록이 그 기본값이며, 개발자 오류는 늘 영어입니다.
+문구 목록은 `PaperMessages`(`clear` · `showPassword` · `loading` · `close` · `noticeInfo` · `noticeSuccess` · `noticeWarning` · `noticeError` · `pagerLabel` · `pagerPrevious` · `pagerNext` · `pagerPage` · `avatarMore` · `confirmConfirm` · `confirmCancel` · `confirmFailed` · `toastRegion` · `toastDismiss`)이고 영어와 한국어 목록이 있습니다. locale의 언어 subtag(첫 대시나 밑줄 앞)로 목록을 고르고, 없는 언어는 영어입니다. Provider의 `messages`는 키마다 목록 위에 덮입니다. Atom이 스스로 말하는 문구는 모두 prop이고 이 목록이 그 기본값이며, 개발자 오류는 늘 영어입니다.
 
 [contract:primitives.locale.document]: #
 `<html lang>`과 `<html dir>`은 Provider에 `locale`을 줄 때만 씁니다. `dir`은 그 언어의 쓰는 방향(`ar` · `fa` · `he` · `ur` · `ps` · `sd` · `ckb` · `dv` · `yi`는 `rtl`, 나머지는 `ltr`)이고, Provider가 사라지면 쓰기 전의 값으로 돌아갑니다. `locale`을 주지 않으면 두 속성을 건드리지 않습니다.
