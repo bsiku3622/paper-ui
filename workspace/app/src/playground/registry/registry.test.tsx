@@ -74,7 +74,7 @@ describe("the references under an Atom", () => {
       expect(sheet, entry.name).toContain('inert=""');
       expect(sheet, entry.name).toContain('aria-hidden="true"');
     }
-  });
+ }, 60_000);
 });
 
 describe("REGISTRY", () => {

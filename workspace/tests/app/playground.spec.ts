@@ -24,6 +24,8 @@ const EXPECTED = [
 
 const sidebar = (page: Page) => page.getByRole("navigation", { name: "플레이그라운드" });
 
+const withoutBadges = (page: Page) => page.addStyleTag({ content: '[data-testid="change-badge"] { display: none; }' });
+
 const optionsOf = optionValues;
 const control = (page: Page, name: string) => page.getByRole("combobox", { name, exact: true });
 const segment = (page: Page, name: string) => page.getByRole("radiogroup", { name, exact: true });
@@ -31,6 +33,8 @@ const item = (page: Page, name: string, option: string) => segment(page, name).g
 
 test("the sidebar lists the Playground in the inventory's order, with Utilities between the primitives and the Atoms", async ({ page }) => {
   await page.goto("/playground");
+  await withoutBadges(page);
+  await page.evaluate(() => document.querySelectorAll('[data-testid="change-badge"]').forEach((badge) => badge.remove()));
   const nav = sidebar(page);
   await expect(nav.getByRole("link")).toHaveText(["Overview", ...EXPECTED]);
   const text = (await nav.innerText()).split("\n");
@@ -61,6 +65,7 @@ test("every sidebar page opens on its own name and marks itself current, without
   test.setTimeout(120_000);
   const errors = pageErrors(page);
   await page.goto("/playground");
+  await withoutBadges(page);
   const names = await sidebar(page).getByRole("link").allInnerTexts();
   for (const name of names.filter((entry) => entry !== "Overview")) {
     await sidebar(page).getByRole("link", { name, exact: true }).click();

@@ -10,12 +10,118 @@
         "docs/README.md",
         "docs/en/README.md"
       ]
+    },
+    "/docs/components": {
+      "status": "mod",
+      "files": [
+        "docs/components/README.md",
+        "docs/en/components/README.md"
+      ]
+    },
+    "/docs/components/tabs": {
+      "status": "new",
+      "files": [
+        "docs/components/tabs.md",
+        "docs/en/components/tabs.md"
+      ]
+    },
+    "/docs/components/toolbar": {
+      "status": "new",
+      "files": [
+        "docs/components/toolbar.md",
+        "docs/en/components/toolbar.md"
+      ]
+    },
+    "/docs/molecules": {
+      "status": "new",
+      "files": [
+        "docs/en/molecules/README.md",
+        "docs/molecules/README.md"
+      ]
+    },
+    "/docs/molecules/notice": {
+      "status": "new",
+      "files": [
+        "docs/en/molecules/notice.md",
+        "docs/molecules/notice.md"
+      ]
+    },
+    "/docs/primitives": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/README.md",
+        "docs/primitives/README.md"
+      ]
+    },
+    "/docs/primitives/focus": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/focus.md",
+        "docs/primitives/focus.md"
+      ]
+    },
+    "/playground/foundations/color": {
+      "status": "mod",
+      "files": [
+        "workspace/packages/paper-ui/src/tokens/colors.ts"
+      ]
+    },
+    "/playground/foundations/shape": {
+      "status": "mod",
+      "files": [
+        "workspace/packages/paper-ui/src/tokens/shape.ts"
+      ]
+    },
+    "/playground/notice": {
+      "status": "new",
+      "files": [
+        "workspace/app/src/playground/registry/entries/notice.tsx",
+        "workspace/packages/paper-ui/src/molecules/Notice.css.ts",
+        "workspace/packages/paper-ui/src/molecules/Notice.tsx",
+        "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
+      ]
+    },
+    "/playground/roving-focus": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/focus.md",
+        "docs/primitives/focus.md",
+        "workspace/packages/paper-ui/src/primitives/focus/RovingFocus.tsx"
+      ]
+    },
+    "/playground/tabs": {
+      "status": "new",
+      "files": [
+        "docs/components/tabs.md",
+        "docs/en/components/tabs.md",
+        "workspace/app/src/playground/registry/entries/tabs.tsx",
+        "workspace/packages/paper-ui/src/components/Tabs.css.ts",
+        "workspace/packages/paper-ui/src/components/Tabs.tsx"
+      ]
+    },
+    "/playground/toolbar": {
+      "status": "new",
+      "files": [
+        "docs/components/toolbar.md",
+        "docs/en/components/toolbar.md",
+        "workspace/app/src/playground/registry/entries/toolbar.tsx",
+        "workspace/packages/paper-ui/src/components/Toolbar.tsx"
+      ]
     }
   },
   "shared": [
+    "README.md",
+    "workspace/app/scripts/docs/extract-snippets.mjs",
     "workspace/app/src/docs/DocsNav.tsx",
+    "workspace/app/src/docs/docs.test.ts",
+    "workspace/app/src/docs/generated/docs-map.ts",
+    "workspace/app/src/docs/generated/inventory.ts",
+    "workspace/app/src/docs/generated/notes.ts",
     "workspace/app/src/pages/Changes.tsx",
     "workspace/app/src/playground/PlaygroundNav.tsx",
+    "workspace/app/src/playground/registry/demo.tsx",
+    "workspace/app/src/playground/registry/entries/examples.css.ts",
+    "workspace/app/src/playground/registry/index.ts",
     "workspace/app/src/routes.tsx",
     "workspace/app/src/site/ChangeBadge.tsx",
     "workspace/app/src/site/PageHeader.tsx",
@@ -24,18 +130,176 @@
     "workspace/app/src/site/SiteHeader.tsx",
     "workspace/app/src/site/changes.test.ts",
     "workspace/app/src/site/changes.ts",
+    "workspace/app/src/site/site-core.ts",
+    "workspace/app/src/site/site-map.test.ts",
     "workspace/app/src/site/site-map.ts",
+    "workspace/fixtures/harness/src/case-names.ts",
+    "workspace/fixtures/harness/src/cases/exports.tsx",
+    "workspace/fixtures/harness/src/cases/molecules.tsx",
+    "workspace/fixtures/harness/src/cases/molecules/notice.tsx",
+    "workspace/fixtures/harness/src/cases/tabs.tsx",
+    "workspace/fixtures/harness/src/cases/toolbar.tsx",
+    "workspace/fixtures/harness/src/main.tsx",
     "workspace/package.json",
+    "workspace/packages/paper-ui/CHANGELOG.md",
+    "workspace/packages/paper-ui/README.md",
+    "workspace/packages/paper-ui/api/surface.json",
+    "workspace/packages/paper-ui/src/components/Tabs.test.tsx",
+    "workspace/packages/paper-ui/src/components/Toolbar.test.tsx",
+    "workspace/packages/paper-ui/src/index.ts",
+    "workspace/packages/paper-ui/src/internal/locale.test.ts",
+    "workspace/packages/paper-ui/src/internal/messages.ts",
+    "workspace/packages/paper-ui/src/inventory.test.ts",
+    "workspace/packages/paper-ui/src/inventory.ts",
+    "workspace/packages/paper-ui/src/molecules/Notice.test.tsx",
+    "workspace/packages/paper-ui/src/molecules/color-ownership.test.ts",
+    "workspace/packages/paper-ui/src/molecules/orders.test.ts",
+    "workspace/packages/paper-ui/src/primitives/interaction.test.tsx",
+    "workspace/packages/paper-ui/src/tokens/public.ts",
+    "workspace/packages/paper-ui/src/tokens/vocabulary.test.ts",
+    "workspace/packages/paper-ui/src/tokens/vocabulary.ts",
+    "workspace/playwright.config.ts",
     "workspace/scripts/changes-core.mjs",
     "workspace/scripts/changes-core.test.mjs",
     "workspace/scripts/changes-sync.hooks.mjs",
     "workspace/scripts/changes-sync.mjs",
-    "workspace/tests/app/shell.spec.ts"
+    "workspace/scripts/check-contracts.mjs",
+    "workspace/tests/app/playground.spec.ts",
+    "workspace/tests/app/shell.spec.ts",
+    "workspace/tests/components/tabs.spec.ts",
+    "workspace/tests/components/toolbar.spec.ts",
+    "workspace/tests/dist/consumer.spec.ts",
+    "workspace/tests/molecules/notice-forced-colors.spec.ts",
+    "workspace/tests/molecules/notice.spec.ts"
   ],
   "commits": [
     {
+      "hash": "677af15",
+      "subject": "Merge branch 'wp/cmp-toolbar' into dev/overnight"
+    },
+    {
+      "hash": "001a820",
+      "subject": "Merge branch 'wp/cmp-tabs' into dev/overnight"
+    },
+    {
+      "hash": "58febca",
+      "subject": "Merge branch 'wp/molecules-layer' into dev/overnight"
+    },
+    {
+      "hash": "e525688",
+      "subject": "test: tighten Notice icon and action checks, add RTL"
+    },
+    {
+      "hash": "292b12d",
+      "subject": "test: forbid dynamic imports in molecules"
+    },
+    {
+      "hash": "d132eee",
+      "subject": "fix: hide custom Notice icons and skip empty titles"
+    },
+    {
+      "hash": "a0c626d",
+      "subject": "style: sort the lineFrame import"
+    },
+    {
+      "hash": "603723c",
+      "subject": "test: expect the Molecules sidebar heading"
+    },
+    {
+      "hash": "8f522af",
+      "subject": "fix: contain the Notice tone word and shorten its sample"
+    },
+    {
+      "hash": "3914f3f",
+      "subject": "docs: record the molecules layer in 0.1.6"
+    },
+    {
+      "hash": "c03686b",
+      "subject": "docs: add the Molecules layer and Notice pages"
+    },
+    {
+      "hash": "9371f47",
+      "subject": "feat: add Molecules to the Playground and Notice entry"
+    },
+    {
+      "hash": "9c30262",
+      "subject": "test: add the molecules harness case and Notice specs"
+    },
+    {
+      "hash": "777647c",
+      "subject": "test: sort the vocabulary names"
+    },
+    {
+      "hash": "9cad60d",
+      "subject": "feat: add Notice molecule"
+    },
+    {
+      "hash": "0c17510",
+      "subject": "docs: describe tabs fallback tab stop"
+    },
+    {
+      "hash": "7dd93aa",
+      "subject": "test: check tabs underline in rtl"
+    },
+    {
+      "hash": "3011cfb",
+      "subject": "fix: let underline tabs span their row"
+    },
+    {
+      "hash": "223ef70",
+      "subject": "test: pin toolbar rtl, button look and bare item"
+    },
+    {
+      "hash": "4e5a50b",
+      "subject": "fix: draw toolbar playground icons from the demo glyphs"
+    },
+    {
+      "hash": "a121d42",
+      "subject": "chore: record toolbar in the api surface"
+    },
+    {
+      "hash": "e00098c",
+      "subject": "docs: add the toolbar page"
+    },
+    {
+      "hash": "abee9e9",
+      "subject": "docs: add tabs page, entry and record"
+    },
+    {
+      "hash": "c7823b5",
+      "subject": "test: cover toolbar in the harness and e2e"
+    },
+    {
+      "hash": "2ed28b9",
+      "subject": "test: add tabs harness case and spec"
+    },
+    {
+      "hash": "021e4b6",
+      "subject": "feat: add toolbar component"
+    },
+    {
+      "hash": "6f612d7",
+      "subject": "chore: refresh the changes since the checkpoint"
+    },
+    {
       "hash": "f42efd4",
       "subject": "Merge branch 'wp/badges' into dev/overnight"
+    },
+    {
+      "hash": "70d9c28",
+      "subject": "feat: add the molecules layer and its guards"
+    },
+    {
+      "hash": "26877aa",
+      "subject": "feat: add tabs component"
+    },
+    {
+      "hash": "ce5c901",
+      "subject": "feat: add molecule messages and formatMessage"
+    },
+    {
+      "hash": "9d0910a",
+      "subject": "feat: add the molecule vocabularies"
     },
     {
       "hash": "48c6d9b",

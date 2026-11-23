@@ -1,6 +1,6 @@
 # Overview
 
-Component는 Atom과 Primitive를 엮어 한 가지 일을 끝내는 완성 부품입니다. Atom이 한 가지 역할의 컨트롤이라면 Component는 여럿이 함께 서야 뜻이 있는 것입니다. 항목 · 묶음 · 서랍이 한 계약으로 움직이는 사이드바, 격자와 팝업이 함께 움직이는 날짜 선택이 그렇습니다. 색 · 선 · 크기는 새로 만들지 않고 Foundations의 역할과 Atom의 축을 그대로 쓰며, 색은 `primitives/paint/`의 recipe에서만 빌립니다. 패키지는 지금 9개를 공개합니다.
+Component는 Atom과 Primitive를 엮어 한 가지 일을 끝내는 완성 부품입니다. Atom이 한 가지 역할의 컨트롤이라면 Component는 여럿이 함께 서야 뜻이 있는 것입니다. 항목 · 묶음 · 서랍이 한 계약으로 움직이는 사이드바, 격자와 팝업이 함께 움직이는 날짜 선택이 그렇습니다. 색 · 선 · 크기는 새로 만들지 않고 Foundations의 역할과 Atom의 축을 그대로 쓰며, 색은 `primitives/paint/`의 recipe에서만 빌립니다. 공개된 부품은 아래 표와 같습니다.
 
 | Component | 하는 일 | 문서 |
 | --- | --- | --- |

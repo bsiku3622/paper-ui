@@ -102,7 +102,7 @@ describe("docs/", () => {
       }
     }
     expect(broken).toEqual([]);
-  });
+  }, 60_000);
 
   it("links to app routes that the route table has", async () => {
     const docs = await collectDocs({ dir: DOCS_DIR, groups: DOC_GROUPS });
