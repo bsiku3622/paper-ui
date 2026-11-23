@@ -146,7 +146,7 @@ Field · Textarea는 `ref`와 native 속성을 안쪽 native control에, `classN
 | Link | 선택한 root element(기본 a) | 같은 root | 같은 root |
 | Marker | mark | 같은 mark | 같은 mark |
 | Spinner | span | 같은 span | 같은 span |
-| Field | 안쪽 input | 보이는 div wrapper | wrapper |
+| Field | 안쪽 input | 보이는 span wrapper | wrapper |
 | Select | ref · 폼 속성은 보이지 않는 native select, id · aria · data-* · 핸들러는 버튼(combobox) | 보이는 span wrapper | wrapper |
 | Textarea · Checkbox · Radio · Switch · Slider · Progress · Badge · Label · Divider | 각 native element(Label은 label, Divider는 hr) | 같은 element | 같은 element |
 | SegmentControl | radiogroup div | 같은 div | 같은 div |
@@ -162,7 +162,7 @@ Badge는 `Paint as="span"` 위에 서서 accent × variant 면을 Paint에서 �
 Divider는 `Box as="hr"`이고 선을 background가 아니라 border로 긋습니다. ref와 native 속성은 hr로 가고, 가로는 높이가 0인 hr의 위쪽 border 한 줄, 세로는 폭이 0인 hr의 시작 쪽 border 한 줄이라 `stroke.border`만큼만 자리를 차지합니다. 색은 `linePaint`(`border.base` · `border.strong`)이고, 선이 border라 색을 OS가 정하는 모드에서도 CanvasText로 남습니다.
 
 [contract:atoms.select.native-form]: #
-className으로 넘긴 앱 class는 패키지 CSS가 든 레이어 밖에 있어, 로드 순서와 무관하게 Atom의 상태 규칙까지 이깁니다([우선순위](../get-started/install.md#우선순위)). Field와 Select는 wrapper가 면·테두리·포커스 링을 갖습니다. Select의 폼은 보이지 않는 native select가 맡습니다 — Option · Group이 그 안에 그대로 그려지고, 목록에서 고르면 그 select의 값이 바뀌며 native `input` · `change` 이벤트가 납니다. 그래서 `name` · `required` · `form` · reset · FormData, `onChange`의 `e.currentTarget.value`, `ref`가 native select와 같습니다. 같은 항목을 다시 고르면 아무 이벤트도 나지 않습니다. 그 select는 접근성 트리와 Tab 순서에 없고, 무엇이 그리로 포커스를 보내면(빈 필수값을 가리키는 폼) 버튼이 받습니다. Select 화살표는 포커스를 받거나 클릭을 가로채지 않습니다.
+className으로 넘긴 앱 class는 패키지 CSS가 든 레이어 밖에 있어, 로드 순서와 무관하게 Atom의 상태 규칙까지 이깁니다([우선순위](../get-started/install.md#우선순위)). Field와 Select는 wrapper가 면·테두리·포커스 링을 갖습니다. Select의 폼은 보이지 않는 native select가 맡습니다 — Option · Group이 그 안에 그대로 그려지고, 목록에서 고르면 그 select의 값이 바뀌며 native `input` · `change` 이벤트가 납니다. 그래서 `name` · `required` · `form` · reset · FormData, `onChange`의 `e.currentTarget.value`, `ref`가 native select와 같습니다. 같은 항목을 다시 고르면 아무 이벤트도 나지 않습니다. 그 select는 접근성 트리와 Tab 순서에 없고, 무엇이 그리로 포커스를 보내면(빈 필수값을 가리키는 폼) 버튼이 받습니다. Select 화살표는 포커스를 받거나 클릭을 가로채지 않습니다. Option · Group은 Select의 직접 자식(Fragment로 묶은 것 포함)이어야 합니다 — 다른 컴포넌트가 `Select.Option`을 그려 내면 native select에는 들어가도 Paper의 목록과 폭 계산에는 빠지므로 개발 중에 컴포넌트마다 한 번 오류를 기록합니다. 값이 `""`인 선택지는 비어 있는 선택(placeholder)이라 값 없음의 글자색(`ink.tertiary`)으로 그려지니, 실제로 고를 수 있는 선택지에는 비어 있지 않은 값을 줍니다. 비제어 Select는 고른 선택지가 사라지면 native select가 넘어간 선택지를 보입니다.
 
 [contract:atoms.select.listbox]: #
 값을 보이는 버튼은 `role=combobox` · `aria-haspopup=listbox` · `aria-expanded`입니다. 열리면 `aria-controls`가 목록을, `aria-activedescendant`가 목록에서 가리키는 항목을 가리키고, 포커스는 버튼에 머뭅니다. 목록은 [Floating](../primitives/float.md)의 listbox panel로 틀 아래 시작 쪽에 열리고(아래에 자리가 없으면 위로), 틀보다 좁지 않되 창의 `layout.gutter` 안쪽을 넘지 않습니다. 항목은 Select의 size 높이로 inset xs 안쪽에 섭니다. 항목은 `role=option`과 `aria-selected`이고, 고를 수 없는 항목은 `aria-disabled`로 흐려지며, Group은 이름이 있는 `role=group`입니다. 고른 항목은 앞의 체크로, 가리키는 항목은 hover tint로 보여 둘이 섞이지 않습니다. 체크 자리는 모든 항목에 비워 두어 글자가 한 줄에서 시작합니다. 목록의 이름은 Select의 이름과 같습니다.
@@ -182,7 +182,7 @@ className으로 넘긴 앱 class는 패키지 CSS가 든 레이어 밖에 있어
 Field · Textarea · Select는 오류를 하나의 규칙으로 말합니다. [FormField](../primitives/field.md#입력과-설명의-관계) 안에 두면 field의 id · 설명 · 오류 · disabled · required를 context로 받아 `controlProps`로 마지막에 펼치고, 밖에서는 자기 props만 씁니다. `aria-invalid`는 직접 준 값이 이기고, 없으면 `status="error"`이거나 field가 invalid일 때 `true`입니다. 둘 중 하나만 주면 되고, `status`를 안 줘도 field가 invalid면 틀이 error 경계를 그립니다. 직접 준 `aria-invalid={false}`는 속성을 `false`로 두면서 `status="error"`의 경계는 그대로 둡니다. 틀은 오류일 때 `data-invalid`를, 상태가 있을 때 `data-status`를 답니다. Checkbox · Radio · Switch도 같은 hook을 부릅니다.
 
 [contract:atoms.field.actions]: #
-Field의 지우기는 값이 있고 Field를 쓸 수 있을 때만 보이는 버튼이고, 이름은 `clearLabel`(없으면 locale의 '지우기' · 'Clear')입니다. 누르면 native setter와 input 이벤트로 controlled · uncontrolled 양쪽의 `onChange`를 발화하고 `onClear`를 부른 뒤 포커스를 input으로 되돌립니다. 보기 토글은 `type="password"`와 `showPasswordToggle`일 때만 보이며 이름은 늘 같고(`showPasswordLabel`, 없으면 '비밀번호 보기' · 'Show password') 눌림 여부는 `aria-pressed`가 알립니다. Field가 비활성이면(FormField의 disabled 포함) 토글은 그려진 채 비활성이라 반응도 Tab 정지도 없고 지우기는 숨습니다. 두 버튼의 아이콘은 `size`를 주지 않으면 컨트롤 높이를 따르며(leading · trailing 어도먼트 안의 Icon도 같습니다), 보이는 크기와 별도로 최소 target까지 넓은 hit area를 가집니다(WCAG 2.5.8) — 나란한 두 버튼의 hit area는 겹치지 않습니다. 지우기(검색창의 ×)와 비밀번호 보기는 Field가 소유하므로 브라우저가 같은 일로 입력 안에 그리는 장치(search 취소 ×, Edge 보기)는 숨깁니다. number의 증감과 date의 선택 장치는 브라우저에 남습니다.
+Field의 지우기는 값이 있고 Field를 쓸 수 있으며 읽기 전용이 아닐 때만 보이는 버튼이고, 이름은 `clearLabel`(없으면 locale의 '지우기' · 'Clear')입니다. 누르면 native setter와 input 이벤트로 controlled · uncontrolled 양쪽의 `onChange`를 발화하고 `onClear`를 부른 뒤 포커스를 input으로 되돌립니다. 보기 토글은 `type="password"`와 `showPasswordToggle`일 때만 보이며 이름은 늘 같고(`showPasswordLabel`, 없으면 '비밀번호 보기' · 'Show password') 눌림 여부는 `aria-pressed`가 알립니다. Field가 비활성이면(FormField의 disabled 포함) 토글은 그려진 채 비활성이라 반응도 Tab 정지도 없고 지우기는 숨습니다. 비제어 Field는 폼이 reset되면 지우기도 reset된 값에 맞춰 나타나거나 숨습니다. 두 버튼의 아이콘은 `size`를 주지 않으면 컨트롤 높이를 따르며(leading · trailing 어도먼트 안의 Icon도 같습니다), 보이는 크기와 별도로 최소 target까지 넓은 hit area를 가집니다(WCAG 2.5.8) — 나란한 두 버튼의 hit area는 겹치지 않습니다. 지우기(검색창의 ×)와 비밀번호 보기는 Field가 소유하므로 브라우저가 같은 일로 입력 안에 그리는 장치(search 취소 ×, Edge 보기)는 숨깁니다. number의 증감과 date의 선택 장치는 브라우저에 남습니다.
 
 [contract:atoms.textarea.rows]: #
 [contract:atoms.input.face]: #
@@ -216,6 +216,9 @@ Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출�
 
 [contract:atoms.slider.fill]: #
 채워진 부분은 값이 선 자리까지입니다. 값이 없으면 native range와 같은 가운데에서 시작하고, 범위를 벗어난 값은 막대 안에 머뭅니다.
+
+[contract:atoms.slider.form-reset]: #
+비제어 Slider는 폼이 reset되면 채움을 reset된 값의 자리에서 다시 그립니다. native reset은 change 이벤트를 내지 않으므로 Slider가 폼의 `reset`을 듣고 native 값을 다시 읽습니다.
 
 [contract:atoms.slider.origin]: #
 `origin`을 주면 채움이 그 값의 자리에서 손잡이까지 이어지고, 손잡이가 어느 쪽에 있든 그 사이만 칠합니다. -100 ~ 100처럼 0이 "바꾸지 않음"인 값은 `origin={0}`으로 가운데에서 채웁니다. 주지 않으면 채움은 `min`에서 시작합니다.

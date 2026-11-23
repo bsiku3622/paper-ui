@@ -10,6 +10,7 @@ import {
 import { joinClass } from "../internal/joinClass";
 import { useMessages } from "../internal/locale";
 import { useMergedRef } from "../internal/refs";
+import { useFormReset } from "../internal/useFormReset";
 import { Icon } from "../primitives/Icon";
 import { Pressable } from "../primitives/press/Pressable";
 import { Selectable } from "../primitives/select/Selectable";
@@ -34,6 +35,8 @@ export type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className"
   style?: CSSProperties;
   "data-testid"?: string;
 };
+
+const PRESS_TARGETS = "a[href],button,input,select,textarea,[tabindex],[role=button]";
 
 const XIcon = (
   <Icon aria-hidden>
@@ -97,6 +100,8 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   const [innerHasValue, setInnerHasValue] = useState(() => String(defaultValue ?? "").length > 0);
   const hasValue = value !== undefined ? String(value).length > 0 : innerHasValue;
 
+  useFormReset(input, () => setInnerHasValue((input.current?.value.length ?? 0) > 0), value === undefined);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange?.(e);
     if (value === undefined) setInnerHasValue(e.currentTarget.value.length > 0);
@@ -113,7 +118,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
     el.focus();
   };
 
-  const showClear = !!clearable && hasValue && !isDisabled;
+  const showClear = !!clearable && hasValue && !isDisabled && !inputProps.readOnly;
   const actionClass = joinClass(fieldAction, fieldActionPaint, fieldActionReach);
 
   return (
@@ -127,7 +132,8 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
       {...frameProps}
       onMouseDown={(e) => {
         const t = e.target as HTMLElement;
-        if (t !== input.current && !t.closest("button")) {
+        const hit = t.closest(PRESS_TARGETS);
+        if (!hit || hit === e.currentTarget || !e.currentTarget.contains(hit)) {
           e.preventDefault();
           input.current?.focus();
         }

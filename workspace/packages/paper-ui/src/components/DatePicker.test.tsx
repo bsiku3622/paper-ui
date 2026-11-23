@@ -36,6 +36,23 @@ describe("DatePicker", () => {
     expect(trigger().textContent).toBe("2026. 11. 20.");
   });
 
+  it("[components.date-picker.trigger] shows a value only when it is a real day, and sends the same day to its form", () => {
+    const cases: [string, string | null, string][] = [
+      ["2026-11-20", "Nov 20, 2026", "2026-11-20"],
+      ["2026-13-45", null, ""],
+      ["2026-02-31", null, ""],
+      ["0050-01-01", "Jan 1, 50", "0050-01-01"],
+      ["2026-11-20T10:00", null, ""],
+      ["garbage", null, ""],
+    ];
+    for (const [value, text, posted] of cases) {
+      const { unmount } = render(<DatePicker aria-label="Due date" name="due" value={value} placeholder="Pick a date" />);
+      expect(trigger().textContent).toBe(text ?? "Pick a date");
+      expect(hiddenInput().value).toBe(posted);
+      unmount();
+    }
+  });
+
   it("[components.date-picker.trigger] announces a dialog popup with aria-haspopup and aria-expanded, and opens a calendar on click", () => {
     render(<DatePicker aria-label="Due date" defaultValue="2026-11-20" />);
     expect(trigger().getAttribute("aria-haspopup")).toBe("dialog");

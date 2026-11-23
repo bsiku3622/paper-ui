@@ -22,8 +22,10 @@ import {
   type SelectHTMLAttributes,
 } from "react";
 
+import { paperError } from "../internal/errors";
 import { joinClass } from "../internal/joinClass";
 import { useMergedRef } from "../internal/refs";
+import { useFormReset } from "../internal/useFormReset";
 import { bareButton } from "../primitives/bare-button.css";
 import { composeEventHandlers } from "../primitives/composition";
 import { controlClass, type ControlForm } from "../primitives/control/Control";
@@ -67,6 +69,8 @@ const SelectGroup = forwardRef<HTMLOptGroupElement, SelectGroupProps>(function S
 type SelectItem = { index: number; value: string; label: string; disabled: boolean };
 type SelectEntry = { kind: "option"; item: SelectItem } | { kind: "group"; label: string; items: SelectItem[] };
 
+const reportedKinds = new Set<unknown>();
+
 function collect(children: ReactNode, items: SelectItem[], disabled: boolean): SelectEntry[] {
   const entries: SelectEntry[] = [];
   Children.forEach(children, (child) => {
@@ -82,6 +86,11 @@ function collect(children: ReactNode, items: SelectItem[], disabled: boolean): S
       const props = child.props as SelectGroupProps;
       const inner = collect(props.children, items, disabled || props.disabled === true);
       entries.push({ kind: "group", label: props.label, items: inner.flatMap((entry) => (entry.kind === "option" ? [entry.item] : entry.items)) });
+    } else if (process.env.NODE_ENV !== "production" && !reportedKinds.has(child.type)) {
+      const kind = child.type;
+      reportedKinds.add(kind);
+      const name = typeof kind === "string" ? kind : (kind as { displayName?: string; name?: string }).displayName ?? (kind as { name?: string }).name ?? "Component";
+      console.error(paperError(`Select draws only Select.Option, Select.Group and fragments that hold them as direct children, so <${name}> is not in the list.`).message);
     }
   });
   return entries;
@@ -113,23 +122,11 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
 
   const isControlled = value !== undefined;
   const [observed, setObserved] = useState<string | undefined>(defaultValue === undefined ? undefined : String(defaultValue));
+  const optionValues = items.map((item) => item.value).join("\u0000");
   useIsomorphicLayoutEffect(() => {
     if (!isControlled && nativeRef.current) setObserved(nativeRef.current.value);
-  }, [isControlled]);
-  useEffect(() => {
-    const owner = nativeRef.current?.form;
-    if (isControlled || !owner) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    // A form resets its controls after its reset event, so the value is read once that has happened.
-    const onReset = () => {
-      timer = setTimeout(() => setObserved(nativeRef.current?.value));
-    };
-    owner.addEventListener("reset", onReset);
-    return () => {
-      owner.removeEventListener("reset", onReset);
-      clearTimeout(timer);
-    };
-  }, [isControlled]);
+  }, [isControlled, optionValues]);
+  useFormReset(nativeRef, () => setObserved(nativeRef.current?.value), !isControlled);
   const current = isControlled ? String(value) : observed;
   const chosen = items.findIndex((item) => item.value === current);
 

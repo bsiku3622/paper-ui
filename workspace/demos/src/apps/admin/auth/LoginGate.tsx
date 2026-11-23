@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
-import { Badge, Button, Field, FormField, Grid, Inline, Spinner, Stack, Text } from "@studio-baeks/paper-ui";
+import { Badge, Button, Field, FormField, Grid, Inline, Spinner, Stack, Text, announce } from "@studio-baeks/paper-ui";
 
 import { Glyph } from "../../../kit";
 import { sleep, LATENCY, useDelay } from "../lib/hooks";
@@ -18,6 +18,12 @@ const LoginScreen = ({ onEnter }: { onEnter: () => void }) => {
   const input = useRef<HTMLInputElement>(null);
   const { log } = useAdmin();
 
+  useEffect(() => {
+    if (busy || error === null) return;
+    input.current?.focus();
+    announce(error, { politeness: "assertive" });
+  }, [busy, error]);
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (busy || !configured) return;
@@ -30,7 +36,6 @@ const LoginScreen = ({ onEnter }: { onEnter: () => void }) => {
       log({ service: "hub", level: "warning", title: "로그인에 실패했습니다", detail: "10.20.10.2 · 비밀번호가 맞지 않음", actor: "시스템" });
       setError("비밀번호가 맞지 않습니다.");
       setBusy(false);
-      input.current?.focus();
       return;
     }
     log({ service: "hub", level: "info", title: "로그인했습니다", detail: "10.20.10.2", actor: "관리자" });

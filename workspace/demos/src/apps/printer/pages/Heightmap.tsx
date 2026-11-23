@@ -53,14 +53,14 @@ const Table = ({ mesh }: { mesh: Mesh }) => {
     <Box overflowX="auto">
       <Box role="table" aria-label="측정값 (mm)" minWidth="min-content" padding="lg">
         <Grid role="row" columns={template} gap="xs" paddingY="xs">
-          <Text as="span" variant="label" strong={false} ink="tertiary">Y \ X</Text>
-          {Array.from({ length: cols }, (_, col) => <Text key={col} as="span" variant="label" strong={false} ink="tertiary" numeric>{x(col).toFixed(0)}</Text>)}
+          <Text as="span" role="columnheader" variant="label" strong={false} ink="tertiary">Y \ X</Text>
+          {Array.from({ length: cols }, (_, col) => <Text key={col} as="span" role="columnheader" variant="label" strong={false} ink="tertiary" numeric>{x(col).toFixed(0)}</Text>)}
         </Grid>
         {[...points].map((line, row) => ({ line, row })).reverse().map(({ line, row }) => (
           <Grid key={row} role="row" columns={template} gap="xs" paddingY="xs">
-            <Text as="span" variant="label" strong={false} ink="tertiary" numeric>{y(row).toFixed(0)}</Text>
+            <Text as="span" role="rowheader" variant="label" strong={false} ink="tertiary" numeric>{y(row).toFixed(0)}</Text>
             {line.map((value, col) => (
-              <Text key={col} as="span" numeric strong={value === high || value === low} ink={value === high ? "warning" : value === low ? "info" : "primary"}>{signed(value)}</Text>
+              <Text key={col} as="span" role="cell" numeric strong={value === high || value === low} ink={value === high ? "warning" : value === low ? "info" : "primary"}>{signed(value)}</Text>
             ))}
           </Grid>
         ))}

@@ -1,4 +1,6 @@
 import {
+  ARIA_BOUNDARY,
+  ARIA_HOME,
   INSPECT_ALIAS,
   INSPECT_DIR,
   INSPECT_SYSTEMS,
@@ -30,6 +32,9 @@ const ARITHMETIC = new Set(["+", "-", "*", "/", "%", "**"]);
 const TYPE_WRAPPERS = new Set(["TSAsExpression", "TSSatisfiesExpression", "TSNonNullExpression", "TSTypeAssertion", "TSInstantiationExpression", "ChainExpression"]);
 const KIT = /^\.\/kit(?:\.tsx?)?$/;
 
+const behindAria = (specifier) =>
+  ARIA_BOUNDARY.group.some((pattern) => (pattern.endsWith("/*") ? specifier.startsWith(pattern.slice(0, -1)) : specifier === pattern));
+
 const rootOf = (name) => {
   let node = name;
   while (node.type === "JSXMemberExpression") node = node.object;
@@ -43,7 +48,8 @@ export const sourceIsolationRule = {
     messages: {
       barrel: "패키지 코드는 원본 모듈({{target}})을 직접 import하지 않고 tokens 배럴(`../tokens`)로 읽습니다.",
       inspect: "`src/tokens/inspect`는 앱의 inspector만 읽습니다. 패키지 코드는 import하지 않습니다.",
-      deep: "앱과 fixture는 패키지 소스({{target}})를 import하지 않고 exports로만 씁니다 — `@studio-baeks/paper-ui` · `/tokens` · `/theme-boot` · `/styles.css`.",
+      aria: "React Aria(`{{specifier}}`)는 packages/paper-ui/src/internal/aria 안에서만 import합니다. 밖에서는 Paper의 hook · 타입을 씁니다.",
+      deep: "앱 · 데모 · fixture는 패키지 소스({{target}})를 import하지 않고 exports로만 씁니다 — `@studio-baeks/paper-ui` · `/tokens` · `/theme-boot` · `/styles.css`.",
       exports: "`{{specifier}}`는 패키지의 exports가 아닙니다. exports는 {{exports}}뿐입니다.",
       alias: "`{{specifier}}`는 {{owner}} inspector에서만 import합니다.",
       flowStyle: "inspector가 원본에서 읽은 값은 `style`이나 `className`에 닿지 않습니다. 글자로 보이거나 kit의 표시 부품(Swatch · Meter …)에 넘깁니다.",
@@ -53,14 +59,29 @@ export const sourceIsolationRule = {
   },
   create(context) {
     const file = workspacePath(context.filename);
-    if (isTestFile(file)) return {};
+    const visitors = {};
+    const guardAria = !isInside(file, ARIA_HOME);
+    if (guardAria) {
+      const checkAria = (node, specifier) => {
+        if (typeof specifier === "string" && behindAria(specifier)) context.report({ node, messageId: "aria", data: { specifier } });
+      };
+      visitors.ImportDeclaration = (node) => checkAria(node, node.source.value);
+      visitors.ExportNamedDeclaration = (node) => { if (node.source) checkAria(node, node.source.value); };
+      visitors.ExportAllDeclaration = (node) => checkAria(node, node.source.value);
+      visitors.ImportExpression = (node) => { if (node.source.type === "Literal") checkAria(node, node.source.value); };
+      visitors.TSImportType = (node) => checkAria(node, (node.argument.literal ?? node.argument).value);
+    }
+    if (isTestFile(file)) return visitors;
     const source = context.sourceCode;
     const inTokens = isInside(file, TOKEN_LAYER);
     const inPackage = isInside(file, PACKAGE_SRC);
-    const inApp = file.startsWith("app/") || file.startsWith("fixtures/");
+    const inApp = file.startsWith("app/") || file.startsWith("demos/") || file.startsWith("fixtures/");
     const tooling = TOOLING.find((entry) => entry.file === file);
     const owner = inspectSystemOf(file);
-    const visitors = {};
+    const chain = (name, visitor) => {
+      const earlier = visitors[name];
+      visitors[name] = earlier ? (node) => { earlier(node); visitor(node); } : visitor;
+    };
 
     const checkImport = (node, specifier, hasBindings) => {
       if (typeof specifier !== "string") return;
@@ -93,10 +114,10 @@ export const sourceIsolationRule = {
       context.report({ node, messageId: "deep", data: { target } });
     };
 
-    visitors.ImportDeclaration = (node) => checkImport(node, node.source.value, node.specifiers.length > 0);
-    visitors.ExportNamedDeclaration = (node) => { if (node.source) checkImport(node, node.source.value, true); };
-    visitors.ExportAllDeclaration = (node) => checkImport(node, node.source.value, true);
-    visitors.ImportExpression = (node) => { if (node.source.type === "Literal") checkImport(node, node.source.value, true); };
+    chain("ImportDeclaration", (node) => checkImport(node, node.source.value, node.specifiers.length > 0));
+    chain("ExportNamedDeclaration", (node) => { if (node.source) checkImport(node, node.source.value, true); });
+    chain("ExportAllDeclaration", (node) => checkImport(node, node.source.value, true));
+    chain("ImportExpression", (node) => { if (node.source.type === "Literal") checkImport(node, node.source.value, true); });
 
     if (!inTokens && (inPackage || inApp)) {
       const flag = (node, text) => { if (VARIABLE_LITERAL.test(text)) context.report({ node, messageId: "variable" }); };

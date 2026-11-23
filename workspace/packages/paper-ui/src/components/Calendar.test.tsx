@@ -43,6 +43,15 @@ describe("Calendar", () => {
     expect(screen.getAllByRole("gridcell").filter((cell) => cell.getAttribute("aria-selected") === "true")).toHaveLength(0);
   });
 
+  it("[components.calendar.selection] reads a string it cannot parse as no value and shows today's month", () => {
+    for (const value of ["garbage", "2026-13-45", "2026-02-31", "2026-11-20T10:00", ""]) {
+      const { unmount } = render(<Calendar aria-label="Date" value={value} />);
+      expect(screen.getAllByText("November 2026").length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("gridcell").filter((cell) => cell.getAttribute("aria-selected") === "true")).toHaveLength(0);
+      unmount();
+    }
+  });
+
   it("[components.calendar.selection] marks today with the hairline face and the chosen day with the solid one, and leaves the days outside the month empty", () => {
     render(<Calendar aria-label="Date" defaultValue="2026-11-20" />);
     const today = day(/November 9, 2026/);
@@ -75,6 +84,11 @@ describe("Calendar", () => {
     expect(container.querySelector("[data-part=range]")).toBeNull();
     expect(day(/November 7, 2026/).hasAttribute("data-disabled")).toBe(true);
     expect(day(/November 12, 2026/).hasAttribute("data-disabled")).toBe(false);
+  });
+
+  it("[components.calendar.limits] keeps a value outside min and max as the value but draws none of its days selected", () => {
+    render(<Calendar aria-label="Date" value="2026-11-20" min="2026-12-01" />);
+    expect(screen.getAllByRole("gridcell").filter((cell) => cell.getAttribute("aria-selected") === "true")).toHaveLength(0);
   });
 
   it("[components.calendar.limits] stops paging at the month min and max close", () => {
@@ -117,6 +131,50 @@ describe("Calendar", () => {
     press("Enter");
     fireEvent.keyUp(document.activeElement!, { key: "Enter" });
     expect(onValueChange).toHaveBeenCalledWith("2026-12-01");
+  });
+
+  it("[components.calendar.keyboard] follows a dir ancestor and not the locale when it turns the arrows", () => {
+    render(<div dir="rtl"><Calendar aria-label="Date" defaultValue="2026-11-15" /></div>);
+    const press = (key: string) => fireEvent.keyDown(document.activeElement!, { key });
+    act(() => day(/November 15, 2026/).focus());
+    press("ArrowRight");
+    expect(document.activeElement).toBe(day(/November 14, 2026/));
+    press("ArrowLeft");
+    press("ArrowLeft");
+    expect(document.activeElement).toBe(day(/November 16, 2026/));
+    cleanup();
+    render(<div dir="ltr"><Calendar aria-label="Date" defaultValue="2026-11-15" /></div>);
+    act(() => day(/November 15, 2026/).focus());
+    press("ArrowRight");
+    expect(document.activeElement).toBe(day(/November 16, 2026/));
+  });
+
+  it("[components.calendar.keyboard] lets an ltr ancestor win over an rtl locale, and follows a dir that changes on a later render", () => {
+    document.documentElement.lang = "ar";
+    const press = (key: string) => fireEvent.keyDown(document.activeElement!, { key });
+    const stop = () => days().findIndex((button) => button.tabIndex === 0);
+    const arrowRightMoves = () => {
+      const from = stop();
+      act(() => days()[from]!.focus());
+      press("ArrowRight");
+      return days().indexOf(document.activeElement as HTMLElement) - from;
+    };
+    const { rerender } = render(<div dir="ltr"><Calendar aria-label="Date" defaultValue="2026-11-15" /></div>);
+    expect(arrowRightMoves()).toBe(1);
+    rerender(<div dir="rtl"><Calendar aria-label="Date" defaultValue="2026-11-15" /></div>);
+    expect(arrowRightMoves()).toBe(-1);
+    rerender(<div dir="ltr"><Calendar aria-label="Date" defaultValue="2026-11-15" /></div>);
+    expect(arrowRightMoves()).toBe(1);
+  });
+
+  it("[components.calendar.locale] keeps the month title and day names of the locale under a dir that disagrees", () => {
+    render(<Calendar aria-label="Date" defaultValue="2026-11-15" />);
+    const plain = [document.querySelector("table")!.getAttribute("aria-label"), ...[...document.querySelectorAll("th")].map((header) => header.textContent), ...days().map((button) => button.getAttribute("aria-label"))];
+    cleanup();
+    render(<div dir="rtl"><Calendar aria-label="Date" defaultValue="2026-11-15" /></div>);
+    const flipped = [document.querySelector("table")!.getAttribute("aria-label"), ...[...document.querySelectorAll("th")].map((header) => header.textContent), ...days().map((button) => button.getAttribute("aria-label"))];
+    expect(flipped).toEqual(plain);
+    expect(screen.getAllByText("November 2026").length).toBeGreaterThan(0);
   });
 
   it("[components.calendar.keyboard] has one tab stop among the days", () => {

@@ -2,9 +2,10 @@ import { forwardRef, useRef, type ForwardedRef, type HTMLAttributes, type Ref } 
 
 import { IconButton } from "../atoms/IconButton";
 import { useAriaCalendar, useAriaCalendarCell, type AriaCalendar, type DateRange } from "../internal/aria/calendar";
-import { LocaleHost } from "../internal/aria/i18n";
+import { LocaleHost, useSubtreeDirection } from "../internal/aria/i18n";
 import { joinClass } from "../internal/joinClass";
 import { useLocale } from "../internal/locale";
+import { useMergedRef } from "../internal/refs";
 import { useFocusRing } from "../primitives/a11y/focus";
 import { mergeProps } from "../primitives/composition";
 import { controlClass, type ControlForm } from "../primitives/control/Control";
@@ -70,7 +71,7 @@ function CalendarCell({ calendar, iso, marked, range, size, shape }: CellProps) 
 }
 
 const Chevron = ({ direction }: { direction: "previous" | "next" }) => (
-  <Icon>
+  <Icon className={styles.calendarChevron}>
     <path d={direction === "previous" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
   </Icon>
 );
@@ -121,7 +122,7 @@ export function CalendarView({ calendar, marked, size, shape, disabled, classNam
           <tr>
             {calendar.weekdays.map((day, index) => (
               <th key={index} scope="col" className={styles.calendarWeekday}>
-                <Text variant="label" ink="tertiary">{day}</Text>
+                <Text variant="label" ink="secondary">{day}</Text>
               </th>
             ))}
           </tr>
@@ -151,9 +152,11 @@ function CalendarBody({ forwardedRef, value, defaultValue, onValueChange, min, m
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar({ shape, ...props }, ref) {
   const locale = useLocale();
   const frameShape = useControlShape(shape, "rounded");
+  const [direction, detect] = useSubtreeDirection();
+  const setRef = useMergedRef(ref, detect);
   return (
-    <LocaleHost locale={locale}>
-      <CalendarBody {...props} shape={frameShape} forwardedRef={ref} />
+    <LocaleHost locale={locale} direction={direction}>
+      <CalendarBody {...props} shape={frameShape} forwardedRef={setRef} />
     </LocaleHost>
   );
 });

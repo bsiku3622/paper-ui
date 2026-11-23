@@ -12,6 +12,7 @@ const BREAK = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/;
 const TABLE_ROW = /^ {0,3}\|/;
 const TITLE = /\b(?:describe|it|test)((?:\.(?:only|skip|todo|fixme|fails?|concurrent|sequential|serial|parallel|describe))*)(?:\.each\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?\s*\(\s*["'`]((?:\[[^\]\n]*\]\s*)+)/g;
 const NOT_ASSERTED = /\.(?:skip|todo|fixme|fails?)\b/;
+const FOCUSED = /\b(?:describe|it|test)(?:\.[A-Za-z]+)*\.only\b(?=\s*(?:\(|\.each))/g;
 
 const lineOf = (text, index) => text.slice(0, index).split("\n").length;
 
@@ -82,6 +83,7 @@ export const checkContracts = ({ docs, tests }) => {
   for (const { path, text } of tests) {
     const parsed = parseTestIds(path, text);
     errors.push(...parsed.errors);
+    for (const match of text.matchAll(FOCUSED)) errors.push(`${path}:${lineOf(text, match.index)} focused test "${match[0]}" would silence every other test in its run — remove .only`);
     for (const { id, line, asserts } of parsed.ids) {
       (asserts ? tested : skipped).add(id);
       if (!markers.has(id)) errors.push(`${path}:${line} test claims contract ${id}, which no docs marker defines`);

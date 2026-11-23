@@ -51,8 +51,8 @@ export const OverridesPanel = () => {
         }}
       >
         <Grid columns={{ base: 1, md: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) auto" }} gap="md" align="end">
-          <FormField label="날짜">
-            <Field type="date" value={date} status={taken ? "error" : undefined} onChange={(event) => setDate(event.target.value)} />
+          <FormField label="날짜" invalid={taken} aria-describedby={taken ? "override-date-taken" : undefined}>
+            <Field type="date" value={date} onChange={(event) => setDate(event.target.value)} />
           </FormField>
           <FormField label="따를 시간표">
             <Select value={day} onChange={(event) => setDay(event.target.value as Day)}>
@@ -64,7 +64,7 @@ export const OverridesPanel = () => {
           </FormField>
           <Button variant="solid" type="submit" disabled={!ready}><Glyph name="plus" />추가</Button>
         </Grid>
-        {taken ? <Text variant="caption" ink="error">이미 그 날짜에 등록된 이벤트가 있습니다.</Text> : null}
+        {taken ? <Text id="override-date-taken" role="alert" variant="caption" ink="error">이미 그 날짜에 등록된 이벤트가 있습니다.</Text> : null}
       </Stack>
 
       {rows.length === 0 ? (

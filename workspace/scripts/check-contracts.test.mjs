@@ -26,7 +26,7 @@ const withRepository = (files, run) => {
 
 test("[guardrails.contracts.one-to-one] a marker and a test with the same id pass, in every title form", () => {
   assert.deepEqual(errorsOf([doc(sentence("atoms.sample.case"))], [spec("[atoms.sample.case] works")]), []);
-  for (const call of ["describe", "test", "test.describe", "it.only", "test.describe.serial", 'it.each(["a", f("b")] as const)']) {
+  for (const call of ["describe", "test", "test.describe", "it.concurrent", "test.describe.serial", 'it.each(["a", f("b")] as const)']) {
     assert.deepEqual(errorsOf([doc(sentence("atoms.sample.case"))], [spec("[atoms.sample.case] works", call)]), [], call);
   }
   const both = doc("[contract:atoms.sample.one]: #\n[contract:atoms.sample.two]: #\n\n| a | b |\n| --- | --- |\n");
@@ -79,6 +79,17 @@ test("[guardrails.contracts.one-to-one] a skipped, todo, fixme or failing test c
   }
   assert.deepEqual(errorsOf(marked, [spec("[atoms.sample.case] parked", "it.skip"), spec("[atoms.sample.case] runs")]), []);
   assert.deepEqual(errorsOf([], [spec("[atoms.sample.ghost] parked", "it.skip")]), ["src/sample.test.ts:1 test claims contract atoms.sample.ghost, which no docs marker defines"]);
+});
+
+test("[guardrails.contracts.one-to-one] a committed .only fails, even where the test claims no contract", () => {
+  const focus = ".only";
+  for (const call of [`it${focus}`, `test${focus}`, `test.describe${focus}`, `describe${focus}.each([1])`]) {
+    const errors = errorsOf([], [spec("plain title", call)]);
+    assert.equal(errors.length, 1, call);
+    assert.match(errors[0], /^src\/sample\.test\.ts:1 focused test "/, call);
+  }
+  assert.deepEqual(errorsOf([doc(sentence("atoms.sample.case"))], [spec("[atoms.sample.case] works", `it${focus}`)]).length, 1);
+  assert.deepEqual(errorsOf([], [{ path: "src/sample.test.ts", text: `const label = "it${focus}";\n// the page's only( focus )\n` }]), []);
 });
 
 test("[guardrails.contracts.one-to-one] the specs under tests/dist are read and other dist directories are not", () => {

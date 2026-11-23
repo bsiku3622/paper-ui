@@ -1,7 +1,9 @@
-import { forwardRef, useState, type ChangeEvent, type CSSProperties } from "react";
+import { forwardRef, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
 
 import { joinClass } from "../internal/joinClass";
 import { rangeShare } from "../internal/measure";
+import { useMergedRef } from "../internal/refs";
+import { useFormReset } from "../internal/useFormReset";
 import { controlClass } from "../primitives/control/Control";
 import { sliderOriginPaint, sliderOriginProperty, sliderPaint, sliderShareProperty } from "../primitives/paint/recipes.css";
 import { useInputControl, type MarkProps } from "./input-control";
@@ -23,6 +25,11 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
 ) {
   const { inputProps, frameProps } = useInputControl(rest, { status });
   const [inner, setInner] = useState(defaultValue);
+  const input = useRef<HTMLInputElement>(null);
+  const setRef = useMergedRef(ref, input);
+  useFormReset(input, () => {
+    if (input.current) setInner(input.current.valueAsNumber);
+  }, value === undefined);
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange?.(event);
     if (value === undefined) setInner(Number(event.currentTarget.value));
@@ -30,7 +37,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   return (
     <input
       type="range"
-      ref={ref}
+      ref={setRef}
       min={min}
       max={max}
       value={value}

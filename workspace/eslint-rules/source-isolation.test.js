@@ -173,3 +173,22 @@ test("[guardrails.source-isolation.variable-literal] a --pui- variable is never 
     ['export const name = "--shell-nav-height";', "app/src/Probe.tsx"],
   ]) assert.deepEqual(await reports(code, path), [], `${path}: ${code}`);
 });
+
+test("[guardrails.source-isolation.app-exports-only] every scope reads the deep-import and variable branches: package, app, demos and fixtures", async () => {
+  const deep = (depth) => `import { Box } from "${depth}packages/paper-ui/src/atoms/Button"; export { Box };`;
+  const subpath = 'import "@studio-baeks/paper-ui/src/index";';
+  const variable = 'export const name = "var(--pui-color-x)";';
+  for (const [path, depth] of [
+    ["app/src/probe.ts", "../../"],
+    ["demos/src/probe.ts", "../../"],
+    ["fixtures/harness/src/probe.ts", "../../../"],
+  ]) {
+    assert.equal(await flagged(deep(depth), path), true, `${path}: deep`);
+    assert.equal(await flagged(subpath, path), true, `${path}: exports`);
+    assert.equal(await flagged(variable, path), true, `${path}: variable`);
+  }
+  assert.equal(await flagged(variable, `${PKG}/atoms/Probe.tsx`), true, "package: variable");
+  assert.equal(await flagged('import { tokens } from "../tokens"; export { tokens };', `${PKG}/atoms/Probe.tsx`), false, "package: barrel");
+  assert.equal(await flagged('import { Box } from "@studio-baeks/paper-ui"; export { Box };', "demos/src/probe.ts"), false, "demos: exports");
+  assert.equal(await flagged(deep("../"), "demos/vite.config.ts"), true, "demos tooling is not an exception");
+});

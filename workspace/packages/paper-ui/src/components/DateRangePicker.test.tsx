@@ -40,6 +40,17 @@ describe("DateRangePicker", () => {
     expect(shown()).toMatch(/2026\. 11\. 5\. ~ 2026\. 12\. 12\./);
   });
 
+  it("[components.date-range-picker.trigger] orders a reversed range and shows nothing for a range it cannot read", () => {
+    const { rerender } = render(<DateRangePicker aria-label="Stay" startName="from" endName="to" placeholder="Pick dates" value={{ start: "2026-11-20", end: "2026-11-05" }} />);
+    expect(shown()).toBe("Nov 5 – 20, 2026");
+    expect(hidden().map((input) => input.value)).toEqual(["2026-11-05", "2026-11-20"]);
+    for (const value of [{ start: "2026-13-45", end: "2026-11-05" }, { start: "2026-11-05", end: "garbage" }, { start: "2026-02-31", end: "2026-11-05T10:00" }]) {
+      rerender(<DateRangePicker aria-label="Stay" startName="from" endName="to" placeholder="Pick dates" value={value} />);
+      expect(shown()).toBe("Pick dates");
+      expect(hidden().map((input) => input.value)).toEqual(["", ""]);
+    }
+  });
+
   it("[components.date-range-picker.trigger] announces a dialog popup, opens a range calendar and puts focus on the start day", () => {
     render(<DateRangePicker aria-label="Stay" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} />);
     expect(trigger().getAttribute("aria-haspopup")).toBe("dialog");

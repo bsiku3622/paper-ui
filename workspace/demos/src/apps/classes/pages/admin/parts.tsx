@@ -54,7 +54,7 @@ export const SearchField = ({ value, onChange, placeholder, label }: { value: st
 
 export const StatusDot = ({ on, onLabel, offLabel }: { on: boolean; onLabel: string; offLabel: string }) => (
   <Inline as="span" gap="xs" align="center">
-    <Badge dot size="xs" variant="soft" accent={on ? "success" : "primary"} aria-label="" />
+    <Badge dot size="xs" variant="soft" accent={on ? "success" : "primary"} />
     <Text as="span" variant="caption" ink={on ? "success" : "tertiary"}>{on ? onLabel : offLabel}</Text>
   </Inline>
 );

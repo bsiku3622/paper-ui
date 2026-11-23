@@ -34,7 +34,7 @@ export const Header = ({ title, onTitle, saveLabel, busy, exportMenu, onNew, onO
           </Box>
           <Box hideBelow="lg">
             <Inline gap="xs" align="center" aria-live="polite">
-              <Badge dot size="xs" variant="ghost" accent="primary" aria-label="" />
+              <Badge dot size="xs" variant="ghost" accent="primary" />
               <Text as="span" variant="label" strong={false} ink="tertiary">{saveLabel}</Text>
             </Inline>
           </Box>

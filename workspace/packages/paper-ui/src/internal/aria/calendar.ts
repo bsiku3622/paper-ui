@@ -49,7 +49,7 @@ const gregorian = new GregorianCalendar();
 
 export const toIso = (date: CalendarDate): string => toCalendar(date, gregorian).toString();
 
-const parse = (iso: string | null | undefined): CalendarDate | null => {
+export const parseIso = (iso: string | null | undefined): CalendarDate | null => {
   if (!iso) return null;
   try {
     return parseDate(iso);
@@ -58,16 +58,30 @@ const parse = (iso: string | null | undefined): CalendarDate | null => {
   }
 };
 
+// Date.UTC maps the years 0 to 99 onto 1900 to 1999, so the year goes in through setUTCFullYear.
+export const utcDayOf = (date: CalendarDate): Date => {
+  const day = new Date(0);
+  day.setUTCFullYear(date.year, date.month - 1, date.day);
+  return day;
+};
+
+export const parseRangeValue = (range: DateRange | null | undefined): { start: CalendarDate; end: CalendarDate } | null => {
+  const start = parseIso(range?.start);
+  const end = parseIso(range?.end);
+  if (!start || !end) return null;
+  return start.compare(end) <= 0 ? { start, end } : { start: end, end: start };
+};
+
 export function useAriaCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, locale, ...labels }: CalendarOptions): AriaCalendar {
-  const controlled = value === undefined ? undefined : parse(value);
+  const controlled = value === undefined ? undefined : parseIso(value);
   const state = useCalendarState({
     locale,
     createCalendar,
     ...(value === undefined ? {} : { value: controlled ?? null }),
-    ...(defaultValue === undefined ? {} : { defaultValue: parse(defaultValue) }),
+    ...(defaultValue === undefined ? {} : { defaultValue: parseIso(defaultValue) }),
     onChange: (next) => onValueChange?.(next ? toIso(next as CalendarDate) : null),
-    minValue: parse(min),
-    maxValue: parse(max),
+    minValue: parseIso(min),
+    maxValue: parseIso(max),
     isDateUnavailable: isDateUnavailable ? (date) => isDateUnavailable(toIso(date as CalendarDate)) : undefined,
     isDisabled: disabled,
     autoFocus,
@@ -76,21 +90,15 @@ export function useAriaCalendar({ value, defaultValue, onValueChange, min, max, 
   return useAssembled(state, calendarProps, prevButtonProps, nextButtonProps, title, null);
 }
 
-const parseRange = (range: DateRange | null | undefined) => {
-  const start = parse(range?.start);
-  const end = parse(range?.end);
-  return start && end ? { start, end } : null;
-};
-
 export function useAriaRangeCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, locale, ...labels }: RangeCalendarOptions, ref: RefObject<HTMLElement | null>): AriaCalendar {
   const state = useRangeCalendarState({
     locale,
     createCalendar,
-    ...(value === undefined ? {} : { value: parseRange(value) }),
-    ...(defaultValue === undefined ? {} : { defaultValue: parseRange(defaultValue) }),
+    ...(value === undefined ? {} : { value: parseRangeValue(value) }),
+    ...(defaultValue === undefined ? {} : { defaultValue: parseRangeValue(defaultValue) }),
     onChange: (next) => onValueChange?.(next ? { start: toIso(next.start as CalendarDate), end: toIso(next.end as CalendarDate) } : null),
-    minValue: parse(min),
-    maxValue: parse(max),
+    minValue: parseIso(min),
+    maxValue: parseIso(max),
     isDateUnavailable: isDateUnavailable ? (date) => isDateUnavailable(toIso(date as CalendarDate)) : undefined,
     isDisabled: disabled,
     autoFocus,

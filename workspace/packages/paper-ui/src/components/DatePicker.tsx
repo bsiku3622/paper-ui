@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ForwardedRef } from "react";
 
+import { parseIso, toIso, utcDayOf } from "../internal/aria/calendar";
 import { joinClass } from "../internal/joinClass";
 import { useLocale } from "../internal/locale";
 import { useMergedRef } from "../internal/refs";
@@ -28,13 +29,6 @@ export type DatePickerProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "cla
 
 const formatter = (locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 
-const display = (format: Intl.DateTimeFormat, iso: string | null): string | null => {
-  if (iso === null) return null;
-  const [year, month, day] = iso.split("-").map(Number);
-  const date = new Date(Date.UTC(year ?? Number.NaN, (month ?? Number.NaN) - 1, day ?? Number.NaN));
-  return Number.isNaN(date.getTime()) ? null : format.format(date);
-};
-
 type BodyProps = DatePickerProps & { isOpen: boolean; setOpen: (open: boolean) => void; forwardedRef: ForwardedRef<HTMLButtonElement> };
 
 function DatePickerBody({
@@ -49,7 +43,8 @@ function DatePickerBody({
   const format = useMemo(() => formatter(locale), [locale]);
 
   const [current, setCurrent] = useControllableState<string | null>({ value, defaultValue: defaultValue ?? null, onChange: onValueChange });
-  const shown = display(format, current);
+  const parsed = parseIso(current);
+  const shown = parsed === null ? null : format.format(utcDayOf(parsed));
 
   const frameRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -114,7 +109,7 @@ function DatePickerBody({
           form={form}
           required={required}
           disabled={isDisabled}
-          value={current ?? ""}
+          value={parsed === null ? "" : toIso(parsed)}
           onChange={() => undefined}
           // Focus sent here by a form pointing at a missing value lands on the button instead.
           onFocus={() => triggerRef.current?.focus()}

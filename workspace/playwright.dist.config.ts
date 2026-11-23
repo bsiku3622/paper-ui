@@ -11,6 +11,7 @@ const consumers = [19, 18].map((react) => ({ react, dir: need(`DIST_CONSUMER_${r
 export default defineConfig({
   testDir: "./tests/dist",
   fullyParallel: true,
+  forbidOnly: true,
   reporter: [["list"]],
   projects: [
     ...consumers.map(({ react, port }) => ({

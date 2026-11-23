@@ -99,6 +99,36 @@ describe("Field", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("[atoms.field.actions] hides clear again when a form reset empties an uncontrolled Field", () => {
+    vi.useFakeTimers();
+    render(<form aria-label="form"><Field aria-label="name" clearable name="a" /></form>);
+    const input = screen.getByLabelText("name") as HTMLInputElement;
+    expect(screen.queryByRole("button")).toBeNull();
+    fireEvent.change(input, { target: { value: "hello" } });
+    expect(screen.getByRole("button", { name: "Clear" })).toBeTruthy();
+    act(() => (screen.getByRole("form") as HTMLFormElement).reset());
+    act(() => vi.runAllTimers());
+    expect(input.value).toBe("");
+    expect(screen.queryByRole("button")).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it("[atoms.field.actions] does not offer clear on a read-only Field", () => {
+    const view = render(<Field aria-label="ro" clearable readOnly defaultValue="x" />);
+    expect(screen.queryByRole("button")).toBeNull();
+    view.rerender(<Field aria-label="ro" clearable defaultValue="x" />);
+    expect(screen.getByRole("button", { name: "Clear" })).toBeTruthy();
+  });
+
+  it("[atoms.field.actions] sends a press on its frame to the input but leaves links, buttons and inputs in the frame to take it themselves", () => {
+    render(<Field aria-label="url" leading={<a href="#x" data-testid="link">docs</a>} trailing={<span data-testid="plain">.com</span>} />);
+    const input = screen.getByLabelText("url");
+    expect(fireEvent.mouseDown(screen.getByTestId("link"))).toBe(true);
+    expect(document.activeElement).not.toBe(input);
+    expect(fireEvent.mouseDown(screen.getByTestId("plain"))).toBe(false);
+    expect(document.activeElement).toBe(input);
+  });
+
   it("[atoms.field.actions] reveal is a toggle button with one constant name, whose state is aria-pressed, and it is disabled together with the Field", () => {
     const view = render(<Field aria-label="secret" type="password" showPasswordToggle defaultValue="s" />);
     const input = screen.getByLabelText("secret") as HTMLInputElement;

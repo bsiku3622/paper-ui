@@ -1,5 +1,12 @@
 const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+const SAFE_URL = /^(?:https?:|mailto:|[/#.?]|[^:]*$)/i;
+
+export const safeUrl = (url: string): string | null => {
+  const clean = Array.from(url.replace(/&amp;/g, "&")).filter((char) => char > " ").join("");
+  return SAFE_URL.test(clean) ? url : null;
+};
+
 const inline = (source: string): string => {
   const kept: string[] = [];
   const keep = (html: string) => `\u0000${kept.push(html) - 1}\u0000`;
@@ -7,8 +14,8 @@ const inline = (source: string): string => {
   text = text.replace(/`([^`]+)`/g, (_, code: string) => keep(`<code>${escapeHtml(code)}</code>`));
   text = text.replace(/(^|[^\\$])\$([^$\n]+?)\$(?!\$)/g, (_, before: string, latex: string) => `${before}${keep(`<span data-type="inline-math" data-latex="${escapeHtml(latex)}"></span>`)}`);
   text = escapeHtml(text);
-  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, alt: string, src: string) => `<img src="${src}" alt="${alt}">`);
-  text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, label: string, href: string) => `<a href="${href}" rel="noopener noreferrer">${label}</a>`);
+  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, alt: string, src: string) => (safeUrl(src) === null ? alt : `<img src="${src}" alt="${alt}">`));
+  text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, label: string, href: string) => (safeUrl(href) === null ? label : `<a href="${href}" rel="noopener noreferrer">${label}</a>`));
   text = text.replace(/\*\*([^*]+?)\*\*|__([^_]+?)__/g, (_, a: string | undefined, b: string | undefined) => `<strong>${a ?? b}</strong>`);
   text = text.replace(/~~([^~]+?)~~/g, "<del>$1</del>");
   text = text.replace(/==([^=]+?)==/g, "<mark>$1</mark>");
@@ -128,7 +135,7 @@ export const markdownToHtml = (source: string): string => {
     }
     const image = IMAGE_LINE.exec(line);
     if (image) {
-      out.push(`<img src="${escapeHtml(image[2]!)}" alt="${escapeHtml(image[1]!)}">`);
+      out.push(safeUrl(escapeHtml(image[2]!)) === null ? `<p>${escapeHtml(image[1]!)}</p>` : `<img src="${escapeHtml(image[2]!)}" alt="${escapeHtml(image[1]!)}">`);
       i++;
       continue;
     }

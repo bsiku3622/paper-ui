@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { sliderOriginPaint, sliderOriginProperty, sliderShareProperty } from "../primitives/paint/recipes.css";
@@ -52,6 +52,19 @@ describe("Slider", () => {
     expect(share(input)).toBe("1");
     fireEvent.change(input, { target: { value: "10" } });
     expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("[atoms.slider.form-reset] draws its fill from the reset value when its form resets", () => {
+    vi.useFakeTimers();
+    render(<form aria-label="form"><Slider aria-label="v" defaultValue={20} /></form>);
+    const input = screen.getByRole("slider") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "80" } });
+    expect(share(input)).toBe("0.8");
+    act(() => (screen.getByRole("form") as HTMLFormElement).reset());
+    act(() => vi.runAllTimers());
+    expect(input.value).toBe("20");
+    expect(share(input)).toBe("0.2");
+    vi.useRealTimers();
   });
 
   it("[atoms.slider.native] takes its relations and its error from a FormField like the other inputs", () => {

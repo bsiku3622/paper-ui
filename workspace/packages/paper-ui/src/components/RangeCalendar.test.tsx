@@ -36,6 +36,15 @@ describe("RangeCalendar", () => {
     expect(band(/November 15, 2026/)).not.toBeNull();
   });
 
+  it("[components.range-calendar.selection] reads a reversed value with its two days swapped and a range with an unreadable day as no value", () => {
+    const { rerender } = render(<RangeCalendar aria-label="Dates" value={{ start: "2026-11-20", end: "2026-11-05" }} />);
+    expect(band(/November 12, 2026/)).not.toBeNull();
+    expect(band(/November 4, 2026/)).toBeNull();
+    expect(band(/November 21, 2026/)).toBeNull();
+    rerender(<RangeCalendar aria-label="Dates" value={{ start: "2026-11-05", end: "garbage" }} />);
+    expect(document.querySelector("[data-part=range]")).toBeNull();
+  });
+
   it("[components.range-calendar.selection] orders the two presses, so an earlier second press makes the start", () => {
     const onValueChange = vi.fn();
     render(<RangeCalendar aria-label="Dates" onValueChange={onValueChange} />);
@@ -131,6 +140,12 @@ describe("RangeCalendar", () => {
     expect(onValueChange).not.toHaveBeenCalled();
     fireEvent.click(day(/November 14, 2026/));
     expect(onValueChange).toHaveBeenCalledWith({ start: "2026-11-11", end: "2026-11-14" });
+  });
+
+  it("[components.range-calendar.limits] keeps the band of a range wholly outside min and max over its disabled days", () => {
+    render(<RangeCalendar aria-label="Dates" defaultValue={{ start: "2026-11-03", end: "2026-11-06" }} min="2026-11-10" />);
+    expect(day(/November 4, 2026/).hasAttribute("data-disabled")).toBe(true);
+    expect(band(/November 4, 2026/)).not.toBeNull();
   });
 
   it("[components.range-calendar.layout] sizes the days by the Control ladder, passes ref, className and the disabled state on, and puts the focus on the start day with focusOnMount", () => {

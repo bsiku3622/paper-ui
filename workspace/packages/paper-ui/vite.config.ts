@@ -4,6 +4,7 @@ import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 
 import pkg from "./package.json" with { type: "json" };
 import { buildTargets } from "../../scripts/browser-baseline.mjs";
+import { pureCallStarts } from "../../scripts/pure-calls.mjs";
 
 // The runtime dependencies stay outside the bundle, subpaths included; package.json is their only list.
 const runtime = [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)];
@@ -30,8 +31,22 @@ const stylesEntryFirst = (): Plugin => ({
   load: (id) => (id === STYLES_ENTRY ? `import ${JSON.stringify(globalStylesheet)};` : null),
 });
 
+const srcDir = fileURLToPath(new URL("src/", import.meta.url));
+
+const pureModuleCalls = (): Plugin => ({
+  name: "paper-ui:pure-module-calls",
+  apply: "build",
+  enforce: "post",
+  transform(code, id) {
+    if (!id.startsWith(srcDir) || /\.css\.ts$/.test(id) || !/\.[cm]?[jt]sx?$/.test(id)) return null;
+    const starts = pureCallStarts(this.parse(code));
+    if (starts.length === 0) return null;
+    return { code: starts.sort((x, y) => y - x).reduce((text, at) => `${text.slice(0, at)}/* @__PURE__ */ ${text.slice(at)}`, code), map: null };
+  },
+});
+
 export default defineConfig({
-  plugins: [stylesEntryFirst(), vanillaExtractPlugin()],
+  plugins: [stylesEntryFirst(), pureModuleCalls(), vanillaExtractPlugin()],
   build: {
     target,
     cssTarget: target,

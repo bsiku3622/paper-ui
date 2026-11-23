@@ -386,4 +386,24 @@ describe("Select", () => {
     expect(arrow.getAttribute("role")).toBeNull();
     expect(screen.getAllByRole("combobox")).toHaveLength(1);
   });
+
+  it("[atoms.select.native-form] shows the option the native select falls back to when the chosen one is removed", () => {
+    const view = render(<Select aria-label="stale" defaultValue="b"><Select.Option value="a">A</Select.Option><Select.Option value="b">B</Select.Option></Select>);
+    expect(button("stale").textContent).toBe("B");
+    view.rerender(<Select aria-label="stale" defaultValue="b"><Select.Option value="a">A</Select.Option><Select.Option value="c">C</Select.Option></Select>);
+    expect(nativeOf("stale").value).toBe("c");
+    expect(button("stale").textContent).toBe("C");
+  });
+
+  it("[atoms.select.native-form] says in development that an option inside another component is not drawn in the list", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const Mine = () => <Select.Option value="b">B</Select.Option>;
+    render(<Select aria-label="wrapped"><Select.Option value="a">A</Select.Option><Mine /></Select>);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining("<Mine> is not in the list"));
+    error.mockClear();
+    cleanup();
+    render(<Select aria-label="plain"><><Select.Group label="g"><Select.Option value="a">A</Select.Option></Select.Group></></Select>);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
 });

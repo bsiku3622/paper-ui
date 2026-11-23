@@ -1,8 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const CLIENT_DIRECTIVE = /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*["']use client["']/;
 const SPECIFIER = /\b(?:import|export)\b[^"'`;]*?\bfrom\s*["']([^"']+)["']|\bimport\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/g;
@@ -72,6 +74,26 @@ export const CONSUMERS = [
   { react: 18, range: "18.2.0", port: Number(process.env.E2E_DIST_PORT_18 ?? 41742) },
 ];
 
+export const gzipBytes = (input) => gzipSync(input, { level: 9 }).length;
+
+const CONSUMER_PROVIDED = /^(?:react|react-dom|@react-aria|@react-stately|@internationalized)(?:\/|$)/;
+
+export const overBudget = (measured, budget) => Object.entries(budget).filter(([name, limit]) => !(measured[name] <= limit)).map(([name, limit]) => `${name} is ${measured[name]} B, over its budget of ${limit} B`);
+
+export const importCost = async (packageRequire, distEntry, names) => {
+  const { build } = packageRequire("vite");
+  const code = `import { ${names.join(", ")} } from ${JSON.stringify(distEntry)};\nconsole.log(${names.join(", ")});\n`;
+  const result = await build({
+    configFile: false,
+    logLevel: "silent",
+    root: dirname(distEntry),
+    plugins: [{ name: "smoke:entry", resolveId: (id) => (id === "\0entry" ? id : null), load: (id) => (id === "\0entry" ? code : null) }],
+    build: { write: false, minify: true, rollupOptions: { input: "\0entry", external: (id) => CONSUMER_PROVIDED.test(id) } },
+  });
+  const [{ output }] = [].concat(result);
+  return output.filter((chunk) => chunk.type === "chunk").reduce((total, chunk) => total + gzipBytes(chunk.code), 0);
+};
+
 const workspace = fileURLToPath(new URL("..", import.meta.url));
 const packageDir = join(workspace, "packages/paper-ui");
 const harnessDir = join(workspace, "fixtures/harness");
@@ -79,61 +101,74 @@ const harnessDir = join(workspace, "fixtures/harness");
 const run = (command, args, options = {}) => execFileSync(command, args, { stdio: "inherit", ...options });
 const step = (message) => console.log(`\nsmoke:dist — ${message}`);
 
-const main = () => {
+const main = async () => {
   const scratch = mkdtempSync(join(tmpdir(), "paper-ui-smoke-"));
   console.log(`smoke:dist — working in ${scratch}`);
 
-  step("pack the package (prepack builds it)");
-  const packed = join(scratch, "pack");
-  mkdirSync(packed);
-  run("pnpm", ["pack", "--pack-destination", packed], { cwd: packageDir });
-  const tarball = join(packed, readdirSync(packed).find((file) => file.endsWith(".tgz")));
+  try {
+    step("pack the package (prepack builds it)");
+    const packed = join(scratch, "pack");
+    mkdirSync(packed);
+    run("pnpm", ["pack", "--pack-destination", packed], { cwd: packageDir });
+    const tarball = join(packed, readdirSync(packed).find((file) => file.endsWith(".tgz")));
 
-  step("check the tarball with publint and attw");
-  run("pnpm", ["run", "check:package", tarball], { cwd: packageDir });
+    step("check the tarball with publint and attw");
+    run("pnpm", ["run", "check:package", tarball], { cwd: packageDir });
 
-  step("check the client boundary of the tarball");
-  const unpacked = join(scratch, "unpacked");
-  mkdirSync(unpacked);
-  run("tar", ["-xzf", tarball, "-C", unpacked]);
-  const problems = boundaryProblems((path) => readFileSync(join(unpacked, "package", path), "utf8"));
-  if (problems.length > 0) throw new Error(`The client boundary is broken:\n${problems.join("\n")}`);
+    step("check the client boundary of the tarball");
+    const unpacked = join(scratch, "unpacked");
+    mkdirSync(unpacked);
+    run("tar", ["-xzf", tarball, "-C", unpacked]);
+    const problems = boundaryProblems((path) => readFileSync(join(unpacked, "package", path), "utf8"));
+    if (problems.length > 0) throw new Error(`The client boundary is broken:\n${problems.join("\n")}`);
 
-  step("scan the tarball's stylesheet against the browser floor");
-  run("node", [join(workspace, "scripts/browser-baseline.mjs"), join(unpacked, "package/dist/paper-ui.css")]);
+    step("scan the tarball's stylesheet against the browser floor");
+    run("node", [join(workspace, "scripts/browser-baseline.mjs"), join(unpacked, "package/dist/paper-ui.css")]);
 
-  const consumers = {};
-  for (const { react, range } of CONSUMERS) {
-    const dir = join(scratch, `consumer-react${react}`);
-    consumers[react] = dir;
-    step(`build a React ${react} consumer (${range}) in ${relative(scratch, dir)}`);
-    mkdirSync(dir);
-    for (const path of ["index.html", "public", "src", "vite.config.dist.ts", "tsconfig.bundler.json", "tsconfig.node16.json"]) cpSync(join(harnessDir, path), join(dir, path), { recursive: true });
-    writeFileSync(join(dir, "package.json"), `${JSON.stringify(consumerManifest({ react, range, tarball }), null, 2)}\n`);
-    writeFileSync(join(dir, "pnpm-workspace.yaml"), CONSUMER_WORKSPACE);
-    run("pnpm", ["install", "--prefer-offline"], { cwd: dir });
-    for (const config of ["tsconfig.bundler.json", "tsconfig.node16.json"]) run("pnpm", ["exec", "tsc", "-p", config], { cwd: dir });
-    run("pnpm", ["exec", "vite", "build", "-c", "vite.config.dist.ts"], { cwd: dir });
-    for (const [entry, name] of SERVER_ENTRIES) run("node", ["--conditions=react-server", "-e", serverImport(entry, name)], { cwd: dir });
+    step("check the stylesheet and a one-component import against their size budgets");
+    const measured = {
+      stylesheetGzip: gzipBytes(readFileSync(join(unpacked, "package/dist/paper-ui.css"))),
+      dividerImportGzip: await importCost(createRequire(join(packageDir, "package.json")), join(unpacked, "package/dist/index.js"), ["Divider"]),
+    };
+    console.log(`smoke:dist — ${Object.entries(measured).map(([name, bytes]) => `${name} ${bytes} B`).join(", ")}`);
+    const overruns = overBudget(measured, JSON.parse(readFileSync(join(packageDir, "api/size-budget.json"), "utf8")));
+    if (overruns.length > 0) throw new Error(`A size budget (packages/paper-ui/api/size-budget.json) is exceeded:\n${overruns.join("\n")}`);
+
+    const consumers = {};
+    for (const { react, range } of CONSUMERS) {
+      const dir = join(scratch, `consumer-react${react}`);
+      consumers[react] = dir;
+      step(`build a React ${react} consumer (${range}) in ${relative(scratch, dir)}`);
+      mkdirSync(dir);
+      for (const path of ["index.html", "public", "src", "vite.config.dist.ts", "tsconfig.bundler.json", "tsconfig.node16.json"]) cpSync(join(harnessDir, path), join(dir, path), { recursive: true });
+      writeFileSync(join(dir, "package.json"), `${JSON.stringify(consumerManifest({ react, range, tarball }), null, 2)}\n`);
+      writeFileSync(join(dir, "pnpm-workspace.yaml"), CONSUMER_WORKSPACE);
+      run("pnpm", ["install", "--prefer-offline"], { cwd: dir });
+      for (const config of ["tsconfig.bundler.json", "tsconfig.node16.json"]) run("pnpm", ["exec", "tsc", "-p", config], { cwd: dir });
+      run("pnpm", ["exec", "vite", "build", "-c", "vite.config.dist.ts"], { cwd: dir });
+      for (const [entry, name] of SERVER_ENTRIES) run("node", ["--conditions=react-server", "-e", serverImport(entry, name)], { cwd: dir });
+    }
+
+    step("run the dist specs against both builds and the stylesheet");
+    run("pnpm", ["exec", "playwright", "test", "-c", "playwright.dist.config.ts"], {
+      cwd: workspace,
+      env: {
+        ...process.env,
+        ...Object.fromEntries(CONSUMERS.flatMap(({ react, port }) => [[`DIST_CONSUMER_${react}`, consumers[react]], [`DIST_PORT_${react}`, String(port)]])),
+        DIST_STYLESHEET: join(unpacked, "package/dist/paper-ui.css"),
+      },
+    });
+
+    console.log("\nsmoke:dist passed");
+  } finally {
+    if (process.env.SMOKE_KEEP_SCRATCH) console.log(`smoke:dist — kept ${scratch}`);
+    else rmSync(scratch, { recursive: true, force: true });
   }
-
-  step("run the dist specs against both builds and the stylesheet");
-  run("pnpm", ["exec", "playwright", "test", "-c", "playwright.dist.config.ts"], {
-    cwd: workspace,
-    env: {
-      ...process.env,
-      ...Object.fromEntries(CONSUMERS.flatMap(({ react, port }) => [[`DIST_CONSUMER_${react}`, consumers[react]], [`DIST_PORT_${react}`, String(port)]])),
-      DIST_STYLESHEET: join(unpacked, "package/dist/paper-ui.css"),
-    },
-  });
-
-  rmSync(scratch, { recursive: true, force: true });
-  console.log("\nsmoke:dist passed");
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    main();
+    await main();
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

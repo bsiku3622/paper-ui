@@ -2,7 +2,6 @@ import tseslint from "@typescript-eslint/eslint-plugin";
 import tsparser from "@typescript-eslint/parser";
 import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
-import { ARIA_BOUNDARY, ARIA_HOME } from "./eslint-rules/manifest.js";
 import paper from "./eslint-rules/paper.js";
 
 // Every boundary the paper rules guard is declared in eslint-rules/manifest.js; the blocks below only say
@@ -54,15 +53,9 @@ export default [
       // The form Atoms wrap native controls; without this <Inline as="label"><Checkbox/></Inline> is a false positive.
       "jsx-a11y/label-has-associated-control": [
         "error",
-        { controlComponents: ["Checkbox", "Radio", "Switch", "Field", "Select", "Textarea"] },
+        { controlComponents: ["Checkbox", "Radio", "Switch", "Field", "Select", "Textarea", "Slider", "Progress"] },
       ],
     },
-  },
-
-  {
-    files: ["**/*.{js,mjs,cjs,ts,tsx}"],
-    ignores: [`${ARIA_HOME}/**`],
-    rules: { "no-restricted-imports": ["error", { patterns: [ARIA_BOUNDARY] }] },
   },
 
   {
@@ -73,11 +66,12 @@ export default [
   },
 
   // ── 규칙 2 — 원본 격리 ─────────────────────────────────────────────────────
-  // 토큰 층(tokens/)만 원본을 읽는다. 패키지는 tokens 배럴로, 앱과 fixture 는 패키지의 exports 로만 들어가고,
+  // 토큰 층(tokens/)만 원본을 읽는다. 패키지는 tokens 배럴로, 앱 · 데모 · fixture 는 패키지의 exports 로만 들어가고,
   // inspector 는 @paper-ui/inspect/<시스템> 하나를 글자와 kit 의 표시 부품으로만 보여 준다. 경로와 예외는
-  // 모두 eslint-rules/manifest.js 에 있다. 테스트는 검증 코드라 이 규칙을 받지 않는다.
+  // 모두 eslint-rules/manifest.js 에 있다. 테스트는 검증 코드라 이 규칙을 받지 않는다. React Aria 경계는
+  // 워크스페이스의 모든 파일이 받는다(테스트 포함) — 규칙이 파일 위치로 어느 갈래를 읽을지 고른다.
   {
-    files: ["packages/paper-ui/src/**/*.{ts,tsx}", "app/**/*.{ts,tsx}", "demos/**/*.{ts,tsx}", "fixtures/**/*.{ts,tsx}"],
+    files: ["**/*.{js,mjs,cjs,ts,tsx}"],
     plugins: { paper },
     rules: { "paper/source-isolation": "error" },
   },

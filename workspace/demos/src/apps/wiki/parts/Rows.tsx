@@ -11,7 +11,7 @@ export const Rows = ({ children }: { children: ReactNode[] }) => (
   <Stack as="ul">
     {children.map((child, index) => (
       <Fragment key={index}>
-        {index > 0 ? <Divider /> : null}
+        {index > 0 ? <Stack as="li" aria-hidden><Divider /></Stack> : null}
         <Stack as="li" paddingY="sm">
           {child}
         </Stack>

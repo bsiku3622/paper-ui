@@ -17,13 +17,13 @@ export type AvatarProps = {
   tone?: Accent;
   picture?: ReactNode;
   square?: boolean;
+  decorative?: boolean;
 };
 
-export const Avatar = ({ name, size = "sm", tone, picture, square = false }: AvatarProps) => (
+export const Avatar = ({ name, size = "sm", tone, picture, square = false, decorative = false }: AvatarProps) => (
   <Paint
     as="span"
-    role="img"
-    aria-label={name}
+    {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": name })}
     accent={tone ?? toneOf(name)}
     variant="soft"
     overflow="hidden"
@@ -35,7 +35,7 @@ export const Avatar = ({ name, size = "sm", tone, picture, square = false }: Ava
 
 export const Person = ({ name, sub, size = "sm", tone, picture }: { name: string; sub?: ReactNode; size?: ControlSize; tone?: Accent; picture?: ReactNode }) => (
   <Inline gap="sm" align="center" minWidth={0}>
-    <Avatar name={name} size={size} tone={tone} picture={picture} />
+    <Avatar name={name} size={size} tone={tone} picture={picture} decorative />
     <Stack minWidth={0}>
       <Text as="span" truncate>{name}</Text>
       {sub ? <Text as="span" variant="caption" ink="tertiary" truncate>{sub}</Text> : null}

@@ -31,6 +31,7 @@ export default defineConfig({
   testDir: "./tests",
   testIgnore: ["dist/**"],
   fullyParallel: true,
+  forbidOnly: true,
   reporter: [["list"]],
   use: {
     baseURL: app(),

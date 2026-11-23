@@ -232,7 +232,9 @@ Numeric columns in tables are aligned with `tabular-nums` on sans, not with mono
 
 ## Verification
 
-`pnpm smoke:dist` checks the promises of this doc in the exact form in which they would go up to npm. It unpacks, in a temporary folder, the tarball made with `pnpm pack` (not the workspace), checks the shape of the exports with publint (`--strict`) and attw (esm-only), compares the CSS features the built stylesheet uses with the floor in [Supported browsers](#supported-browsers), and then builds a React 19 and a React 18.2 consumer app that each install the same tarball. The consumer apps pass `tsc` (with `bundler` and `node16` resolution, `skipLibCheck` off) and the Vite build without vanilla-extract, and Playwright serves the two builds with `vite preview` and checks the following.
+`pnpm smoke:dist` checks the promises of this doc in the exact form in which they would go up to npm. It unpacks, in a temporary folder, the tarball made with `pnpm pack` (not the workspace), checks the shape of the exports with publint (`--strict`) and attw (esm-only), compares the CSS features the built stylesheet uses with the floor in [Supported browsers](#supported-browsers), measures that the gzip size of the stylesheet and of a bundle that imports a single component stay within the limits of `packages/paper-ui/api/size-budget.json`, and then builds a React 19 and a React 18.2 consumer app that each install the same tarball. The consumer apps pass `tsc` (with `bundler` and `node16` resolution, `skipLibCheck` off) and the Vite build without vanilla-extract, and Playwright serves the two builds with `vite preview` and checks the following.
+
+The scratch folder is removed whether the run passes or fails; `SMOKE_KEEP_SCRATCH=1` keeps it for debugging. To raise a limit, edit the value in `packages/paper-ui/api/size-budget.json`; the bundle size moves a little with the Vite version.
 
 The only style a consumer loads is `styles.css`, and with it alone the source variables and the light mode's color roles stand on `:root` and the height of an md Button equals the value in the Shape source.
 

@@ -259,7 +259,9 @@ const ThemeToggle = () => {
 ## 검증
 
 [contract:install.smoke.steps]: #
-`pnpm smoke:dist`가 이 문서의 약속을 npm에 올라갈 모습 그대로 확인합니다. 워크스페이스가 아니라 `pnpm pack`으로 묶은 tarball을 임시 폴더에 풀고, publint(`--strict`)와 attw(esm-only)로 exports 형태를 검사하고, 빌드된 스타일시트가 쓰는 CSS 기능을 [지원 브라우저](#지원-브라우저)의 하한과 대조한 다음, 같은 tarball을 설치한 React 19와 React 18.2 소비자 앱을 각각 짓습니다. 소비자 앱은 vanilla-extract 없이 `tsc`(`bundler`와 `node16` 해석, `skipLibCheck` 끔)와 Vite 빌드를 통과하고, Playwright가 두 빌드를 `vite preview`로 띄워 아래를 봅니다.
+`pnpm smoke:dist`가 이 문서의 약속을 npm에 올라갈 모습 그대로 확인합니다. 워크스페이스가 아니라 `pnpm pack`으로 묶은 tarball을 임시 폴더에 풀고, publint(`--strict`)와 attw(esm-only)로 exports 형태를 검사하고, 빌드된 스타일시트가 쓰는 CSS 기능을 [지원 브라우저](#지원-브라우저)의 하한과 대조하고, 스타일시트의 gzip 크기와 컴포넌트 하나만 불러온 번들의 gzip 크기가 `packages/paper-ui/api/size-budget.json`의 상한 안에 드는지 잰 다음, 같은 tarball을 설치한 React 19와 React 18.2 소비자 앱을 각각 짓습니다. 소비자 앱은 vanilla-extract 없이 `tsc`(`bundler`와 `node16` 해석, `skipLibCheck` 끔)와 Vite 빌드를 통과하고, Playwright가 두 빌드를 `vite preview`로 띄워 아래를 봅니다.
+
+스크래치 폴더는 성공해도 실패해도 지워지고, `SMOKE_KEEP_SCRATCH=1`을 주면 디버깅을 위해 남깁니다. 상한을 올려야 할 때는 `packages/paper-ui/api/size-budget.json`의 값을 고칩니다. 번들 크기는 Vite 버전에 따라 조금 움직입니다.
 
 [contract:install.styles.single-import]: #
 소비자가 불러오는 스타일은 `styles.css` 하나뿐이고, 그것만으로 `:root`에 원본 변수와 라이트 모드의 색 역할이 서며 md Button의 높이가 Shape 원본의 값과 같습니다.

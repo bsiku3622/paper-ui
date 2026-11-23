@@ -128,7 +128,7 @@ export const RoomsPage = () => {
             ))}
           </Stack>
           <Inline gap="lg" wrap>
-            <Inline gap="xs" align="center"><Badge dot accent="success" variant="soft" size="xs" aria-label="" /><Text as="span" variant="caption" ink="secondary">고른 시간에 비어 있음</Text></Inline>
+            <Inline gap="xs" align="center"><Badge dot accent="success" variant="soft" size="xs" /><Text as="span" variant="caption" ink="secondary">고른 시간에 비어 있음</Text></Inline>
             <Inline gap="xs" align="center"><Text as="span" variant="caption" ink="tertiary">흐린 칸 — 사용 중이거나 교실이 아님</Text></Inline>
             <Inline gap="xs" align="center"><Text as="span" variant="caption" ink="secondary">{DAYS.length}일 × 11교시 중 {times.length}교시 선택</Text></Inline>
           </Inline>

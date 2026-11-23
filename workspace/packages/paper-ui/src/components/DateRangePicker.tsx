@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ForwardedRef } from "react";
 
+import { parseRangeValue, toIso, utcDayOf } from "../internal/aria/calendar";
 import { joinClass } from "../internal/joinClass";
 import { useLocale } from "../internal/locale";
 import { useMergedRef } from "../internal/refs";
@@ -29,17 +30,6 @@ export type DateRangePickerProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>,
 
 const formatter = (locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 
-const dayOf = (iso: string): Date => {
-  const [year, month, day] = iso.split("-").map(Number);
-  return new Date(Date.UTC(year ?? Number.NaN, (month ?? Number.NaN) - 1, day ?? Number.NaN));
-};
-
-const display = (format: Intl.DateTimeFormat, range: DateRangeValue | null): string | null => {
-  if (range === null) return null;
-  const [start, end] = [dayOf(range.start), dayOf(range.end)];
-  return Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) ? null : format.formatRange(start, end);
-};
-
 type BodyProps = DateRangePickerProps & { isOpen: boolean; setOpen: (open: boolean) => void; forwardedRef: ForwardedRef<HTMLButtonElement> };
 
 function DateRangePickerBody({
@@ -54,7 +44,8 @@ function DateRangePickerBody({
   const format = useMemo(() => formatter(locale), [locale]);
 
   const [current, setCurrent] = useControllableState<DateRangeValue | null>({ value, defaultValue: defaultValue ?? null, onChange: onValueChange });
-  const shown = display(format, current);
+  const parsed = parseRangeValue(current);
+  const shown = parsed === null ? null : format.formatRange(utcDayOf(parsed.start), utcDayOf(parsed.end));
 
   const frameRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -121,7 +112,7 @@ function DateRangePickerBody({
             form={form}
             required={required}
             disabled={isDisabled}
-            value={current?.[edge] ?? ""}
+            value={parsed === null ? "" : toIso(parsed[edge])}
             onChange={() => undefined}
             // Focus sent here by a form pointing at a missing value lands on the button instead.
             onFocus={() => triggerRef.current?.focus()}

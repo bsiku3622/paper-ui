@@ -127,3 +127,10 @@ test("[guardrails.a11y.polymorphic] reads a primitive's `as` as the element it r
   assert.equal(await hasRule(code, "jsx-a11y/alt-text"), true);
   assert.equal(await hasRule('export const X = () => <Box src="a.png" />;', "jsx-a11y/alt-text"), false);
 });
+
+test("[guardrails.a11y.label-controls] a label may wrap any labelable Atom, Slider and Progress included", async () => {
+  for (const tag of ["Checkbox", "Radio", "Switch", "Field", "Select", "Textarea", "Slider", "Progress"]) {
+    assert.equal(await hasRule(`export const X = () => <label>Name <${tag} /></label>;`, "jsx-a11y/label-has-associated-control", "app/src/x.tsx"), false, tag);
+  }
+  assert.equal(await hasRule("export const X = () => <label>Name</label>;", "jsx-a11y/label-has-associated-control", "app/src/x.tsx"), true);
+});

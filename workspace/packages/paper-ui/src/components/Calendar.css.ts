@@ -23,6 +23,8 @@ export const calendarTitle = style({
   paddingInlineStart: tokens.shape.inset.xs,
 });
 
+export const calendarChevron = style({ selectors: { "&:dir(rtl)": { transform: "rotate(180deg)" } } });
+
 export const calendarGrid = style({
   borderCollapse: "separate",
   borderSpacing: `0 ${tokens.shape.inset.xs}`,

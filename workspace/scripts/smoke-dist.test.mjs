@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
-import { CONSUMERS, CONSUMER_WORKSPACE, SERVER_ENTRIES, boundaryProblems, consumerManifest, hasClientDirective, loadedFiles, serverImport, specifiersOf } from "./smoke-dist.mjs";
+import { CONSUMERS, CONSUMER_WORKSPACE, SERVER_ENTRIES, boundaryProblems, consumerManifest, gzipBytes, hasClientDirective, importCost, loadedFiles, overBudget, serverImport, specifiersOf } from "./smoke-dist.mjs";
 
 const built = (files) => (path) => {
   assert.ok(path in files, `${path} is read but not in the fixture`);
@@ -57,10 +60,10 @@ test("[install.entry.tokens-server-safe] imports both server entries under the r
   assert.equal(run(module, "themeBootScript").status, 1);
 });
 
-test("[install.smoke.steps] packs a tarball, checks it, scans its stylesheet, then builds both consumers and runs the specs against them, in that order", () => {
+test("[install.smoke.steps] packs a tarball, checks it, scans its stylesheet, holds the sizes to their budgets, then builds both consumers and runs the specs against them, in that order", () => {
   const source = readFileSync(new URL("./smoke-dist.mjs", import.meta.url), "utf8");
-  const main = source.slice(source.indexOf("const main = () =>"));
-  const steps = ['"pack"', '"check:package"', "boundaryProblems(", "browser-baseline.mjs", "CONSUMERS", '"tsconfig.bundler.json", "tsconfig.node16.json"', '"vite", "build"', '"--conditions=react-server"', "playwright.dist.config.ts"];
+  const main = source.slice(source.indexOf("const main = async () =>"));
+  const steps = ['"pack"', '"check:package"', "boundaryProblems(", "browser-baseline.mjs", "size-budget.json", "CONSUMERS", '"tsconfig.bundler.json", "tsconfig.node16.json"', '"vite", "build"', '"--conditions=react-server"', "playwright.dist.config.ts"];
   const places = steps.map((step) => main.indexOf(step));
   for (const [index, place] of places.entries()) assert.ok(place >= 0, steps[index]);
   assert.deepEqual(places, [...places].sort((a, b) => a - b));
@@ -95,4 +98,22 @@ test("[install.setup.consumer-build] builds its consumer with the React plugin a
   const page = readFileSync(new URL("../../docs/get-started/install.md", import.meta.url), "utf8");
   assert.ok(page.includes(`\`\`\`yaml\n${CONSUMER_WORKSPACE}\`\`\``), "the page gives the workspace file the smoke writes");
   assert.ok(page.includes("plugins: [react(), vanillaExtractPlugin()]"), "the page gives the plugin for an app's own .css.ts");
+});
+
+test("[install.smoke.steps] reports each measured size that is over its budget and none that is within it", () => {
+  assert.deepEqual(overBudget({ stylesheetGzip: 100, dividerImportGzip: 50 }, { stylesheetGzip: 100, dividerImportGzip: 60 }), []);
+  assert.deepEqual(overBudget({ stylesheetGzip: 101, dividerImportGzip: 50 }, { stylesheetGzip: 100, dividerImportGzip: 60 }), ["stylesheetGzip is 101 B, over its budget of 100 B"]);
+  assert.deepEqual(overBudget({}, { stylesheetGzip: 100 }), ["stylesheetGzip is undefined B, over its budget of 100 B"]);
+  assert.ok(gzipBytes("a".repeat(1000)) < 100);
+});
+
+test("[install.smoke.steps] a one-component import costs less than the whole library when the built module is tree-shakable", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "smoke-cost-"));
+  const entry = join(dir, "index.js");
+  const noise = Array.from({ length: 200 }, (_, index) => `${index}-${Math.random()}`).join(",");
+  writeFileSync(entry, `export const Small = "small";\nexport const Big = /* @__PURE__ */ [${JSON.stringify(noise)}].map((text) => text.split(","));\n`);
+  const packageRequire = createRequire(new URL("../packages/paper-ui/package.json", import.meta.url));
+  const small = await importCost(packageRequire, entry, ["Small"]);
+  const both = await importCost(packageRequire, entry, ["Small", "Big"]);
+  assert.ok(small < both / 2, `${small} B for one export, ${both} B for both`);
 });

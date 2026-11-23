@@ -59,7 +59,7 @@ export const Tint = ({ accent, radius = "md", padding = "md", children }: { acce
 
 export const Notice = ({ tone = "info", glyph = "info", children, action }: { tone?: Accent; glyph?: GlyphName; children: ReactNode; action?: ReactNode }) => (
   <Tint accent={tone}>
-    <Inline gap="sm" align="center" justify="between" wrap>
+    <Inline gap="sm" align="center" justify="between" wrap role={tone === "error" || tone === "warning" ? "alert" : "status"}>
       <Inline gap="sm" align="center" minWidth={0}>
         <Glyph name={glyph} />
         <Text as="span" ink="inherit">{children}</Text>

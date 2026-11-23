@@ -229,12 +229,12 @@ export const CalendarPage = () => {
             <Stack gap="sm">
               {(Object.keys(CATEGORY_LABEL) as EventCategory[]).map((key) => (
                 <Inline key={key} gap="sm" align="center">
-                  <Badge dot size="xs" variant="soft" accent={CATEGORY_ACCENT[key]} aria-label="" />
+                  <Badge dot size="xs" variant="soft" accent={CATEGORY_ACCENT[key]} />
                   <Text as="span" ink="secondary">{CATEGORY_LABEL[key]}</Text>
                 </Inline>
               ))}
               <Inline gap="sm" align="center">
-                <Badge dot size="xs" variant="soft" accent="info" aria-label="" />
+                <Badge dot size="xs" variant="soft" accent="info" />
                 <Text as="span" ink="secondary">내 일정</Text>
               </Inline>
             </Stack>

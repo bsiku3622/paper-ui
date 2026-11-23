@@ -1,7 +1,7 @@
 import { forwardRef, useRef, type ForwardedRef } from "react";
 
 import { useAriaRangeCalendar, type DateRange } from "../internal/aria/calendar";
-import { LocaleHost } from "../internal/aria/i18n";
+import { LocaleHost, useSubtreeDirection } from "../internal/aria/i18n";
 import { useLocale } from "../internal/locale";
 import { useMergedRef } from "../internal/refs";
 import { useControlShape } from "../primitives/control/shape";
@@ -29,9 +29,11 @@ function RangeCalendarBody({ forwardedRef, value, defaultValue, onValueChange, m
 export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(function RangeCalendar({ shape, ...props }, ref) {
   const locale = useLocale();
   const frameShape = useControlShape(shape, "rounded");
+  const [direction, detect] = useSubtreeDirection();
+  const setRef = useMergedRef(ref, detect);
   return (
-    <LocaleHost locale={locale}>
-      <RangeCalendarBody {...props} shape={frameShape} forwardedRef={ref} />
+    <LocaleHost locale={locale} direction={direction}>
+      <RangeCalendarBody {...props} shape={frameShape} forwardedRef={setRef} />
     </LocaleHost>
   );
 });
