@@ -52,10 +52,20 @@ const block = (event: MouseEvent<HTMLElement>) => {
 };
 const blocked = { "aria-disabled": true, onClickCapture: block, onAuxClickCapture: block } as const;
 
+// Space clicks at key up, and a blur before key up cancels it.
 const activate = (event: KeyboardEvent<HTMLElement>) => {
   if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
   event.preventDefault();
-  if (!event.repeat) event.currentTarget.click();
+  if (event.repeat) return;
+  const element = event.currentTarget;
+  if (event.key === "Enter") { element.click(); return; }
+  const release = (up: Event) => {
+    element.removeEventListener("keyup", release);
+    element.removeEventListener("blur", release);
+    if (up.type === "keyup" && (up as globalThis.KeyboardEvent).key === " " && element.getAttribute("aria-disabled") !== "true") element.click();
+  };
+  element.addEventListener("keyup", release);
+  element.addEventListener("blur", release);
 };
 
 export function targetProps(Tag: ElementType, { disabled = false, focusable = false, type, href, activateOnKey = false, kind }: TargetOptions): TargetProps {

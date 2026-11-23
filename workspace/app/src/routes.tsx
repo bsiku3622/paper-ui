@@ -5,6 +5,7 @@ import { DOCS } from "virtual:paper-docs";
 import type { SiteHandle } from "./site/handle";
 import type { SiteLocale } from "./site/locale";
 import { DOC_GROUPS, FOUNDATIONS, PLAYGROUND_NAV } from "./site/site-map";
+import { RouteError } from "./site/RouteError";
 import { SiteLayout } from "./site/SiteLayout";
 
 const docTitle = (path: string, locale: SiteLocale) => {
@@ -55,52 +56,58 @@ const handle = (own: SiteHandle) => own;
 export const routes: RouteObject[] = [
   {
     element: <SiteLayout />,
+    errorElement: <RouteError />,
     children: [
-      { index: true, element: <Home />, handle: handle({ frame: "full" }) },
       {
-        path: "demo",
-        handle: handle({ title: { ko: "데모", en: "Demo" }, chrome: "none" }),
+        errorElement: <RouteError />,
         children: [
-          { index: true, element: <Showcase />, handle: handle({ title: { ko: "데모", en: "Demo" } }) },
-          {
-            path: "arcfield",
-            element: <Demo />,
-            children: [
-              {
-                element: <DashboardScreen />,
-                children: [
-                  { index: true, element: <OverviewScreen /> },
-                  { path: "projects", element: <ProjectsScreen />, handle: handle({ title: "프로젝트와 자원 데모" }) },
-                  { path: "projects/:projectId", element: <ProjectScreen />, handle: handle({ title: "프로젝트 데모" }) },
-                  { path: "deploy", element: <DeployScreen />, handle: handle({ title: "배포 데모" }) },
-                  { path: "deploy/:deployId", element: <DeploymentScreen />, handle: handle({ title: "배포 상세 데모" }) },
-                  { path: "monitoring", element: <MonitoringScreen />, handle: handle({ title: "모니터링 데모" }) },
-                  { path: "billing", element: <BillingScreen />, handle: handle({ title: "비용과 결제 데모" }) },
-                  { path: "security", element: <SecurityScreen />, handle: handle({ title: "보안과 접근 데모" }) },
-                  { path: "docs", element: <DocsScreen />, handle: handle({ title: "문서 데모" }) },
-                  { path: "docs/:slug", element: <ArticleScreen />, handle: handle({ title: "문서 읽기 데모" }) },
-                  { path: "search", element: <SearchScreen />, handle: handle({ title: "검색 데모" }) },
-                ],
-              },
-              { path: "login", element: <LoginScreen />, handle: handle({ title: "로그인 데모" }) },
-              { path: "settings", element: <SettingsScreen />, handle: handle({ title: "설정 폼 데모" }) },
-            ],
-          },
+        { index: true, element: <Home />, handle: handle({ frame: "full" }) },
+        {
+          path: "demo",
+          handle: handle({ title: { ko: "데모", en: "Demo" }, chrome: "none" }),
+          children: [
+            { index: true, element: <Showcase />, handle: handle({ title: { ko: "데모", en: "Demo" } }) },
+            {
+              path: "arcfield",
+              element: <Demo />,
+              children: [
+                {
+                  element: <DashboardScreen />,
+                  children: [
+                    { index: true, element: <OverviewScreen /> },
+                    { path: "projects", element: <ProjectsScreen />, handle: handle({ title: "프로젝트와 자원 데모" }) },
+                    { path: "projects/:projectId", element: <ProjectScreen />, handle: handle({ title: "프로젝트 데모" }) },
+                    { path: "deploy", element: <DeployScreen />, handle: handle({ title: "배포 데모" }) },
+                    { path: "deploy/:deployId", element: <DeploymentScreen />, handle: handle({ title: "배포 상세 데모" }) },
+                    { path: "monitoring", element: <MonitoringScreen />, handle: handle({ title: "모니터링 데모" }) },
+                    { path: "billing", element: <BillingScreen />, handle: handle({ title: "비용과 결제 데모" }) },
+                    { path: "security", element: <SecurityScreen />, handle: handle({ title: "보안과 접근 데모" }) },
+                    { path: "docs", element: <DocsScreen />, handle: handle({ title: "문서 데모" }) },
+                    { path: "docs/:slug", element: <ArticleScreen />, handle: handle({ title: "문서 읽기 데모" }) },
+                    { path: "search", element: <SearchScreen />, handle: handle({ title: "검색 데모" }) },
+                  ],
+                },
+                { path: "login", element: <LoginScreen />, handle: handle({ title: "로그인 데모" }) },
+                { path: "settings", element: <SettingsScreen />, handle: handle({ title: "설정 폼 데모" }) },
+              ],
+            },
+          ],
+        },
+        {
+          path: "playground",
+          handle: handle({ sidebar: "playground" }),
+          children: [
+            { index: true, element: <Overview />, handle: handle({ title: { ko: "플레이그라운드", en: "Playground" } }) },
+            ...Object.entries(REDIRECTS).map(([from, to]): RouteObject => ({ path: from, element: <Navigate to={`/playground/${to}`} replace /> })),
+            { path: "foundations/:section", element: <Foundations />, handle: handle({ title: (params) => FOUNDATIONS.find(({ id }) => id === params.section)?.label }) },
+            { path: ":slug", element: <ComponentDetail />, handle: handle({ title: (params) => NAMES.get(params.slug ?? "") }) },
+          ],
+        },
+        { path: "docs/*", element: <Docs />, handle: handle({ sidebar: "docs", title: (params, locale) => docTitle((params["*"] ?? "").replace(/\/$/, ""), locale) }) },
+        { path: "changes", element: <Changes />, handle: handle({ title: { ko: "변경 사항", en: "Changes" } }) },
+        { path: "*", element: <Navigate to="/" replace /> },
         ],
       },
-      {
-        path: "playground",
-        handle: handle({ sidebar: "playground" }),
-        children: [
-          { index: true, element: <Overview />, handle: handle({ title: { ko: "플레이그라운드", en: "Playground" } }) },
-          ...Object.entries(REDIRECTS).map(([from, to]): RouteObject => ({ path: from, element: <Navigate to={`/playground/${to}`} replace /> })),
-          { path: "foundations/:section", element: <Foundations />, handle: handle({ title: (params) => FOUNDATIONS.find(({ id }) => id === params.section)?.label }) },
-          { path: ":slug", element: <ComponentDetail />, handle: handle({ title: (params) => NAMES.get(params.slug ?? "") }) },
-        ],
-      },
-      { path: "docs/*", element: <Docs />, handle: handle({ sidebar: "docs", title: (params, locale) => docTitle((params["*"] ?? "").replace(/\/$/, ""), locale) }) },
-      { path: "changes", element: <Changes />, handle: handle({ title: { ko: "변경 사항", en: "Changes" } }) },
-      { path: "*", element: <Navigate to="/" replace /> },
     ],
   },
 ];

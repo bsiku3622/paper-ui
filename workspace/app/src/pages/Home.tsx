@@ -1,13 +1,14 @@
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
-import { Badge, Box, Button, Inline, Link, Stack, Surface, Switch, Text, reveal, revealAfter, useTheme } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Inline, Link, Stack, Surface, Switch, Text, VisuallyHidden, reveal, revealAfter, useTheme } from "@studio-baeks/paper-ui";
 
 import { Dot } from "../compositions/Dot";
 import { ArrowRightIcon, GridIcon, LayersIcon, ShieldIcon, StarIcon } from "../compositions/icons";
 import { joinClass } from "../joinClass";
 import { useWords } from "../site/locale";
 import { Logo } from "../site/Logo";
+import { useCopy } from "../site/useCopy";
 import * as s from "../site/home.css";
 import { frame } from "../site/shell.css";
 import { Wall } from "./home/Wall";
@@ -228,10 +229,7 @@ const Principles = () => {
 const INSTALL = "pnpm add @studio-baeks/paper-ui";
 const Closing = () => {
   const t = useWords(HOME);
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    navigator.clipboard?.writeText(INSTALL).then(() => setCopied(true), () => {});
-  };
+  const [copied, copy] = useCopy(INSTALL);
   return (
     <Box as="section" className={s.closing} aria-labelledby="home-closing-title">
       <Text variant="headline" as="h2" id="home-closing-title" className={reveal.scroll}>
@@ -240,6 +238,7 @@ const Closing = () => {
       <Surface fill="sunken" radius="full" className={joinClass(s.install, reveal.scroll)}>
         <Text variant="body" family="mono" as="code">{INSTALL}</Text>
         <Button size="sm" variant="soft" shape="pill" onClick={copy}>{copied ? t.copied : t.copy}</Button>
+        <VisuallyHidden role="status">{copied ? t.copied : ""}</VisuallyHidden>
       </Surface>
       <Inline gap="sm" justify="center">
         <Button as={RouterLink} to="/docs/get-started/install" size="lg" shape="pill">{t.install}</Button>

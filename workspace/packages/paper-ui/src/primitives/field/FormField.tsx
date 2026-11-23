@@ -42,7 +42,7 @@ export type FormFieldOptions = {
   "aria-describedby"?: string;
 };
 const part = (name: "label" | "description" | "error") => ({ [VALUE_ATTRIBUTE.part]: name });
-const hasContent = (value: ReactNode) => value !== undefined && value !== null && value !== false;
+const hasContent = (value: ReactNode) => value !== undefined && value !== null && value !== false && value !== "";
 const joinIds = (...lists: Array<string | undefined>) => [...new Set(lists.filter(Boolean).flatMap((list) => list!.split(/\s+/)))].join(" ") || undefined;
 
 export function useFormField({ id, disabled = false, required = false, invalid = false, description, error, "aria-describedby": describedBy }: FormFieldOptions = {}) {

@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { SiteLocaleProvider } from "./locale";
+import { SiteLocaleProvider, useSiteLocale } from "./locale";
 import { SidebarNav, changedIn, type SidebarGroup } from "./SidebarNav";
 
 const GROUPS: SidebarGroup[] = [
@@ -17,8 +17,8 @@ beforeEach(() => {
 });
 
 const mount = (folded: string[]) => {
-  stored.set("paper-site:sidebar-folded", JSON.stringify({ Test: folded }));
-  render(<SiteLocaleProvider initial="ko"><MemoryRouter initialEntries={["/elsewhere"]}><SidebarNav label="Test" groups={GROUPS} open onOpenChange={() => {}} /></MemoryRouter></SiteLocaleProvider>);
+  stored.set("paper-site:sidebar-folded", JSON.stringify({ test: folded }));
+  render(<SiteLocaleProvider initial="ko"><MemoryRouter initialEntries={["/elsewhere"]}><SidebarNav id="test" label="Test" groups={GROUPS} open onOpenChange={() => {}} /></MemoryRouter></SiteLocaleProvider>);
 };
 
 describe("SidebarNav changed rows", () => {
@@ -36,5 +36,26 @@ describe("SidebarNav changed rows", () => {
   it("shows no count on a visible group or a folded group without changes", () => {
     mount(["Primitives"]);
     expect(screen.queryByText("(바뀐 쪽", { exact: false })).toBeNull();
+  });
+});
+
+const Flip = () => <button onClick={useSiteLocale().setLocale.bind(null, "en")}>flip</button>;
+
+describe("SidebarNav fold state", () => {
+  const NAMED: Record<"ko" | "en", SidebarGroup[]> = {
+    ko: [{ id: "atoms", label: "아톰", blocks: [{ links: [{ label: "Button", to: "/playground/button" }] }] }],
+    en: [{ id: "atoms", label: "Atoms", blocks: [{ links: [{ label: "Button", to: "/playground/button" }] }] }],
+  };
+  const Nav = () => <SidebarNav id="docs" label="Docs" groups={NAMED[useSiteLocale().locale]} open onOpenChange={() => {}} />;
+
+  it("keeps a folded group folded and its storage key the same when the language switches", () => {
+    stored.set("paper-site:sidebar-folded", JSON.stringify({ docs: ["atoms"] }));
+    render(<SiteLocaleProvider initial="ko"><MemoryRouter initialEntries={["/elsewhere"]}><Flip /><Nav /></MemoryRouter></SiteLocaleProvider>);
+    const folded = () => screen.getByRole("button", { name: /Atoms|아톰/ }).getAttribute("aria-expanded");
+    expect(folded()).toBe("false");
+    fireEvent.click(screen.getByText("flip"));
+    expect(folded()).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: /Atoms/ }));
+    expect(JSON.parse(stored.get("paper-site:sidebar-folded")!)).toEqual({ docs: [] });
   });
 });

@@ -146,6 +146,11 @@ test("[components.table.sort] names the order with aria-sort, flips it from the 
   await expect(header).toHaveAttribute("aria-sort", "ascending");
   expect((await style(button, "color")).color).toBe(await resolved(page, LIGHT.ink.primary));
   expect(await page.getByTestId("history").getByRole("columnheader", { name: "File" }).getAttribute("aria-sort")).toBeNull();
+  const sortOnly = page.getByTestId("sort-only");
+  await expect(sortOnly).toHaveAttribute("aria-sort", "ascending");
+  expect(await sortOnly.locator("button").count()).toBe(0);
+  expect((await style(sortOnly, "color")).color).toBe(await resolved(page, LIGHT.ink.primary));
+  expect((await style(page.getByTestId("unsorted-plain"), "color")).color).toBe(await resolved(page, LIGHT.ink.secondary));
 });
 
 test("[components.table.truncate] cuts a truncating cell to one line with an ellipsis, in the room the other columns leave or in the width its header gives", async ({ page }) => {
@@ -174,7 +179,12 @@ test("[components.table.overflow] scrolls sideways in its box, reachable by keyb
   await expect(box).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect.poll(() => box.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await expect(box).toHaveAttribute("role", "region");
+  await expect(box).toHaveAttribute("aria-label", "Overflow");
   await expect(page.getByTestId("fits")).not.toHaveAttribute("tabindex", /.*/);
+  await expect(page.getByTestId("fits")).not.toHaveAttribute("role", /.*/);
+  await expect(page.getByTestId("fits")).not.toHaveAttribute("aria-label", /.*/);
+  await expect(page.getByTestId("fits")).not.toHaveAttribute("aria-labelledby", /.*/);
   await expect(page.getByTestId("hidden-header")).toBeVisible();
   await page.setViewportSize({ width: 600, height: 900 });
   await expect(page.getByTestId("hidden-header")).toBeHidden();
@@ -186,6 +196,10 @@ test("[components.table.sticky] keeps the header at the top of its scroll box ov
   const header = page.getByTestId("sticky-header");
   expect(await style(header, "position")).toEqual({ position: "sticky" });
   expect(await style(box, "overflowY")).toEqual({ overflowY: "auto" });
+  expect(await box.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(false);
+  expect(await box.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  await expect(box).toHaveAttribute("tabindex", "0");
+  await expect(box).toHaveAttribute("role", "region");
   await box.evaluate((element) => { element.scrollTop = 120; });
   const top = (await box.boundingBox())!.y;
   await expect.poll(async () => Math.round((await header.boundingBox())!.y)).toBe(Math.round(top));

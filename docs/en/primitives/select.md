@@ -71,4 +71,8 @@ selectionMode is single / multiple and the default is single. selectedValues/def
 
 Root disabled blocks all input and change, and Item disabled blocks only that button. Disabled does not clear the existing selection. A removed value is cleaned up and, in the controlled state, a change is requested. Duplicate values are not used (this is a development error and only one item is recognised). The orientation · dir · loop · currentValue contract of the Root is the same as [RovingFocus](focus.md#group-focus-navigation).
 
+Only a value that was registered once and then left is cleaned up. A value whose item has not mounted yet (a controlled `selectedValues` that arrives before its items) stays selected, and `onSelectedValuesChange` is not called for it.
+
+In a controlled single selection (`selectedValues`, `selectionMode` single) the Tab entry point follows the selected item (for every role, toolbar toggles included); while nothing is selected there is nothing to follow, so it follows focus. Changing the selection from outside does not move DOM focus. A `currentValue` you pass wins; when uncontrolled or multiple, the entry point follows focus as in [RovingFocus](focus.md#group-focus-navigation).
+
 useSelectableGroup accepts the same state options and an optional values list and returns selectedValues · isValueSelected(value) · setValueSelected(value, boolean) · toggleValue(value). The same state also exists on a single element (`useSelectable`), so the names were separated. When values are provided, missing keys are cleaned up. The hook itself creates no DOM, role or focus.

@@ -6,7 +6,7 @@ The Drag Primitive is the second-order primitive that owns drag-to-move and drop
 | --- | --- | --- | --- |
 | Draggable | useDraggable | mode, activation, disabled, move or transfer options | move / surface. Handle is a separate input target |
 | Droppable | useDroppable | allowed operations and the onDrop lifecycle, disabled | keyboard-accessible div |
-| FileDrop | — | a Droppable that hands over only the files dropped on it. onFiles · accept · multiple · onReject · disabled | the same div as Droppable. It paints nothing and says nothing |
+| FileDrop | — | a Droppable that hands over only the files dropped on it. onFiles · accept · multiple · onReject · disabled | a div with no role and no Tab stop. It paints nothing and says nothing |
 
 ## Drag: move and transfer
 
@@ -31,7 +31,7 @@ Draggable is a div by default, and `as` chooses another tag. The children functi
 
 Draggable.Handle (`DraggableHandleProps`) must be inside a parent Draggable and requires aria-label. It is a native button by default and `as` can choose another target, `disabled` follows the projection of the [shared contract](README.md#shared-contract), and the Handle's own `disabled` turns off all pointer and key input of that Handle even while the Draggable is alive. The Handle handles keyboard dragging directly with React Aria's press, so it is not wrapped in `Pressable` (if a click follows the press, the drag is cancelled). The input target is the Handle, and the target of measuring and moving is the whole Draggable. In surface mode too, input that starts on a child button · input · textarea · select · link · contenteditable · data-drag-ignore is not treated as a move. Arrow keys in an inner input do not move the parent either.
 
-Move mode accepts position/defaultPosition/onPositionChange, axis=both/x/y, keyboardStep, and onDragStart/onDragMove/onDragEnd/onDragCancel. The event provides position, delta from the start point and pointerType. The component moves with CSS translate, and a hook user applies position to their own element. Arrow keys move it, and Escape during a pointer move returns to the start coordinates and calls onDragCancel. A switch to disabled also cancels a move in progress.
+Move mode accepts position/defaultPosition/onPositionChange, axis=both/x/y, keyboardStep, and onDragStart/onDragMove/onDragEnd/onDragCancel. The event provides position, delta from the start point and pointerType. The component moves with CSS translate, and a hook user applies position to their own element. Arrow keys move it, and Escape during a pointer move returns to the start coordinates and calls onDragCancel. That Escape stops there, so a modal or popover the drag happens in stays open, and the next Escape, after the drag, closes it. A pointer the browser cancels (`pointercancel`) ends the move the same way, as a cancel, and onDragEnd is not called. A switch to disabled also cancels a move in progress.
 
 One arrow key press moves by `keyboardStep`. `keyboardStep` is a gap step name (`xs` · `sm` · `md` · `lg` …), the default is `sm` (8), and it is converted to pixels by measuring at the Draggable element's position when the key is pressed, so if a subtree overrides the gap scale, the step follows. A pointer move is as far as the pointer went, regardless of the step.
 
@@ -107,6 +107,8 @@ Whether a drag that does carry files can be refused before the drop depends on `
 | WebKit | only that there are files, not their kinds | a drag of files counts as matching any MIME type and is taken | the same as above |
 
 Refusing during the drag is the twin of filtering at the drop: both judge by the same `accept`, and the filter is final. A drag of a folder carries files too, so the zone lights, and the drop skips it.
+
+Unlike Droppable, FileDrop is a plain region with neither a role nor a `tabIndex`. Files are dragged in, not dropped by a key, and the use of this part is to put a button such as [FileTrigger](press.md#filetrigger) inside the zone; if the zone were a button itself, a button would sit in a button and there would be two Tab stops. The inner button is the way to choose files by keyboard. A disabled zone still sets `data-disabled` and `aria-disabled`, as the contract below says.
 
 A FileDrop inside a FileDrop: the inner one takes the drop and the outer one does not hear it, because React Aria stops the drag events that happen on the inner element there. The outer one's `isDropTarget` turns off the moment the pointer goes into the inner one, and on again when it leaves. A file the inner one refuses does not pass to the outer one either. If a file the inner one does not take belongs to the outer one, the only way is to drop it outside the inner area.
 

@@ -49,7 +49,7 @@ function useOverflowing(box: RefObject<HTMLElement | null>): boolean {
   useEffect(() => {
     const element = box.current;
     if (element === null || typeof ResizeObserver === "undefined") return;
-    const measure = () => setOverflowing(element.scrollWidth > element.clientWidth);
+    const measure = () => setOverflowing(element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight);
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     if (element.firstElementChild) observer.observe(element.firstElementChild);
@@ -65,6 +65,7 @@ const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table(
 ) {
   const box = useRef<HTMLDivElement>(null);
   const overflowing = useOverflowing(box);
+  const region = overflowing && (rest["aria-label"] !== undefined || rest["aria-labelledby"] !== undefined);
   return (
     <Box
       ref={box}
@@ -73,6 +74,9 @@ const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table(
       style={style}
       data-testid={testid}
       tabIndex={overflowing ? 0 : undefined}
+      role={region ? "region" : undefined}
+      aria-label={region ? rest["aria-label"] : undefined}
+      aria-labelledby={region ? rest["aria-labelledby"] : undefined}
     >
       <table ref={ref} className={joinClass(tableRoot, tableDensity[density], stickyHeader && tableStickyPaint)} {...rest}>
         {children}

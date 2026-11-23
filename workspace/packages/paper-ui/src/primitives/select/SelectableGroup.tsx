@@ -34,7 +34,9 @@ export function useSelectableGroup({ selectionMode = "single", selectedValues, d
     onChange: (next) => onSelectedValuesChange?.([...next]),
     equals: sameMembers,
   });
-  const selected = [...new Set(source)].filter((value) => !values || values.includes(value));
+  const seen = useRef(new Set<string>());
+  values?.forEach((value) => seen.current.add(value));
+  const selected = [...new Set(source)].filter((value) => !values || values.includes(value) || !seen.current.has(value));
   const normalized = selectionMode === "single" ? selected.slice(0, 1) : selected;
   const signature = JSON.stringify(normalized);
   const sourceSignature = JSON.stringify(source);
@@ -75,6 +77,7 @@ function GroupState({ children, ...options }: Omit<SelectableGroupOptions, "valu
 }
 const Root = forwardRef<HTMLElement, Omit<SelectableGroupProps, "as" | "ref"> & { as?: ElementType }>(function SelectableGroup({ selectionMode, selectedValues, defaultSelectedValues, onSelectedValuesChange, selectionRequired, disabled = false, children, ...props }, ref) {
   return <Roving {...props} ref={ref} role={props.role ?? "group"} disabled={disabled}
+    currentValue={props.currentValue ?? (selectedValues?.length && selectionMode !== "multiple" ? selectedValues[0] : undefined)}
     defaultCurrentValue={props.defaultCurrentValue ?? (selectedValues ?? defaultSelectedValues)?.[0]}>
     <GroupState {...{ selectionMode, selectedValues, defaultSelectedValues, onSelectedValuesChange, selectionRequired, disabled }}>{children}</GroupState>
   </Roving>;

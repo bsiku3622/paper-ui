@@ -6,7 +6,7 @@ Drag Primitive는 끌어 옮기기와 놓기를 맡는 2차 primitive입니다. 
 | --- | --- | --- | --- |
 | Draggable | useDraggable | mode, activation, disabled, move 또는 transfer 옵션 | move / surface. Handle은 별도 입력 대상 |
 | Droppable | useDroppable | 허용 작업과 onDrop lifecycle, disabled | keyboard 접근 가능한 div |
-| FileDrop | — | 놓은 파일만 건네는 Droppable. onFiles · accept · multiple · onReject · disabled | Droppable과 같은 div. 아무것도 칠하지 않고 아무 말도 하지 않음 |
+| FileDrop | — | 놓은 파일만 건네는 Droppable. onFiles · accept · multiple · onReject · disabled | 역할도 Tab 정지도 없는 div. 아무것도 칠하지 않고 아무 말도 하지 않음 |
 
 ## Drag: move와 transfer
 
@@ -37,7 +37,7 @@ Draggable은 기본 div이고 `as`로 다른 태그를 고릅니다. children �
 Draggable.Handle(`DraggableHandleProps`)은 부모 Draggable 내부에 있어야 하며 aria-label이 필수입니다. 기본은 native button이고 `as`로 다른 대상을 고를 수 있으며, `disabled`는 [공통 계약](README.md#공통-계약)의 투영을 따르고, Handle 자신의 `disabled`는 Draggable이 살아 있어도 그 Handle의 포인터와 키 입력을 모두 끕니다. Handle은 키보드 끌기를 React Aria의 press로 직접 다루므로 `Pressable`로 감싸지 않습니다(press 뒤에 click이 따라오면 끌기가 취소됩니다). Input 대상은 Handle, 측정과 이동 대상은 전체 Draggable입니다. Surface 모드도 자식 button·input·textarea·select·link·contenteditable·data-drag-ignore에서 시작한 입력은 이동으로 처리하지 않습니다. 내부 입력의 방향키도 부모를 이동시키지 않습니다.
 
 [contract:primitives.draggable.controlled]: #
-Move 모드는 position/defaultPosition/onPositionChange, axis=both/x/y, keyboardStep, onDragStart/onDragMove/onDragEnd/onDragCancel을 받습니다. Event는 position·시작점 기준 delta·pointerType을 제공합니다. 컴포넌트는 CSS translate로 이동하고, hook 사용자는 position을 자신의 요소에 적용합니다. 방향키로 이동하고, 포인터 이동 중 Escape는 시작 좌표로 복귀하며 onDragCancel을 호출합니다. Disabled 전환도 진행 중인 move를 취소합니다.
+Move 모드는 position/defaultPosition/onPositionChange, axis=both/x/y, keyboardStep, onDragStart/onDragMove/onDragEnd/onDragCancel을 받습니다. Event는 position·시작점 기준 delta·pointerType을 제공합니다. 컴포넌트는 CSS translate로 이동하고, hook 사용자는 position을 자신의 요소에 적용합니다. 방향키로 이동하고, 포인터 이동 중 Escape는 시작 좌표로 복귀하며 onDragCancel을 호출합니다. 이 Escape는 거기서 멈추므로 드래그가 일어나는 모달이나 팝오버는 닫히지 않고, 드래그가 끝난 뒤의 Escape가 닫습니다. 브라우저가 포인터를 취소해도(`pointercancel`) 같게 취소로 끝나며 onDragEnd는 부르지 않습니다. Disabled 전환도 진행 중인 move를 취소합니다.
 
 [contract:primitives.draggable.keyboard-step]: #
 방향키 한 번은 `keyboardStep`만큼 움직입니다. `keyboardStep`은 gap 단계 이름(`xs` · `sm` · `md` · `lg` …)이고 기본은 `sm`(8)이며, 키를 누르는 때 Draggable 요소 자리에서 재어 픽셀로 바뀝니다 — 하위 트리가 gap scale을 덮으면 걸음도 따라갑니다. 포인터 이동은 단계와 무관하게 포인터가 간 만큼입니다.
@@ -125,6 +125,9 @@ FileDrop은 끌어 놓은 파일만 받는 부품이고, [FileTrigger](press.md#
 | WebKit | 파일이 있다는 사실뿐, 종류는 없음 | 파일 드래그는 어떤 MIME type에도 맞는 것으로 치고 받습니다 | 위와 같음 |
 
 드래그 도중의 거절은 놓을 때의 거름과 짝입니다 — 둘 다 같은 `accept`로 판단하지만, 거름이 최종입니다. 폴더를 끄는 드래그도 파일을 실은 드래그라 구역이 켜지고, 놓으면 건너뜁니다.
+
+[contract:primitives.filedrop.region]: #
+FileDrop은 Droppable과 달리 role도 `tabIndex`도 갖지 않는 자리(region)입니다. 파일은 끌어 놓는 것이지 키로 놓는 것이 아니고, 구역 안에 [FileTrigger](press.md#filetrigger) 같은 버튼을 두는 것이 이 부품의 쓰임이라, 구역 자체가 버튼이면 버튼 안에 버튼이 들어가 Tab 정지가 둘이 됩니다. 키보드로 파일을 고르는 길은 안쪽 버튼이 맡습니다. 비활성은 아래 계약대로 `data-disabled`와 `aria-disabled`를 답니다.
 
 [contract:primitives.filedrop.nesting]: #
 FileDrop 안에 FileDrop을 두면 안쪽이 놓기를 받고 바깥은 듣지 못합니다. 안쪽 요소에서 일어난 드래그 이벤트는 React Aria가 거기서 멈추기 때문입니다. 바깥은 포인터가 안쪽으로 들어가는 순간 `isDropTarget`이 꺼지고, 안쪽을 벗어나면 다시 켜집니다. 안쪽이 거절한 파일도 바깥으로 넘어가지 않습니다. 안쪽에 맞지 않는 파일이 바깥의 몫이라면, 안쪽 영역 밖에서 놓는 수밖에 없습니다.

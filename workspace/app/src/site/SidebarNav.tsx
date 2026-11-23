@@ -13,7 +13,7 @@ export type SidebarState = { open: boolean; onOpenChange: (open: boolean) => voi
 
 export type SidebarLink = { label: string; to: string; status?: ChangeStatus };
 export type SidebarBlock = { heading?: string; links: SidebarLink[] };
-export type SidebarGroup = { label?: string; blocks: SidebarBlock[] };
+export type SidebarGroup = { id?: string; label?: string; blocks: SidebarBlock[] };
 
 const here = (pathname: string) => (pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname);
 
@@ -42,6 +42,8 @@ const FoldedChanges = ({ count }: { count: number }) => {
 
 export const changedIn = (group: SidebarGroup) => group.blocks.reduce((sum, block) => sum + block.links.filter((link) => link.status).length, 0);
 
+const keyOf = (group: SidebarGroup) => group.id ?? group.label;
+
 const holds = (group: SidebarGroup, current: string) => group.blocks.some((block) => block.links.some((link) => link.to === current));
 
 const FOLDED_KEY = "paper-site:sidebar-folded";
@@ -62,7 +64,8 @@ const writeFolded = (list: string, folded: string[]) => {
 
 const useFolded = (list: string, groups: SidebarGroup[], current: string) => {
   const [folded, setFolded] = useState<string[]>(() => readFolded(list));
-  const owner = groups.find((group) => group.label && holds(group, current))?.label;
+  const holder = groups.find((group) => keyOf(group) && holds(group, current));
+  const owner = holder && keyOf(holder);
   // Reopen on navigation only; reading `folded` here would reopen the group the moment it is folded.
   useEffect(() => {
     if (!owner) return;
@@ -81,9 +84,9 @@ const useFolded = (list: string, groups: SidebarGroup[], current: string) => {
   return [folded, toggle] as const;
 };
 
-export const SidebarNav = ({ label, groups, open, onOpenChange }: { label: string; groups: SidebarGroup[]; open: boolean; onOpenChange: (open: boolean) => void }) => {
+export const SidebarNav = ({ id, label, groups, open, onOpenChange }: { id: string; label: string; groups: SidebarGroup[]; open: boolean; onOpenChange: (open: boolean) => void }) => {
   const current = here(useLocation().pathname);
-  const [folded, toggle] = useFolded(label, groups, current);
+  const [folded, toggle] = useFolded(id, groups, current);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
     const list = nav.current;
@@ -99,9 +102,10 @@ export const SidebarNav = ({ label, groups, open, onOpenChange }: { label: strin
       {groups.map((group, index) => {
         const blocks = group.blocks.map((block, at) => <Block key={block.heading ?? at} block={block} current={current} />);
         const name = group.label;
-        const hidden = name && folded.includes(name) ? changedIn(group) : 0;
-        return name ? (
-          <Sidebar.Group key={name} collapsible title={hidden > 0 ? <>{name}<FoldedChanges count={hidden} /></> : name} open={!folded.includes(name)} onOpenChange={() => toggle(name)}>{blocks}</Sidebar.Group>
+        const key = keyOf(group);
+        const hidden = key && folded.includes(key) ? changedIn(group) : 0;
+        return name && key ? (
+          <Sidebar.Group key={key} collapsible title={hidden > 0 ? <>{name}<FoldedChanges count={hidden} /></> : name} open={!folded.includes(key)} onOpenChange={() => toggle(key)}>{blocks}</Sidebar.Group>
         ) : (
           <Sidebar.Group key={index}>{blocks}</Sidebar.Group>
         );

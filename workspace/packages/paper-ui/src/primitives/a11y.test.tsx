@@ -1,4 +1,5 @@
 import { createRef, forwardRef, useState, type ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Checkbox } from "../atoms/Checkbox";
@@ -19,6 +20,7 @@ import { LiveRegion, announce, clearAnnouncements } from "./a11y/LiveRegion";
 import { Portal } from "./a11y/Portal";
 import { Pressable } from "./press/Pressable";
 import { RovingFocus, useRovingFocusItem } from "./focus/RovingFocus";
+import { SelectableGroup } from "./select/SelectableGroup";
 import { VisuallyHidden } from "./a11y/VisuallyHidden";
 import { mergeProps } from "./composition";
 import { useFocusRing, useFocusWithin } from "./a11y/focus";
@@ -162,6 +164,50 @@ describe("roving focus under an outside current value", () => {
     rerender(group("b"));
     expect(document.activeElement).toBe(a);
     expect(screen.getByText("B").tabIndex).toBe(0);
+  });
+});
+
+describe("roving focus before it mounts", () => {
+  const tabIndexes = (html: string) => [...html.matchAll(/<button[^>]*tabindex="(-?\d)"/g)].map((match) => match[1]);
+
+  it("[primitives.roving-focus.server-tab-stop] renders one Tab stop on the server: the first enabled item, or the one the current value names", () => {
+    const group = (props: object, firstDisabled = false) => renderToString(<RovingFocus {...props}>
+      <RovingFocus.Item value="a" disabled={firstDisabled}>A</RovingFocus.Item><RovingFocus.Item value="b">B</RovingFocus.Item><RovingFocus.Item value="c">C</RovingFocus.Item>
+    </RovingFocus>);
+    expect(tabIndexes(group({}))).toEqual(["0", "-1", "-1"]);
+    expect(tabIndexes(group({}, true))).toEqual(["-1", "0", "-1"]);
+    expect(tabIndexes(group({ defaultCurrentValue: "c" }))).toEqual(["-1", "-1", "0"]);
+    expect(tabIndexes(group({ currentValue: "b" }))).toEqual(["-1", "0", "-1"]);
+  });
+
+  it("[primitives.roving-focus.server-tab-stop] renders the Tab stop of a SelectableGroup on its selected item on the server", () => {
+    const html = renderToString(<SelectableGroup selectedValues={["b"]}><SelectableGroup.Item value="a">A</SelectableGroup.Item><SelectableGroup.Item value="b">B</SelectableGroup.Item></SelectableGroup>);
+    expect(tabIndexes(html)).toEqual(["-1", "0"]);
+  });
+
+  it("[primitives.roving-focus.server-tab-stop] keeps one Tab stop after the first client render", () => {
+    render(<RovingFocus defaultCurrentValue="c"><RovingFocus.Item value="a">A</RovingFocus.Item><RovingFocus.Item value="b">B</RovingFocus.Item><RovingFocus.Item value="c">C</RovingFocus.Item></RovingFocus>);
+    expect(screen.getAllByRole("button").map((item) => item.tabIndex)).toEqual([-1, -1, 0]);
+  });
+
+  it("[primitives.roving-focus.root-options] tells the focus of an item whose value is the empty string", () => {
+    const change = vi.fn();
+    render(<RovingFocus onCurrentValueChange={change}><RovingFocus.Item value="">None</RovingFocus.Item><RovingFocus.Item value="b">B</RovingFocus.Item></RovingFocus>);
+    act(() => screen.getByText("B").focus());
+    act(() => screen.getByText("None").focus());
+    expect(change.mock.calls).toEqual([["b"], [""]]);
+  });
+
+  it("[primitives.roving-focus.current-fallback] falls back to the first enabled item for a null current value or one no enabled item has", () => {
+    const group = (current: string | null) => <RovingFocus currentValue={current}>
+      <RovingFocus.Item value="a" disabled>A</RovingFocus.Item><RovingFocus.Item value="b">B</RovingFocus.Item><RovingFocus.Item value="c">C</RovingFocus.Item>
+    </RovingFocus>;
+    const view = render(group(null));
+    expect(screen.getAllByRole("button").map((item) => item.tabIndex)).toEqual([-1, 0, -1]);
+    view.rerender(group("a"));
+    expect(screen.getAllByRole("button").map((item) => item.tabIndex)).toEqual([-1, 0, -1]);
+    view.rerender(group("zzz"));
+    expect(screen.getAllByRole("button").map((item) => item.tabIndex)).toEqual([-1, 0, -1]);
   });
 });
 
@@ -309,6 +355,13 @@ describe("field relationships", () => {
 
 describe("field control", () => {
   const log = () => vi.spyOn(console, "error").mockImplementation(() => {});
+
+  it("[primitives.form-field.relations] renders no description or error element, and no describedby entry, for an empty string", () => {
+    render(<FormField label="Email" description="" error="" invalid><Control /></FormField>);
+    const input = screen.getByLabelText("Email");
+    expect(input.hasAttribute("aria-describedby")).toBe(false);
+    expect(document.querySelectorAll("[data-part=description], [data-part=error]").length).toBe(0);
+  });
 
   it("[primitives.form-field.control] [primitives.form-field.context] ties Field, Textarea, Select, Checkbox, Radio and Switch to the field's id, relationships and state", () => {
     const controls: Array<[string, ReactNode]> = [

@@ -26,8 +26,12 @@ An example that skips disabled items of a toolbar and cycles at both ends.
 | dir | inherited | ltr / rtl; written to the DOM only when given, and when omitted the horizontal direction is decided by the direction inherited from the page |
 | loop | false | Cycle to the opposite side at the end |
 | disabled | false | Disables group navigation and the default Item |
-| currentValue / defaultCurrentValue | first enabled item | Controlled / uncontrolled Tab entry point |
-| onCurrentValueChange | none | Passes the value of the focused item |
+| currentValue / defaultCurrentValue | first enabled item | Controlled / uncontrolled Tab entry point. `currentValue` also accepts `null` |
+| onCurrentValueChange | none | Passes the value of the focused item, an empty-string value included |
+
+When `currentValue` is `null` or a value that no enabled item has, the Tab entry point falls back to the first enabled item.
+
+The server render and the first client render (before the items register) also have exactly one Tab entry point: the item of the `currentValue` or `defaultCurrentValue` when one is given, otherwise the first enabled item to render. Once registration finishes, the rule above takes over. If the given value matches no item, the server render has no entry point and the first enabled item takes it after registration.
 
 The group is a single element. When `as` chooses a layout Primitive such as Inline · Grid, that element lays out the items, and the default is div.
 

@@ -71,7 +71,7 @@ export function History({ jobs }: { jobs: { id: string; file: string; started: s
 ## 정렬
 
 [contract:components.table.sort]: #
-`Table.Header`에 `onSort`를 주면 내용이 버튼이 되고 그 끝에 방향 화살표(`sort`가 `ascending`이면 위, `descending`이면 아래, 없거나 `none`이면 위아래)가 붙습니다. `<th>`의 `aria-sort`는 `sort`를 따르고 `sort`를 주지 않은 정렬 칸은 `none`입니다. 누르면 `onSort()`가 불릴 뿐이라 어느 방향으로 바꿀지는 앱이 정하고, `sort`를 바꿔 넘깁니다. 버튼의 이름은 열 이름이고, 현재 방향은 `aria-sort`가 읽어 줍니다. `onSort` 없이 `sort`만 주면 화살표와 `aria-sort`만 있고 버튼은 없습니다. 정렬 중인 열의 글자는 `ink.primary`입니다.
+`Table.Header`에 `onSort`를 주면 내용이 버튼이 되고 그 끝에 방향 화살표(`sort`가 `ascending`이면 위, `descending`이면 아래, 없거나 `none`이면 위아래)가 붙습니다. `<th>`의 `aria-sort`는 `sort`를 따르고 `sort`를 주지 않은 정렬 칸은 `none`입니다. 누르면 `onSort()`가 불릴 뿐이라 어느 방향으로 바꿀지는 앱이 정하고, `sort`를 바꿔 넘깁니다. 버튼의 이름은 열 이름이고, 현재 방향은 `aria-sort`가 읽어 줍니다. `onSort` 없이 `sort`만 주면 화살표와 `aria-sort`만 있고 버튼은 없습니다. 정렬 중인(`ascending` · `descending`) 열의 글자는 `onSort`가 있든 없든 `ink.primary`입니다.
 
 ```tsx
 import { useState } from "react";
@@ -97,7 +97,7 @@ export function SortableHeader() {
 `Table.Cell`의 `truncate`는 칸의 글자를 한 줄로 자르고 줄임표를 붙입니다. 네이티브 표에서는 칸이 폭을 정해야 자를 수 있어서, 줄이는 칸의 열은 다른 열이 남긴 자리를 받습니다. 그 열의 하한이나 폭은 그 열의 머리에 `minWidth` · `width` · `maxWidth`(Box의 크기 이름이나 CSS 길이)로 줍니다. 열이 이 하한과 다른 열의 합보다 표가 좁아지면 표가 상자 안에서 옆으로 스크롤됩니다. 이런 제약 때문에 `layout` prop은 두지 않습니다. 잘린 글자의 전문은 앱이 `title` 등으로 알립니다.
 
 [contract:components.table.overflow]: #
-표가 상자보다 넓으면 스크롤 상자가 옆으로 스크롤되고, 그럴 때만 키보드가 닿는 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다. `Table.Header`와 `Table.Cell`은 `hideBelow`(breakpoint 이름)를 받아 그 창 폭보다 좁은 창에서 칸을 뺍니다. 한 열을 빼려면 머리와 칸 모두에 줍니다. 좁은 화면에 카드 목록을 보이는 일은 앱이 합니다.
+표가 상자보다 넓거나 `maxHeight`보다 길면 스크롤 상자가 옆으로 또는 위아래로 스크롤되고, 그럴 때만 키보드가 닿는 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다. 탭 정지가 된 상자는 표에 `aria-label`이나 `aria-labelledby`가 있을 때 같은 이름의 `region`이 되고(이름이 없으면 `role`도 붙지 않습니다), 표의 `aria-*` 이름은 `<table>`에도 그대로 남습니다. `Table.Header`와 `Table.Cell`은 `hideBelow`(breakpoint 이름)를 받아 그 창 폭보다 좁은 창에서 칸을 뺍니다. 한 열을 빼려면 머리와 칸 모두에 줍니다. 좁은 화면에 카드 목록을 보이는 일은 앱이 합니다.
 
 ## 머리 고정
 

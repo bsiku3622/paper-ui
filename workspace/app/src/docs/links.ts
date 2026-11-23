@@ -24,3 +24,11 @@ export const resolveDocHref = (fromFile: string, href: string): DocHref => {
 };
 
 export const docPath = (slug: string, hash?: string): string => `${slug ? `/docs/${slug}` : "/docs"}${hash ? `#${hash}` : ""}`;
+
+export const safeDecode = (value: string): string => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};

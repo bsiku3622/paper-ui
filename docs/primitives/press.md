@@ -52,10 +52,10 @@ return <button {...pressProps} type="button">{isActive ? "저장 중…" : "저�
 FileTrigger는 누르면 파일 선택창을 여는 부품입니다. native button 하나와 그 곁의 숨은 file input(`hidden` · `tabIndex=-1`)을 그립니다. 포커스와 키보드는 button이 받고, input은 Tab 순서와 접근성 트리에 들지 않습니다. ref와 native 속성은 button이 받고, `as`로 다른 태그를 줄 수도 있습니다. 선택창을 여는 일은 press이므로 Press에 서고, Pressable 위에 서는 다른 부품처럼 press 장치는 호출자가 올립니다.
 
 [contract:primitives.filetrigger.open]: #
-button을 누르면(마우스 · 터치 · Enter · Space · 보조 기술 어느 입력이든 click 한 번) input의 선택창이 한 번 열립니다. 호출자의 `onClick`이 먼저 실행되고 `preventDefault()`를 부르면 열지 않습니다. 선택창은 사용자의 입력이 만든 click 안에서만 열리므로 button의 click 말고 다른 길로 여는 방법은 없습니다.
+button을 누르면(마우스 · 터치 · Enter · Space · 보조 기술 어느 입력이든 click 한 번) input의 선택창이 한 번 열립니다. 호출자의 `onClick`이 먼저 실행되고 `preventDefault()`를 부르면 열지 않습니다. button이 아닌 태그(`as="div"`)에서는 Enter가 누를 때, Space가 뗄 때 click을 냅니다. native button과 같고, Space를 누른 채 다른 곳으로 옮기면 열리지 않습니다. 선택창은 사용자의 입력이 만든 click 안에서만 열리므로 button의 click 말고 다른 길로 여는 방법은 없습니다.
 
 [contract:primitives.filetrigger.files]: #
-고르면 `onFiles`가 고른 `File`의 진짜 배열(`Array.isArray`가 참인 `File[]`)을 한 번 받습니다. 곧바로 input을 비우므로 같은 파일을 연달아 두 번 골라도 두 번 다 `onFiles`가 불립니다. 선택창을 고르지 않고 닫으면(빈 선택) `onFiles`는 불리지 않습니다. 비운 뒤에도 `File` 객체는 그대로 쓸 수 있습니다. 같은 이유로 `name`은 받지 않습니다 — 비운 input은 폼에 아무것도 싣지 못하므로, 폼으로 파일을 보내는 자리는 `Field type="file"`입니다.
+고르면 `onFiles`가 고른 `File`의 진짜 배열(`Array.isArray`가 참인 `File[]`)을 한 번 받습니다. 곧바로 input을 비우므로 같은 파일을 연달아 두 번 골라도 두 번 다 `onFiles`가 불립니다. 선택창을 고르지 않고 닫으면(빈 선택) `onFiles`는 불리지 않습니다. 비운 뒤에도 `File` 객체는 그대로 쓸 수 있습니다. `name`과 `form`은 일반 속성으로 button에 달릴 뿐 파일을 폼에 싣지 못합니다 — 비운 input은 폼에 아무것도 싣지 못하므로, 폼으로 파일을 보내는 자리는 `Field type="file"`입니다.
 
 [contract:primitives.filetrigger.input-props]: #
 `accept` · `multiple` · `capture`(`user` · `environment`)는 input으로 가고, 나머지 속성과 className · style은 button으로 갑니다. 폴더 고르기(`webkitdirectory`)는 지원하지 않습니다.

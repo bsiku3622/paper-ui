@@ -328,14 +328,18 @@ export const tableStickyPaint = style({});
 export const tableHeaderPaint = style({
   color: tokens.color.ink.secondary,
   selectors: {
-    '&[scope="row"]': { color: tokens.color.ink.primary },
+    '&[scope="row"], &[aria-sort="ascending"], &[aria-sort="descending"]': { color: tokens.color.ink.primary },
     [`${tableStickyPaint} > thead > tr > &`]: { backgroundColor: tokens.color.bg.raised },
   },
   "@media": {
     ...selectedCellRing,
     [FORCED]: {
       color: SYSTEM_COLORS.canvasText,
-      selectors: { [inSelectedRow]: { color: SYSTEM_COLORS.highlightText }, [`${tableStickyPaint} > thead > tr > &`]: { backgroundColor: SYSTEM_COLORS.canvas } },
+      selectors: {
+        '&[scope="row"], &[aria-sort="ascending"], &[aria-sort="descending"]': { color: SYSTEM_COLORS.canvasText },
+        [inSelectedRow]: { color: SYSTEM_COLORS.highlightText },
+        [`${tableStickyPaint} > thead > tr > &`]: { backgroundColor: SYSTEM_COLORS.canvas },
+      },
     },
   },
 });

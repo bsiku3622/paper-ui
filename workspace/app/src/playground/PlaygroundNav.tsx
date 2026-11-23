@@ -23,4 +23,4 @@ const GROUPS: SidebarGroup[] = [
 
 const NAV_LABEL = { ko: "플레이그라운드 목차", en: "Playground contents" };
 
-export const PlaygroundNav = ({ open, onOpenChange }: SidebarState) => <SidebarNav label={useWords(NAV_LABEL)} groups={GROUPS} open={open} onOpenChange={onOpenChange} />;
+export const PlaygroundNav = ({ open, onOpenChange }: SidebarState) => <SidebarNav id="playground" label={useWords(NAV_LABEL)} groups={GROUPS} open={open} onOpenChange={onOpenChange} />;

@@ -200,6 +200,13 @@ function Shown({ rootRef, isExiting, forwardedRef, ...props }: ShownProps) {
   const [unanchored, setUnanchored] = useState(false);
   const [, place] = useReducer((count: number) => count + 1, 0);
   const reported = useRef(false);
+  const unnamed = useRef(false);
+  unnamed.current = role !== "listbox" && !attributes["aria-label"] && !attributes["aria-labelledby"];
+  useEffect(() => {
+    if (unnamed.current && process.env.NODE_ENV !== "production") {
+      console.error(paperError("A Floating dialog needs a name: give Floating.Content aria-label or aria-labelledby.").message);
+    }
+  }, []);
 
   const placed = !modal && state.isOpen && !unanchored;
   const element = useCallback(() => panelRef.current, []);
@@ -248,7 +255,7 @@ function Shown({ rootRef, isExiting, forwardedRef, ...props }: ShownProps) {
   const Panel = modal ? ModalPanel : PopoverPanel;
   const opener = () => (triggerRef.current?.isConnected ? triggerRef.current : anchorRef?.current ?? document.activeElement);
   return <ElevationContext.Provider value={elevation}>
-    <Portal container={portalContainer} opener={opener}>
+    <Portal container={portalContainer} opener={opener} topLayer={!modal}>
       <FocusScope contain={modal && state.isOpen} restoreFocus={restoreFocus}>
         <Panel as={as} state={state} elevation={elevation} rootRef={rootRef} panelRef={panelRef} forwardedRef={forwardedRef} behavior={behavior} initialFocusRef={initialFocusRef}
           takeFocus={autoFocus} underlayClassName={underlayClassName} isExiting={isExiting}

@@ -1,6 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { codeRule, emphasisRule, lineRule, tokens, typographyRule } from "@studio-baeks/paper-ui/tokens";
+import { codeRule, emphasisRule, focusRing, lineRule, tokens, typographyRule } from "@studio-baeks/paper-ui/tokens";
 
 export const prose = style({ color: tokens.color.ink.primary, ...typographyRule("lead") });
 globalStyle(`${prose} > *:first-child`, { marginTop: 0 });
@@ -29,6 +29,7 @@ globalStyle(`${prose} pre`, {
   overflow: "auto",
   margin: `0 0 ${tokens.layout.gap.lg}`,
 });
+globalStyle(`${prose} pre:focus-visible`, focusRing);
 globalStyle(`${prose} pre code`, { ...codeRule("block"), ...emphasisRule("regular"), background: "none", padding: 0 });
 
 globalStyle(`${prose} blockquote`, {
@@ -38,7 +39,7 @@ globalStyle(`${prose} blockquote`, {
   color: tokens.color.ink.secondary,
 });
 
-export const tableScroll = style({ overflowX: "auto", margin: `0 0 ${tokens.layout.gap.lg}` });
+export const tableScroll = style({ overflowX: "auto", margin: `0 0 ${tokens.layout.gap.lg}`, selectors: { "&:focus-visible": focusRing } });
 globalStyle(`${prose} table`, { width: "100%", borderCollapse: "collapse" });
 globalStyle(`${prose} th`, {
   textAlign: "left",

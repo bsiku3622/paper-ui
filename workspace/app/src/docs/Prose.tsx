@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { Link as RouterLink } from "react-router-dom";
 import remarkGfm from "remark-gfm";
@@ -21,7 +21,33 @@ const remarkDropComments = () => dropComments;
 const remarkPlugins = [remarkGfm, remarkDropComments];
 const rehypePlugins = [rehypeSlug];
 
-const componentsFor = (file: string): Components => ({
+const SCROLL_LABEL = {
+  ko: { code: "코드 (가로로 스크롤)", table: "표 (가로로 스크롤)" },
+  en: { code: "Code (scrolls sideways)", table: "Table (scrolls sideways)" },
+} as const;
+
+const Scroller = ({ kind, lang, className, testId, children, ...rest }: { kind: "code" | "table"; lang: "ko" | "en"; testId?: string; children: ReactNode } & HTMLAttributes<HTMLElement>) => {
+  const box = useRef<HTMLDivElement & HTMLPreElement>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const measure = () => setOverflows(element.scrollWidth > element.clientWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    if (element.firstElementChild) observer.observe(element.firstElementChild);
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, []);
+  const label = overflows ? { tabIndex: 0, role: "region", "aria-label": SCROLL_LABEL[lang][kind] } : {};
+  return kind === "code"
+    ? <pre ref={box} className={className} {...rest} {...label}>{children}</pre>
+    : <div ref={box} className={className} data-testid={testId} {...label}>{children}</div>;
+};
+
+const componentsFor = (file: string, lang: "ko" | "en"): Components => ({
   a: ({ href = "", children }) => {
     const target = resolveDocHref(file, href);
     switch (target.kind) {
@@ -35,11 +61,12 @@ const componentsFor = (file: string): Components => ({
         return <Link href={target.href} target="_blank" rel="noreferrer">{children}</Link>;
     }
   },
-  table: ({ children }) => <div className={s.tableScroll} data-testid="prose-table"><table>{children}</table></div>,
+  pre: ({ children }) => <Scroller kind="code" lang={lang}>{children}</Scroller>,
+  table: ({ children }) => <Scroller kind="table" lang={lang} className={s.tableScroll} testId="prose-table"><table>{children}</table></Scroller>,
 });
 
 export const Prose = ({ file, lang, children }: { file: string; lang?: string; children: string }) => {
-  const components = useMemo(() => componentsFor(file), [file]);
+  const components = useMemo(() => componentsFor(file, lang === "en" ? "en" : "ko"), [file, lang]);
   return (
     <div className={s.prose} data-testid="prose" lang={lang}>
       <ReactMarkdown remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins} components={components}>

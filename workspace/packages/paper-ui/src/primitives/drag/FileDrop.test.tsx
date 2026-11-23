@@ -277,3 +277,25 @@ describe("FileDrop", () => {
     expect(screen.getByTestId("surface").className).not.toBe("");
   });
 });
+
+describe("FileDrop as a region", () => {
+  it("[primitives.filedrop.region] is a plain region with no role and no Tab stop, so a button inside it is the only one, while a Droppable keeps its own", () => {
+    render(<>
+      <FileDrop data-testid="zone"><button type="button">Upload</button></FileDrop>
+      <FileDrop as="section" data-testid="section">x</FileDrop>
+      <Droppable data-testid="droppable">x</Droppable>
+    </>);
+    for (const id of ["zone", "section"]) {
+      expect(screen.getByTestId(id).hasAttribute("role"), id).toBe(false);
+      expect(screen.getByTestId(id).hasAttribute("tabindex"), id).toBe(false);
+    }
+    expect(screen.getAllByRole("button").map((element) => element.textContent)).toEqual(["Upload", "x"]);
+    expect(screen.getByTestId("droppable").getAttribute("tabindex")).toBe("0");
+  });
+
+  it("[primitives.filedrop.region] still marks a disabled zone with aria-disabled and data-disabled, and takes no tab stop", () => {
+    render(<FileDrop disabled data-testid="zone">x</FileDrop>);
+    const zone = screen.getByTestId("zone");
+    expect([zone.getAttribute("aria-disabled"), zone.getAttribute("data-disabled"), zone.hasAttribute("tabindex")]).toEqual(["true", "true", false]);
+  });
+});

@@ -84,5 +84,11 @@ selectionMode는 single / multiple이며 기본값은 single입니다. selectedV
 [contract:primitives.selectable-group.disabled]: #
 Root disabled는 전체 입력과 변경을 막고 Item disabled는 해당 버튼만 막습니다. Disabled는 기존 선택을 지우지 않습니다. 제거된 value는 정리하며 controlled 상태에서는 변경을 요청합니다. 중복 value를 사용하지 않습니다(개발 오류이고 한 항목만 인정합니다). Root의 orientation·dir·loop·currentValue 계약은 [RovingFocus](focus.md#그룹-focus-탐색)와 같습니다.
 
+[contract:primitives.selectable-group.unmounted-values]: #
+정리는 한 번 등록됐다가 떠난 value에만 합니다. 아직 항목이 올라오지 않은 value(controlled `selectedValues`가 항목보다 먼저 오는 경우)는 선택에 그대로 두고 `onSelectedValuesChange`도 부르지 않습니다.
+
+[contract:primitives.selectable-group.tab-stop]: #
+Controlled 단일 선택(`selectedValues`, `selectionMode` single)에서는 Tab 진입점이 선택된 항목을 따라갑니다(radio·tab뿐 아니라 toolbar 토글을 포함한 모든 role). 선택이 비면 따라갈 항목이 없으므로 focus를 따라갑니다. 바깥에서 선택을 바꿔도 DOM focus는 옮기지 않습니다. `currentValue`를 직접 주면 그 값이 앞서고, uncontrolled나 multiple에서는 [RovingFocus](focus.md#그룹-focus-탐색)처럼 focus를 따라갑니다.
+
 [contract:primitives.selectable-group.state]: #
 useSelectableGroup은 같은 상태 옵션과 선택적인 values 목록을 받고 selectedValues·isValueSelected(value)·setValueSelected(value, boolean)·toggleValue(value)을 반환합니다. 같은 상태가 한 요소(`useSelectable`)에도 있어서 이름을 갈랐습니다. Values를 제공하면 없는 key를 정리합니다. Hook 자체는 DOM·role·focus를 만들지 않습니다.

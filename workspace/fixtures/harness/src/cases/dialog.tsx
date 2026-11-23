@@ -1,4 +1,4 @@
-import { Button, Dialog, Field, Text } from "@studio-baeks/paper-ui";
+import { Button, DatePicker, Dialog, Field, Floating, Select, Text } from "@studio-baeks/paper-ui";
 import { useRef, useState } from "react";
 
 export const DialogCase = () => {
@@ -47,6 +47,28 @@ export const DialogCase = () => {
         <Button as={Dialog.Trigger} data-testid="locked-open">Locked</Button>
         <Dialog.Content title="Locked" dismissable={false} keyboardDismissDisabled data-testid="locked-dialog" actions={<Button as={Dialog.Close}>Close</Button>} />
       </Dialog>
+
+      <Dialog>
+        <Button as={Dialog.Trigger} data-testid="pickers-open">Schedule</Button>
+        <Dialog.Content title="Schedule" actions={<Button as={Dialog.Close}>Done</Button>}>
+          <Select aria-label="Dialog select" defaultValue="alpha">
+            <Select.Option value="alpha">Alpha</Select.Option>
+            <Select.Option value="beta">Beta</Select.Option>
+          </Select>
+          <DatePicker aria-label="Dialog date" defaultValue="2026-11-20" />
+        </Dialog.Content>
+      </Dialog>
+
+      <Floating>
+        <Floating.Trigger data-testid="modal-open">Modal panel</Floating.Trigger>
+        <Floating.Content presentation="modal" aria-label="Modal panel">
+          <Select aria-label="Panel select" defaultValue="alpha">
+            <Select.Option value="alpha">Alpha</Select.Option>
+            <Select.Option value="beta">Beta</Select.Option>
+          </Select>
+          <DatePicker aria-label="Panel date" defaultValue="2026-11-20" />
+        </Floating.Content>
+      </Floating>
 
       <Text data-testid="removed">removed {removed}</Text>
       <Text data-testid="changes">{changes.map(String).join(",")}</Text>

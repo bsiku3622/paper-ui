@@ -8,7 +8,7 @@ The Field Primitive is the second-order primitive that owns the connection of an
 
 ## Input and description relations
 
-FormField connects the IDs of label, input, description and error through context. When an input placed inside calls `useFormFieldControl`, the field's id, relations and state reach that input. The Field · Textarea · Select · Checkbox · Radio · Switch Atoms already call it, so they only need to be placed inside.
+FormField connects the IDs of label, input, description and error through context. When an input placed inside calls `useFormFieldControl`, the field's id, relations and state reach that input. The Field · Textarea · Select · Checkbox · Radio · Switch · Slider Atoms and DatePicker · DateRangePicker already call it, so they only need to be placed inside. The other controls, such as SegmentControl and Progress, do not take part and must be wired by hand with `useFormFieldControl`.
 
 An example that connects an error to the accessible description of the input.
 
@@ -21,7 +21,7 @@ An example that connects an error to the accessible description of the input.
 
 Field gets `aria-invalid` and the error boundary by itself when FormField is invalid, so status is not passed separately. The `status` and `aria-invalid` of an input fill in from each other, and giving one of them is enough. Checkbox · Radio · Switch have only `error` as `status`, but they follow the same rule.
 
-FormField renders label, children, description and error in a div. ClassName, style and ref point to the wrapper, and the id option decides the input ID. If omitted, a unique value is made with useId. The label's `htmlFor` points to that ID, and the input receives id · disabled · required · aria-invalid · aria-describedby. Description is included in the description ID only when it exists, and error only when it is invalid and exists. An external aria-describedby is also kept without duplicates. When the error is cleared, the message and the reference are removed together.
+FormField renders label, children, description and error in a div. ClassName, style and ref point to the wrapper, and the id option decides the input ID. If omitted, a unique value is made with useId. The label's `htmlFor` points to that ID, and the input receives id · disabled · required · aria-invalid · aria-describedby. Description is included in the description ID only when it exists, and error only when it is invalid and exists. An empty string counts as nothing: no element and no ID is made. An external aria-describedby is also kept without duplicates. When the error is cleared, the message and the reference are removed together.
 
 FormField is for one input. The input uses the field's id (giving another id is a development error and the field's id wins), disabled and required are the input's value plus the field's value (OR), and aria-describedby follows the input's own id with the field's id, without duplicates. Two inputs in one field is a development error. A field does not cross a Portal. An input moved by Portal, like a panel opened from a field, has no relation to that field, and a FormField inside a Portal binds its own input separately.
 

@@ -124,6 +124,35 @@ describe("the root attribute", () => {
     expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("dark");
   });
 
+  it("[foundations.theme.one-store] takes the configuration of a Provider that replaces the old one by key", () => {
+    mockMedia(false);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    let control: ThemeControl | undefined;
+    const Probe = () => {
+      control = useTheme();
+      return null;
+    };
+    const { rerender } = render(<PaperProvider key="a" storageKey="A" defaultTheme="dark"><Probe /></PaperProvider>);
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("dark");
+    rerender(<PaperProvider key="b" storageKey="B" defaultTheme="light"><Probe /></PaperProvider>);
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("light");
+    expect(control).toMatchObject({ theme: "light", resolved: "light" });
+    act(() => control?.setTheme("dark"));
+    expect(localStorage.getItem("B")).toBe("dark");
+    expect(localStorage.getItem("A")).toBeNull();
+    expect(error).not.toHaveBeenCalled();
+  });
+
+  it("[foundations.theme.one-store] ignores a changed defaultTheme on one mounted Provider and says so once", () => {
+    mockMedia(false);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { rerender } = render(<PaperProvider storageKey={null} defaultTheme="dark" />);
+    rerender(<PaperProvider storageKey={null} defaultTheme="light" />);
+    rerender(<PaperProvider storageKey={null} defaultTheme="light" />);
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("dark");
+    expect(error).toHaveBeenCalledTimes(1);
+  });
+
   it("[foundations.theme.one-store] is removed again on unmount when there was none, and survives StrictMode's second mount", () => {
     mockMedia(false);
     const view = render(<StrictMode><PaperProvider storageKey={null} defaultTheme="dark" /></StrictMode>);

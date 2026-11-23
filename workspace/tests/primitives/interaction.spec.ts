@@ -459,3 +459,33 @@ test("[primitives.composition.merge-props] hook composition keeps press and focu
   await expect(page.getByText("실행: 2", { exact: true })).toBeVisible();
   await expect(button).toHaveAttribute("data-focus-visible", "true");
 });
+
+for (const [opener, panelName, kind] of [["pickers-open", "Schedule", "Dialog"], ["modal-open", "Modal panel", "Floating modal"]] as const) {
+  test(`[primitives.floating.nesting] a Select and a DatePicker list opened inside a ${kind} can be clicked and are not inert`, async ({ page }) => {
+    await openHarness(page, "dialog");
+    await page.getByTestId(opener).click();
+    const panel = page.getByRole("dialog", { name: panelName });
+    await expect(panel).toBeVisible();
+    const prefix = kind === "Dialog" ? "Dialog" : "Panel";
+
+    await panel.getByRole("combobox", { name: `${prefix} select` }).click();
+    const list = page.getByRole("listbox");
+    await expect(list).toBeVisible();
+    const root = list.locator("xpath=ancestor::*[parent::body][1]");
+    expect(await root.evaluate((element) => !!element.closest("[inert]") || element.getAttribute("aria-hidden") === "true")).toBe(false);
+    await list.getByRole("option", { name: "Beta" }).click();
+    await expect(panel.getByRole("combobox", { name: `${prefix} select` })).toContainText("Beta");
+    await expect(panel).toBeVisible();
+
+    const date = panel.getByRole("button", { name: `${prefix} date` });
+    await date.click();
+    const calendar = page.getByRole("dialog", { name: `${prefix} date` });
+    await expect(calendar).toBeVisible();
+    const calendarRoot = calendar.locator("xpath=ancestor::*[parent::body][1]");
+    expect(await calendarRoot.evaluate((element) => !!element.closest("[inert]") || element.getAttribute("aria-hidden") === "true")).toBe(false);
+    await calendar.getByRole("button", { name: /11월 3일|November 3,/ }).click();
+    await expect(calendar).toBeHidden();
+    await expect(date).toContainText(/2026\. 11\. 3\.|Nov 3, 2026/);
+    await expect(panel).toBeVisible();
+  });
+}

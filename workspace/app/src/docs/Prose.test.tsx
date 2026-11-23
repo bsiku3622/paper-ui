@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { parseDoc } from "./parse";
 import { Prose } from "./Prose";
@@ -60,5 +60,25 @@ describe("Prose", () => {
     const { container } = render(<MemoryRouter><Prose file={file}>{body}</Prose></MemoryRouter>);
     expect(container.innerHTML).not.toMatch(/<!--|&lt;!--/);
     expect(container.textContent).not.toContain("generated:");
+  });
+});
+
+afterEach(() => vi.restoreAllMocks());
+
+describe("Prose scroll boxes", () => {
+  it("makes a code block and a table that overflow focusable regions with a name, and leaves the rest alone", () => {
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(500);
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(100);
+    const { container } = render(<MemoryRouter><Prose file="atoms/README.md" lang="en">{"```\nlong line\n```\n\n| a |\n| - |\n| b |\n"}</Prose></MemoryRouter>);
+    const pre = container.querySelector("pre")!;
+    expect(pre.getAttribute("tabindex")).toBe("0");
+    expect(pre.getAttribute("role")).toBe("region");
+    expect(pre.getAttribute("aria-label")).toBe("Code (scrolls sideways)");
+    expect(container.querySelector("[data-testid=prose-table]")?.getAttribute("aria-label")).toBe("Table (scrolls sideways)");
+  });
+
+  it("leaves a block that fits out of the tab order", () => {
+    const { container } = render(<MemoryRouter><Prose file="atoms/README.md">{"```\nshort\n```\n"}</Prose></MemoryRouter>);
+    expect(container.querySelector("pre")?.hasAttribute("tabindex")).toBe(false);
   });
 });

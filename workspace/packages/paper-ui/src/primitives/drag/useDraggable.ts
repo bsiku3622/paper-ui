@@ -66,9 +66,14 @@ export function useDraggable(options: DraggableOptions = {}): DraggableResult {
   }, [disabled, mode, cancel]);
   useEffect(() => {
     if (!isMoving) return;
-    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); cancel(); } };
+    // Escape must not reach the modal or popover the drag happens in.
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancel(); } };
     window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
+    window.addEventListener("pointercancel", cancel, true);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("pointercancel", cancel, true);
+    };
   }, [isMoving, cancel]);
   const { moveProps } = useAriaMove({
     onMoveStart(e) {

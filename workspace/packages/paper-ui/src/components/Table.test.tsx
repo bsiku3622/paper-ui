@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -141,6 +141,53 @@ describe("Table", () => {
     expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual(["Started", "File"]);
     fireEvent.click(screen.getByRole("button", { name: "File" }));
     expect(onSort).toHaveBeenCalledTimes(1);
+  });
+
+  it("[components.table.overflow] is a named region and a tab stop only while the box overflows, sideways or vertically", () => {
+    const observers: Array<() => void> = [];
+    vi.stubGlobal("ResizeObserver", class { constructor(callback: () => void) { observers.push(callback); } observe() {} disconnect() {} });
+    const size = { scrollWidth: 100, clientWidth: 100, scrollHeight: 100, clientHeight: 100 };
+    for (const key of Object.keys(size) as Array<keyof typeof size>) {
+      vi.spyOn(HTMLElement.prototype, key, "get").mockImplementation(() => size[key]);
+    }
+    const { container } = render(sample());
+    const box = container.firstElementChild as HTMLElement;
+    expect(box.hasAttribute("tabindex")).toBe(false);
+    expect(box.hasAttribute("role")).toBe(false);
+    expect(box.hasAttribute("aria-label")).toBe(false);
+    expect(box.hasAttribute("aria-labelledby")).toBe(false);
+    size.scrollHeight = 300;
+    act(() => observers.forEach((callback) => callback()));
+    expect(box.getAttribute("tabindex")).toBe("0");
+    expect(box.getAttribute("role")).toBe("region");
+    expect(box.getAttribute("aria-label")).toBe("History");
+    expect(screen.getByRole("table", { name: "History" })).toBeTruthy();
+    size.scrollHeight = 100;
+    size.scrollWidth = 300;
+    act(() => observers.forEach((callback) => callback()));
+    expect(box.getAttribute("tabindex")).toBe("0");
+    cleanup();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("[components.table.overflow] gives an unnamed overflowing box no region role, and names it by aria-labelledby when the table is", () => {
+    const observers: Array<() => void> = [];
+    vi.stubGlobal("ResizeObserver", class { constructor(callback: () => void) { observers.push(callback); } observe() {} disconnect() {} });
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(() => 300);
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => 100);
+    const { container, rerender } = render(sample({ "aria-label": undefined }));
+    const box = container.firstElementChild as HTMLElement;
+    act(() => observers.forEach((callback) => callback()));
+    expect(box.getAttribute("tabindex")).toBe("0");
+    expect(box.hasAttribute("role")).toBe(false);
+    expect(box.hasAttribute("aria-labelledby")).toBe(false);
+    rerender(sample({ "aria-label": undefined, "aria-labelledby": "caption" }));
+    expect(box.getAttribute("role")).toBe("region");
+    expect(box.getAttribute("aria-labelledby")).toBe("caption");
+    cleanup();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it("[components.table.sticky] marks a table whose header sticks", () => {

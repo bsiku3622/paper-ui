@@ -151,6 +151,14 @@ export const TableCase = () => (
     </div>
 
     <div style={{ ...frame, width: 360 }}>
+      <Table aria-label="Sort only">
+        <Table.Head>
+          <Table.Row><Table.Header sort="ascending" data-testid="sort-only">Item</Table.Header><Table.Header data-testid="unsorted-plain">Count</Table.Header></Table.Row>
+        </Table.Head>
+      </Table>
+    </div>
+
+    <div style={{ ...frame, width: 360 }}>
       <Table aria-label="Sticky" stickyHeader maxHeight="160px" data-testid="sticky">
         <Table.Head>
           <Table.Row><Table.Header data-testid="sticky-header">Item</Table.Header><Table.Header numeric>Count</Table.Header></Table.Row>

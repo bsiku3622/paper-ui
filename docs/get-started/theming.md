@@ -23,11 +23,13 @@ paper-ui의 테마는 두 가지를 구분합니다. **선택**은 사용자가 
 | `storageKey` | `pui-theme` | 선택을 담는 localStorage 키. `null`이면 저장하지 않습니다 |
 | `controlShape` | 없음 | 앱 전체 컨트롤의 기본 모서리. sharp · small · rounded · pill이고, 컨트롤에 준 `shape`가 이깁니다([Shape](../foundations/shape.md#radius)) |
 
+`defaultTheme`와 `storageKey`는 Provider가 붙을 때 읽습니다. Provider가 마운트돼 있는 동안 바꾼 값은 무시되고, 개발 중에 오류가 한 번 남습니다.
+
 [contract:foundations.theme.storage]: #
 선택은 `setTheme`가 부를 때만 `storageKey`로 localStorage에 쓰입니다. `storageKey`가 `null`이면 저장소를 읽지도 쓰지도 않고, 선택은 그 페이지에만 남습니다. 저장소가 막혀 있어도(사생활 보호 모드 등) 오류 없이 같은 방식으로 동작합니다.
 
 [contract:foundations.theme.one-store]: #
-문서 하나에는 테마 저장소가 하나뿐입니다. `PaperProvider`는 중첩하거나 나란히 몇 개를 놓아도 그 저장소 하나에 붙어 같은 선택과 같은 모드를 봅니다. 마지막 Provider가 사라지면 `<html>`의 속성은 Provider가 붙기 전의 값으로 돌아갑니다. 설정이 서로 다른 Provider를 두면 먼저 설정한 쪽이 이기고, 개발 중에 오류가 한 번 남습니다.
+문서 하나에는 테마 저장소가 하나뿐입니다. `PaperProvider`는 중첩하거나 나란히 몇 개를 놓아도 그 저장소 하나에 붙어 같은 선택과 같은 모드를 봅니다. 마지막 Provider가 사라지면 `<html>`의 속성은 Provider가 붙기 전의 값으로 돌아갑니다. Provider를 `key`로 바꿔 끼우면 새 Provider의 `storageKey`와 `defaultTheme`이 이어받습니다. 이전 Provider가 붙어 있는 동안 설정이 서로 다른 Provider를 두면 먼저 붙은 쪽이 이기고, 개발 중에 오류가 한 번 남습니다.
 
 ## 첫 화면 전에 적용하기
 
@@ -82,7 +84,7 @@ export const Document = ({ children }: { children: React.ReactNode }) => (
 | `useResolvedTheme()` | 어디서나 | 가장 가까운 Surface `theme`의 모드, 없으면 Provider의 모드, 없으면 `<html>` 속성(속성이 없으면 OS 설정) |
 
 [contract:foundations.theme.hooks]: #
-`useTheme`을 Provider 밖에서 부르면 오류입니다. 선택을 바꾸는 주인이 Provider이기 때문입니다. `useResolvedTheme`은 읽기만 하므로 Provider 없이도 실제 모드를 답합니다.
+`useTheme`을 Provider 밖에서 부르면 오류입니다. 선택을 바꾸는 주인이 Provider이기 때문입니다. `useResolvedTheme`은 읽기만 하므로 Provider 없이도 실제 모드를 답합니다. Surface의 `theme` 안에서는 둘의 답이 갈립니다. `useTheme().resolved`는 늘 `<html>`의 모드이고, `useResolvedTheme()`은 가장 가까운 Surface의 모드입니다.
 
 [contract:foundations.theme.server-render]: #
 서버 렌더는 `<html>`을 읽지 못해 Provider의 `defaultTheme`로 답하고, `system`이면 `light`로 답합니다. `matchMedia`가 없는 창도 `light`로 답합니다. 하이드레이션 직후 실제 모드로 한 번 다시 그립니다.

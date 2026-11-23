@@ -8,6 +8,7 @@ import { docPath } from "./links";
 
 const groupsIn = (locale: SiteLocale): SidebarGroup[] =>
   DOC_GROUPS.map((group) => ({
+    id: group.id || undefined,
     label: (locale === "ko" ? group.ko : group.label) || undefined,
     blocks: [{ links: DOCS.filter((doc) => doc.group === group.id).map((doc) => ({ label: locale === "en" ? (doc.titleEn ?? doc.title) : doc.title, to: docPath(doc.slug), status: changeStatus(docPath(doc.slug)) })) }],
   }));
@@ -17,5 +18,5 @@ const LABEL = { ko: "문서 목차", en: "Contents" } as const;
 
 export const DocsNav = ({ open, onOpenChange }: SidebarState) => {
   const { locale } = useSiteLocale();
-  return <SidebarNav label={LABEL[locale]} groups={GROUPS[locale]} open={open} onOpenChange={onOpenChange} />;
+  return <SidebarNav id="docs" label={LABEL[locale]} groups={GROUPS[locale]} open={open} onOpenChange={onOpenChange} />;
 };

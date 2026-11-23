@@ -9,7 +9,7 @@ Field Primitive는 입력과 그 설명 · 오류의 연결을 맡는 2차 primi
 ## 입력과 설명의 관계
 
 [contract:primitives.form-field.context]: #
-FormField는 label · 입력 · 설명 · 오류의 ID를 context로 연결합니다. 안에 둔 입력이 `useFormFieldControl`을 부르면 field의 id와 관계, 상태가 그 입력에 닿습니다. Field · Textarea · Select · Checkbox · Radio · Switch Atom은 이미 부르고 있어서, 안에 두기만 하면 됩니다.
+FormField는 label · 입력 · 설명 · 오류의 ID를 context로 연결합니다. 안에 둔 입력이 `useFormFieldControl`을 부르면 field의 id와 관계, 상태가 그 입력에 닿습니다. Field · Textarea · Select · Checkbox · Radio · Switch · Slider Atom과 DatePicker · DateRangePicker는 이미 부르고 있어서, 안에 두기만 하면 됩니다. SegmentControl · Progress 같은 나머지 컨트롤은 참여하지 않으므로, 필요하면 `useFormFieldControl`로 직접 이어야 합니다.
 
 오류를 입력창의 접근성 설명에 연결하는 예시입니다.
 
@@ -24,7 +24,7 @@ FormField는 label · 입력 · 설명 · 오류의 ID를 context로 연결합�
 Field는 FormField가 invalid일 때 `aria-invalid`와 error 경계를 스스로 얻으므로 status를 따로 넘기지 않습니다. 입력의 `status`와 `aria-invalid`는 서로에게서 채워지고, 둘 중 하나만 주면 됩니다. Checkbox · Radio · Switch는 `status`가 `error`뿐이지만 같은 규칙을 따릅니다.
 
 [contract:primitives.form-field.relations]: #
-FormField는 div에 label · children · description · error를 렌더링합니다. ClassName · style · ref는 wrapper를 가리키며 id 옵션은 입력 ID를 정합니다. 생략하면 useId로 고유 값을 만듭니다. label의 `htmlFor`는 그 ID를 가리키고, 입력은 id · disabled · required · aria-invalid · aria-describedby를 받습니다. Description은 존재할 때만, error는 invalid이며 존재할 때만 설명 ID에 포함합니다. 외부 aria-describedby도 중복 없이 유지합니다. 오류 해제 시 메시지와 참조를 함께 제거합니다.
+FormField는 div에 label · children · description · error를 렌더링합니다. ClassName · style · ref는 wrapper를 가리키며 id 옵션은 입력 ID를 정합니다. 생략하면 useId로 고유 값을 만듭니다. label의 `htmlFor`는 그 ID를 가리키고, 입력은 id · disabled · required · aria-invalid · aria-describedby를 받습니다. Description은 존재할 때만, error는 invalid이며 존재할 때만 설명 ID에 포함합니다. 빈 문자열은 없는 것과 같아서 요소도 ID도 만들지 않습니다. 외부 aria-describedby도 중복 없이 유지합니다. 오류 해제 시 메시지와 참조를 함께 제거합니다.
 
 [contract:primitives.form-field.control]: #
 FormField는 입력 하나를 위한 것입니다. 입력은 field의 id를 쓰고(다른 id를 주면 개발 오류이고 field의 id가 이깁니다), disabled와 required는 입력의 값과 field의 값을 더한 것(OR)이며, aria-describedby는 입력 자신의 id 뒤에 field의 id를 중복 없이 잇습니다. 한 field 안에 입력이 둘이면 개발 오류입니다. field는 Portal을 넘지 않습니다. field에서 연 패널처럼 Portal로 옮겨진 입력은 그 field와 관계가 없고, Portal 안의 FormField는 자기 입력을 따로 묶습니다.

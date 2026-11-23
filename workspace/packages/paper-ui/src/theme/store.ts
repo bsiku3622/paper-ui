@@ -8,6 +8,7 @@ export type ThemeStoreOptions = {
 
 export type ThemeStore = {
   configure: (options: ThemeStoreOptions) => void;
+  settle: () => void;
   attach: () => () => void;
   getPreference: () => ThemePreference;
   setPreference: (preference: ThemePreference) => void;
@@ -21,6 +22,8 @@ const createThemeStore = (doc: Document | undefined): ThemeStore => {
   let config: ThemeStoreOptions = { storageKey: THEME_STORAGE_KEY, defaultTheme: "system" };
   let configured = false;
   let reported = false;
+  let pending: ThemeStoreOptions | null = null;
+  let conflicted = false;
   let preference: ThemePreference | null = null;
   let attached = 0;
   let released = false;
@@ -76,18 +79,35 @@ const createThemeStore = (doc: Document | undefined): ThemeStore => {
         configured = true;
         released = false;
         reported = false;
+        pending = null;
+        conflicted = false;
         preference = null;
         return;
       }
       if (next.storageKey === config.storageKey && next.defaultTheme === config.defaultTheme) return;
+      pending = next;
+      conflicted = true;
+    },
+
+    settle: () => {
+      if (!conflicted) return;
+      pending = null;
+      conflicted = false;
       if (process.env.NODE_ENV === "production" || reported) return;
       reported = true;
-      console.error("[paper-ui] More than one <PaperProvider> is configured differently. They share one theme store, so the first storageKey and defaultTheme win.");
+      console.error("[paper-ui] A <PaperProvider> storageKey or defaultTheme differs from the one in use. They share one theme store, so the values it attached with win and later changes are ignored.");
     },
 
     attach: () => {
       if (attached++ === 0) {
         released = false;
+        if (pending) {
+          config = pending;
+          pending = null;
+          conflicted = false;
+          reported = false;
+          preference = null;
+        }
         if (doc) {
           before = doc.documentElement.getAttribute(THEME_ATTRIBUTE);
           writeRoot(resolvePreference(getPreference(), prefersDark()));

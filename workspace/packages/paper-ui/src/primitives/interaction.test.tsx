@@ -445,12 +445,39 @@ describe("disabled targets", () => {
       expect(fireEvent.keyDown(element, { key: "Enter" }), name).toBe(false);
       expect(element.getAttribute("aria-pressed"), name).toBe("true");
       expect(fireEvent.keyDown(element, { key: " " }), name).toBe(false);
+      fireEvent.keyUp(element, { key: " " });
       expect(element.getAttribute("aria-pressed"), name).toBe("false");
       expect(fireEvent.keyDown(element, { key: "Enter", repeat: true }), name).toBe(false);
       expect(element.getAttribute("aria-pressed"), `${name} after a held key`).toBe("false");
       expect(fireEvent.keyDown(element, { key: "a" }), name).toBe(true);
       expect(element.getAttribute("aria-pressed"), name).toBe("false");
     }
+  });
+
+  it("[primitives.target.projection] [primitives.target.own-keys] clicks a div on Space at key up, as a native button does, and not when the key went down elsewhere", () => {
+    const click = vi.fn();
+    render(<><Selectable as="div" onClick={click}>pick</Selectable><FileTrigger as="div">file</FileTrigger><span tabIndex={0}>other</span></>);
+    for (const name of ["pick", "file"]) {
+      const element = screen.getByText(name);
+      click.mockClear();
+      const chooser = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+      expect(fireEvent.keyDown(element, { key: " " }), name).toBe(false);
+      expect(click, `${name} on key down`).not.toHaveBeenCalled();
+      fireEvent.keyUp(element, { key: " " });
+      if (name === "pick") expect(click, name).toHaveBeenCalledTimes(1);
+      else expect(chooser, name).toHaveBeenCalledTimes(1);
+      chooser.mockRestore();
+    }
+    const element = screen.getByText("pick");
+    click.mockClear();
+    fireEvent.keyUp(element, { key: " " });
+    expect(click).not.toHaveBeenCalled();
+    fireEvent.keyDown(element, { key: " " });
+    fireEvent.blur(element);
+    fireEvent.keyUp(element, { key: " " });
+    expect(click).not.toHaveBeenCalled();
+    fireEvent.keyDown(element, { key: "Enter" });
+    expect(click).toHaveBeenCalledTimes(1);
   });
 
   it("[primitives.target.projection] [primitives.target.own-keys] opens a Floating from a Trigger over a div on Enter, and closes it from a Close over a div on Space", () => {
@@ -461,6 +488,7 @@ describe("disabled targets", () => {
     fireEvent.keyDown(screen.getByText("open"), { key: "Enter" });
     expect(screen.getByRole("dialog", { name: "Panel" })).toBeTruthy();
     fireEvent.keyDown(screen.getByText("close"), { key: " " });
+    fireEvent.keyUp(screen.getByText("close"), { key: " " });
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
@@ -731,6 +759,48 @@ describe("selectable groups", () => {
     expect(screen.getByText("B").getAttribute("aria-pressed")).toBe("false");
   });
 
+  it("[primitives.selectable-group.unmounted-values] keeps a controlled value whose item has not mounted yet, and tells nothing about it", () => {
+    const change = vi.fn();
+    const group = (both: boolean) => <SelectableGroup selectedValues={["b"]} onSelectedValuesChange={change}>
+      <SelectableGroup.Item value="a">A</SelectableGroup.Item>{both && <SelectableGroup.Item value="b">B</SelectableGroup.Item>}
+    </SelectableGroup>;
+    const view = render(group(false));
+    view.rerender(group(true));
+    expect(change).not.toHaveBeenCalled();
+    expect(screen.getByText("B").getAttribute("aria-pressed")).toBe("true");
+    view.rerender(group(false));
+    expect(change).toHaveBeenLastCalledWith([]);
+  });
+
+  it("[primitives.selectable-group.tab-stop] moves the Tab stop with a controlled single selection and leaves the focus alone", () => {
+    const group = (value: string) => <SelectableGroup selectedValues={[value]}>
+      <SelectableGroup.Item value="a">A</SelectableGroup.Item><SelectableGroup.Item value="b">B</SelectableGroup.Item>
+    </SelectableGroup>;
+    const view = render(group("a"));
+    const [a, b] = [screen.getByText("A"), screen.getByText("B")];
+    expect([a.tabIndex, b.tabIndex]).toEqual([0, -1]);
+    act(() => a.focus());
+    view.rerender(group("b"));
+    expect([a.tabIndex, b.tabIndex]).toEqual([-1, 0]);
+    expect(document.activeElement).toBe(a);
+  });
+
+  it("[primitives.selectable-group.tab-stop] follows focus while nothing is selected, lets a currentValue win and leaves multiple selection alone", () => {
+    const items = <><SelectableGroup.Item value="a">A</SelectableGroup.Item><SelectableGroup.Item value="b">B</SelectableGroup.Item><SelectableGroup.Item value="c">C</SelectableGroup.Item></>;
+    const stops = () => ["A", "B", "C"].map((name) => screen.getByText(name).tabIndex);
+    const empty = render(<SelectableGroup selectedValues={[]}>{items}</SelectableGroup>);
+    expect(stops()).toEqual([0, -1, -1]);
+    act(() => screen.getByText("C").focus());
+    expect(stops()).toEqual([-1, -1, 0]);
+    empty.unmount();
+    const winner = render(<SelectableGroup selectedValues={["a"]} currentValue="c">{items}</SelectableGroup>);
+    expect(stops()).toEqual([-1, -1, 0]);
+    winner.unmount();
+    render(<SelectableGroup selectionMode="multiple" selectedValues={["a"]}>{items}</SelectableGroup>);
+    act(() => screen.getByText("B").focus());
+    expect(stops()).toEqual([-1, 0, -1]);
+  });
+
   it("[primitives.selectable-group.state] hook supports the same group state without component wrappers", () => {
     function Example() {
       const state = useSelectableGroup({ selectionMode: "multiple" });
@@ -817,6 +887,33 @@ describe("a move drag that is cancelled", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(panel.getAttribute("data-x")).toBe("30");
     expect(events).toEqual(["start", "move", "end"]);
+  });
+
+  it("[primitives.draggable.input-paths] [primitives.draggable.controlled] a pointercancel during a move cancels it like Escape: onDragCancel, no onDragEnd, the box back at its start", () => {
+    const events: string[] = [];
+    render(<Panel events={events} />);
+    const panel = screen.getByLabelText("Panel");
+    fireEvent.pointerDown(panel, { ...pointer, clientX: 10, clientY: 10 });
+    fireEvent.pointerMove(window, { ...pointer, clientX: 40, clientY: 10 });
+    fireEvent.pointerCancel(window, { ...pointer });
+    expect(panel.getAttribute("data-x")).toBe("0");
+    expect(events).toEqual(["start", "move", "cancel"]);
+  });
+
+  it("[primitives.draggable.input-paths] [primitives.draggable.controlled] Escape that cancels a move does not reach the Floating the Draggable is in", () => {
+    const events: string[] = [];
+    const open = vi.fn();
+    render(<Floating defaultOpen onOpenChange={open}>
+      <Floating.Content presentation="modal" aria-label="Host"><Panel events={events} /></Floating.Content>
+    </Floating>);
+    const panel = screen.getByLabelText("Panel");
+    fireEvent.pointerDown(panel, { ...pointer, clientX: 10, clientY: 10 });
+    fireEvent.pointerMove(window, { ...pointer, clientX: 40, clientY: 10 });
+    fireEvent.keyDown(panel, { key: "Escape" });
+    expect(events).toEqual(["start", "move", "cancel"]);
+    expect(open).not.toHaveBeenCalled();
+    fireEvent.keyDown(panel, { key: "Escape" });
+    expect(open).toHaveBeenCalledWith(false);
   });
 
   it("[primitives.draggable.input-paths] [primitives.draggable.controlled] switching a Draggable off in the middle of a move cancels it", () => {
@@ -1017,6 +1114,75 @@ describe("floating options", () => {
     };
     expect(open({})).toBe(true);
     expect(open({ autoFocus: false })).toBe(false);
+  });
+
+  it("[primitives.floating.dismiss] a modal opened with autoFocus={false} leaves focus outside and does not hear Escape until focus is inside", () => {
+    const changes: boolean[] = [];
+    render(
+      <Floating onOpenChange={(open) => changes.push(open)}>
+        <Floating.Trigger>Anchor</Floating.Trigger>
+        <Floating.Content presentation="modal" aria-label="Panel" autoFocus={false}><button>Inside</button></Floating.Content>
+      </Floating>,
+    );
+    fireEvent.click(screen.getByText("Anchor"));
+    const panel = screen.getByRole("dialog", { name: "Panel" });
+    expect(panel.contains(document.activeElement)).toBe(false);
+    fireEvent.keyDown(screen.getByText("Anchor"), { key: "Escape" });
+    expect(screen.getByRole("dialog", { name: "Panel" })).toBeTruthy();
+    expect(changes).toEqual([true]);
+    act(() => screen.getByText("Inside").focus());
+    fireEvent.keyDown(screen.getByText("Inside"), { key: "Escape" });
+    expect(changes).toEqual([true, false]);
+  });
+
+  it.each([["dialog", "popover"], ["alertdialog", "modal"]] as const)("[primitives.floating.role] logs one dev error when a %s (%s) has no name, and none when it has a name or is a listbox", (role, presentation) => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const show = (props: Record<string, unknown>, as: "dialog" | "alertdialog" | "listbox" = role) => render(
+      <Floating defaultOpen>
+        <Floating.Trigger>Anchor</Floating.Trigger>
+        <Floating.Content presentation={presentation} role={as} {...props}>Body</Floating.Content>
+      </Floating>,
+    );
+    show({ "aria-label": "Named" });
+    show({ "aria-labelledby": "elsewhere" });
+    show({}, "listbox");
+    expect(error).not.toHaveBeenCalled();
+    show({});
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(String(error.mock.calls[0]?.[0])).toContain("needs a name");
+    error.mockRestore();
+  });
+
+  it("[primitives.floating.nesting] a popover opened inside a modal is the top layer React Aria keeps out of the inert, and a modal opened above it takes the mark away", () => {
+    const TOP = "data-react-aria-top-layer";
+    const topOf = (name: string) => {
+      let node: HTMLElement | null = screen.getByRole("dialog", { name, hidden: true });
+      while (node && node.parentElement !== document.body) node = node.parentElement;
+      return node!;
+    };
+    render(
+      <Floating defaultOpen>
+        <Floating.Trigger>Outer anchor</Floating.Trigger>
+        <Floating.Content presentation="modal" aria-label="Modal">
+          <Floating defaultOpen>
+            <Floating.Trigger>Popover anchor</Floating.Trigger>
+            <Floating.Content aria-label="Popover">
+              <Floating>
+                <Floating.Trigger>Upper anchor</Floating.Trigger>
+                <Floating.Content presentation="modal" aria-label="Upper">Upper body</Floating.Content>
+              </Floating>
+            </Floating.Content>
+          </Floating>
+        </Floating.Content>
+      </Floating>,
+    );
+    expect(topOf("Popover").hasAttribute(TOP)).toBe(true);
+    expect(topOf("Modal").hasAttribute(TOP)).toBe(false);
+    fireEvent.click(screen.getByText("Upper anchor"));
+    expect(topOf("Upper").hasAttribute(TOP)).toBe(false);
+    expect(topOf("Popover").hasAttribute(TOP)).toBe(false);
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Upper" }), { key: "Escape" });
+    expect(topOf("Popover").hasAttribute(TOP)).toBe(true);
   });
 
   it.each(["popover", "modal"] as const)("[primitives.floating.presentation] [primitives.floating.role] the %s is a dialog by default and an alertdialog when asked, named by its label", (presentation) => {
@@ -1852,6 +2018,8 @@ describe("file trigger", () => {
     expect(target.tagName).toBe("DIV");
     fireEvent.keyDown(target, { key: "Enter" });
     fireEvent.keyDown(target, { key: " " });
+    expect(open).toHaveBeenCalledTimes(2);
+    fireEvent.keyUp(target, { key: " " });
     expect(open).toHaveBeenCalledTimes(3);
     open.mockRestore();
   });

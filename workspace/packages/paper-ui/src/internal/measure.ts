@@ -64,5 +64,6 @@ export function useSlidingThumb(root: RefObject<HTMLElement | null>, thumb: RefO
 
 export function rangeShare(value: number | undefined, min = 0, max = 100): number {
   const at = value ?? (min + max) / 2;
-  return max > min ? Math.min(Math.max((at - min) / (max - min), 0), 1) : 0;
+  const share = max > min ? (at - min) / (max - min) : 0;
+  return Number.isNaN(share) ? 0 : Math.min(Math.max(share, 0), 1);
 }

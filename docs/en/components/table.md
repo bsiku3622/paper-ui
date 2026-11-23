@@ -63,7 +63,7 @@ The first and last cell of a row read their outer padding from one CSS variable,
 
 ## Sorting
 
-Give `Table.Header` an `onSort` and its content becomes a button with a direction arrow after it (up for `ascending`, down for `descending`, up and down for none or `none`). The `aria-sort` of the `<th>` follows `sort`, and a sortable column with no `sort` is `none`. Pressing only calls `onSort()`; the app decides which way to turn and passes the new `sort`. The button's name is the column's name, and `aria-sort` reads out the current direction. With `sort` and no `onSort` there is the arrow and `aria-sort` and no button. The text of the sorted column is `ink.primary`.
+Give `Table.Header` an `onSort` and its content becomes a button with a direction arrow after it (up for `ascending`, down for `descending`, up and down for none or `none`). The `aria-sort` of the `<th>` follows `sort`, and a sortable column with no `sort` is `none`. Pressing only calls `onSort()`; the app decides which way to turn and passes the new `sort`. The button's name is the column's name, and `aria-sort` reads out the current direction. With `sort` and no `onSort` there is the arrow and `aria-sort` and no button. The text of a sorted (`ascending` or `descending`) column is `ink.primary`, with or without `onSort`.
 
 ```tsx
 import { useState } from "react";
@@ -87,7 +87,7 @@ export function SortableHeader() {
 
 `truncate` on `Table.Cell` cuts the cell's text to one line with an ellipsis. In a native table a cell can only be cut once its column has a width, so the column of a truncating cell takes the room the other columns leave. Give that column a floor or a width on its header with `minWidth`, `width` or `maxWidth` (a Box size name or a CSS length). When the table gets narrower than that floor plus the other columns, it scrolls sideways in its box. Because of this constraint there is no `layout` prop. The app tells the full text of a cut cell with `title` or the like.
 
-When the table is wider than its box, the scroll box scrolls sideways, and only then is it a Tab stop the keyboard reaches and the arrow keys move. When nothing overflows it is not a Tab stop. `Table.Header` and `Table.Cell` take `hideBelow` (a breakpoint name) and drop the cell in a window narrower than that width. To drop a column, give it to the header and to its cells. Showing a card list on a narrow screen is the app's job.
+When the table is wider than its box or taller than `maxHeight`, the scroll box scrolls sideways or vertically, and only then is it a Tab stop the keyboard reaches and the arrow keys move. When nothing overflows it is not a Tab stop. A box that is a Tab stop becomes a `region` with the same name when the table has an `aria-label` or `aria-labelledby` (with no name it gets no `role`), and the table keeps its own `aria-*` name on the `<table>`. `Table.Header` and `Table.Cell` take `hideBelow` (a breakpoint name) and drop the cell in a window narrower than that width. To drop a column, give it to the header and to its cells. Showing a card list on a narrow screen is the app's job.
 
 ## Sticky header
 

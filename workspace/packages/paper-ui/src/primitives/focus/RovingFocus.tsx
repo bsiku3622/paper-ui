@@ -1,4 +1,4 @@
-import { createContext, forwardRef, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithoutRef, type ElementType, type FocusEvent, type KeyboardEvent, type ReactElement, type ReactNode, type Ref, type RefCallback } from "react";
+import { createContext, forwardRef, useCallback, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithoutRef, type ElementType, type FocusEvent, type KeyboardEvent, type ReactElement, type ReactNode, type Ref, type RefCallback } from "react";
 import { directionOf } from "../../internal/direction";
 import { paperError } from "../../internal/errors";
 import { registerPart, targetProps } from "../../internal/render-target";
@@ -36,6 +36,8 @@ export type RovingFocusOwnProps = {
 export type RovingFocusProps<As extends ElementType = "div"> = PolymorphicProps<RovingFocusOwnProps, As>;
 type Context = {
   current: string | undefined;
+  requested: string | null | undefined;
+  firstRendered: { current: string | null };
   disabled: boolean;
   entries: readonly Entry[] | undefined;
   register: (entry: Entry) => () => void;
@@ -66,8 +68,9 @@ const RovingFocusRoot = forwardRef<HTMLElement, Omit<RovingFocusProps, "as" | "r
   const [requested, setRequested] = useControllableState<string | null | undefined>({
     value: currentValue,
     defaultValue: defaultCurrentValue,
-    onChange: (value) => { if (value) onCurrentValueChange?.(value); },
+    onChange: (value) => { if (value !== null && value !== undefined) onCurrentValueChange?.(value); },
   });
+  const firstRendered = useRef<string | null>(null);
   const mounted = useRef(false);
   const restore = useRef<number | null>(null);
   const focused = useRef<{ value: string; index: number } | null>(null);
@@ -139,7 +142,7 @@ const RovingFocusRoot = forwardRef<HTMLElement, Omit<RovingFocusProps, "as" | "r
     const target = items[next];
     target?.element.focus();
   };
-  return <RovingContext.Provider value={{ current, disabled, entries, register, activate, navigate }}>
+  return <RovingContext.Provider value={{ current, requested, firstRendered, disabled, entries, register, activate, navigate }}>
     <Tag tabIndex={-1} {...props} ref={rootRef} dir={dir} {...{ [VALUE_ATTRIBUTE.orientation]: orientation }}
       onBlur={(event: FocusEvent<HTMLDivElement>) => {
         props.onBlur?.(event);
@@ -167,7 +170,13 @@ export function useRovingFocusItem<Element extends HTMLElement = HTMLElement>({ 
   const isDisabled = disabled || context.disabled;
   const entry = useMemo<Entry | null>(() => element && { value, element, disabled: isDisabled }, [element, value, isDisabled]);
   useLayoutEffect(() => entry ? register(entry) : undefined, [entry, register]);
-  const isCurrent = !isDisabled && entry !== null && context.entries?.includes(entry) === true && context.current === value;
+  const id = useId();
+  let beforeMount = false;
+  if (context.entries === undefined && !isDisabled) {
+    if (context.requested === undefined || context.requested === null) { context.firstRendered.current ??= id; beforeMount = context.firstRendered.current === id; }
+    else beforeMount = context.requested === value;
+  }
+  const isCurrent = beforeMount || !isDisabled && entry !== null && context.entries?.includes(entry) === true && context.current === value;
   return {
     itemProps: {
       ref,

@@ -205,9 +205,23 @@ describe("configure", () => {
     store.configure({ storageKey: null, defaultTheme: "dark" });
     expect(error).not.toHaveBeenCalled();
     store.configure({ storageKey: "other", defaultTheme: "light" });
+    store.settle();
     store.configure({ storageKey: "other", defaultTheme: "light" });
+    store.settle();
     expect(error).toHaveBeenCalledTimes(1);
     expect(error.mock.calls[0]?.[0]).toContain("[paper-ui]");
+    expect(store.getPreference()).toBe("dark");
+    attach()();
+  });
+
+  it("[foundations.theme.one-store] still logs the error when the first Provider re-renders before settle", () => {
+    mockMedia(false);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    store.configure({ storageKey: null, defaultTheme: "dark" });
+    store.configure({ storageKey: "other", defaultTheme: "light" });
+    store.configure({ storageKey: null, defaultTheme: "dark" });
+    store.settle();
+    expect(error).toHaveBeenCalledTimes(1);
     expect(store.getPreference()).toBe("dark");
     attach()();
   });
@@ -221,5 +235,21 @@ describe("configure", () => {
     expect(error).not.toHaveBeenCalled();
     expect(store.getPreference()).toBe("light");
     attach()();
+  });
+
+  it("[foundations.theme.one-store] adopts a rejected configuration when the old attach is released before the next one", () => {
+    mockMedia(false);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    store.configure({ storageKey: "A", defaultTheme: "dark" });
+    const old = attach();
+    store.configure({ storageKey: "B", defaultTheme: "light" });
+    old();
+    attach();
+    store.settle();
+    expect(error).not.toHaveBeenCalled();
+    expect(store.getPreference()).toBe("light");
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("light");
+    store.setPreference("dark");
+    expect(storage.setItem).toHaveBeenCalledWith("B", "dark");
   });
 });

@@ -3,7 +3,7 @@ import { forwardRef, type ElementType, type ReactNode } from "react";
 import { registerPart } from "../../internal/render-target";
 import type { PolymorphicComponent, PolymorphicProps } from "../polymorphic";
 import type { DropEvent, DroppableOptions } from "../types";
-import { Droppable, type DroppableState } from "./Droppable";
+import { DroppableRegion, type DroppableState } from "./Droppable";
 
 export type FileDropState = DroppableState;
 export type FileDropOwnProps = {
@@ -45,7 +45,7 @@ const FileDropImpl = forwardRef<HTMLElement, Omit<FileDropProps, "as" | "ref"> &
     if (taken.length > 0) onFiles?.(taken);
     if (rejected.length > 0) onReject?.(rejected);
   };
-  return <Droppable {...props} as={as} ref={ref} disabled={disabled} getDropOperation={getDropOperation} onDrop={onDrop}>{children}</Droppable>;
+  return <DroppableRegion {...props} as={as} ref={ref} disabled={disabled} getDropOperation={getDropOperation} onDrop={onDrop}>{children}</DroppableRegion>;
 });
 
 export const FileDrop = registerPart(FileDropImpl) as PolymorphicComponent<FileDropOwnProps, "div">;

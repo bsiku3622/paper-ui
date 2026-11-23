@@ -52,6 +52,8 @@ export const PaperProvider = ({ defaultTheme = "system", storageKey = THEME_STOR
 
   useIsomorphicLayoutEffect(() => store.attach(), [store]);
 
+  useEffect(() => store.settle());
+
   useEffect(() => {
     if (process.env.NODE_ENV === "production" || stylesheetWarned || isStylesheetLoaded(document.documentElement)) return;
     stylesheetWarned = true;

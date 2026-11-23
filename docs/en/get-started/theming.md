@@ -18,9 +18,11 @@ The canonical source of the mode is one attribute, `<html data-pui-theme>`. The 
 | `storageKey` | `pui-theme` | The localStorage key that holds the choice. If `null`, nothing is stored |
 | `controlShape` | none | The default corner of every control in the app: sharp · small · rounded · pill. The `shape` given to a control wins ([Shape](../foundations/shape.md#radius)) |
 
+`defaultTheme` and `storageKey` are read when a Provider attaches. While a Provider stays mounted, a changed value is ignored, and one error is logged during development.
+
 The choice is written to localStorage under `storageKey` only when `setTheme` is called. If `storageKey` is `null`, the storage is neither read nor written, and the choice stays only on that page. Even when storage is blocked (private mode and the like), it works the same way without errors.
 
-A document has only one theme store. However many `PaperProvider`s you nest or place side by side, they attach to that one store and see the same choice and the same mode. When the last Provider disappears, the attribute on `<html>` returns to the value it had before the Provider attached. If you place Providers with different settings, the one that set first wins, and one error is logged during development.
+A document has only one theme store. However many `PaperProvider`s you nest or place side by side, they attach to that one store and see the same choice and the same mode. When the last Provider disappears, the attribute on `<html>` returns to the value it had before the Provider attached. If you swap a Provider for another by `key`, the new Provider's `storageKey` and `defaultTheme` take over. If you place Providers with different settings while the earlier one is still attached, the one that attached first wins, and one error is logged during development.
 
 ## Applying it before the first paint
 
@@ -72,7 +74,7 @@ Because the attribute is canonical, even if another theme manager only writes `<
 | `useTheme()` | inside only | `theme` (the choice, including `system`) · `resolved` (the mode `<html>` shows) · `setTheme(choice)` |
 | `useResolvedTheme()` | anywhere | The mode of the nearest Surface `theme`; if none, the Provider's mode; if none, the `<html>` attribute (if there is no attribute, the OS setting) |
 
-Calling `useTheme` outside a Provider is an error, because the Provider is the owner that changes the choice. `useResolvedTheme` only reads, so it answers the actual mode even without a Provider.
+Calling `useTheme` outside a Provider is an error, because the Provider is the owner that changes the choice. `useResolvedTheme` only reads, so it answers the actual mode even without a Provider. Inside a Surface `theme` the two answer differently: `useTheme().resolved` is always the mode of `<html>`, while `useResolvedTheme()` is the mode of the nearest Surface.
 
 Server rendering cannot read `<html>`, so it answers with the Provider's `defaultTheme`, and with `light` if that is `system`. A window without `matchMedia` also answers `light`. It redraws once with the actual mode right after hydration.
 

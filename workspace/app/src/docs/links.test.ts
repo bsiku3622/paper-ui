@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { docPath, resolveDocHref } from "./links";
+import { docPath, resolveDocHref, safeDecode } from "./links";
 
 describe("resolveDocHref", () => {
   it("keeps a link to a heading of the same doc as an anchor", () => {
@@ -46,5 +46,13 @@ describe("docPath", () => {
     expect(docPath("")).toBe("/docs");
     expect(docPath("atoms")).toBe("/docs/atoms");
     expect(docPath("foundations/color", "roles")).toBe("/docs/foundations/color#roles");
+  });
+});
+
+describe("safeDecode", () => {
+  it("decodes a valid hash and returns a malformed one as it is", () => {
+    expect(safeDecode("%EC%84%A4%EC%B9%98")).toBe("설치");
+    expect(safeDecode("%")).toBe("%");
+    expect(safeDecode("%E0%A4%A")).toBe("%E0%A4%A");
   });
 });
