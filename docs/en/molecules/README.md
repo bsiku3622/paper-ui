@@ -41,6 +41,11 @@ Every Molecule in the inventory is exported from the `.` entry, is in `INVENTORY
 | Molecule | What it does | Docs |
 | --- | --- | --- |
 | Notice | An inline message of a tone icon, text and an action on a soft face | [Notice](notice.md) |
+| EmptyState | What to show when there is nothing: an icon, title, description and one action gathered in the centre | [EmptyState](empty-state.md) |
+| Stat | One labelled figure; several in a `Stat.Group` | [Stat](stat.md) |
+| DescriptionList | Read-only label and value pairs of a record | [DescriptionList](description-list.md) |
+| PageHeader | The head of a screen or a section: back, eyebrow, title, description, meta and actions | [PageHeader](page-header.md) |
+| SettingRow | A row with the name (and description) at the start and the control that decides at the end, and `SettingRow.List`, which stacks rows with lines | [SettingRow](setting-row.md) |
 
 ## Molecule or Component?
 

@@ -149,7 +149,7 @@ Under `prefers-contrast: more` the `pui.theme` selectors redeclare the border ro
 | Primitives, first order | `Box · Text · Icon · FocusScope · VisuallyHidden · Portal · LiveRegion` (and `announce · clearAnnouncements`) |
 | Primitives, second order | `Surface · Paint · Control · Pressable · FileTrigger · Selectable · SelectableGroup · Floating · Draggable · Droppable · FileDrop · RovingFocus · FormField · Stack · Inline · Grid` |
 | Atoms | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider · Progress` |
-| Molecules | `Notice` |
+| Molecules | `Notice · EmptyState` |
 | Components | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog · Tabs · Toolbar` |
 | `/tokens` | `tokens`, and the vocabulary: one constant and one type for each axis (`ACCENTS` · `Accent`, `VARIANTS` · `Variant`, `SPACES` · `Space` …) |
 <!-- /generated:inventory.package -->

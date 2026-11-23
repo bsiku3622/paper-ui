@@ -117,6 +117,18 @@ export function useFormFieldControl({ id, disabled, required, "aria-invalid": ex
   };
 }
 
+export function FormFieldScope({ controlProps, invalid = false, children }: { controlProps: FormFieldControlProps; invalid?: boolean; children: ReactNode }) {
+  const claimed = useRef(0);
+  const claim = useCallback(() => {
+    claimed.current += 1;
+    if (process.env.NODE_ENV !== "production" && claimed.current > 1) console.error(paperError("A FormField holds one control; a second one inside it gets the same id.").message);
+    return () => { claimed.current -= 1; };
+  }, []);
+  const portalDepth = usePortalDepth();
+  const context = useMemo<FormFieldContextValue>(() => ({ controlProps, invalid, claim, portalDepth }), [controlProps, invalid, claim, portalDepth]);
+  return <FormFieldContext.Provider value={context}>{children}</FormFieldContext.Provider>;
+}
+
 export type FormFieldState = { isDisabled: boolean; isInvalid: boolean; isRequired: boolean };
 export type FormFieldProps = Omit<HTMLAttributes<HTMLDivElement>, "children" | "id"> & FormFieldOptions & {
   label: ReactNode;
@@ -124,21 +136,13 @@ export type FormFieldProps = Omit<HTMLAttributes<HTMLDivElement>, "children" | "
 };
 export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function FormField({ label, children, id, disabled = false, required = false, invalid = false, description, error, "aria-describedby": describedBy, className, ...props }, ref) {
   const field = useFormField({ id, disabled, required, invalid, description, error, "aria-describedby": describedBy });
-  const claimed = useRef(0);
-  const claim = useCallback(() => {
-    claimed.current += 1;
-    if (process.env.NODE_ENV !== "production" && claimed.current > 1) console.error(paperError("A FormField holds one control; a second one inside it gets the same id.").message);
-    return () => { claimed.current -= 1; };
-  }, []);
   const { controlProps } = field;
-  const portalDepth = usePortalDepth();
-  const context = useMemo<FormFieldContextValue>(() => ({ controlProps, invalid, claim, portalDepth }), [controlProps, invalid, claim, portalDepth]);
-  return <FormFieldContext.Provider value={context}>
+  return <FormFieldScope controlProps={controlProps} invalid={invalid}>
     <div {...props} ref={ref} className={joinClass(formField, className)} {...stateAttributes({ disabled, invalid, required })}>
       <Text as="label" variant="label" {...part("label")} {...field.labelProps}>{label}</Text>
       {typeof children === "function" ? children({ isDisabled: disabled, isInvalid: invalid, isRequired: required }) : children}
       {hasContent(description) && <Text variant="caption" {...part("description")} {...field.descriptionProps}>{description}</Text>}
       {invalid && hasContent(error) && <Text variant="caption" ink="error" {...part("error")} {...field.errorProps}>{error}</Text>}
     </div>
-  </FormFieldContext.Provider>;
+  </FormFieldScope>;
 });

@@ -17,6 +17,11 @@ export const DOC_GROUPS: readonly DocGroup[] = [
   { id: "molecules", label: "Molecules", ko: "Molecules", docs: [
     "README",
     "notice",
+    "empty-state",
+    "stat",
+    "description-list",
+    "page-header",
+    "setting-row",
   ] },
   { id: "components", label: "Components", ko: "Components", docs: ["README", "date-picker", "table", "panel", "dialog", "tabs", "toolbar"] },
 ];

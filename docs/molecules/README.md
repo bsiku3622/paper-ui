@@ -45,6 +45,11 @@ Molecule 계층은 2026-10-08에 한 번 없앤 적이 있습니다. 정리 비�
 | Molecule | 하는 일 | 문서 |
 | --- | --- | --- |
 | Notice | 톤 그림 · 글 · 행동을 옅은 면에 얹은 한 줄 안내 | [Notice](notice.md) |
+| EmptyState | 비어 있을 때 그림 · 제목 · 설명 · 행동 하나를 가운데에 모아 보여 주는 안내 | [EmptyState](empty-state.md) |
+| Stat | 이름표가 붙은 숫자 하나, 여럿은 `Stat.Group` | [Stat](stat.md) |
+| DescriptionList | 이름과 값을 짝지어 읽기만 하는 기록 | [DescriptionList](description-list.md) |
+| PageHeader | 되돌아가기 · 윗줄 · 제목 · 설명 · 메타 · 행동을 한 머리로 묶은 화면과 구역의 머리 | [PageHeader](page-header.md) |
+| SettingRow | 이름(과 설명)이 앞에, 결정하는 컨트롤이 끝에 서는 한 줄, 그리고 줄들을 선으로 쌓는 `SettingRow.List` | [SettingRow](setting-row.md) |
 
 ## Molecule인가 Component인가
 

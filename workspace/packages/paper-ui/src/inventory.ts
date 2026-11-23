@@ -24,9 +24,14 @@ export const INVENTORY = {
   atoms: ["Button", "IconButton", "Field", "Textarea", "Select", "Checkbox", "Switch", "Radio", "Label", "Badge", "Spinner", "Divider", "Link", "Marker", "SegmentControl", "Slider", "Progress"],
   molecules: [
     "Notice",
+    "EmptyState",
+    "Stat",
+    "PageHeader",
   ],
   components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog", "Tabs", "Toolbar"],
-  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"], Tabs: ["List", "Tab", "Panel"], Toolbar: ["Group", "Button", "Divider"] },
+  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"], Tabs: ["List", "Tab", "Panel"], Toolbar: ["Group", "Button", "Divider"], Stat: ["Group"], DescriptionList: ["Item"], SettingRow: ["List"] },
+    "DescriptionList",
+    "SettingRow",
   utilities: {
     Composition: ["mergeProps", "mergeRefs", "composeEventHandlers"],
     Theme: ["PaperProvider", "useTheme", "useResolvedTheme"],
