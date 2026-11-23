@@ -8,7 +8,7 @@ The Focus Primitive is the second-order primitive that owns navigation that puts
 
 ## Group focus navigation
 
-RovingFocus keeps only one of the registered items as the Tab entry point. It moves the real DOM focus with arrow keys, and Tab leaves the group. This is a different behaviour from the contain of FocusScope. Item is a native button, and `as` specifies another element or a component that passes the ref. A tag that is not a button is drawn as it is without a role, so whoever uses it gives the role. Components follow the projection of the [shared contract](README.md#shared-contract).
+RovingFocus keeps only one of the registered items as the Tab entry point. It moves the real DOM focus with arrow keys, and Tab leaves the group. This is a different behaviour from the contain of FocusScope. Item is a native button (the default button is drawn with the browser's button look taken off), and `as` specifies another element or a component that passes the ref. A tag that is not a button is drawn as it is without a role, so whoever uses it gives the role. Components follow the projection of the [shared contract](README.md#shared-contract).
 
 An example that skips disabled items of a toolbar and cycles at both ends.
 

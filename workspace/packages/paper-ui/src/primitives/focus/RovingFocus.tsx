@@ -5,6 +5,7 @@ import { registerPart, targetProps } from "../../internal/render-target";
 import { useMergedRef } from "../../internal/refs";
 import { useControllableState } from "../../internal/useControllableState";
 import { MARKER_ATTRIBUTE, VALUE_ATTRIBUTE, type Orientation } from "../../tokens";
+import { bareButton } from "../bare-button.css";
 import { composeEventHandlers, mergeProps } from "../composition";
 import type { PolymorphicComponent, PolymorphicProps } from "../polymorphic";
 
@@ -192,7 +193,8 @@ const Item = forwardRef<HTMLElement, RovingFocusItemProps<ElementType>>(function
   const { type, href } = props as { type?: string; href?: string };
   const target = targetProps(Tag, { disabled: isDisabled, type, href, kind: "control" });
   delete target.role;
-  return <Tag {...mergeProps(target, props, itemProps)} ref={mergedRef}
+  const bare = Tag === "button" ? { className: bareButton } : undefined;
+  return <Tag {...mergeProps(bare, target, props, itemProps)} ref={mergedRef}
     onFocus={composeEventHandlers(onFocus, itemProps.onFocus)} onKeyDown={composeEventHandlers(onKeyDown, itemProps.onKeyDown)} />;
 }) as <As extends ElementType = "button">(props: RovingFocusItemProps<As>) => ReactElement;
 

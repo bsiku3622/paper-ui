@@ -25,7 +25,7 @@ const excludedIn = (engine: Engine) => {
   return entries.length > 0 ? new RegExp(entries.map((entry) => `${escape(entry.spec)} ${escape(entry.test)}$`).join("|")) : undefined;
 };
 
-const CROSS_ENGINE = ["foundations/shape.spec.ts", "primitives/**/*.spec.ts", "atoms/**/*.spec.ts"];
+const CROSS_ENGINE = ["foundations/shape.spec.ts", "primitives/**/*.spec.ts", "atoms/**/*.spec.ts", "components/tabs.spec.ts", "components/toolbar.spec.ts"];
 
 export default defineConfig({
   testDir: "./tests",

@@ -33,6 +33,7 @@ import { ELEVATION_NEST_LIMIT, THEME_ATTRIBUTE } from "../tokens";
 const compiles = (...elements: ReactElement[]) => elements.length;
 import * as floatingStyles from "./float/Floating.css";
 import { pressMotion } from "./press/press.css";
+import { bareButton } from "./bare-button.css";
 import { scrimPaint } from "./paint/recipes.css";
 import { nestElevation, type FloatingElevation, type FloatingPresentation } from "./float/nestElevation";
 
@@ -581,6 +582,7 @@ describe("children snapshots", () => {
     expect(roving.classList.contains(inlineRoot)).toBe(true);
     expect(roving.tabIndex).toBe(-1);
     expect(screen.getByRole("button", { name: "A" }).parentElement).toBe(roving);
+    expect(screen.getByRole("button", { name: "A" }).classList.contains(bareButton)).toBe(true);
     compiles(
       <SelectableGroup as={Grid} columns={2} />,
       <SelectableGroup />,

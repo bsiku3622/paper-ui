@@ -72,6 +72,8 @@ export { DatePicker, type DatePickerProps } from "./components/DatePicker";
 export { RangeCalendar, type RangeCalendarProps, type DateRangeValue } from "./components/RangeCalendar";
 export { DateRangePicker, type DateRangePickerProps } from "./components/DateRangePicker";
 export { Panel, type PanelProps, type PanelTitleElement } from "./components/Panel";
+export { Tabs, type TabsProps, type TabsListProps, type TabsTabProps, type TabsPanelProps, type TabsVariant, type TabsActivation } from "./components/Tabs";
+export { Toolbar, type ToolbarProps, type ToolbarGroupProps, type ToolbarButtonProps, type ToolbarDividerProps } from "./components/Toolbar";
 export { Dialog, type DialogProps, type DialogContentProps, type DialogActionsLayout } from "./components/Dialog";
 export { Table, type TableProps, type TableSectionProps, type TableRowProps, type TableHeaderProps, type TableCellProps, type TableSort } from "./components/Table";
 

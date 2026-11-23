@@ -25,8 +25,8 @@ export const INVENTORY = {
   molecules: [
     "Notice",
   ],
-  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog"],
-  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"] },
+  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog", "Tabs", "Toolbar"],
+  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"], Tabs: ["List", "Tab", "Panel"], Toolbar: ["Group", "Button", "Divider"] },
   utilities: {
     Composition: ["mergeProps", "mergeRefs", "composeEventHandlers"],
     Theme: ["PaperProvider", "useTheme", "useResolvedTheme"],

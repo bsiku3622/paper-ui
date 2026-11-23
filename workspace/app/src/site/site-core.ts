@@ -18,7 +18,7 @@ export const DOC_GROUPS: readonly DocGroup[] = [
     "README",
     "notice",
   ] },
-  { id: "components", label: "Components", ko: "Components", docs: ["README", "date-picker", "table", "panel", "dialog"] },
+  { id: "components", label: "Components", ko: "Components", docs: ["README", "date-picker", "table", "panel", "dialog", "tabs", "toolbar"] },
 ];
 
 export type DocEntry = { slug: string; group: string; title: string; file: string; titleEn?: string };

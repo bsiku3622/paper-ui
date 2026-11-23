@@ -19,6 +19,11 @@ export const glyph = {
   trash: <Icon><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>,
   thermometer: <Icon><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z" /></Icon>,
   upload: <Icon><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></Icon>,
+  undo: <Icon><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></Icon>,
+  redo: <Icon><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></Icon>,
+  bold: <Icon><path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z" /></Icon>,
+  italic: <Icon><path d="M19 4h-9M14 20H5M15 4 9 20" /></Icon>,
+  list: <Icon><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></Icon>,
   info: [<circle key="ring" cx="12" cy="12" r="9" />, <path key="mark" d="M12 11v5M12 8h.01" />],
 };
 

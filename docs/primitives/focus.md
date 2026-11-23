@@ -9,7 +9,7 @@ Focus Primitive는 그룹 하나에 Tab 정지 하나를 두는 탐색을 맡는
 ## 그룹 focus 탐색
 
 [contract:primitives.roving-focus.tab-stop]: #
-RovingFocus는 등록한 항목 중 하나만 Tab 진입점으로 유지합니다. 방향키로 실제 DOM focus를 옮기며 Tab은 그룹 밖으로 나갑니다. FocusScope의 contain과는 다른 동작입니다. Item은 native button이며 as로 다른 요소나 ref를 전달하는 컴포넌트를 지정합니다. button이 아닌 태그는 role 없이 그대로 그려지므로 role은 쓰는 쪽이 줍니다. 컴포넌트는 [공통 계약](README.md#공통-계약)의 투영을 따릅니다.
+RovingFocus는 등록한 항목 중 하나만 Tab 진입점으로 유지합니다. 방향키로 실제 DOM focus를 옮기며 Tab은 그룹 밖으로 나갑니다. FocusScope의 contain과는 다른 동작입니다. Item은 native button이며(기본 button은 브라우저의 button 모양을 걷어 낸 채로 그려집니다) as로 다른 요소나 ref를 전달하는 컴포넌트를 지정합니다. button이 아닌 태그는 role 없이 그대로 그려지므로 role은 쓰는 쪽이 줍니다. 컴포넌트는 [공통 계약](README.md#공통-계약)의 투영을 따릅니다.
 
 Toolbar의 비활성 항목을 건너뛰고 양 끝에서 순환하는 예시입니다.
 
