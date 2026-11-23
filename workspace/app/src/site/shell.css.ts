@@ -48,8 +48,8 @@ export const headerInner = style([
     height: "100%",
     "@media": {
       [narrow]: {
-        gridTemplateColumns: "auto minmax(0, 1fr)",
-        gridTemplateAreas: '"brand tools" "nav nav"',
+        gridTemplateColumns: "minmax(0, 1fr) auto",
+        gridTemplateAreas: '"brand tools" "nav search"',
         rowGap: tokens.layout.gap.sm,
         paddingBlock: tokens.shape.inset.md,
       },
@@ -58,7 +58,9 @@ export const headerInner = style([
 ]);
 export const brand = style({ gridArea: "brand" });
 export const headerNav = style({ gridArea: "nav", justifySelf: "end", "@media": { [narrow]: { justifySelf: "start" } } });
-export const headerTools = style({ gridArea: "tools", justifySelf: "end" });
+export const headerActions = style({ gridArea: "tools", justifySelf: "end", "@media": { [narrow]: { display: "contents" } } });
+export const headerTools = style({ "@media": { [narrow]: { gridArea: "tools", justifySelf: "end" } } });
+export const headerSearch = style({ "@media": { [narrow]: { gridArea: "search", justifySelf: "end" } } });
 
 export const navLink = styleVariants({
   bar: {

@@ -75,3 +75,8 @@ Playground Overview는 크기가 있는 Atom마다 한 판을 둡니다. 판의 
 
 [contract:app.shell.changes-badges]: #
 사이드바의 링크와 쪽 머리는 체크포인트(git 태그 `checkpoint/2026-11-24`) 이후로 바뀐 쪽에 배지를 답니다. 그 시점에 없던 쪽은 `NEW`, 있던 쪽에서 그 쪽이 가진 파일이 바뀌었으면 `MOD`입니다. 배지는 `pnpm changes:sync`가 작업 트리를 태그와 견주어 쓰는 `app/src/site/changes.json`에서 오고(커밋하지 않은 작업도 셉니다), 스크린 리더에는 배지 글자 대신 숨은 낱말("새로 생김" · "바뀜")이 읽힙니다. 접힌 그룹은 제목 옆에 바뀐 쪽의 수를 보이고, 바뀐 것이 하나라도 있으면 헤더에 `/changes`(변경 사항) 링크가 생깁니다. 그 쪽은 체크포인트, NEW 다음 MOD 순의 Docs와 Playground 목록, 어느 쪽에도 속하지 않는 파일, 체크포인트 이후의 커밋 제목을 보이고, 바뀐 것이 없으면 그렇다고 말합니다.
+
+### 검색
+
+[contract:app.shell.search]: #
+Cmd/Ctrl+K나 헤더의 검색 버튼은 Playground · Foundations 역할 · 문서를 찾는 검색창을 엽니다(글자를 치는 중이 아닐 때는 `/`도 엽니다). 이름이나 별칭(`modal` → Dialog, `토글` → Switch)을 치면 맞는 항목이 Playground · 문서 · Foundations 역할로 묶여 나오고, Enter는 그 쪽으로 가며, Escape는 닫고 연 요소로 포커스를 돌려줍니다. 목록은 `PLAYGROUND_NAV` · 레지스트리 · `DOC_GROUPS` · Color 역할에서 만들어지므로 새 부품은 따로 적지 않아도 찾힙니다. 별칭은 있는 이름만 가리킵니다.

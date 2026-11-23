@@ -4,7 +4,7 @@ import { ACCENT_PALETTE, ACCENT_PALETTES, ACCENT_STEPS, PALETTE_TOKENS, VARIANT_
 
 import { pick as inLocale, useSiteLocale, useWords, type Bilingual, type SiteLocale } from "../../site/locale";
 import { SectionHeading } from "../../site/SectionHeading";
-import { GROUPS, ROLE_NOTES, formatPalettePath, hexAt, rolesOf, selectionAt } from "./color-roles";
+import { GROUPS, ROLE_NOTES, formatPalettePath, hexAt, roleAnchor, rolesOf, selectionAt } from "./color-roles";
 import { Chip, StepGrid, Swatch } from "./kit";
 import type { ChipRole } from "./kit.css";
 import * as s from "./color-page.css";
@@ -40,7 +40,7 @@ const ColorGroup = ({ title, description, branches }: (typeof GROUPS)[number]) =
       <SectionHeading title={title} description={inLocale(description, locale)} />
       <Inline className={s.columns} align="center" gap="md"><Text variant="label">Token and description</Text><Text variant="label">{label}</Text></Inline>
       <Stack gap="sm">
-        {rolesOf(branches).map((role) => <div className={s.row} key={role}>
+        {rolesOf(branches).map((role) => <div className={s.row} key={role} id={roleAnchor(role)}>
           <Stack className={s.copy} gap="sm">
             <TokenPill token={role} />
             <Text variant="body" ink="secondary">{inLocale(ROLE_NOTES[role], locale)}</Text>

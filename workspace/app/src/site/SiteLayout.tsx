@@ -8,6 +8,7 @@ import { joinClass } from "../joinClass";
 import { PlaygroundNav } from "../playground/PlaygroundNav";
 import { useDocumentTitle, useSiteHandle } from "./handle";
 import { useWords } from "./locale";
+import { SearchPalette, useSearchShortcut } from "./SearchPalette";
 import { SiteHeader } from "./SiteHeader";
 import * as s from "./shell.css";
 
@@ -32,6 +33,8 @@ export const SiteLayout = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const state = { open: menuOpen, onOpenChange: setMenuOpen };
+  const [searchOpen, setSearchOpen] = useState(false);
+  useSearchShortcut(chrome !== "none", searchOpen, setSearchOpen);
 
   const page = (
     <Suspense fallback={<PageLoading />}>
@@ -44,7 +47,7 @@ export const SiteLayout = () => {
       <SkipLink />
       {chrome === "none" ? page : (
         <div className={joinClass(s.frameScope, sidebar && s.wideFrame)}>
-          <SiteHeader ruled={Boolean(sidebar)} menu={sidebar ? { open: menuOpen, onToggle: () => setMenuOpen(!menuOpen) } : undefined} />
+          <SiteHeader ruled={Boolean(sidebar)} menu={sidebar ? { open: menuOpen, onToggle: () => setMenuOpen(!menuOpen) } : undefined} onSearch={() => setSearchOpen(true)} />
           {sidebar ? (
             <div className={s.sidebarFrame}>
               {sidebar === "docs" ? <DocsNav {...state} /> : <PlaygroundNav {...state} />}
@@ -55,6 +58,7 @@ export const SiteLayout = () => {
           )}
         </div>
       )}
+      {chrome === "none" ? null : <SearchPalette open={searchOpen} onOpenChange={setSearchOpen} />}
       <ScrollRestoration />
     </>
   );

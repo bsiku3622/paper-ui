@@ -50,6 +50,8 @@ export const GROUPS: { title: string; description: Bilingual; branches: Branch[]
   { title: "Marker", description: { ko: "형광펜입니다. 장식이고 상태를 말하지 않습니다.", en: "The highlighter. It is decoration and says nothing about state." }, branches: ["marker"] },
 ];
 
+export const roleAnchor = (path: string): string => `role-${path}`;
+
 export const formatPalettePath = (path: PalettePath): string => path;
 
 export const rolesOf = (branches: readonly Branch[]): RolePath[] =>

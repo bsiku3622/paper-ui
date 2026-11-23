@@ -2,7 +2,7 @@ import { Link as RouterLink, useLocation } from "react-router-dom";
 
 import { Box, IconButton, Inline, Link, Surface, Text } from "@studio-baeks/paper-ui";
 
-import { MenuIcon } from "../compositions/icons";
+import { MenuIcon, SearchIcon } from "../compositions/icons";
 import { LocaleToggle } from "../compositions/LocaleToggle";
 import { ThemeToggle } from "../compositions/ThemeToggle";
 import { useSiteLocale } from "./locale";
@@ -15,11 +15,11 @@ import * as s from "./shell.css";
 const isActive = (pathname: string, to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
 const WORDS = {
-  ko: { home: "Paper UI 홈", nav: "주요 메뉴", open: "목차 열기", close: "목차 닫기" },
-  en: { home: "Paper UI home", nav: "Main menu", open: "Open contents", close: "Close contents" },
+  ko: { home: "Paper UI 홈", nav: "주요 메뉴", open: "목차 열기", close: "목차 닫기", search: "검색" },
+  en: { home: "Paper UI home", nav: "Main menu", open: "Open contents", close: "Close contents", search: "Search" },
 } as const;
 
-export const SiteHeader = ({ ruled = false, menu }: { ruled?: boolean; menu?: { open: boolean; onToggle: () => void } }) => {
+export const SiteHeader = ({ ruled = false, menu, onSearch }: { ruled?: boolean; menu?: { open: boolean; onToggle: () => void }; onSearch?: () => void }) => {
   const { pathname } = useLocation();
   const { locale } = useSiteLocale();
   const words = WORDS[locale];
@@ -41,12 +41,17 @@ export const SiteHeader = ({ ruled = false, menu }: { ruled?: boolean; menu?: { 
             <Link as={RouterLink} key={to} to={to} underline="hover" className={s.navLink.bar} aria-current={active === to ? "page" : undefined}>{label[locale]}</Link>
           ))}
         </Inline>
-        <Inline gap="xs" align="center" className={s.headerTools}>
-          {HAS_CHANGES ? (
-            <Link as={RouterLink} to={CHANGES_NAV.to} underline="hover" className={s.navLink.bar} aria-current={pathname === CHANGES_NAV.to ? "page" : undefined}>{CHANGES_NAV.label[locale]}</Link>
+        <Inline gap="xs" align="center" className={s.headerActions}>
+          {onSearch ? (
+            <IconButton variant="ghost" shape="rounded" className={s.headerSearch} aria-label={words.search} aria-keyshortcuts="Control+K Meta+K" title={`${words.search} (Ctrl/⌘ K)`} onClick={onSearch} data-testid="search-button"><SearchIcon /></IconButton>
           ) : null}
-          <LocaleToggle />
-          <ThemeToggle />
+          <Inline gap="xs" align="center" className={s.headerTools}>
+            {HAS_CHANGES ? (
+              <Link as={RouterLink} to={CHANGES_NAV.to} underline="hover" className={s.navLink.bar} aria-current={pathname === CHANGES_NAV.to ? "page" : undefined}>{CHANGES_NAV.label[locale]}</Link>
+            ) : null}
+            <LocaleToggle />
+            <ThemeToggle />
+          </Inline>
         </Inline>
       </Box>
     </Surface>
