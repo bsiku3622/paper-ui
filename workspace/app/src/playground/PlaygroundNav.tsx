@@ -1,8 +1,9 @@
+import { changeStatus } from "../site/changes";
 import { PLAYGROUND_NAV, type PlaygroundGroup, type PlaygroundSection } from "../site/site-map";
 import { useWords } from "../site/locale";
 import { SidebarNav, type SidebarState, type SidebarBlock, type SidebarGroup } from "../site/SidebarNav";
 
-const linksOf = (section: PlaygroundSection) => section.items.map(({ name, slug }) => ({ label: name, to: `/playground/${slug}` }));
+const linksOf = (section: PlaygroundSection) => section.items.map(({ name, slug }) => ({ label: name, to: `/playground/${slug}`, status: changeStatus(`/playground/${slug}`) }));
 
 const blocksOf = (group: PlaygroundGroup): SidebarBlock[] => {
   const blocks: (SidebarBlock & { runs: string })[] = [];
@@ -16,7 +17,7 @@ const blocksOf = (group: PlaygroundGroup): SidebarBlock[] => {
 };
 
 const GROUPS: SidebarGroup[] = [
-  { blocks: [{ links: [{ label: "Overview", to: "/playground" }] }] },
+  { blocks: [{ links: [{ label: "Overview", to: "/playground", status: changeStatus("/playground") }] }] },
   ...PLAYGROUND_NAV.map((group) => ({ label: group.label, blocks: blocksOf(group) })),
 ];
 

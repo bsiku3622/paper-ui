@@ -1,26 +1,46 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 
-import { Sidebar } from "@studio-baeks/paper-ui";
+import { Badge, Sidebar, VisuallyHidden } from "@studio-baeks/paper-ui";
 
+import { ChangeBadge, useSpoken } from "./ChangeBadge";
+import type { ChangeStatus } from "./changes";
+import { useWords } from "./locale";
 import * as s from "./shell.css";
 
 export const SIDEBAR_ID = "site-sidebar";
 export type SidebarState = { open: boolean; onOpenChange: (open: boolean) => void };
 
-export type SidebarLink = { label: string; to: string };
+export type SidebarLink = { label: string; to: string; status?: ChangeStatus };
 export type SidebarBlock = { heading?: string; links: SidebarLink[] };
 export type SidebarGroup = { label?: string; blocks: SidebarBlock[] };
 
 const here = (pathname: string) => (pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname);
 
+const Row = ({ link: { label, to, status }, current }: { link: SidebarLink; current: boolean }) => (
+  <Sidebar.Item as={RouterLink} to={to} current={current} aria-description={useSpoken(status)} badge={status ? <ChangeBadge status={status} silent /> : undefined}>{label}</Sidebar.Item>
+);
+
 const Block = ({ block, current }: { block: SidebarBlock; current: string }) => (
   <Sidebar.Group title={block.heading}>
-    {block.links.map(({ label, to }) => (
-      <Sidebar.Item key={to} as={RouterLink} to={to} current={to === current}>{label}</Sidebar.Item>
-    ))}
+    {block.links.map((link) => <Row key={link.to} link={link} current={link.to === current} />)}
   </Sidebar.Group>
 );
+
+const FOLDED_CHANGES = { ko: (count: number) => ` (바뀐 쪽 ${count}개)`, en: (count: number) => ` (${count} changed)` } as const;
+
+const FoldedChanges = ({ count }: { count: number }) => {
+  const spoken = useWords(FOLDED_CHANGES)(count);
+  return (
+    <>
+      {" "}
+      <Badge size="xs" variant="soft" accent="info" aria-hidden>{count}</Badge>
+      <VisuallyHidden>{spoken}</VisuallyHidden>
+    </>
+  );
+};
+
+export const changedIn = (group: SidebarGroup) => group.blocks.reduce((sum, block) => sum + block.links.filter((link) => link.status).length, 0);
 
 const holds = (group: SidebarGroup, current: string) => group.blocks.some((block) => block.links.some((link) => link.to === current));
 
@@ -79,8 +99,9 @@ export const SidebarNav = ({ label, groups, open, onOpenChange }: { label: strin
       {groups.map((group, index) => {
         const blocks = group.blocks.map((block, at) => <Block key={block.heading ?? at} block={block} current={current} />);
         const name = group.label;
+        const hidden = name && folded.includes(name) ? changedIn(group) : 0;
         return name ? (
-          <Sidebar.Group key={name} collapsible title={name} open={!folded.includes(name)} onOpenChange={() => toggle(name)}>{blocks}</Sidebar.Group>
+          <Sidebar.Group key={name} collapsible title={hidden > 0 ? <>{name}<FoldedChanges count={hidden} /></> : name} open={!folded.includes(name)} onOpenChange={() => toggle(name)}>{blocks}</Sidebar.Group>
         ) : (
           <Sidebar.Group key={index}>{blocks}</Sidebar.Group>
         );

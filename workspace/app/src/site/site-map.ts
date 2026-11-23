@@ -11,6 +11,8 @@ export const SITE_NAV = [
   { to: "/docs", label: { ko: "문서", en: "Docs" } },
 ] as const;
 
+export const CHANGES_NAV = { to: "/changes", label: { ko: "변경 사항", en: "Changes" } } as const;
+
 export const slugOf = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
 export type PlaygroundItem = { name: string; slug: string };

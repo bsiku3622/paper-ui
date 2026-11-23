@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { tokens } from "../../packages/paper-ui/src/tokens";
@@ -199,7 +201,7 @@ test("Home's content starts where the header's content starts, at every width", 
 });
 
 test("the head of a Docs page and of a Playground page is a crumb above the title", async ({ page }) => {
-  const crumb = (title: string) => main(page).getByRole("heading", { level: 1, name: title, exact: true }).locator("xpath=preceding-sibling::*[1]/*");
+  const crumb = (title: string) => main(page).getByRole("heading", { level: 1, name: title, exact: true }).locator('xpath=preceding-sibling::*[1]/*[not(@data-testid="change-badge")]');
   for (const [route, title, expected] of [
     ["/docs/foundations/color", "Color", ["Foundations", "/", "Color"]],
     ["/docs", "Overview", ["문서", "/", "Overview"]],
@@ -341,4 +343,34 @@ test("the group that holds the current page folds and stays folded until a page 
   await expect(current).toHaveText("Color");
   await expect(fold).toHaveAttribute("aria-expanded", "true");
   await expect(current).toBeVisible();
+});
+
+test("[app.shell.changes-badges] a page the checkpoint marks shows its badge in the sidebar and on the page, the Changes page lists it, and with nothing marked it says so", async ({ page }) => {
+  const changes = JSON.parse(readFileSync(new URL("../../app/src/site/changes.json", import.meta.url), "utf8")) as { routes: Record<string, { status: "new" | "mod" }> };
+  const [first] = Object.entries(changes.routes).sort(([, a], [, b]) => (a.status === b.status ? 0 : a.status === "new" ? -1 : 1));
+  if (first === undefined) {
+    await page.goto("/changes");
+    await settled(page);
+    await expect(page.getByRole("heading", { level: 1, name: "변경 사항" })).toBeVisible();
+    await expect(page.getByTestId("changes-empty")).toBeVisible();
+    await expect(page.getByTestId("change-badge")).toHaveCount(0);
+    return;
+  }
+  const [route, { status }] = first;
+  const text = status === "new" ? "NEW" : "MOD";
+  const nav = route.startsWith("/docs") ? docsNav(page) : playgroundNav(page);
+  await page.goto(route);
+  await settled(page);
+  const link = nav.locator(`a[href="${route}"]`);
+  await expect(link.getByTestId("change-badge")).toContainText(text);
+  await expect(link).toHaveAccessibleDescription(status === "new" ? "새로 생김" : "바뀜");
+  await expect(link).toHaveAccessibleName(/^[^()]+$/);
+  const head = main(page).locator("h1").locator("xpath=preceding-sibling::*[1]");
+  await expect(head.getByTestId("change-badge")).toContainText(text);
+  await expect(head.getByTestId("change-badge")).toHaveText(`${text} (${status === "new" ? "새로 생김" : "바뀜"})`);
+  await expect(main(page).locator("h1").getByTestId("change-badge")).toHaveCount(0);
+  await page.goto("/changes");
+  await settled(page);
+  await expect(main(page).locator(`a[href="${route}"]`)).toBeVisible();
+  await expect(header(page).getByRole("link", { name: "변경 사항" })).toBeVisible();
 });

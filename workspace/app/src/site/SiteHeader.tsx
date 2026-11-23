@@ -8,7 +8,8 @@ import { ThemeToggle } from "../compositions/ThemeToggle";
 import { useSiteLocale } from "./locale";
 import { Logo } from "./Logo";
 import { SIDEBAR_ID } from "./SidebarNav";
-import { SITE_NAV } from "./site-map";
+import { HAS_CHANGES } from "./changes";
+import { CHANGES_NAV, SITE_NAV } from "./site-map";
 import * as s from "./shell.css";
 
 const isActive = (pathname: string, to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
@@ -41,6 +42,9 @@ export const SiteHeader = ({ ruled = false, menu }: { ruled?: boolean; menu?: { 
           ))}
         </Inline>
         <Inline gap="xs" align="center" className={s.headerTools}>
+          {HAS_CHANGES ? (
+            <Link as={RouterLink} to={CHANGES_NAV.to} underline="hover" className={s.navLink.bar} aria-current={pathname === CHANGES_NAV.to ? "page" : undefined}>{CHANGES_NAV.label[locale]}</Link>
+          ) : null}
           <LocaleToggle />
           <ThemeToggle />
         </Inline>

@@ -34,6 +34,7 @@ const SettingsScreen = lazy(() => import("./pages/demo/SettingsScreen").then((m)
 const Overview = lazy(() => import("./playground/Overview").then((m) => ({ default: m.Overview })));
 const ComponentDetail = lazy(() => import("./playground/Detail").then((m) => ({ default: m.ComponentDetail })));
 const Foundations = lazy(() => import("./playground/foundations").then((m) => ({ default: m.Foundations })));
+const Changes = lazy(() => import("./pages/Changes").then((m) => ({ default: m.Changes })));
 const Docs = lazy(() => import("./pages/Docs").then((m) => ({ default: m.Docs })));
 
 const NAMES = new Map(PLAYGROUND_NAV.flatMap((group) => group.sections.flatMap((section) => section.items)).map(({ slug, name }) => [slug, name]));
@@ -98,6 +99,7 @@ export const routes: RouteObject[] = [
         ],
       },
       { path: "docs/*", element: <Docs />, handle: handle({ sidebar: "docs", title: (params, locale) => docTitle((params["*"] ?? "").replace(/\/$/, ""), locale) }) },
+      { path: "changes", element: <Changes />, handle: handle({ title: { ko: "변경 사항", en: "Changes" } }) },
       { path: "*", element: <Navigate to="/" replace /> },
     ],
   },

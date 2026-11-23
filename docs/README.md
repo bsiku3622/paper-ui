@@ -71,3 +71,6 @@ Playground Overview는 크기가 있는 Atom마다 한 판을 둡니다. 판의 
 
 [contract:app.shell.wide-frame]: #
 사이드바가 있는 쪽(문서 · Playground)은 frame의 상한(`container.content`) 없이 화면 폭을 쓰고, 좌우 여백은 `gap.2xl`입니다. 헤더도 같은 폭이라 브랜드와 사이드바가 한 축에 섭니다. 문서의 글과 표와 코드도 Playground처럼 그 열을 끝까지 채우고, 열보다 넓은 표는 제 안에서 스크롤합니다. 그 밖의 쪽(홈)은 `container.content` 안에 섭니다.
+
+[contract:app.shell.changes-badges]: #
+사이드바의 링크와 쪽 머리는 체크포인트(git 태그 `checkpoint/2026-11-24`) 이후로 바뀐 쪽에 배지를 답니다. 그 시점에 없던 쪽은 `NEW`, 있던 쪽에서 그 쪽이 가진 파일이 바뀌었으면 `MOD`입니다. 배지는 `pnpm changes:sync`가 작업 트리를 태그와 견주어 쓰는 `app/src/site/changes.json`에서 오고(커밋하지 않은 작업도 셉니다), 스크린 리더에는 배지 글자 대신 숨은 낱말("새로 생김" · "바뀜")이 읽힙니다. 접힌 그룹은 제목 옆에 바뀐 쪽의 수를 보이고, 바뀐 것이 하나라도 있으면 헤더에 `/changes`(변경 사항) 링크가 생깁니다. 그 쪽은 체크포인트, NEW 다음 MOD 순의 Docs와 Playground 목록, 어느 쪽에도 속하지 않는 파일, 체크포인트 이후의 커밋 제목을 보이고, 바뀐 것이 없으면 그렇다고 말합니다.

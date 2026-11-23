@@ -1,0 +1,65 @@
+{
+  "checkpoint": {
+    "ref": "checkpoint/2026-11-24",
+    "commit": "0413015"
+  },
+  "routes": {
+    "/docs": {
+      "status": "mod",
+      "files": [
+        "docs/README.md",
+        "docs/en/README.md"
+      ]
+    }
+  },
+  "shared": [
+    "workspace/app/src/docs/DocsNav.tsx",
+    "workspace/app/src/pages/Changes.tsx",
+    "workspace/app/src/playground/PlaygroundNav.tsx",
+    "workspace/app/src/routes.tsx",
+    "workspace/app/src/site/ChangeBadge.tsx",
+    "workspace/app/src/site/PageHeader.tsx",
+    "workspace/app/src/site/SidebarNav.test.tsx",
+    "workspace/app/src/site/SidebarNav.tsx",
+    "workspace/app/src/site/SiteHeader.tsx",
+    "workspace/app/src/site/changes.test.ts",
+    "workspace/app/src/site/changes.ts",
+    "workspace/app/src/site/site-map.ts",
+    "workspace/package.json",
+    "workspace/scripts/changes-core.mjs",
+    "workspace/scripts/changes-core.test.mjs",
+    "workspace/scripts/changes-sync.hooks.mjs",
+    "workspace/scripts/changes-sync.mjs",
+    "workspace/tests/app/shell.spec.ts"
+  ],
+  "commits": [
+    {
+      "hash": "f42efd4",
+      "subject": "Merge branch 'wp/badges' into dev/overnight"
+    },
+    {
+      "hash": "48c6d9b",
+      "subject": "fix: guard old Node and test folded count"
+    },
+    {
+      "hash": "a83dcc0",
+      "subject": "chore: add generated changes data"
+    },
+    {
+      "hash": "a2884d3",
+      "subject": "docs: describe badges and the Changes page"
+    },
+    {
+      "hash": "33618f7",
+      "subject": "feat: add the Changes page and header link"
+    },
+    {
+      "hash": "20a5f76",
+      "subject": "feat: show MOD and NEW badges in the sidebars"
+    },
+    {
+      "hash": "5f083ce",
+      "subject": "feat: add changes generator against the checkpoint"
+    }
+  ]
+}
