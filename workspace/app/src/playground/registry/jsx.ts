@@ -50,10 +50,20 @@ export type PrintOptions = {
   scope?: readonly string[];
   names: ReadonlyMap<unknown, string>;
   ignoreClasses?: ReadonlySet<string>;
+  used?: Set<string>;
 };
 
 const WIDTH = 88;
 const quote = (text: string) => (text.includes('"') || /[\n\\]/.test(text) ? `{${JSON.stringify(text)}}` : `"${text}"`);
+
+const IDENTIFIER = /[A-Za-z_$][\w$]*/g;
+
+export const identifiersOf = (code: string): string[] =>
+  (code.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g, " ").match(IDENTIFIER) ?? []).filter((word, index, all) => all.indexOf(word) === index);
+
+const note = (options: PrintOptions, code: string) => {
+  for (const word of identifiersOf(code)) options.used?.add(word);
+};
 
 const nameOf = (type: unknown, names: ReadonlyMap<unknown, string>): string => {
   if (type === Fragment) return "";
@@ -78,7 +88,7 @@ const pieces = (children: ReactNode, options: PrintOptions): Piece[] => {
     }
     if (isValidElement(node)) { out.push({ kind: "node", lines: elementLines(node, options) }); return; }
     const code = codeOf(node);
-    if (code !== undefined) { out.push({ kind: "code", code }); return; }
+    if (code !== undefined) { note(options, code); out.push({ kind: "code", code }); return; }
     throw new Error("printJsx: a child is neither text, an element nor a named function.");
   };
   visit(children);
@@ -92,14 +102,14 @@ const attributes = (element: ReactElement, name: string, options: PrintOptions):
   const spreads = SPREADS.get(element) ?? [];
   const spread = new Set(spreads.flatMap((entry) => entry.keys));
   const own = options.scope?.includes(name) ? (options.defaults ?? {}) : {};
-  const out = spreads.map((entry) => `{...${entry.code}}`);
+  const out = spreads.map((entry) => { note(options, entry.code); return `{...${entry.code}}`; });
   for (const [prop, value] of Object.entries(props)) {
     if (prop === "children" || prop === "key" || prop === "data-testid" || spread.has(prop) || value === undefined || value === null) continue;
     if (prop === "ref" && codeOf(value) === undefined) continue;
     if (prop === "className") {
       const kept = String(value).split(/\s+/).filter((token) => token && !options.ignoreClasses?.has(token));
       const call = CLASS_CODES.get(kept.join(" "));
-      if (call) out.push(`className={${call}}`);
+      if (call) { note(options, call); out.push(`className={${call}}`); }
       else if (kept.length) out.push(`className=${quote(kept.join(" "))}`);
       continue;
     }
@@ -108,10 +118,10 @@ const attributes = (element: ReactElement, name: string, options: PrintOptions):
     if (value === true) out.push(prop);
     else if (typeof value === "string") out.push(`${prop}=${quote(value)}`);
     else if (typeof value === "number") out.push(`${prop}={${value}}`);
-    else if (options.names.has(value)) out.push(`${prop}={${options.names.get(value)}}`);
+    else if (options.names.has(value)) { note(options, options.names.get(value)!); out.push(`${prop}={${options.names.get(value)}}`); }
     else if (Array.isArray(value) && value.every((item) => typeof item === "string")) out.push(`${prop}={${JSON.stringify(value)}}`);
     else if (isValidElement(value)) out.push(`${prop}={${elementLines(value, options).map((line) => line.trim()).join(" ")}}`);
-    else if (codeOf(value) !== undefined) out.push(`${prop}={${codeOf(value)}}`);
+    else if (codeOf(value) !== undefined) { note(options, codeOf(value)!); out.push(`${prop}={${codeOf(value)}}`); }
     else throw new Error(`printJsx: ${name} ${prop} is neither a literal, an element nor a named value.`);
   }
   return out;
@@ -121,6 +131,7 @@ const text = (value: string) => (/[{}<>]/.test(value) ? `{${JSON.stringify(value
 
 function elementLines(element: ReactElement, options: PrintOptions): string[] {
   const name = nameOf(element.type, options.names);
+  options.used?.add(name.split(".")[0]!);
   const attrs = name === "" ? [] : attributes(element, name, options);
   const children = pieces((element.props as { children?: ReactNode }).children, options);
   const inline = `<${[name, ...attrs].join(" ")}`;

@@ -1,4 +1,7 @@
-import { ParseError, componentNames, parseChildrenText, parseOpeningTag, printJsx, sourceOf } from "./jsx";
+import * as paperUi from "@studio-baeks/paper-ui";
+import * as vocabulary from "@studio-baeks/paper-ui/tokens";
+
+import { ParseError, componentNames, identifiersOf, parseChildrenText, parseOpeningTag, printJsx, sourceOf } from "./jsx";
 import { pick as inLocale, type SiteLocale } from "../../site/locale";
 import { normalized, type Control, type Spec, type State } from "./schema";
 import * as demoStyles from "./entries/examples.css";
@@ -7,15 +10,36 @@ const DEMO_CLASSES: ReadonlySet<string> = new Set(
   Object.values(demoStyles).flatMap((value) => (typeof value === "string" ? value.split(" ") : [])),
 );
 
-export const codeOf = (spec: Spec, state: State, harness: unknown, locale: SiteLocale = "ko"): string => {
+const printed = (spec: Spec, state: State, harness: unknown, locale: SiteLocale, used?: Set<string>): { code: string; declarations: string[] } => {
   const tree = printJsx(spec.subject(state, harness, locale), {
     defaults: spec.defaults,
     scope: [spec.name, ...spec.controls.flatMap((control) => (control.target ? [control.target] : []))],
     names: componentNames(spec.parts),
     ignoreClasses: DEMO_CLASSES,
+    ...(used ? { used } : {}),
   });
   const declarations = Object.values(spec.parts ?? {}).flatMap((part) => sourceOf(part) ?? []);
-  return [...declarations, tree].join("\n\n");
+  return { code: [...declarations, tree].join("\n\n"), declarations };
+};
+
+export const codeOf = (spec: Spec, state: State, harness: unknown, locale: SiteLocale = "ko"): string => printed(spec, state, harness, locale).code;
+
+const IMPORT_WIDTH = 88;
+
+const importLine = (names: readonly string[], from: string): string => {
+  const line = `import { ${names.join(", ")} } from "${from}";`;
+  return line.length <= IMPORT_WIDTH ? line : `import {\n${names.map((name) => `  ${name},`).join("\n")}\n} from "${from}";`;
+};
+
+export const importsOf = (spec: Spec, state: State, harness: unknown, locale: SiteLocale = "ko"): string => {
+  const used = new Set<string>();
+  const { declarations } = printed(spec, state, harness, locale, used);
+  for (const source of declarations) for (const word of identifiersOf(source)) used.add(word);
+  const declared = new Set(Object.keys(spec.parts ?? {}));
+  const exported = (module: object, word: string) => !declared.has(word) && Object.prototype.hasOwnProperty.call(module, word);
+  const fromPackage = [...used].filter((word) => exported(paperUi, word)).sort();
+  const fromTokens = [...used].filter((word) => !fromPackage.includes(word) && /^[A-Z][A-Z0-9_]+$/.test(word) && exported(vocabulary, word)).sort();
+  return [fromPackage.length > 0 ? importLine(fromPackage, "@studio-baeks/paper-ui") : "", fromTokens.length > 0 ? importLine(fromTokens, "@studio-baeks/paper-ui/tokens") : ""].filter(Boolean).join("\n");
 };
 
 const read = (spec: Spec, control: Control, code: string): string | boolean | undefined => {

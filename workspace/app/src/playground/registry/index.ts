@@ -23,6 +23,6 @@ export const REGISTRY: readonly Entry[] = PLAYGROUND_NAV.filter((group) => group
 
 export const entryBySlug = (slug: string): Entry | undefined => REGISTRY.find((entry) => entry.slug === slug);
 
-export { codeOf, stateFromCode } from "./code";
+export { codeOf, importsOf, stateFromCode } from "./code";
 export { named, printJsx } from "./jsx";
 export { initialState, normalized, type Control, type SheetAxis, type Spec, type State } from "./schema";

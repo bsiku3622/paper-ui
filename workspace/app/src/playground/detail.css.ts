@@ -74,6 +74,20 @@ export const previewStageFlush = style({
   borderRadius: 0,
 });
 
+export const previewSized = styleVariants({
+  "390": { maxWidth: "390px" },
+  "768": { maxWidth: "768px" },
+}, (size) => ({ width: "100%", marginInline: "auto", containerType: "inline-size", ...size }));
+export const previewEdge = style({ ...lineRule(), borderColor: tokens.color.border.base });
+
+export const compare = style({
+  display: "grid",
+  gridTemplateColumns: `repeat(auto-fit, minmax(${tokens.shape.dimension.width.lg}, 1fr))`,
+  gap: tokens.layout.gap.lg,
+  alignItems: "start",
+});
+export const compareCell = style({ minWidth: 0 });
+
 export const codeBlock = style({
   position: "relative",
   overflow: "hidden",
@@ -98,6 +112,8 @@ export const codeEditor = style({
   tabSize: 2,
 });
 
+export const codeImports = style({ margin: 0, paddingInline: tokens.shape.inset.lg, paddingBottom: tokens.shape.inset.md, whiteSpace: "pre-wrap", overflowWrap: "anywhere" });
+
 export const codeBlockError = style({ ...lineRule(), borderColor: tokens.color.accent.error.soft });
 export const codeError = style({ display: "block", paddingInline: tokens.shape.inset.lg, paddingBottom: tokens.shape.inset.sm });
 
@@ -119,5 +135,8 @@ export const codeActions = style({
   display: "flex",
   alignItems: "center",
   gap: tokens.layout.gap.xs,
+  "@media": {
+    [narrow]: { position: "static", justifyContent: "flex-end", padding: `${tokens.layout.gap.sm} ${tokens.layout.gap.sm} 0` },
+  },
 });
 export const codeEdit = style({ minWidth: tokens.shape.control.height.sm });

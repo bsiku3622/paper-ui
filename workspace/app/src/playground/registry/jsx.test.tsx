@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { Box, Button, Field, Floating, Icon, Inline, Pressable, Stack, Surface, Text } from "@studio-baeks/paper-ui";
 
-import { classNamed, componentNames, named, parseChildrenText, parseOpeningTag, printJsx, spreadOf } from "./jsx";
+import { classNamed, componentNames, identifiersOf, named, parseChildrenText, parseOpeningTag, printJsx, spreadOf } from "./jsx";
 
 const names = componentNames();
 const print = (element: Parameters<typeof printJsx>[0], defaults: Record<string, unknown> = {}, scope: string[] = []) => printJsx(element, { names, defaults, scope });
@@ -111,5 +111,22 @@ describe("parseChildrenText", () => {
   it("is undefined for children that are not plain text", () => {
     expect(parseChildrenText("<Text><b>x</b></Text>", "Text")).toBeUndefined();
     expect(parseChildrenText("<Text>{value}</Text>", "Text")).toBeUndefined();
+  });
+});
+
+describe("used names", () => {
+  it("collects the root of every printed element name, compound statics and as values", () => {
+    const used = new Set<string>();
+    printJsx(<Surface as={Stack}><Floating.Content><Text>Button</Text></Floating.Content></Surface>, { names, used });
+    expect([...used].sort()).toEqual(["Floating", "Stack", "Surface", "Text"]);
+  });
+
+  it("reads the identifiers of a named code snippet and ignores strings and comments", () => {
+    const used = new Set<string>();
+    printJsx(<Box onClick={named("() => open(Button, \"Surface\") // Text", () => {})} />, { names, used });
+    expect(used.has("Button")).toBe(true);
+    expect(used.has("Surface")).toBe(false);
+    expect(used.has("Text")).toBe(false);
+    expect(identifiersOf('const a = "B" + C; // D')).toEqual(["const", "a", "C"]);
   });
 });
