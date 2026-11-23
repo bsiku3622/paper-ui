@@ -44,14 +44,14 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 | 시스템 | 경로 | 역할 |
 |---|---|---|
 | Surface | `bg.<level>` | `canvas` · `raised` · `sunken` |
-| Control | `control.<role>` | `track` |
+| Control | `control.<role>` | `track` · `knob` · `thumb` · `field` · `mark` · `chosen` |
 | Ink | `ink.<level>` | `primary` · `secondary` · `tertiary` |
 | Border | `border.<level>` | `base` · `strong` · `hover` |
 | Accent | `accent.<name>.<tone>` | `primary` · `info` · `success` · `warning` · `error` × `solid` · `wash` · `ink` · `soft` · `subtle` |
 | Interaction | `interaction.<state>` | `bgHover.onSurface` · `bgHover.onPrimarySolid` · `bgHover.onAccentSolid` · `selected` · `active` · `focus` · `link` |
 | Overlay | `overlay.<role>` | `scrim` |
-| Shadow | `shadow.<depth>` | `floating` · `lifted` |
-| Opacity | `opacity.<role>` | `disabled` · `subdued` |
+| Shadow | `shadow.<depth>` | `floating` · `lifted` · `resting` · `inset` |
+| Opacity (`COLOR_VALUES` 밖) | `opacity.<role>` | `disabled` · `subdued` |
 | Marker | `marker.<role>` | `fill` · `ink` |
 
 각 역할이 고르는 단계는 다음과 같습니다.
@@ -87,7 +87,7 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 <!-- /generated:color-roles -->
 
 [contract:foundations.color.surface-ladder]: #
-면은 앞에서 뒤로 `raised` > `canvas` > `sunken` 순서로 물러납니다. 라이트는 세 단계가 모두 다르고, 다크는 두 단계입니다 — 페이지(`canvas`)가 이미 가장 깊은 단계라 `sunken`이 같은 neutral.950을 씁니다. 그래서 다크에서 canvas 위의 sunken 면은 면 색이 아니라 경계로 구분하고, raised 위에서는 두 모드 모두 물러나 보입니다. 이 순서는 `SURFACE_ORDER`에 선언되어 있고, 두 모드에서 명도가 앞에서 뒤로 줄어드는지와 모든 잉크가 모든 면 위에서 4.5:1 이상인지를 단위 테스트가 지킵니다.
+면은 앞에서 뒤로 `raised` > `canvas` > `sunken` 순서로 물러납니다. 라이트는 세 단계가 모두 다르고, 다크는 두 단계입니다 — 페이지(`canvas`)가 이미 가장 깊은 단계라 `sunken`이 같은 neutral.950을 씁니다. 그래서 다크에서 canvas 위의 sunken 면은 면 색이 아니라 경계로 구분하고, raised 위에서는 두 모드 모두 물러나 보입니다. 이 순서는 `SURFACE_ORDER`에 선언되어 있고, 두 모드에서 명도가 앞에서 뒤로 줄어드는지와 모든 잉크가 모든 면 위에서 4.5:1 이상인지(라이트의 `ink.tertiary`는 예외이고 [대비 계약](#대비-계약)에 적혀 있습니다)를 단위 테스트가 지킵니다.
 
 [contract:foundations.color.control-track]: #
 `control.track`은 Switch · SegmentControl · Slider의 트랙과 진행 막대의 홈처럼 컨트롤 안에 박힌 면입니다. 그 위에 서는 것이 `control.knob`(꺼진 Switch의 손잡이)와 `control.thumb`(SegmentControl의 칸)입니다. 선 두른 SegmentControl은 트랙 없이 입력 틀의 면 위에 서고, 고른 칸은 `control.chosen` 면입니다 — 라이트는 트랙의 회색, 다크는 틀이 이미 그 회색이라 한 단계 위입니다. `control.field`는 면을 고르지 않은 입력 틀의 면, `control.mark`는 꺼진 표식의 면이고, 둘 다 어디에 놓이든 흰 면에 회색 선 한 줄로 섭니다. 다크에서는 흰 면에 해당하는 `bg.raised`가 카드 면과 같아서 한 단계 밝은 neutral.875에 섭니다. `bg` 밖에 따로 둔 이유는 컨트롤의 세부가 일반 페이지 면으로 번지지 않게 하기 위해서입니다. 포커스 링의 색은 `interaction.focus`가 갖고, 두께와 offset은 [Shape](shape.md)이, 그림자의 기하는 [Layout](layout.md)의 elevation이 갖습니다.
@@ -96,7 +96,7 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 [contract:foundations.color.marker]: #
 `marker`는 형광펜 하나의 역할입니다. `fill`은 Palette의 안료 하나(`marker`)이고 램프가 없습니다. 면이나 상태로 넓어지지 않는 색이기 때문입니다. 이 안료는 종이만큼 밝아서 그 위 글자 `ink`는 두 모드 모두 어두운 `neutral.950`이고, 대비는 16:1을 넘습니다.
 
-그림자의 색은 층 이름이 아니라 깊이로 부릅니다. `floating`은 팝오버·대화상자·알림처럼 떠 있는 층의 그림자 색이고, `lifted`는 살짝 들린 층의 그림자 색입니다. 라이트에서는 두 값이 같고 다크에서만 갈립니다(60 대 45). 이 시스템에서 "overlay"는 떠 있는 층(Floating · elevation `overlay` · `overlay.scrim`)만 가리키고, 면 위에 얹는 상태 wash는 tint라고 부릅니다.
+그림자의 색은 층 이름이 아니라 깊이로 부릅니다. `floating`은 팝오버·대화상자·알림처럼 떠 있는 층의 그림자 색이고, `lifted`는 살짝 들린 층의 그림자 색입니다. 라이트에서는 두 값이 같고 다크에서만 갈립니다(60 대 45). `resting`은 제자리에 있는 면이 선 대신 가장자리를 세우는 그림자 색이고(다크에서는 기하가 0이라 아무것도 그리지 않습니다), `inset`은 컨트롤의 트랙처럼 안으로 들어간 자리의 그림자 색입니다. 기하와 쓰임은 [Layout](layout.md)이 갖습니다. 이 시스템에서 "overlay"는 떠 있는 층(Floating · elevation `overlay` · `overlay.scrim`)만 가리키고, 면 위에 얹는 상태 wash는 tint라고 부릅니다.
 
 [contract:foundations.color.opacity]: #
 `opacity`는 팔레트 단계가 아니라 alpha 단계 하나를 값으로 씁니다. `disabled`는 alpha 50(0.5), `subdued`는 alpha 70(0.7)이고 어떤 테마에서도 같습니다. 선택표 밖에 있어서 위 표와 Playground Color에는 나오지 않습니다.
@@ -138,7 +138,7 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 ## 대비 계약
 
 [contract:foundations.color.contrast-contract]: #
-글자는 4.5:1입니다. 라이트의 `ink.tertiary`만 예외입니다 — 읽지 않고 지나가도 화면을 쓰는 데 지장이 없는 글자(placeholder, 비어 있는 Select, 목록의 그룹 이름, 캡션의 덧붙임)라 일부러 물러나 있고, 흰 면 3.1:1 · canvas 2.9:1 · sunken 2.6:1입니다. `prefers-contrast: more`에서는 neutral.700으로 올라가 모든 면에서 4.5:1을 넘고, 다크의 `ink.tertiary`는 늘 4.5:1 이상입니다. 그래서 그 글자가 없으면 무엇을 해야 할지 모르게 되는 자리에는 tertiary를 쓰지 않습니다. 컨트롤과 그 상태를 알리는 표식은 3:1입니다 — 스위치의 켜진 트랙, 체크 면과 그 위의 표식, 포커스 링, 오류 경계. 꺼진 선택 표식은 입력칸처럼 흰 면에 회색 선 한 줄(`border.base`)로 섭니다. 입력칸은 연한데 표식만 진하면 한 화면에서 어긋나기 때문입니다. Switch는 손잡이가 앉을 `control.track` 트랙이 면입니다. 켜진 Switch는 primary solid 트랙과 `accent.primary.wash` 손잡이이고, 켜짐은 면(최소 15:1)이 알립니다.
+글자는 4.5:1입니다. 라이트의 `ink.tertiary`만 예외입니다 — 읽지 않고 지나가도 화면을 쓰는 데 지장이 없는 글자(placeholder, 비어 있는 Select, 목록의 그룹 이름, 캡션의 덧붙임)라 일부러 물러나 있고, 흰 면 3.1:1 · canvas 2.9:1 · sunken 2.6:1입니다. `prefers-contrast: more`에서는 neutral.700으로 올라가 모든 면에서 4.5:1을 넘고, 다크의 `ink.tertiary`는 모든 `bg` 면(raised · canvas · sunken) 위에서 4.5:1 이상입니다. 컨트롤 면 위에서는 다릅니다 — 다크 placeholder는 `control.field` · `mark` · `track`(neutral.875) 위에서 4.32:1, `control.chosen` · `thumb`(neutral.800) 위에서 3.29:1이라 4.5:1에 못 미치고 3:1은 넘습니다. 기본 Field의 placeholder가 이 경우이고, 단위 테스트가 이 비율을 고정합니다. 다크 tertiary의 단계를 올릴지는 정해지지 않았습니다. 그래서 그 글자가 없으면 무엇을 해야 할지 모르게 되는 자리에는 tertiary를 쓰지 않습니다. 컨트롤과 그 상태를 알리는 표식은 3:1입니다 — 스위치의 켜진 트랙, 체크 면과 그 위의 표식, 포커스 링, 오류 경계. 꺼진 선택 표식은 입력칸처럼 흰 면에 회색 선 한 줄(`border.base`)로 섭니다. 입력칸은 연한데 표식만 진하면 한 화면에서 어긋나기 때문입니다. Switch는 손잡이가 앉을 `control.track` 트랙이 면입니다. 켜진 Switch는 primary solid 트랙과 `accent.primary.wash` 손잡이이고, 켜짐은 면(최소 15:1)이 알립니다.
 
 [contract:foundations.color.non-text-contrast]: #
 단위 테스트(`tokens/color.test.ts`)가 두 테마의 모든 면(raised · canvas · sunken) 위에서 표식의 켜진 면(`accent.primary.solid`), 포커스 링, 오류 테(`accent.error.ink`)가 3:1 이상임을, 꺼진 트랙이 켜진 트랙과 3:1 이상 갈리고 켜진 트랙 위의 손잡이와 체크(모두 `accent.primary.wash`)가 3:1 이상임을 지킵니다. 다크 `accent.ink`는 모든 다크 면 위에서 4.5:1 이상으로 라이트와 같고, hover · selected · active의 tint를 면에 깐 자리 위의 `ink.primary`도 4.5:1 이상입니다.

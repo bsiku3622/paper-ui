@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, expectTypeOf, it } from "vitest";
 
 import { accentProfile } from "./color-recipes";
@@ -20,6 +23,20 @@ describe("vocabulary", () => {
       "CONTROL_SIZES", "DENSITIES", "DEPTHS", "DESCRIPTION_LAYOUTS", "DIALOG_SIZES", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "EMPTY_STATE_SIZES", "FILLABLE_VARIANTS", "HEADER_LEVELS", "ICON_SIZES", "INKS", "INK_LEVELS", "INPUT_VARIANTS", "JUSTIFIES", "JUSTIFY_ITEMS", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS", "LINK_UNDERLINES", "MEASURES", "MOTION_ROLES", "NOTICE_TONES", "ORIENTATIONS",
       "PREVIEW_STATES", "PROGRESS_VARIANTS", "SEGMENT_VARIANTS", "SELECTABLE_VARIANTS", "SPACES", "STATE_NAMES", "STATUSES", "STAT_SIZES", "SURFACE_FILLS", "SURFACE_RADII", "SURFACE_THEMES", "TEXT_FAMILIES", "TEXT_VARIANTS", "THEME_PREFERENCES", "VARIANTS",
     ]);
+  });
+
+  it("[foundations.vocabulary.one-pair-per-axis] gives every axis one row in the docs table, in the file that defines it", () => {
+    const here = dirname(fileURLToPath(import.meta.url));
+    for (const doc of ["docs/foundations/README.md", "docs/en/foundations/README.md"]) {
+      const rows = readFileSync(join(here, "../../../../../", doc), "utf8").split("\n").filter((line) => /^\| `[A-Z_]+` · `/.test(line));
+      const names = rows.map((row) => /^\| `([A-Z_]+)`/.exec(row)![1]);
+      expect(new Set(names).size, `${doc} repeats an axis`).toBe(names.length);
+      expect(names.sort(), doc).toEqual(constants.map(([name]) => name).sort());
+      for (const row of rows) {
+        const [, name, file] = /^\| `([A-Z_]+)` · `[^`]+` \| `tokens\/([^`]+)`/.exec(row)!;
+        expect(readFileSync(join(here, "..", "tokens", file!), "utf8"), `${doc} ${name} in ${file}`).toMatch(new RegExp(`export const ${name}\\b`));
+      }
+    }
   });
 
   it("[foundations.vocabulary.one-pair-per-axis] keeps every constant non-empty and free of duplicates", () => {

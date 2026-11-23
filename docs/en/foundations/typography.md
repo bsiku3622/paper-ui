@@ -72,7 +72,7 @@ There are two ways to apply a role to the screen, and both come from the same si
 | `typographyRule(variant, { family })` | The role's typeface · size · weight · leading · tracking · line breaking | `Text`, the body element, stylesheets that follow a role, like headings |
 | `monoRule()` | A mono fragment inside a sentence under any role — the size is `monoSizeScale` times the surrounding text | Identifiers inside a role |
 | `codeRule('inline' \| 'compact' \| 'block')` | Code. `inline` is the size inside a paragraph and `compact` the size inside a table cell; neither decides tracking or line breaking, so they follow the surrounding text. `block` breaks like mono. The values are in the generated table above | Inline code in documents, table cells, code blocks |
-| `presetRule(preset, size, weight)` | A control preset. Button takes size and weight, Field · Textarea take size, and Badge is independent of size | Stylesheets that draw a control directly |
+| `presetRule(preset, size)` | A control preset. Button, Field and Textarea take a size, and Badge takes none | Stylesheets that draw a control directly |
 | `emphasisRule(emphasis)` | A single weight. `regular` · `medium` · `semibold` · `bold` are Palette names, so `regular` is always 400 | Emphasis inside a sentence, light text outside a role |
 
 The body element receives the whole body role. It includes not only size and leading but also weight 400 and line breaking, so text outside Text (links, lists) is drawn the same as `<Text variant="body">`.
@@ -96,14 +96,14 @@ A label that must stand on one line is decided by the preset. The presets of But
 
 ## Control preset
 
-Control text follows the **control size**, not the reading hierarchy. If a Button, Field and Select of the same size stand on the same line, their text heights must match too. So the button text and input value of the same size have the same size and line, and differ only in weight. Button text is the label that defines the box, so it is medium, and an input value is a value to be read, so it is normal. A preset is provided as one finished class, and the package's Atoms choose that class internally. A stylesheet that draws a control directly takes the same declaration with `presetRule(preset, size, weight)` from `/tokens`.
+Control text follows the **control size**, not the reading hierarchy. If a Button, Field and Select of the same size stand on the same line, their text heights must match too. So the button text and input value of the same size have the same size and line, and differ only in weight. Button text is the label that defines the box, so it is medium, and an input value is a value to be read, so it is normal. A preset is provided as one finished class, and the package's Atoms choose that class internally. A stylesheet that draws a control directly takes the same declaration with `presetRule(preset, size)` from `/tokens`.
 
 | preset | xs | sm | md | lg | xl | Atoms that use it |
 | --- | --- | --- | --- | --- | --- | --- |
 | `button` | 13 / 16 · 500 | 14 / 16 · 500 | 14 / 16 · 500 | 15 / 16 · 500 | 16 / 16 · 500 | Button · IconButton |
 | `field` | 13 / 16 · 450 · input line box 20 | 14 / 16 · 450 · input line box 20 | 14 / 16 · 450 · input line box 20 | 15 / 16 · 450 · input line box 20 | 16 / 16 · 450 · input line box 20 | Field · Select |
 | `textarea` | 13 / 20 · 450 | 14 / 20 · 450 | 14 / 20 · 450 | 15 / 20 · 450 | 16 / 20 · 450 | Textarea |
-| `badge` | 12 / 16 · 500 (independent of size) |  |  | Badge |
+| `badge` | 12 / 16 · 500 (independent of size) |  |  |  |  | Badge |
 
 The control text line (leading 16) is also the input from which Shape computes a control's inner padding — the input inset is (control height − 16) / 2. Badge text does not go below 12px even when the badge gets smaller, because density (height) and readability (text size) are different axes.
 

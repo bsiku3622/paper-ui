@@ -28,7 +28,8 @@ export const sourceVars = (overrides: SourceOverrides): Record<Declaration, stri
       if (typeof value === "object" && value !== null) walk(value, next);
       else {
         const name = pathToCssVar(next);
-        if (typeof value !== "string" || !known.has(name)) throw new Error(`[paper-ui] ${next.join(".")} is not a source path; override a shape, layout or typography source value.`);
+        if (!known.has(name)) throw new Error(`[paper-ui] ${next.join(".")} is not a source path; override a shape, layout or typography source value.`);
+        if (typeof value !== "string") throw new Error(`[paper-ui] ${next.join(".")} must be a CSS value string, e.g. "36px"; received ${String(value)}.`);
         vars[name as Declaration] = value;
       }
     }
@@ -68,7 +69,8 @@ const leaves = (tree: object, path: readonly string[], known: ReadonlySet<string
       leaves(value, next, known, kind, visit);
       continue;
     }
-    if (typeof value !== "string" || !known.has(pathToCssVar(next))) throw new Error(`[paper-ui] ${next.join(".")} is not ${kind}.`);
+    if (!known.has(pathToCssVar(next))) throw new Error(`[paper-ui] ${next.join(".")} is not ${kind}.`);
+    if (typeof value !== "string") throw new Error(`[paper-ui] ${next.join(".")} must be a CSS value string; received ${String(value)}.`);
     visit(next, value);
   }
 };

@@ -25,14 +25,14 @@ A component does not choose time and curve separately but only what situation th
 | Role | duration | easing | Displacement | Situation | Used by |
 | --- | --- | --- | --- | --- | --- |
 | `press` | fast | standard | down by `stroke.border` | The moment a button is pressed | Button · IconButton |
-| `hover` | fast | standard | — | Hover tint · border · text color that change as the pointer passes | Button · IconButton · Field · Select · Textarea · Surface |
-| `state` | base | standard | — | A state that stays, like on or selected, transitions of surfaces and backgrounds, the Switch knob | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress |
+| `hover` | fast | standard | — | Hover tint · border · text color that change as the pointer passes | Button · IconButton · Field · Select · Textarea · Surface · Table · Calendar |
+| `state` | base | standard | — | A state that stays, like on or selected, transitions of surfaces and backgrounds, the Switch knob | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress · Calendar · Panel · Sidebar |
 | `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | A floating overlay | Floating |
 | `exit` | fast | accelerate | — | A disappearing overlay | Floating |
 | `reveal` | scene | emphasized | `gap.lg` · blur `gap.sm` | A block that first enters the screen — titles · sections · cards | App screens — the `reveal` class |
 | `theme` | instant | linear | — | Theme change — every transition finishes instantly on the frame the mode changes | PaperProvider · Surface |
 
-The Atoms listed under "Used by" really do transition with that role. `reveal` has no component in the package that uses it — components do not make an entrance, and an app's screen chooses it with the `reveal` class. For hover reactions choose `hover`, and for states that stay on and transitions of surfaces choose `state`. One element can have both, so a Button transitions the hover tint (`--pui-state-tint`) and the border with `hover`, the background color and text color with `state`, and the press with `press`. The frame of an input (Field · Select · Textarea) also transitions the border that rises on hover with `hover`, and the background with `state`.
+The Atoms and Components listed under "Used by" really do transition with that role. `reveal` has no component in the package that uses it — components do not make an entrance, and an app's screen chooses it with the `reveal` class. For hover reactions choose `hover`, and for states that stay on and transitions of surfaces choose `state`. One element can have both, so a Button transitions the hover tint (`--pui-state-tint`) and the border with `hover`, the background color and text color with `state`, and the press with `press`. The frame of an input (Field · Select · Textarea) also transitions the border that rises on hover with `hover`, and the background with `state`.
 
 Focus has no role. The focus ring is a signal that tells where the keyboard has landed, so it must appear without delay, and nothing transitions on focus.
 
@@ -46,7 +46,7 @@ There are four compositions on top of roles.
 
 `presence` is the entrance and exit of a surface. `presence.surface` floats up and appears with the `enter` role (opacity and displacement · scale) when `data-presence` is `entering`, and when it is `exiting`, it sinks by the same displacement with the `exit` role and stays, disappeared. `presence.scrim` changes only opacity with the same timing. Setting the attribute is Floating's job — when it opens it sets `entering` on the panel (on the scrim and panel for a modal), and when it closes it sets `exiting` and keeps it mounted until the animation ends ([Float](../primitives/float.md#opening-and-closing-motion)).
 
-`loop` is repetition. `loop.spin` rotates at 900ms linear and `loop.pulse` pulses at 1400ms standard. The Spinner and the loading mark of a button (the same Spinner) compose `loop.spin` and have no keyframes of their own.
+`loop` is repetition. `loop.spin` rotates at 900ms linear and `loop.pulse` pulses at 1400ms standard. The Spinner and the loading mark of a button (the same Spinner) compose `loop.spin` and an indeterminate Progress composes `loop.pulse`; none of them has keyframes of its own.
 
 `reveal` is a block that first enters the screen. It starts `gap.lg` below its place, blurred by `gap.sm`, and transparent, and settles into place with the `reveal` role (`scene` 700ms · `emphasized`). `reveal.load` plays once when mounted, and `reveal.scroll` resolves along that element's view timeline from when the element starts to enter the screen until it has entered completely. Siblings that enter together start n steps later with `revealAfter[n]` (`fast` 100ms each). Both forms move only in environments that have not reduced motion (`prefers-reduced-motion: no-preference`), and `reveal.scroll` moves only in browsers that have a view timeline. Elsewhere it stands in place from the start with no delay. `reveal` does not use the `animation` shorthand so that `revealAfter`, which gives the delay, wins.
 

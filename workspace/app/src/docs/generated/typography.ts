@@ -58,7 +58,7 @@ const presetRows = (): string[][] => {
     row("button", PRESET_SPEC.button),
     row("field", PRESET_SPEC.field, inputLine),
     row("textarea", PRESET_SPEC.textarea),
-    ["`badge`", `${presetCell(PRESET_SPEC.badge)} (크기 무관)`, "", "", PRESET_USES.badge],
+    ["`badge`", `${presetCell(PRESET_SPEC.badge)} (크기 무관)`, ...CONTROL_SIZES.slice(1).map(() => ""), PRESET_USES.badge],
   ];
 };
 

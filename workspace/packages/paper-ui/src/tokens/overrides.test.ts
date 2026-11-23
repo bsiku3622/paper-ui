@@ -31,7 +31,8 @@ describe("source overrides", () => {
     const color: SourceOverrides = { color: { ink: { primary: "#000" } } };
     expect(() => sourceVars(color)).toThrow("color.ink.primary");
     expect(() => sourceVars({ shape: { control: { height: { huge: "1px" } } } } as SourceOverrides)).toThrow("shape.control.height.huge");
-    expect(() => sourceVars({ shape: { control: { height: { md: 40 } } } } as unknown as SourceOverrides)).toThrow("shape.control.height.md");
+    expect(() => sourceVars({ shape: { control: { height: { md: 40 } } } } as unknown as SourceOverrides)).toThrow('[paper-ui] shape.control.height.md must be a CSS value string, e.g. "36px"; received 40.');
+    expect(() => sourceVars({ shape: { control: { height: { md: 40 } } } } as unknown as SourceOverrides)).not.toThrow("is not a source path");
   });
 });
 
@@ -86,6 +87,7 @@ describe("the rule a Provider writes", () => {
     // @ts-expect-error not a palette step
     expect(() => overridesRule({ palette: { neutral: { "999": "#000000" } } })).toThrow("[paper-ui] palette.neutral.999 is not a palette step.");
     expect(() => overridesRule({ palette: { blue: { "600": "royalblue" } } })).toThrow("[paper-ui] palette.blue.600 must be a six-digit hex colour; received royalblue.");
+    expect(() => overridesRule({ opacity: { disabled: 0.5 } } as never)).toThrow("[paper-ui] color.opacity.disabled must be a CSS value string; received 0.5.");
     // @ts-expect-error not an opacity role
     expect(() => overridesRule({ opacity: { nope: "1" } })).toThrow("[paper-ui] color.opacity.nope is not an opacity role.");
   });

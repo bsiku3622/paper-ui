@@ -35,14 +35,14 @@ These are the color names that the screen uses. Every role picks exactly one Pal
 | System | Path | Roles |
 |---|---|---|
 | Surface | `bg.<level>` | `canvas` · `raised` · `sunken` |
-| Control | `control.<role>` | `track` |
+| Control | `control.<role>` | `track` · `knob` · `thumb` · `field` · `mark` · `chosen` |
 | Ink | `ink.<level>` | `primary` · `secondary` · `tertiary` |
 | Border | `border.<level>` | `base` · `strong` · `hover` |
 | Accent | `accent.<name>.<tone>` | `primary` · `info` · `success` · `warning` · `error` × `solid` · `wash` · `ink` · `soft` · `subtle` |
 | Interaction | `interaction.<state>` | `bgHover.onSurface` · `bgHover.onPrimarySolid` · `bgHover.onAccentSolid` · `selected` · `active` · `focus` · `link` |
 | Overlay | `overlay.<role>` | `scrim` |
-| Shadow | `shadow.<depth>` | `floating` · `lifted` |
-| Opacity | `opacity.<role>` | `disabled` · `subdued` |
+| Shadow | `shadow.<depth>` | `floating` · `lifted` · `resting` · `inset` |
+| Opacity (outside `COLOR_VALUES`) | `opacity.<role>` | `disabled` · `subdued` |
 | Marker | `marker.<role>` | `fill` · `ink` |
 
 The steps each role picks are as follows.
@@ -72,13 +72,13 @@ The steps each role picks are as follows.
 | `marker.fill` | marker | marker |
 | `marker.ink` | neutral.950 | neutral.950 |
 
-Surfaces recede from front to back in the order `raised` > `canvas` > `sunken`. Light has three distinct steps; dark has two — the page (`canvas`) is already the deepest step, so `sunken` uses the same neutral.950. That is why in dark a sunken surface on the canvas is told apart by a border, not by its fill color, while on raised it recedes in both modes. This order is declared in `SURFACE_ORDER`, and a unit test guards that lightness decreases from front to back in both modes and that every ink is at least 4.5:1 on every surface.
+Surfaces recede from front to back in the order `raised` > `canvas` > `sunken`. Light has three distinct steps; dark has two — the page (`canvas`) is already the deepest step, so `sunken` uses the same neutral.950. That is why in dark a sunken surface on the canvas is told apart by a border, not by its fill color, while on raised it recedes in both modes. This order is declared in `SURFACE_ORDER`, and a unit test guards that lightness decreases from front to back in both modes and that every ink is at least 4.5:1 on every surface (except light `ink.tertiary`, which the [contrast contract](#contrast-contract) states).
 
 `control.track` is a surface set into a control, like the track of a Switch · SegmentControl · Slider and the groove of a progress bar. What stands on it is `control.knob` (the knob of an off Switch) and `control.thumb` (the segment of a SegmentControl). An outlined SegmentControl has no track and stands on the surface of the input frame, and its chosen segment is the `control.chosen` surface — in light the track's gray, in dark one step above, since the frame is already that gray. `control.field` is the surface of an input frame that has not chosen a fill, and `control.mark` is the surface of an off mark; both stand as a white surface with one gray line wherever they are placed. In dark, `bg.raised`, the counterpart of the white surface, is the same as the card surface, so they stand on neutral.875, one step lighter. The reason for keeping them outside `bg` is so that control details do not spread into ordinary page surfaces. The color of the focus ring belongs to `interaction.focus`, its thickness and offset to [Shape](shape.md), and the geometry of shadows to the elevation in [Layout](layout.md).
 
 `marker` is the role of a single highlighter. `fill` is one pigment of the Palette (`marker`) and has no ramp, because it is a color that does not widen into surfaces or states. This pigment is as bright as paper, so the `ink` of text on it is the dark `neutral.950` in both modes, and the contrast is over 16:1.
 
-The color of a shadow is named by depth, not by the name of a layer. `floating` is the shadow color of floating layers such as popovers, dialogs and notifications, and `lifted` is the shadow color of slightly raised layers. In light the two values are the same and only in dark do they differ (60 versus 45). In this system "overlay" refers only to floating layers (Floating · elevation `overlay` · `overlay.scrim`), and a state wash laid on a surface is called a tint.
+The color of a shadow is named by depth, not by the name of a layer. `floating` is the shadow color of floating layers such as popovers, dialogs and notifications, and `lifted` is the shadow color of slightly raised layers. In light the two values are the same and only in dark do they differ (60 versus 45). `resting` is the shadow color of a surface in place that raises an edge instead of a line (in dark its geometry is 0, so it draws nothing), and `inset` is the shadow color of a recess such as a control track. Their geometry and use belong to [Layout](layout.md). In this system "overlay" refers only to floating layers (Floating · elevation `overlay` · `overlay.scrim`), and a state wash laid on a surface is called a tint.
 
 `opacity` uses a single alpha step as its value, not a palette step. `disabled` is alpha 50 (0.5) and `subdued` is alpha 70 (0.7), the same in any theme. It sits outside the selection table, so it appears neither in the table above nor in the Playground Color.
 
@@ -109,7 +109,7 @@ A selected surface is laid on lightly and color alone may not give enough of an 
 
 ## Contrast contract
 
-Text is 4.5:1. Only light `ink.tertiary` is an exception — it is text that can be passed over without harming use of the screen (placeholders, an empty Select, group names in lists, supplementary caption text), so it deliberately recedes, at 3.1:1 on white, 2.9:1 on canvas and 2.6:1 on sunken. In `prefers-contrast: more` it goes up to neutral.700 and clears 4.5:1 on all surfaces, and dark `ink.tertiary` is always at least 4.5:1. So tertiary is not used where, without that text, the user would not know what to do. Controls and the marks that report their state are 3:1 — the on track of a switch, the check surface and the mark on it, the focus ring, the error border. An off selection mark stands as one gray line (`border.base`) on a white surface, like an input. If the input were pale and only the mark dark, they would clash on one screen. For a Switch, the surface is the `control.track` track where the knob sits. An on Switch has a primary solid track and an `accent.primary.wash` knob, and on is communicated by the surface (at least 15:1).
+Text is 4.5:1. Only light `ink.tertiary` is an exception — it is text that can be passed over without harming use of the screen (placeholders, an empty Select, group names in lists, supplementary caption text), so it deliberately recedes, at 3.1:1 on white, 2.9:1 on canvas and 2.6:1 on sunken. In `prefers-contrast: more` it goes up to neutral.700 and clears 4.5:1 on all surfaces, and dark `ink.tertiary` is at least 4.5:1 on every `bg` surface (raised · canvas · sunken). On control faces it is not: a dark placeholder is 4.32:1 on `control.field` · `mark` · `track` (neutral.875) and 3.29:1 on `control.chosen` · `thumb` (neutral.800), under 4.5:1 and over 3:1. The placeholder of a default Field is the first case, and a unit test pins these ratios. Whether to raise the dark tertiary step is undecided. So tertiary is not used where, without that text, the user would not know what to do. Controls and the marks that report their state are 3:1 — the on track of a switch, the check surface and the mark on it, the focus ring, the error border. An off selection mark stands as one gray line (`border.base`) on a white surface, like an input. If the input were pale and only the mark dark, they would clash on one screen. For a Switch, the surface is the `control.track` track where the knob sits. An on Switch has a primary solid track and an `accent.primary.wash` knob, and on is communicated by the surface (at least 15:1).
 
 A unit test (`tokens/color.test.ts`) guards, on every surface (raised · canvas · sunken) in both themes, that the on surface of a mark (`accent.primary.solid`), the focus ring and the error outline (`accent.error.ink`) are at least 3:1; that the off track differs from the on track by at least 3:1; and that the knob and check on an on track (both `accent.primary.wash`) are at least 3:1. Dark `accent.ink` is at least 4.5:1 on every dark surface, the same as in light, and `ink.primary` on places where the hover · selected · active tint is laid on a surface is also at least 4.5:1.
 

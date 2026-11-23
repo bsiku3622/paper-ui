@@ -30,6 +30,7 @@ moves only with a version that has one: `pnpm api:update` refuses otherwise.
 - `DatePicker` and `DateRangePicker` read their value the way `Calendar` does: a string that is not a real day (`2026-13-45`, `2026-02-31`, `2026-11-20T10:00`, `garbage`) shows the placeholder and posts an empty string, where it used to show a shifted date or send the raw string; years below 100 show as written instead of as 19xx. A `DateRangePicker` or `RangeCalendar` value whose start is later than its end is read with the two days swapped, and a range with one unreadable day is no value.
 - `Calendar` and `RangeCalendar` take their arrow-key direction from the nearest `dir` ancestor, as `RovingFocus` does, instead of from the locale alone; and the previous and next chevrons are mirrored in a right-to-left direction.
 - The weekday names above a `Calendar` use `ink.secondary` instead of tertiary, since they are text the user reads to use the grid.
+- `MOTION_CONSUMERS` now lists the Components that transition with a role: Table and Calendar for `hover`, Calendar, Panel and Sidebar for `state`. `sourceVars` and `overridesRule` tell a value that is not a string from a path that is not an override: the first says the value must be a CSS value string, the second still names the path.
 
 ## 0.1.5
 

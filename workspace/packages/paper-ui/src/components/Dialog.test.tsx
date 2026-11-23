@@ -65,6 +65,45 @@ describe("Dialog", () => {
     expect(screen.getByRole("alertdialog", { name: "Title" })).toBeTruthy();
   });
 
+  it("[components.dialog.name] leaves dismissal as it is for an alertdialog: a press outside closes it unless dismissable says otherwise", () => {
+    const onOpenChange = vi.fn();
+    const outside = () => {
+      const target = screen.getByText("Outside");
+      fireEvent.pointerDown(target);
+      fireEvent.pointerUp(target);
+      fireEvent.click(target);
+    };
+    const mount = (dismissable?: boolean) => render(
+      <>
+        <p>Outside</p>
+        <Dialog defaultOpen onOpenChange={onOpenChange}><Dialog.Content title="Delete?" role="alertdialog" dismissable={dismissable} /></Dialog>
+      </>,
+    );
+    const view = mount();
+    outside();
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    view.unmount();
+    onOpenChange.mockClear();
+    mount(false);
+    outside();
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("[components.dialog.name] leaves Escape on for an alertdialog unless keyboardDismissDisabled says otherwise", () => {
+    const onOpenChange = vi.fn();
+    const mount = (locked?: boolean) => render(
+      <Dialog defaultOpen onOpenChange={onOpenChange}><Dialog.Content title="Delete?" role="alertdialog" dismissable={false} keyboardDismissDisabled={locked} /></Dialog>,
+    );
+    const view = mount();
+    fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    view.unmount();
+    onOpenChange.mockClear();
+    mount(true);
+    fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
   it("[components.dialog.actions] lays the actions out in a wrapping row at the end, or stacked", () => {
     const actions = <><Button>One</Button><Button>Two</Button></>;
     const { unmount } = open({ title: "Title", actions });

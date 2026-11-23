@@ -24,7 +24,7 @@ Typography도 세 단계입니다. 원본 수치인 **Typography Palette**, 그�
 <!-- /generated:typography-palette -->
 
 [contract:foundations.typography.palette-names]: #
-크기와 행간은 실제 px 값을 이름으로 씁니다(`fontSize.14`). 서로 다른 단계 이름을 억지로 짝짓지 않기 위해서입니다. 450은 작은 sans 글자가 Retina에서 힘이 빠지지 않도록 둔 입력값용 보정이고. 밑줄 offset은 글자의 장식이라 글자 크기(em)를 따릅니다. `codeScale`은 문장 속 코드가 둘러싼 글자에서 줄어드는 비율입니다.
+크기와 행간은 실제 px 값을 이름으로 씁니다(`fontSize.14`). 서로 다른 단계 이름을 억지로 짝짓지 않기 위해서입니다. 450은 작은 sans 글자가 Retina에서 힘이 빠지지 않도록 둔 입력값용 보정입니다. 밑줄 offset은 글자의 장식이라 글자 크기(em)를 따릅니다. `codeScale`은 문장 속 코드가 둘러싼 글자에서 줄어드는 비율입니다.
 
 [contract:foundations.typography.hero-fluid]: #
 **고정 사다리의 선언된 예외는 `hero` 하나입니다.** `hero`의 크기는 뷰포트 폭을 따라 44px과 76px 사이에서 자라는 `clamp(2.75rem, 5.2vw, 4.75rem)`이고, 행간은 px이 아니라 단위 없는 비율 1.12입니다. 랜딩 첫 화면의 헤드라인처럼 화면 폭에 따라 크기가 달라져야 하는 한 자리만 이 예외를 씁니다. 다른 모든 크기와 행간은 px 고정값입니다.
@@ -91,7 +91,7 @@ mono는 위계가 아니라 **family 축**입니다. `<Text family="mono">`로 �
 | `typographyRule(variant, { family })` | 역할의 서체 · 크기 · 굵기 · 행간 · 자간 · 줄바꿈 | `Text`, body 요소, 제목처럼 역할을 따르는 stylesheet |
 | `monoRule()` | 어느 역할 안에서든 문장 속 mono 조각 — 크기는 둘러싼 글자의 `monoSizeScale`배 | 역할 안의 식별자 |
 | `codeRule('inline' \| 'compact' \| 'block')` | 코드. `inline`은 문단 속, `compact`는 표 칸 속 크기이고 둘 다 자간과 줄바꿈을 정하지 않아 둘러싼 글자를 따릅니다. `block`은 mono로 끊습니다. 값은 위의 생성 표에 있습니다 | 문서의 인라인 코드, 표 칸, 코드 블록 |
-| `presetRule(preset, size, weight)` | 컨트롤 preset. Button은 크기와 굵기, Field · Textarea는 크기, Badge는 크기와 무관 | 컨트롤을 직접 그리는 stylesheet |
+| `presetRule(preset, size)` | 컨트롤 preset. Button · Field · Textarea는 크기를 받고, Badge는 크기를 받지 않음 | 컨트롤을 직접 그리는 stylesheet |
 | `emphasisRule(emphasis)` | 굵기 하나. `regular` · `medium` · `semibold` · `bold`는 Palette의 이름이라 `regular`는 언제나 400입니다 | 문장 속 강조, 역할 밖의 가벼운 글자 |
 
 [contract:foundations.typography.body-role]: #
@@ -122,7 +122,7 @@ body 요소는 body 역할 전체를 받습니다. 크기와 행간뿐 아니라
 ## Control preset
 
 [contract:foundations.typography.control-preset]: #
-조작 문구는 읽기 위계가 아니라 **컨트롤 크기**를 따릅니다. 같은 size의 Button·Field·Select가 같은 줄에 서면 글자 높이도 맞아야 하기 때문입니다. 그래서 같은 size의 버튼 글자와 입력값은 크기와 줄이 같고 굵기만 다릅니다. 버튼 글자는 상자를 정하는 라벨이라 medium이고, 입력값은 읽는 값이라 normal입니다. preset은 완성 class 하나로 제공되고, package의 Atom이 안에서 그 class를 고릅니다. 컨트롤을 직접 그리는 stylesheet는 `/tokens`의 `presetRule(preset, size, weight)`로 같은 선언을 가져옵니다.
+조작 문구는 읽기 위계가 아니라 **컨트롤 크기**를 따릅니다. 같은 size의 Button·Field·Select가 같은 줄에 서면 글자 높이도 맞아야 하기 때문입니다. 그래서 같은 size의 버튼 글자와 입력값은 크기와 줄이 같고 굵기만 다릅니다. 버튼 글자는 상자를 정하는 라벨이라 medium이고, 입력값은 읽는 값이라 normal입니다. preset은 완성 class 하나로 제공되고, package의 Atom이 안에서 그 class를 고릅니다. 컨트롤을 직접 그리는 stylesheet는 `/tokens`의 `presetRule(preset, size)`로 같은 선언을 가져옵니다.
 
 [contract:foundations.typography.preset-table]: #
 
@@ -133,7 +133,7 @@ body 요소는 body 역할 전체를 받습니다. 크기와 행간뿐 아니라
 | `button` | 13 / 16 · 500 | 14 / 16 · 500 | 14 / 16 · 500 | 15 / 16 · 500 | 16 / 16 · 500 | Button · IconButton |
 | `field` | 13 / 16 · 450 · 입력 줄상자 20 | 14 / 16 · 450 · 입력 줄상자 20 | 14 / 16 · 450 · 입력 줄상자 20 | 15 / 16 · 450 · 입력 줄상자 20 | 16 / 16 · 450 · 입력 줄상자 20 | Field · Select |
 | `textarea` | 13 / 20 · 450 | 14 / 20 · 450 | 14 / 20 · 450 | 15 / 20 · 450 | 16 / 20 · 450 | Textarea |
-| `badge` | 12 / 16 · 500 (크기 무관) |  |  | Badge |
+| `badge` | 12 / 16 · 500 (크기 무관) |  |  |  |  | Badge |
 <!-- /generated:typography-presets -->
 
 [contract:foundations.typography.control-line]: #

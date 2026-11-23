@@ -56,8 +56,8 @@ export type MotionRole = (typeof MOTION_ROLES)[number];
 
 export const MOTION_CONSUMERS = {
   press: ["Button", "IconButton"],
-  hover: ["Button", "IconButton", "Field", "Select", "Textarea", "Surface"],
-  state: ["Button", "IconButton", "Field", "Select", "Textarea", "Checkbox", "Radio", "Switch", "SegmentControl", "Progress"],
+  hover: ["Button", "IconButton", "Field", "Select", "Textarea", "Surface", "Table", "Calendar"],
+  state: ["Button", "IconButton", "Field", "Select", "Textarea", "Checkbox", "Radio", "Switch", "SegmentControl", "Progress", "Calendar", "Panel", "Sidebar"],
   enter: ["Floating"],
   exit: ["Floating"],
   reveal: [],

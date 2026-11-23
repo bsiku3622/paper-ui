@@ -25,7 +25,7 @@ export const TRANSITION_PROPERTIES = {
 
 export const LOOP_NOTES: Record<Loop, { note: Bilingual; usedBy: Bilingual }> = {
   spin: { note: { ko: "Spinner 회전", en: "The Spinner's rotation" }, usedBy: { ko: "Spinner · Button", en: "Spinner · Button" } },
-  pulse: { note: { ko: "대기 중인 표식", en: "A mark that is waiting" }, usedBy: { ko: "reduced-motion의 모든 반복", en: "Every loop under reduced-motion" } },
+  pulse: { note: { ko: "대기 중인 표식", en: "A mark that is waiting" }, usedBy: { ko: "Progress(값 없음) · reduced-motion의 모든 반복", en: "Progress (indeterminate) · every loop under reduced-motion" } },
 };
 
 export const roleRange = (durations: readonly string[]): string => {

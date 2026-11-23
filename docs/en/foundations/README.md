@@ -61,7 +61,7 @@ The first-order systems are built in the same three steps, and the differences a
 | Typography | Typography Palette | Type roles `hero` to `label` | Control preset · code · emphasis rule |
 | Shape | `SHAPE_SOURCE` | `inset` · `radius` · `control` · `selection` … | Shape recipe |
 | Layout | `LAYOUT_SOURCE` | `gap` · `gutter` · `container` · `breakpoint` · `section` | elevation class · Surface `elevation` |
-| Motion | duration · easing · loop | `press` · `hover` · `state` · `enter` · `exit` · `theme` | `transition()` · `presence` · `loop` |
+| Motion | duration · easing · loop | `press` · `hover` · `state` · `enter` · `exit` · `reveal` · `theme` | `transition()` · `presence` · `loop` |
 
 The Playground's [Foundations](/playground/foundations/color) pages show each system in this same order: source, roles, compositions, from the top. Only Color keeps its earlier form (the Palette matrix and the value card for each role), and the accent × variant table at the bottom stands in for the composition step. Every row on every page is derived from the source, so adding a role or a step makes the page follow.
 
@@ -167,6 +167,9 @@ A closed set of values that a prop accepts is called an **axis**. Each axis is p
 | `ACCENT_TONES` · `AccentTone` | `tokens/colors.ts` | `tokens.color.accent.<accent>.<tone>` |
 | `VARIANTS` · `Variant` | `tokens/color-recipes.ts` | `variant` of Button · IconButton · Badge |
 | `SELECTABLE_VARIANTS` · `SelectableVariant` | `tokens/color-recipes.ts` | Variants that can show the selected state with a soft surface — a subset of `VARIANTS` |
+| `FILLABLE_VARIANTS` · `FillableVariant` | `tokens/color-recipes.ts` | Variants that can take Paint's `fill` — a subset of `VARIANTS` |
+| `INPUT_VARIANTS` · `InputVariant` | `tokens/color-recipes.ts` | `variant` of Field · Textarea · Select — a subset of `FILLABLE_VARIANTS` |
+| `SEGMENT_VARIANTS` · `SegmentVariant` | `tokens/color-recipes.ts` | `variant` of SegmentControl |
 | `SURFACE_FILLS` · `SurfaceFill` | `tokens/colors.ts` | `fill` of Surface, `fill` of Field · Textarea · Select (raised · sunken), `tokens.color.bg.<fill>` |
 | `INK_LEVELS` · `InkLevel` | `tokens/colors.ts` | `tokens.color.ink.<level>` |
 | `INKS` · `Ink` | `tokens/colors.ts` | `ink` of Text · Icon — `INK_LEVELS` and `STATUSES`, plus `inherit` |
@@ -178,16 +181,24 @@ A closed set of values that a prop accepts is called an **axis**. Each axis is p
 | `SURFACE_THEMES` · `SurfaceTheme` | `tokens/color-modes.ts` | `theme` of Surface — the two modes and `inverse`, the opposite of the surroundings |
 | `TEXT_VARIANTS` · `TextVariant` | `tokens/typography.ts` | `variant` of Text, `tokens.typography.role.<variant>` |
 | `TEXT_FAMILIES` · `TextFamily` | `tokens/typography.ts` | `family` of Text |
-| `CONTROL_SIZES` · `ControlSize` | `tokens/typography.ts` | `size` of a control |
+| `CONTROL_SIZES` · `ControlSize` | `tokens/control-sizes.ts` | `size` of a control |
+| `CONTROL_ANATOMIES` · `ControlAnatomy` | `tokens/control-recipes.ts` | `anatomy` of Control and of `controlClass()` — which part of a control the box is |
 | `CONTROL_FONT_SIZES` · `ControlFontSize` | `tokens/typography.ts` | `fontSize` of a control — the subset of `TEXT_VARIANTS` that a control box can hold |
 | `CONTROL_PRESETS` · `ControlPreset` | `tokens/typography.ts` | `tokens.typography.preset.<preset>` |
 | `EMPHASES` · `Emphasis` | `tokens/typography.ts` | Argument of `emphasisRule()` — a subset of the Palette's weight names |
+| `LINK_UNDERLINES` · `LinkUnderline` | `tokens/typography.ts` | `underline` of Link |
 | `SPACES` · `Space` | `tokens/shape.ts` | `padding` of Box, `gap` of Stack · Inline · Grid, `rowGap` · `columnGap` of Inline · Grid, `tokens.shape.inset.<space>`, `tokens.layout.gap.<space>` |
+| `DENSITIES` · `Density` | `tokens/shape.ts` | `density` of Table |
+| `DIALOG_SIZES` · `DialogSize` | `tokens/shape.ts` | `size` of Dialog |
+| `PROGRESS_VARIANTS` · `ProgressVariant` | `tokens/shape.ts` | `variant` of Progress |
 | `DIMENSIONS` · `Dimension` | `tokens/shape.ts` | Named values of `width` · `height` of Box, `tokens.shape.dimension` |
 | `MEASURES` · `Measure` | `tokens/shape.ts` | The `measure.<measure>` width of Box, `tokens.shape.measure.<measure>` |
 | `ICON_SIZES` · `IconSize` | `tokens/shape.ts` | `size` of Icon, `iconSize` of IconButton — a subset of `TEXT_VARIANTS` |
-| `CONTROL_SHAPES` · `ControlShape` | `tokens/shape.ts` | `shape` of Button · Badge · Field · Select |
+| `CONTROL_SHAPES` · `ControlShape` | `tokens/shape.ts` | `shape` of Button · IconButton · Badge · Field · Select · Textarea · SegmentControl · Calendar (Textarea excludes `pill`) |
 | `SURFACE_RADII` · `SurfaceRadius` | `tokens/shape.ts` | `radius` of Surface — the steps of `radius.surface` and `full` |
+| `LINE_SIDES` · `LineSide` | `tokens/line-recipes.ts` | The side `border` of Surface · Panel takes, and `side` of `lineRule()` — top · bottom · start · end |
+| `LINE_STYLES` · `LineStyle` | `tokens/line-recipes.ts` | `style` of `lineRule()` — solid · dashed |
+| `LINE_WEIGHTS` · `LineWeight` | `tokens/line-recipes.ts` | `weight` of `lineRule()` — border · emphasis |
 | `ELEVATIONS` · `Elevation` | `tokens/layout.ts` | `elevation` of Surface, the keys of the `elevation` class map |
 | `BREAKPOINTS` · `Breakpoint` | `tokens/layout.ts` | `tokens.layout.breakpoint.<breakpoint>` |
 | `CONTAINERS` · `Container` | `tokens/layout.ts` | The `container.<container>` width of Box, `tokens.layout.container.<container>` |
@@ -197,6 +208,7 @@ A closed set of values that a prop accepts is called an **axis**. Each axis is p
 | `ORIENTATIONS` · `Orientation` | `tokens/layout.ts` | `orientation` of Divider, `orientation` of RovingFocus (with `both` added) |
 | `MOTION_ROLES` · `MotionRole` | `tokens/motion.ts` | `tokens.motion.role.<role>`, the first argument of `transition()` |
 | `STATE_NAMES` · `StateName` | `tokens/state.ts` | Names of state attributes (the argument of `stateSelector()`) — active · focused · focusVisible · focusWithin · selected · disabled · invalid · required · dragging · dropTarget. Attribute names are written in this one file only |
+| `PREVIEW_STATES` · `PreviewState` | `tokens/state.ts` | Argument of `previewAttributes()` — when the state gallery pins hover · active · focus to draw it |
 
 A new axis is either derived from the source tree or tied in both directions with `satisfies`, and published in `vocabulary.ts` as a constant and type pair. For an axis derived from the source tree, adding a step grows the constant and the type together; for an axis tied with `satisfies`, the type check blocks the change if only one side grows.
 

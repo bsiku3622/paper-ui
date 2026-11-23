@@ -181,6 +181,26 @@ describe("color systems", () => {
     for (const mode of COLOR_MODES) readability(COLOR_VALUES_BY_MODE[mode], mode);
   });
 
+  const CONTROL_FACES = ["field", "mark", "track", "chosen", "thumb"] as const;
+  it("[foundations.color.contrast-contract] keeps ink.primary and ink.secondary at 4.5:1 on every control face, in both themes", () => {
+    for (const mode of COLOR_MODES) {
+      const values = COLOR_VALUES_BY_MODE[mode];
+      for (const face of CONTROL_FACES) {
+        for (const level of ["primary", "secondary"] as const) expect(contrast(values.ink[level], values.control[face]), `${mode} ink.${level} on control.${face}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  const DARK_QUIET_FACES = { field: 4.32, mark: 4.32, track: 4.32, chosen: 3.29, thumb: 3.29 } as const satisfies Record<(typeof CONTROL_FACES)[number], number>;
+  it("[foundations.color.contrast-contract] lets dark ink.tertiary fall under 4.5:1, above 3:1, on the control faces, at the ratios the page gives", () => {
+    for (const face of CONTROL_FACES) {
+      const ratio = contrast(COLOR_VALUES_DARK.ink.tertiary, COLOR_VALUES_DARK.control[face]);
+      expect(ratio, face).toBeLessThan(4.5);
+      expect(ratio, face).toBeGreaterThanOrEqual(3);
+      expect(ratio, face).toBeCloseTo(DARK_QUIET_FACES[face], 1);
+    }
+  });
+
   const QUIET_INK = { raised: 3.1, canvas: 2.9, sunken: 2.6 } as const satisfies Record<(typeof SURFACE_FILLS)[number], number>;
   it("[foundations.color.contrast-contract] lets the light tertiary ink alone fall under 4.5:1, at the ratios the page gives, and lifts it to 4.5:1 where more contrast is asked", () => {
     for (const surface of SURFACE_FILLS) {

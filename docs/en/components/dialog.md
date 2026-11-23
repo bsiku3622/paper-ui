@@ -21,6 +21,8 @@ export function DeleteFile({ remove }: { remove: () => void }) {
       <Dialog open={open} onOpenChange={setOpen}>
         <Dialog.Content
           role="alertdialog"
+          dismissable={false}
+          keyboardDismissDisabled
           title="Delete benchy.gcode?"
           description="This cannot be undone."
           actions={
@@ -57,7 +59,7 @@ export function Rename() {
 
 `Dialog` holds only the open state, and while it is closed `Dialog.Content` draws nothing. Open, it is a modal with `aria-modal`; `Dialog.Trigger` opens it and `Dialog.Close` closes it. Both are Floating's parts as they are, so they are given to an Atom as `<Button as={Dialog.Trigger}>`.
 
-`title` is required and is an `h2` in the `title` role. It names the modal (`aria-labelledby`). `description` is the text that explains it (`aria-describedby`) in `ink.secondary`. `role` is `dialog` by default; give a confirmation of something that cannot be undone `alertdialog`.
+`title` is required and is an `h2` in the `title` role. It names the modal (`aria-labelledby`). `description` is the text that explains it (`aria-describedby`) in `ink.secondary`. `role` is `dialog` by default; give a confirmation of something that cannot be undone `alertdialog`. `role` changes only the semantics and leaves dismissal by pressing outside and by Escape as it was, so a confirmation that must not close without a choice also gets `dismissable={false}` (turns off the outside press) and `keyboardDismissDisabled` (turns off Escape).
 
 ## Body and actions
 

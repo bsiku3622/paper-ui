@@ -36,8 +36,8 @@ Motion은 값이 시간에 따라 어떻게 바뀌는지를 정하는 시스템�
 | 역할 | duration | easing | 변위 | 상황 | 쓰는 곳 |
 | --- | --- | --- | --- | --- | --- |
 | `press` | fast | standard | `stroke.border` 만큼 아래로 | 버튼을 누르는 순간 | Button · IconButton |
-| `hover` | fast | standard | — | 포인터가 지나갈 때 바뀌는 hover tint·테두리·글자색 | Button · IconButton · Field · Select · Textarea · Surface |
-| `state` | base | standard | — | 켜짐·선택처럼 머무는 상태, 면·배경의 전이, 스위치 손잡이 | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress |
+| `hover` | fast | standard | — | 포인터가 지나갈 때 바뀌는 hover tint·테두리·글자색 | Button · IconButton · Field · Select · Textarea · Surface · Table · Calendar |
+| `state` | base | standard | — | 켜짐·선택처럼 머무는 상태, 면·배경의 전이, 스위치 손잡이 | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress · Calendar · Panel · Sidebar |
 | `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | 떠오르는 overlay | Floating |
 | `exit` | fast | accelerate | — | 사라지는 overlay | Floating |
 | `reveal` | scene | emphasized | `gap.lg` · 흐림 `gap.sm` | 화면에 처음 들어오는 덩어리 — 제목·섹션·카드 | 앱 화면 — `reveal` class |
@@ -45,7 +45,7 @@ Motion은 값이 시간에 따라 어떻게 바뀌는지를 정하는 시스템�
 <!-- /generated:motion-roles -->
 
 [contract:foundations.motion.consumers]: #
-"쓰는 곳"에 적힌 Atom은 실제로 그 역할로 전이합니다. `reveal`은 패키지에 쓰는 컴포넌트가 없습니다 — 컴포넌트는 등장하지 않고, 앱의 화면이 `reveal` class로 고릅니다. hover 반응에는 `hover`를, 켜진 채 머무는 상태와 면의 전이에는 `state`를 고릅니다. 한 요소가 둘을 함께 가질 수 있어서, Button은 hover tint(`--pui-state-tint`)와 테두리를 `hover`로, 배경색과 글자색을 `state`로, 눌림을 `press`로 전이합니다. 입력의 틀(Field · Select · Textarea)도 hover에 오르는 테두리를 `hover`로, 배경을 `state`로 전이합니다.
+"쓰는 곳"에 적힌 Atom과 Component는 실제로 그 역할로 전이합니다. `reveal`은 패키지에 쓰는 컴포넌트가 없습니다 — 컴포넌트는 등장하지 않고, 앱의 화면이 `reveal` class로 고릅니다. hover 반응에는 `hover`를, 켜진 채 머무는 상태와 면의 전이에는 `state`를 고릅니다. 한 요소가 둘을 함께 가질 수 있어서, Button은 hover tint(`--pui-state-tint`)와 테두리를 `hover`로, 배경색과 글자색을 `state`로, 눌림을 `press`로 전이합니다. 입력의 틀(Field · Select · Textarea)도 hover에 오르는 테두리를 `hover`로, 배경을 `state`로 전이합니다.
 
 [contract:foundations.motion.no-focus-role]: #
 포커스에는 역할이 없습니다. 포커스 링은 키보드가 닿는 자리를 알리는 신호라 지연 없이 나타나야 하므로, 아무것도 포커스에서 전이하지 않습니다.
@@ -64,7 +64,7 @@ Motion은 값이 시간에 따라 어떻게 바뀌는지를 정하는 시스템�
 `presence`는 면의 등장과 퇴장입니다. `presence.surface`는 `data-presence`가 `entering`이면 `enter` 역할로 떠오르며 나타나고(opacity와 변위·scale), `exiting`이면 `exit` 역할로 같은 변위만큼 가라앉으며 사라진 채 남습니다. `presence.scrim`은 같은 타이밍에 opacity만 바꿉니다. 속성을 다는 것은 Floating의 일입니다 — 열릴 때 panel(modal이면 scrim과 panel)에 `entering`을 달고, 닫히면 `exiting`을 달아 애니메이션이 끝날 때까지 mount해 둡니다([Float](../primitives/float.md#열고-닫는-움직임)).
 
 [contract:foundations.motion.loops]: #
-`loop`는 반복입니다. `loop.spin`은 900ms linear로 돌고, `loop.pulse`는 1400ms standard로 맥박칩니다. Spinner와 버튼의 로딩 표식(같은 Spinner입니다)은 `loop.spin`을 합성하며, 각자 keyframe을 갖지 않습니다.
+`loop`는 반복입니다. `loop.spin`은 900ms linear로 돌고, `loop.pulse`는 1400ms standard로 맥박칩니다. Spinner와 버튼의 로딩 표식(같은 Spinner입니다)은 `loop.spin`을 합성하고, 값을 모르는 Progress는 `loop.pulse`를 합성하며, 각자 keyframe을 갖지 않습니다.
 
 [contract:foundations.motion.reveal]: #
 `reveal`은 화면에 처음 들어오는 덩어리입니다. 제자리보다 `gap.lg` 아래에서, `gap.sm`만큼 흐린 채, 투명하게 시작해 `reveal` 역할(`scene` 700ms · `emphasized`)로 제자리에 섭니다. `reveal.load`는 마운트될 때 한 번, `reveal.scroll`은 요소가 화면에 들어오기 시작해 다 들어올 때까지 그 요소의 view timeline을 따라 풀립니다. 함께 들어오는 형제는 `revealAfter[n]`으로 n 걸음(`fast` 100ms씩) 늦게 시작합니다. 두 형태 모두 움직임을 줄이지 않은 환경(`prefers-reduced-motion: no-preference`)에서만 움직이고, `reveal.scroll`은 view timeline이 있는 브라우저에서만 움직입니다. 그 밖에서는 처음부터 제자리에 지연 없이 섭니다. 지연을 주는 `revealAfter`가 이기도록 `reveal`은 `animation` 단축 속성을 쓰지 않습니다.

@@ -21,6 +21,8 @@ export function DeleteFile({ remove }: { remove: () => void }) {
       <Dialog open={open} onOpenChange={setOpen}>
         <Dialog.Content
           role="alertdialog"
+          dismissable={false}
+          keyboardDismissDisabled
           title="Delete benchy.gcode?"
           description="This cannot be undone."
           actions={
@@ -59,7 +61,7 @@ export function Rename() {
 `Dialog`는 열림(`open` · `defaultOpen` · `onOpenChange`)만 쥐고, 닫혀 있으면 `Dialog.Content`는 아무것도 그리지 않습니다. 열리면 `aria-modal`이 있는 모달이 되고, `Dialog.Trigger`는 열고 `Dialog.Close`는 닫습니다. 둘은 Floating의 부품 그대로라서 `<Button as={Dialog.Trigger}>`처럼 Atom에 건넵니다.
 
 [contract:components.dialog.name]: #
-`title`은 필수이고 `title` 역할의 `h2`입니다. 모달의 이름(`aria-labelledby`)이 됩니다. `description`은 모달을 풀어 주는 글(`aria-describedby`)이고 `ink.secondary`입니다. `role`은 기본 `dialog`이고, 되돌릴 수 없는 일을 묻는 확인에는 `alertdialog`를 줍니다.
+`title`은 필수이고 `title` 역할의 `h2`입니다. 모달의 이름(`aria-labelledby`)이 됩니다. `description`은 모달을 풀어 주는 글(`aria-describedby`)이고 `ink.secondary`입니다. `role`은 기본 `dialog`이고, 되돌릴 수 없는 일을 묻는 확인에는 `alertdialog`를 줍니다. `role`은 의미만 바꿀 뿐 바깥 누르기와 Escape로 닫는 길은 그대로이므로, 선택 없이 닫히면 안 되는 확인에는 바깥 누르기를 끄는 `dismissable={false}`와 Escape를 끄는 `keyboardDismissDisabled`를 함께 줍니다.
 
 ## 본문과 행동
 

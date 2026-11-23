@@ -51,9 +51,10 @@ describe("Motion roles", () => {
     }
   });
 
-  it("[foundations.motion.roles] names consumers that exist: an Atom, a Primitive or the Provider", () => {
+  it("[foundations.motion.roles] names consumers that exist: an Atom, a Component, a Primitive or the Provider", () => {
     const components: readonly string[] = [
       ...INVENTORY.atoms,
+      ...INVENTORY.components,
       ...Object.values(INVENTORY.primitives).flatMap((group) => group.components),
       ...INVENTORY.utilities.Theme,
     ];
@@ -216,6 +217,22 @@ describe("Who writes motion", () => {
         expect(line, where(file)).not.toMatch(/tokens\.motion\.(duration|easing|loop)/);
       }
     }
+  });
+
+  it("[foundations.motion.consumers] lists every component stylesheet that writes a role's transition under that role", () => {
+    const components: readonly string[] = [...INVENTORY.atoms, ...INVENTORY.components, ...Object.values(INVENTORY.primitives).flatMap((group) => group.components)];
+    let found = 0;
+    // Shared stylesheets (input-frame.css.ts, motion.css.ts, ...) are not named after one component, so a consumer reached only through them is out of scope here and stays a hand-kept entry.
+    for (const file of stylesheets) {
+      const name = file.split("/").pop()!.replace(/\.css\.ts$/, "");
+      if (!components.includes(name)) continue;
+      const roles = new Set([...readFileSync(file, "utf8").matchAll(/transition\("(\w+)"/g)].map((match) => match[1] as MotionRole));
+      for (const role of roles) {
+        found += 1;
+        expect(MOTION_CONSUMERS[role] as readonly string[], `${role} in ${where(file)}`).toContain(name);
+      }
+    }
+    expect(found).toBeGreaterThan(10);
   });
 
   it("[foundations.motion.compositions] keeps every keyframes rule in styles/motion.css.ts", () => {

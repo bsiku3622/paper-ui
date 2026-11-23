@@ -67,7 +67,7 @@ export const topbar = style({ ...lineRule({ side: "bottom" }) });
 | Typography | Typography Palette | `hero` ~ `label` 글자 역할 | Control preset · 코드 · 강조 규칙 |
 | Shape | `SHAPE_SOURCE` | `inset` · `radius` · `control` · `selection` … | Shape recipe |
 | Layout | `LAYOUT_SOURCE` | `gap` · `gutter` · `container` · `breakpoint` · `section` | elevation class · Surface `elevation` |
-| Motion | duration · easing · loop | `press` · `hover` · `state` · `enter` · `exit` · `theme` | `transition()` · `presence` · `loop` |
+| Motion | duration · easing · loop | `press` · `hover` · `state` · `enter` · `exit` · `reveal` · `theme` | `transition()` · `presence` · `loop` |
 
 [contract:foundations.pages.derived-rows]: #
 Playground의 [Foundations](/playground/foundations/color) 페이지가 이 순서 그대로 각 시스템을 보여줍니다. 위에서부터 원본, 역할, 조합 순서입니다. Color만은 예전 형태(Palette 행렬과 역할별 값 카드)를 유지하고, 맨 아래에 accent × variant 표가 붙어 조합 단을 맡습니다. 모든 페이지의 행은 원본에서 파생하므로, 역할이나 단계를 더하면 페이지가 따라옵니다.
@@ -188,6 +188,9 @@ prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상
 | `ACCENT_TONES` · `AccentTone` | `tokens/colors.ts` | `tokens.color.accent.<accent>.<tone>` |
 | `VARIANTS` · `Variant` | `tokens/color-recipes.ts` | Button · IconButton · Badge의 `variant` |
 | `SELECTABLE_VARIANTS` · `SelectableVariant` | `tokens/color-recipes.ts` | 선택된 상태를 soft 면으로 알릴 수 있는 variant — `VARIANTS`의 부분집합 |
+| `FILLABLE_VARIANTS` · `FillableVariant` | `tokens/color-recipes.ts` | Paint의 `fill`을 받을 수 있는 variant — `VARIANTS`의 부분집합 |
+| `INPUT_VARIANTS` · `InputVariant` | `tokens/color-recipes.ts` | Field · Textarea · Select의 `variant` — `FILLABLE_VARIANTS`의 부분집합 |
+| `SEGMENT_VARIANTS` · `SegmentVariant` | `tokens/color-recipes.ts` | SegmentControl의 `variant` |
 | `SURFACE_FILLS` · `SurfaceFill` | `tokens/colors.ts` | Surface의 `fill`, Field · Textarea · Select의 `fill`(raised · sunken), `tokens.color.bg.<fill>` |
 | `INK_LEVELS` · `InkLevel` | `tokens/colors.ts` | `tokens.color.ink.<level>` |
 | `INKS` · `Ink` | `tokens/colors.ts` | Text · Icon의 `ink` — `INK_LEVELS`와 `STATUSES`, 그리고 `inherit` |
@@ -199,16 +202,24 @@ prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상
 | `SURFACE_THEMES` · `SurfaceTheme` | `tokens/color-modes.ts` | Surface의 `theme` — 모드 둘과 주변의 반대인 `inverse` |
 | `TEXT_VARIANTS` · `TextVariant` | `tokens/typography.ts` | Text의 `variant`, `tokens.typography.role.<variant>` |
 | `TEXT_FAMILIES` · `TextFamily` | `tokens/typography.ts` | Text의 `family` |
-| `CONTROL_SIZES` · `ControlSize` | `tokens/typography.ts` | 컨트롤의 `size` |
+| `CONTROL_SIZES` · `ControlSize` | `tokens/control-sizes.ts` | 컨트롤의 `size` |
+| `CONTROL_ANATOMIES` · `ControlAnatomy` | `tokens/control-recipes.ts` | Control의 `anatomy`, `controlClass()`의 `anatomy` — 컨트롤 상자가 어떤 부분인지 |
 | `CONTROL_FONT_SIZES` · `ControlFontSize` | `tokens/typography.ts` | 컨트롤의 `fontSize` — 컨트롤 상자가 담을 수 있는 `TEXT_VARIANTS`의 부분집합 |
 | `CONTROL_PRESETS` · `ControlPreset` | `tokens/typography.ts` | `tokens.typography.preset.<preset>` |
 | `EMPHASES` · `Emphasis` | `tokens/typography.ts` | `emphasisRule()`의 인자 — Palette 굵기 이름의 부분집합 |
+| `LINK_UNDERLINES` · `LinkUnderline` | `tokens/typography.ts` | Link의 `underline` |
 | `SPACES` · `Space` | `tokens/shape.ts` | Box의 `padding`, Stack · Inline · Grid의 `gap`, Inline · Grid의 `rowGap` · `columnGap`, `tokens.shape.inset.<space>`, `tokens.layout.gap.<space>` |
+| `DENSITIES` · `Density` | `tokens/shape.ts` | Table의 `density` |
+| `DIALOG_SIZES` · `DialogSize` | `tokens/shape.ts` | Dialog의 `size` |
+| `PROGRESS_VARIANTS` · `ProgressVariant` | `tokens/shape.ts` | Progress의 `variant` |
 | `DIMENSIONS` · `Dimension` | `tokens/shape.ts` | Box의 `width` · `height` 이름 값, `tokens.shape.dimension` |
 | `MEASURES` · `Measure` | `tokens/shape.ts` | Box의 `measure.<measure>` 폭, `tokens.shape.measure.<measure>` |
 | `ICON_SIZES` · `IconSize` | `tokens/shape.ts` | Icon의 `size`, IconButton의 `iconSize` — `TEXT_VARIANTS`의 부분집합 |
-| `CONTROL_SHAPES` · `ControlShape` | `tokens/shape.ts` | Button · Badge · Field · Select의 `shape` |
+| `CONTROL_SHAPES` · `ControlShape` | `tokens/shape.ts` | Button · IconButton · Badge · Field · Select · Textarea · SegmentControl · Calendar의 `shape` (Textarea는 `pill` 제외) |
 | `SURFACE_RADII` · `SurfaceRadius` | `tokens/shape.ts` | Surface의 `radius` — `radius.surface`의 단계와 `full` |
+| `LINE_SIDES` · `LineSide` | `tokens/line-recipes.ts` | Surface · Panel의 `border`가 받는 변, `lineRule()`의 `side` — top · bottom · start · end |
+| `LINE_STYLES` · `LineStyle` | `tokens/line-recipes.ts` | `lineRule()`의 `style` — solid · dashed |
+| `LINE_WEIGHTS` · `LineWeight` | `tokens/line-recipes.ts` | `lineRule()`의 `weight` — border · emphasis |
 | `ELEVATIONS` · `Elevation` | `tokens/layout.ts` | Surface의 `elevation`, `elevation` class 지도의 키 |
 | `BREAKPOINTS` · `Breakpoint` | `tokens/layout.ts` | `tokens.layout.breakpoint.<breakpoint>` |
 | `CONTAINERS` · `Container` | `tokens/layout.ts` | Box의 `container.<container>` 폭, `tokens.layout.container.<container>` |
@@ -218,6 +229,7 @@ prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상
 | `ORIENTATIONS` · `Orientation` | `tokens/layout.ts` | Divider의 `orientation`, RovingFocus의 `orientation`(`both` 추가) |
 | `MOTION_ROLES` · `MotionRole` | `tokens/motion.ts` | `tokens.motion.role.<role>`, `transition()`의 첫 인자 |
 | `STATE_NAMES` · `StateName` | `tokens/state.ts` | 상태 attribute의 이름(`stateSelector()`의 인자) — active · focused · focusVisible · focusWithin · selected · disabled · invalid · required · dragging · dropTarget. attribute 이름은 이 파일 한 곳에서만 씁니다 |
+| `PREVIEW_STATES` · `PreviewState` | `tokens/state.ts` | `previewAttributes()`의 인자 — 상태 갤러리가 hover · active · focus를 고정해 그릴 때 |
 
 새 축은 원본 tree에서 파생하거나 `satisfies`로 양방향 묶고 `vocabulary.ts`에 상수·타입 짝으로 공개합니다. 원본 tree에서 파생한 축은 단계를 더하면 상수와 타입이 함께 늘고, `satisfies`로 묶은 축은 한쪽만 늘면 타입 검사가 막습니다.
 

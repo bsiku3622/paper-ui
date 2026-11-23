@@ -33,6 +33,20 @@ describe("generated docs", () => {
     expect(hits).toEqual([]);
   });
 
+  it("renders every table row with as many cells as its header", () => {
+    // Counts "|" splits after dropping escaped pipes; a bare pipe inside a code span would miscount.
+    const cells = (line: string) => line.replace(/\\\|/g, "").split("|").length - 2;
+    for (const block of GENERATED_BLOCKS) {
+      const lines = block.render().split("\n");
+      lines.forEach((line, index) => {
+        if (!line.startsWith("|")) return;
+        let top = index;
+        while (top > 0 && lines[top - 1]!.startsWith("|")) top -= 1;
+        expect(cells(line), `${block.id} line ${index + 1}`).toBe(cells(lines[top]!));
+      });
+    }
+  });
+
   for (const block of GENERATED_BLOCKS) {
     for (const file of block.files) {
       it.skipIf(!present(file))(`[${block.id}] ${file} holds the block as the sources state it`, () => {
