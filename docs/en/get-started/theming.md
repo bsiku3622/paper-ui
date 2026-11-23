@@ -93,3 +93,105 @@ To keep only one part of the screen in a different mode, use the Surface's `them
 For the frame in which the mode changes, `<html>` carries the `data-pui-theme-swap` attribute, and during that time the transitions of all elements end instantly (Motion's `theme` role). So buttons, inputs and switches do not change later than the page. This holds not only when the Provider writes, but also when the mode of a Surface's `theme` or of a layer opened by Floating changes, when an external theme manager writes the attribute, and when the OS setting the Provider follows changes. The transitions of other libraries on the page also stop for that frame.
 
 On a page without a `PaperProvider`, there are two transitions that cannot be bound. When the OS setting changes, `<html>` has no attribute, so the stylesheet's media query changes the mode immediately, and Chromium and WebKit notify scripts of that change only after they have recomputed styles. And on a page without any component that reads the theme (`useResolvedTheme`, a Surface's `theme`, an open Portal), nobody listens even if the attribute is written from outside. In both cases the surfaces change at once and the controls follow later by their own transition time. To bind these transitions too, place a `PaperProvider`: when there is a Provider, `<html>` always has an attribute, so changing the mode is the Provider's write, and that write binds the transition.
+
+## Applying it before the first paint, per framework
+
+The rules for the boot script are the same as [above](#applying-it-before-the-first-paint); only the place where the script goes into `<head>` differs. In every framework the boot script and `PaperProvider` must receive the same `storageKey` and `defaultTheme`, so it is safer to keep the options in one object that both places read. This site (`workspace/app`) does the same. `src/theme.ts` holds the options the Provider gets, the Vite plugin builds the boot script from the same options, and a unit test checks that the script the plugin inserts equals the script of those options.
+
+Here is one options object handed to the Provider.
+
+```tsx
+import { PaperProvider } from "@studio-baeks/paper-ui";
+import { THEME_STORAGE_KEY } from "@studio-baeks/paper-ui/theme-boot";
+
+export const THEME = { defaultTheme: "system", storageKey: THEME_STORAGE_KEY } as const;
+
+export const Root = ({ children }: { children: React.ReactNode }) => <PaperProvider {...THEME}>{children}</PaperProvider>;
+```
+
+In the Next App Router, the root `layout.tsx` draws the document, so you put the inline script in `<head>` yourself. The script adds the attribute to the `<html>` the server drew, so `suppressHydrationWarning` is needed.
+
+```tsx
+import { PaperProvider } from "@studio-baeks/paper-ui";
+import { THEME_STORAGE_KEY, themeBootScript } from "@studio-baeks/paper-ui/theme-boot";
+
+const THEME = { defaultTheme: "system", storageKey: THEME_STORAGE_KEY } as const;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript(THEME) }} />
+      </head>
+      <body>
+        <PaperProvider {...THEME}>{children}</PaperProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+The boot script writes `<html data-pui-theme>` before the app's JavaScript runs, and server rendering cannot read `<html>`, so it draws with `defaultTheme` (`light` if that is `system`). `/theme-boot` imports no React, so a server loads it on its own, and the root entry starts with `"use client"`, so importing `PaperProvider` into `layout.tsx`, a server component, is fine ([Installation](install.md#verification)). If the server knows the user's theme from a cookie, writing `<html data-pui-theme>` directly on the server instead of using the script is the most accurate way ([External theme managers](#external-theme-managers)).
+
+## Reading the mode in JavaScript
+
+The stylesheet changes colors with the mode, so most screens never need to read it. The places that need the mode in JavaScript are the ones outside CSS: choosing one image of a pair per mode, or passing the mode to a chart library that cannot read CSS variables. Use `useResolvedTheme` there. It answers without a Provider, and inside a Surface `theme` it answers that Surface's mode, so an image inside a flipped panel is chosen correctly too.
+
+```tsx
+import { useResolvedTheme } from "@studio-baeks/paper-ui";
+
+export function Logo() {
+  const mode = useResolvedTheme();
+  return <img src={mode === "dark" ? "/logo-dark.svg" : "/logo-light.svg"} alt="Studio Baeks" width={120} height={32} />;
+}
+```
+
+In server rendering this value starts as the Provider's `defaultTheme` (`light` if that is `system`) and is drawn once more with the real mode right after hydration ([Hooks](#hooks)). So the first frame of an image or a chart can disagree with the mode, and if that matters, choose the image with a CSS `[data-pui-theme]` selector. `prefers-color-scheme` follows the OS setting, so it can disagree with the mode when the Provider was set directly to `light` or `dark`.
+
+`useTheme` returns both the choice and the mode, so use it for a toggle that also shows the actual mode when the user chose `system`. Outside a Provider it is an error.
+
+```tsx
+import { Text, useTheme } from "@studio-baeks/paper-ui";
+
+export function ThemeLabel() {
+  const { theme, resolved } = useTheme();
+  return <Text variant="caption">{theme === "system" ? `System setting (${resolved})` : theme}</Text>;
+}
+```
+
+An example that builds a toggle button of your own is in [Installation](install.md#theme-toggle).
+
+## Overriding for your brand
+
+This system has no `primaryColor`. A brand's color is not one value that tints the screen but a change to one step of the palette, and every role that picks that step follows. The way to do it is in the table of [Installation](install.md#first-screen): `palette` changes a step, `color` one role per mode, and `shape` · `layout` · `typography` the sources. `sourceVars`, which changes only the size and spacing of one region, is in [Overriding sources](install.md#overriding-sources). The values are not repeated here.
+
+There are three things not to do.
+
+- Do not override color roles with `sourceVars`. `sourceVars` starts from the `shape` · `layout` · `typography` sources, and the theme scope decides color. Change color with the Provider's `palette` or `color`.
+- Do not write the focus ring and shadow colors on `:root` alone. These roles are declared again on every child of a theme scope, so a rule on `:root` does not reach them. The rule that writes on `:root, [data-pui-theme] > *` is in [Installation](install.md#overriding-sources).
+- An app that renders on a server also puts the Provider's values in a stylesheet. The Provider writes its values after the page is up, so without the stylesheet the first screen is drawn in the package's default colors and then changes.
+
+Where you write a color value, it has to go through a palette step this system chose. If you paint an arbitrary color next to a component, light and dark, the contrast mode and the forced-colors mode do not know that color, and it goes wrong in one of them.
+
+## What this system does on purpose
+
+These are things that make you want to fix them at first sight but were decided on purpose. Read the reason before you change a value.
+
+| What you see | Why | Details |
+|---|---|---|
+| Dark lines are one step quieter than light lines | Dark `border.base` · `strong` · `hover` are neutral 875 · 800 · 700. They were lowered one step because the lines showed too much in dark and made the screen busy. A user who needs clearer lines gets 600 · 500 · 400 under `prefers-contrast: more`, and then the border is 3:1 or more on every surface | [Semantic roles](../foundations/color.md#semantic-roles) · [Contrast mode](../foundations/color.md#contrast-mode) |
+| The dark first surface has neither a border nor a shadow ring | The dark ground is already almost black, so a shadow has no room to fall, and the dark `resting` draws nothing. The first surface (`raised`) stands by being lighter than the ground (`canvas`) alone, and when a surface of the ground's color needs an edge, you give it a `border` | [Elevation](../foundations/layout.md#elevation--position-stacking-and-shadow-are-one-unit) |
+| Dark is not pure black | The dark ground is neutral 950 and the first surface is 925. They are the darker steps of the same neutral palette as light (hue 286°, low chroma), so the two modes share one hue. The difference in lightness between steps separates the surfaces | [Palette](../foundations/color.md#palette--source) |
+| Light `ink.tertiary` is 3.1:1 on a white surface | It is a documented exception, receding on purpose for text you can pass by without reading (placeholders, group names in a list, a caption's addendum). Under `prefers-contrast: more` it rises to neutral 700 and passes 4.5:1, and in dark it is always 4.5:1 or more. So it is not used for text that you need in order to know what to do, like a label or a value | [Contrast contract](../foundations/color.md#contrast-contract) · [States](../atoms/states.md#contrast--forced-colors--prefers-contrast--target) |
+| Controls do not grow on touch screens | Control heights are xs 32 · sm 36 · md 40 · lg 44 · xl 48, and nothing grows for a coarse pointer, because overlapping hit areas in a dense list send a tap to the wrong place. The size of a row-wide pressable area is the app's decision | [Target](../foundations/shape.md#target) |
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A user of a dark screen briefly sees a light one on the first paint | The boot script is missing, or it is not at the very start of `<head>`. The Provider writes the attribute only after the app has run | Put `themeBootScript()` at the very start of `<head>`. The boot script writes `<html data-pui-theme>` before the app's JavaScript runs ([Applying it before the first paint](#applying-it-before-the-first-paint)) |
+| You added the boot script, but a reload still starts in a different mode | The `storageKey` or `defaultTheme` of the script and the Provider differ. If the script reads another key, it does not see the choice the user saved | Pass the same options to both places. Keep the options in one object that both read ([per framework](#applying-it-before-the-first-paint-per-framework)) |
+| The chosen theme disappears on the next visit | The choice is stored under `storageKey` only when `setTheme` is called. If `storageKey` is `null`, the storage is neither read nor written. Even when storage is blocked (private mode and the like) it works the same way without errors, so no error does not mean it was stored | Check that `storageKey` is not `null` and that you change the theme with `setTheme`. In an environment where storage is blocked, the choice staying only on that page is the contract ([Provider and storage](#provider-and-storage)) |
+| You placed two `PaperProvider`s, and one side's settings do not take effect, with one error in development | A document has only one theme store, so if Providers with different settings exist, the one that set first wins | Make the Providers' `defaultTheme` and `storageKey` the same, or keep only one ([Provider and storage](#provider-and-storage)) |
+| Server rendering draws `light`, and hydration then switches to a dark screen | The server cannot read `<html>`, so it answers with `defaultTheme`, and with `light` if that is `system`. The real mode is drawn once more right after hydration | Add the boot script and give `<html>` `suppressHydrationWarning`. If the server knows the theme from a cookie, it writes `<html data-pui-theme>` directly ([Hooks](#hooks)) |
+| Calling `useTheme` throws an error | `useTheme` can only be called inside the Provider, the owner that changes the choice | If you only read, use `useResolvedTheme`. It answers the actual mode even without a Provider ([Hooks](#hooks)) |
