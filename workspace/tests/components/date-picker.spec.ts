@@ -9,9 +9,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("[components.date-picker.pick] opens a calendar under the frame, picks a day by mouse, closes and returns focus to the trigger", async ({ page }) => {
-  const trigger = page.getByRole("button", { name: "Date" });
+  const trigger = page.getByRole("button", { name: /^(날짜|Date)$/ });
   await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Date" });
+  const dialog = page.getByRole("dialog", { name: /^(날짜|Date)$/ });
   await expect(dialog).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await expect(dialog).not.toHaveAttribute("data-presence", /.*/);
@@ -26,10 +26,10 @@ test("[components.date-picker.pick] opens a calendar under the frame, picks a da
 });
 
 test("[components.calendar.keyboard] moves by the arrow keys, pages with PageDown and picks with Enter, then Escape leaves the value alone", async ({ page }) => {
-  const trigger = page.getByRole("button", { name: "Date" });
+  const trigger = page.getByRole("button", { name: /^(날짜|Date)$/ });
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const dialog = page.getByRole("dialog", { name: "Date" });
+  const dialog = page.getByRole("dialog", { name: /^(날짜|Date)$/ });
   await expect(dialog.getByRole("button", { name: /20일|November 20/ })).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowDown");

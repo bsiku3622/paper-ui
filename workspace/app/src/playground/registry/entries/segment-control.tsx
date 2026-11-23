@@ -1,6 +1,6 @@
-import { SegmentControl, type SegmentControlProps } from "@studio-baeks/paper-ui";
+import { SegmentControl, type SegmentControlItemProps, type SegmentControlProps } from "@studio-baeks/paper-ui";
 
-import { boolControl, defineSpec, enumControl, flag, pick, vocab } from "../schema";
+import { boolControl, defineSpec, enumControl, flag, local, pick, vocab } from "../schema";
 import { narrow } from "./examples.css";
 import { pick as inLocale } from "../../../site/locale";
 
@@ -18,14 +18,16 @@ export default defineSpec({
     enumControl<SegmentControlProps, "shape">("shape", vocab("CONTROL_SHAPES")),
     boolControl<SegmentControlProps, "fullWidth">("fullWidth"),
     boolControl<SegmentControlProps, "disabled">("disabled"),
+    boolControl<SegmentControlItemProps, "disabled">("disabled", false, { key: "itemDisabled", label: "itemDisabled", target: "SegmentControl.Item" }),
+    enumControl<SegmentControlProps, "dir">("dir", local<SegmentControlProps, "dir">()(["ltr", "rtl"], "the two directions a row can read in"), { omitted: "inherit" }),
   ],
   defaults: { variant: "track", size: "md", shape: "pill" },
   sheet: { matrix: { rows: "shape", columns: "variant" }, strips: [{ key: "size" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     return (
-    <SegmentControl aria-label={w.label} defaultValue="7d" variant={pick<NonNullable<SegmentControlProps["variant"]>>(state, "variant")} size={pick<NonNullable<SegmentControlProps["size"]>>(state, "size")} shape={pick<NonNullable<SegmentControlProps["shape"]>>(state, "shape")} fullWidth={flag(state, "fullWidth")} disabled={flag(state, "disabled")}>
-      <SegmentControl.Item value="1d">{w.d1}</SegmentControl.Item>
+    <SegmentControl aria-label={w.label} defaultValue="7d" variant={pick<NonNullable<SegmentControlProps["variant"]>>(state, "variant")} size={pick<NonNullable<SegmentControlProps["size"]>>(state, "size")} shape={pick<NonNullable<SegmentControlProps["shape"]>>(state, "shape")} fullWidth={flag(state, "fullWidth")} disabled={flag(state, "disabled")} dir={pick<NonNullable<SegmentControlProps["dir"]>>(state, "dir")}>
+      <SegmentControl.Item value="1d" disabled={flag(state, "itemDisabled")}>{w.d1}</SegmentControl.Item>
       <SegmentControl.Item value="7d">{w.d7}</SegmentControl.Item>
       <SegmentControl.Item value="1m">{w.m1}</SegmentControl.Item>
       <SegmentControl.Item value="all">{w.all}</SegmentControl.Item>

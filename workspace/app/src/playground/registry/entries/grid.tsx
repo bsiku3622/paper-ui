@@ -9,6 +9,9 @@ export default defineSpec({
   blurb: { ko: "Box의 여백·크기·ref 계약에 grid 배치를 더합니다. columns는 양의 정수 또는 CSS track 선언이고, base · sm · md · lg · xl로 분기점마다 다른 값을 줄 수 있습니다.", en: "Adds grid placement to Box's spacing, size and ref contract. columns is a positive integer or a CSS track declaration, and base, sm, md, lg and xl can each give a different value per breakpoint." },
   controls: [
     enumControl<GridProps, "columns">("columns", sample(["1", "2", "3"] as const, "columns takes any positive integer or track list"), { initial: "3", rootDefault: "1" }),
+    enumControl<GridProps, "rows">("rows", sample(["1", "2", "3"] as const, "rows takes any positive integer or track list")),
+    enumControl<GridProps, "autoFlow">("autoFlow", sample(["row", "column", "dense", "row dense", "column dense"] as const, "gridAutoFlow takes the CSS keywords; these are the ones that change where six cells land")),
+    enumControl<GridProps, "gap">("gap", vocab("SPACES"), { initial: "sm" }),
     enumControl<GridProps, "rowGap">("rowGap", vocab("SPACES")),
     enumControl<GridProps, "columnGap">("columnGap", vocab("SPACES")),
     enumControl<GridProps, "align">("align", vocab("ALIGNS")),
@@ -18,11 +21,14 @@ export default defineSpec({
   defaults: {},
   subject: (state) => {
     const columns = pick(state, "columns");
+    const rows = pick(state, "rows");
     return (
       <Grid
         data-testid="grid-example"
         columns={columns === undefined ? undefined : Number(columns)}
-        gap="sm"
+        rows={rows === undefined ? undefined : Number(rows)}
+        autoFlow={pick<NonNullable<GridProps["autoFlow"]>>(state, "autoFlow")}
+        gap={pick<NonNullable<GridProps["gap"]>>(state, "gap")}
         rowGap={pick<NonNullable<GridProps["rowGap"]>>(state, "rowGap")}
         columnGap={pick<NonNullable<GridProps["columnGap"]>>(state, "columnGap")}
         align={pick<NonNullable<GridProps["align"]>>(state, "align")}

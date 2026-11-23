@@ -2,6 +2,12 @@ import { RangeCalendar, type RangeCalendarProps } from "@studio-baeks/paper-ui";
 
 import { boolControl, defineSpec, enumControl, flag, pick, vocab } from "../schema";
 import { named } from "../jsx";
+import { pick as inLocale } from "../../../site/locale";
+
+const WORDS = {
+  ko: { label: "기간" },
+  en: { label: "Dates" },
+};
 
 const MARKED = ["2026-11-04", "2026-11-12", "2026-11-21"] as const;
 const STAY = named('{ start: "2026-11-05", end: "2026-11-12" }', { start: "2026-11-05", end: "2026-11-12" });
@@ -20,17 +26,20 @@ export default defineSpec({
   ],
   defaults: { size: "xs", shape: "rounded" },
   sheet: { strips: [{ key: "shape" }, { key: "size" }] },
-  subject: (state) => (
-    <RangeCalendar
-      key={String(flag(state, "defaultValue"))}
-      aria-label="Dates"
-      defaultValue={flag(state, "defaultValue") ? STAY : undefined}
-      marked={flag(state, "marked") ? MARKED : undefined}
-      min={flag(state, "min") ? "2026-11-02" : undefined}
-      max={flag(state, "max") ? "2026-11-26" : undefined}
-      size={pick<NonNullable<RangeCalendarProps["size"]>>(state, "size")}
-      shape={pick<NonNullable<RangeCalendarProps["shape"]>>(state, "shape")}
-      disabled={flag(state, "disabled")}
-    />
-  ),
+  subject: (state, _harness, locale) => {
+    const w = inLocale(WORDS, locale);
+    return (
+      <RangeCalendar
+        key={String(flag(state, "defaultValue"))}
+        aria-label={w.label}
+        defaultValue={flag(state, "defaultValue") ? STAY : undefined}
+        marked={flag(state, "marked") ? MARKED : undefined}
+        min={flag(state, "min") ? "2026-11-02" : undefined}
+        max={flag(state, "max") ? "2026-11-26" : undefined}
+        size={pick<NonNullable<RangeCalendarProps["size"]>>(state, "size")}
+        shape={pick<NonNullable<RangeCalendarProps["shape"]>>(state, "shape")}
+        disabled={flag(state, "disabled")}
+      />
+    );
+  },
 });

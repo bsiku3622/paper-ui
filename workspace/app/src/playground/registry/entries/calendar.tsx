@@ -1,6 +1,12 @@
 import { Calendar, type CalendarProps } from "@studio-baeks/paper-ui";
 
 import { boolControl, defineSpec, enumControl, flag, pick, sample, vocab } from "../schema";
+import { pick as inLocale } from "../../../site/locale";
+
+const WORDS = {
+  ko: { label: "날짜" },
+  en: { label: "Date" },
+};
 
 const MARKED = ["2026-11-04", "2026-11-12", "2026-11-21"] as const;
 
@@ -18,12 +24,13 @@ export default defineSpec({
   ],
   defaults: { size: "xs", shape: "rounded" },
   sheet: { strips: [{ key: "shape" }, { key: "size" }] },
-  subject: (state) => {
+  subject: (state, _harness, locale) => {
+    const w = inLocale(WORDS, locale);
     const value = pick<string>(state, "defaultValue");
     return (
       <Calendar
         key={value}
-        aria-label="Date"
+        aria-label={w.label}
         defaultValue={value}
         marked={flag(state, "marked") ? MARKED : undefined}
         min={flag(state, "min") ? "2026-11-08" : undefined}

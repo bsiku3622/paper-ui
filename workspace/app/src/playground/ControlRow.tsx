@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Field, Inline, SegmentControl, Select, Stack, Switch, Text } from "@studio-baeks/paper-ui";
 
@@ -10,14 +10,41 @@ import { labelOf } from "./registry/schema";
 const OMITTED = "__pui_default__";
 
 export const ControlRow = ({ control, value, defaults, onChange }: { control: Control; value: string | boolean | undefined; defaults: Readonly<Record<string, unknown>>; onChange: (v: string | boolean | undefined) => void }) => {
+  const column = useRef<HTMLDivElement>(null);
   const segment = useRef<HTMLDivElement>(null);
+  const need = useRef(0);
   const [spills, setSpills] = useState(false);
+  const [, setFontsEpoch] = useState(0);
   const { locale } = useSiteLocale();
-  // An outline segment never shrinks below its words, so a set wider than the column becomes a Select.
-  useLayoutEffect(() => {
+  // An outline segment never shrinks below its words, so a set wider than the column becomes a Select; the segment's width is kept so it can come back.
+  const measure = () => {
     const root = segment.current;
-    if (root && root.scrollWidth > root.clientWidth) setSpills(true);
+    if (root) {
+      if (root.scrollWidth > root.clientWidth) {
+        need.current = root.scrollWidth;
+        setSpills(true);
+      }
+    } else if (column.current && need.current > 0 && column.current.clientWidth >= need.current + 2) {
+      setSpills(false);
+    }
+  };
+  useLayoutEffect(() => {
+    need.current = 0;
+    setSpills(false);
   }, [control, locale]);
+  useLayoutEffect(measure);
+  useEffect(() => {
+    const root = column.current;
+    if (!root) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [control]);
+  useEffect(() => {
+    let live = true;
+    void document.fonts?.ready.then(() => { if (live) setFontsEpoch((n) => n + 1); });
+    return () => { live = false; };
+  }, []);
   const label = labelOf(control, locale);
   if (control.kind === "bool") {
     return (
@@ -30,7 +57,7 @@ export const ControlRow = ({ control, value, defaults, onChange }: { control: Co
   const resting = control.kind === "enum" ? String(defaults[control.prop] ?? control.rootDefault ?? control.omitted ?? "") : "";
   if (!spills && control.kind === "enum" && control.options.length <= 3 && (control.required || control.options.includes(resting))) {
     return (
-      <Stack gap="xs">
+      <Stack ref={column} gap="xs">
         <Text variant="label">{label}</Text>
         <SegmentControl
           ref={segment}
@@ -50,7 +77,7 @@ export const ControlRow = ({ control, value, defaults, onChange }: { control: Co
   const restingChoice = control.kind === "enum" && !control.required && control.options.includes(resting);
   const shown = value !== undefined ? String(value) : restingChoice ? resting : OMITTED;
   return (
-    <Stack gap="xs">
+    <Stack ref={column} gap="xs">
       <Text variant="label">{label}</Text>
       {control.kind === "enum" ? (
         <Select

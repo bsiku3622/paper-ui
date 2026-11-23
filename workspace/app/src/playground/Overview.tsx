@@ -107,8 +107,17 @@ type OverviewWords = {
   pillLabel: string;
   all: string;
   marksLabel: string;
+  checkboxOn: string;
   checkboxOff: string;
+  radioOn: string;
   radioOff: string;
+  switchOn: string;
+  selectBase: string;
+  selectPill: string;
+  adornSearch: string;
+  password: string;
+  amountPrefix: string;
+  weightSuffix: string;
   info: string;
   badge: string;
   button: string;
@@ -154,8 +163,17 @@ const OVERVIEW: Bilingual<OverviewWords> = {
     pillLabel: "shape=pill — 검색 한 줄 (Field · Select · Button 같은 곡선)",
     all: "전체",
     marksLabel: "작은 표식 — 한 줄에 세웠을 때 (md)",
+    checkboxOn: "켜진 체크박스",
     checkboxOff: "꺼진 체크박스",
+    radioOn: "켜진 라디오",
     radioOff: "꺼진 라디오",
+    switchOn: "켜진 스위치",
+    selectBase: "기본 Select",
+    selectPill: "알약 Select",
+    adornSearch: "아이콘이 있는 검색",
+    password: "비밀번호",
+    amountPrefix: "금액 ($)",
+    weightSuffix: "무게 (kg)",
     info: "정보",
     badge: "배지",
     button: "버튼",
@@ -199,8 +217,17 @@ const OVERVIEW: Bilingual<OverviewWords> = {
     pillLabel: "shape=pill — one search row (Field · Select · Button, the same curve)",
     all: "All",
     marksLabel: "Small marks — side by side in one row (md)",
+    checkboxOn: "Checked checkbox",
     checkboxOff: "Unchecked checkbox",
+    radioOn: "Selected radio",
     radioOff: "Unchecked radio",
+    switchOn: "Switch on",
+    selectBase: "Base select",
+    selectPill: "Pill select",
+    adornSearch: "Search with icon",
+    password: "Password",
+    amountPrefix: "Amount ($)",
+    weightSuffix: "Weight (kg)",
     info: "Info",
     badge: "Badge",
     button: "Button",
@@ -324,7 +351,7 @@ export const Overview = () => {
       >
         <Button variant="hairline" size="md" shape="rounded" data-testid="base-button">hairline</Button>
         <Box width="9rem"><Field size="md" placeholder="Field" aria-label="field base" data-testid="base-field" /></Box>
-        <Box width="9rem"><Select size="md" data-testid="base-select"><Select.Option value="a">Select</Select.Option></Select></Box>
+        <Box width="9rem"><Select size="md" aria-label={w.selectBase} data-testid="base-select"><Select.Option value="a">Select</Select.Option></Select></Box>
         <Box width="12rem"><Textarea size="md" placeholder="Textarea" aria-label="textarea base" data-testid="base-textarea" /></Box>
       </Spec>
       <Spec label={w.pillLabel} testid="spec-pill-row">
@@ -333,17 +360,17 @@ export const Overview = () => {
             leading={<SearchIcon size="caption" />} />
         </Box>
         <Box width="8rem">
-          <Select shape="pill" data-testid="select-pill"><Select.Option value="a">{w.all}</Select.Option></Select>
+          <Select shape="pill" aria-label={w.selectPill} data-testid="select-pill"><Select.Option value="a">{w.all}</Select.Option></Select>
         </Box>
         <Button shape="pill" data-testid="button-pill-row">{w.search}</Button>
       </Spec>
       <Spec label={w.marksLabel} testid="spec-marks">
         <Inline gap="lg" align="center">
-          <Checkbox defaultChecked data-testid="mark-checkbox" />
+          <Checkbox defaultChecked aria-label={w.checkboxOn} data-testid="mark-checkbox" />
           <Checkbox data-testid="mark-checkbox-off" aria-label={w.checkboxOff} />
-          <Radio name="mark" defaultChecked data-testid="mark-radio" />
+          <Radio name="mark" defaultChecked aria-label={w.radioOn} data-testid="mark-radio" />
           <Radio name="mark-off" data-testid="mark-radio-off" aria-label={w.radioOff} />
-          <Switch defaultChecked data-testid="mark-switch" />
+          <Switch defaultChecked aria-label={w.switchOn} data-testid="mark-switch" />
           <InfoIcon aria-label={w.info} data-testid="mark-icon" />
           <Spinner data-testid="mark-spinner" />
           <Badge data-testid="mark-badge">{w.badge}</Badge>
@@ -352,19 +379,19 @@ export const Overview = () => {
       </Spec>
       <Spec label={w.adornmentsLabel}>
         <Box width="12rem">
-          <Field placeholder={w.search} leading={<SearchIcon size="caption" />} />
+          <Field placeholder={w.search} aria-label={w.adornSearch} leading={<SearchIcon size="caption" />} />
         </Box>
         <Box width="12rem">
-          <Field defaultValue={w.clearable} clearable data-testid="field-clearable" />
+          <Field defaultValue={w.clearable} aria-label={w.clearable} clearable data-testid="field-clearable" />
         </Box>
         <Box width="12rem">
-          <Field type="password" showPasswordToggle defaultValue="secret" data-testid="field-password" />
+          <Field type="password" showPasswordToggle defaultValue="secret" aria-label={w.password} data-testid="field-password" />
         </Box>
         <Box width="9rem">
-          <Field numeric textAlign="end" placeholder="0" leading="$" />
+          <Field numeric textAlign="end" placeholder="0" leading="$" aria-label={w.amountPrefix} />
         </Box>
         <Box width="9rem">
-          <Field numeric textAlign="end" placeholder="0" trailing="kg" />
+          <Field numeric textAlign="end" placeholder="0" trailing="kg" aria-label={w.weightSuffix} />
         </Box>
       </Spec>
       <Spec label={w.recessedLabel}>
@@ -401,7 +428,7 @@ export const Overview = () => {
 
     <Section id="sec-other" title={w.otherTitle}>
       <Spec label={w.linkLabel}>
-        <Link href="#/" data-testid="link">{w.link}</Link>
+        <Link href="#" onClick={(event) => event.preventDefault()} data-testid="link">{w.link}</Link>
         <Divider orientation="vertical" />
         <InfoIcon aria-label={w.info} data-testid="icon" />
       </Spec>

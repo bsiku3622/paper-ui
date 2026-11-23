@@ -3,6 +3,12 @@ import { DateRangePicker, type DateRangePickerProps } from "@studio-baeks/paper-
 import { named } from "../jsx";
 import { boolControl, defineSpec, enumControl, flag, pick, textControl, vocab, words } from "../schema";
 import { narrow } from "./examples.css";
+import { pick as inLocale } from "../../../site/locale";
+
+const WORDS = {
+  ko: { label: "기간" },
+  en: { label: "Dates" },
+};
 
 const MARKED = ["2026-11-04", "2026-11-12", "2026-11-21"] as const;
 const STAY = named('{ start: "2026-11-05", end: "2026-11-12" }', { start: "2026-11-05", end: "2026-11-12" });
@@ -27,12 +33,13 @@ export default defineSpec({
   ],
   defaults: { size: "md", shape: "rounded", variant: "hairline" },
   sheet: { matrix: { rows: "fill", columns: "variant" }, strips: [{ key: "shape" }, { key: "size" }, { key: "status" }] },
-  subject: (state) => {
+  subject: (state, _harness, locale) => {
+    const w = inLocale(WORDS, locale);
     const value = flag(state, "defaultValue");
     return (
       <DateRangePicker
         key={String(value)}
-        aria-label="Dates"
+        aria-label={w.label}
         defaultValue={value ? STAY : undefined}
         placeholder={words(state, "placeholder") || undefined}
         marked={flag(state, "marked") ? MARKED : undefined}

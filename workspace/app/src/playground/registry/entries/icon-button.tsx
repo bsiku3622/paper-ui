@@ -1,7 +1,9 @@
+import type { ElementType } from "react";
+
 import { Badge, IconButton, type IconButtonProps } from "@studio-baeks/paper-ui";
 
-import { glyph } from "../demo";
-import { boolControl, defineSpec, enumControl, faceProps, flag, pick, vocab } from "../schema";
+import { glyph, stay } from "../demo";
+import { boolControl, defineSpec, enumControl, faceProps, flag, pick, sample, vocab } from "../schema";
 import { pick as inLocale } from "../../../site/locale";
 
 const WORDS = {
@@ -22,25 +24,23 @@ export default defineSpec({
     enumControl<IconButtonProps, "iconSize">("iconSize", vocab("ICON_SIZES"), { omitted: "auto" }),
     boolControl<IconButtonProps, "badge">("badge", false, { example: { ko: "알림 숫자", en: "count" }, type: "ReactNode" }),
     boolControl<IconButtonProps, "disabled">("disabled"),
+    enumControl<IconButtonProps<ElementType>, "as">("as", sample(["button", "a"] as const, "the two elements a button-shaped control renders as; as takes any tag")),
   ],
-  defaults: { accent: "primary", variant: "solid", size: "md", shape: "pill" },
+  defaults: { accent: "primary", variant: "solid", size: "md", shape: "pill", as: "button" },
   sheet: { matrix: { rows: "accent", columns: "variant" }, strips: [{ key: "size" }, { key: "shape" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
-    return (
-    <IconButton
-      accent={pick<NonNullable<IconButtonProps["accent"]>>(state, "accent")}
-      variant={pick<NonNullable<IconButtonProps["variant"]>>(state, "variant")}
-      {...faceProps(state)}
-      size={pick<NonNullable<IconButtonProps["size"]>>(state, "size")}
-      shape={pick<NonNullable<IconButtonProps["shape"]>>(state, "shape")}
-      iconSize={pick<NonNullable<IconButtonProps["iconSize"]>>(state, "iconSize")}
-      badge={flag(state, "badge") ? <Badge accent="info" variant="solid" size="xs">3</Badge> : undefined}
-      disabled={flag(state, "disabled")}
-      aria-label={w.add}
-    >
-      {glyph.plus}
-    </IconButton>
-    );
+    const common = {
+      accent: pick<NonNullable<IconButtonProps["accent"]>>(state, "accent"),
+      variant: pick<NonNullable<IconButtonProps["variant"]>>(state, "variant"),
+      ...faceProps(state),
+      size: pick<NonNullable<IconButtonProps["size"]>>(state, "size"),
+      shape: pick<NonNullable<IconButtonProps["shape"]>>(state, "shape"),
+      iconSize: pick<NonNullable<IconButtonProps["iconSize"]>>(state, "iconSize"),
+      badge: flag(state, "badge") ? <Badge accent="info" variant="solid" size="xs">3</Badge> : undefined,
+      disabled: flag(state, "disabled"),
+      "aria-label": w.add,
+    };
+    return pick(state, "as") === "a" ? <IconButton as="a" href="/playground/icon-button" onClick={stay} {...common}>{glyph.plus}</IconButton> : <IconButton {...common}>{glyph.plus}</IconButton>;
   },
 });

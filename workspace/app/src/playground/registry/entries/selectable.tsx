@@ -1,6 +1,6 @@
 import { Pressable, Selectable, type SelectableProps } from "@studio-baeks/paper-ui";
 
-import { boolControl, defineSpec, flag } from "../schema";
+import { boolControl, defineSpec, enumControl, flag, pick, sample } from "../schema";
 import { control } from "./examples.css";
 import { pick as inLocale } from "../../../site/locale";
 
@@ -15,12 +15,13 @@ export default defineSpec({
   controls: [
     boolControl<SelectableProps, "disabled">("disabled", false, { target: "Pressable" }),
     boolControl<SelectableProps, "defaultSelected">("defaultSelected", false, { target: "Pressable" }),
+    enumControl<SelectableProps, "role">("role", sample(["checkbox", "switch", "radio", "tab", "option"] as const, "role takes any ARIA role; these are the ones that name aria-checked or aria-selected instead of aria-pressed"), { target: "Pressable", omitted: "button" }),
   ],
   defaults: { disabled: false },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     return (
-    <Pressable as={Selectable} key={String(flag(state, "defaultSelected"))} data-testid="select-example" className={control} disabled={flag(state, "disabled")} defaultSelected={flag(state, "defaultSelected")}>
+    <Pressable as={Selectable} key={String(flag(state, "defaultSelected"))} data-testid="select-example" className={control} disabled={flag(state, "disabled")} defaultSelected={flag(state, "defaultSelected")} role={pick<NonNullable<SelectableProps["role"]>>(state, "role")}>
       {w.select}
     </Pressable>
     );

@@ -16,7 +16,7 @@ export default defineSpec({
     enumControl<ButtonProps, "size">("size", vocab("CONTROL_SIZES")),
     enumControl<ButtonProps, "fontSize">("fontSize", vocab("CONTROL_FONT_SIZES")),
     answerControl("strong", "strong takes a boolean: false is the regular weight", { derived: "the preset is already strong, so true changes nothing" }),
-    boolControl<ButtonProps, "selected">("selected", false, { behaviorOnly: "selected shows only on hairline, ghost and muted" }),
+    boolControl<ButtonProps, "selected">("selected", false, { type: "boolean", behaviorOnly: "selected shows only on hairline, ghost and muted" }),
     boolControl<ButtonProps, "loading">("loading"),
     textControl<ButtonProps, "loadingLabel">("loadingLabel", ""),
     boolControl<ButtonProps, "fullWidth">("fullWidth"),

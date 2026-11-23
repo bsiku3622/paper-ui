@@ -297,6 +297,94 @@ describe("English", () => {
     }
   });
 
+  it("prints no English aria-label in the Korean code", () => {
+    for (const entry of REGISTRY) {
+      if (SPECIMENS.has(entry.slug)) continue;
+      const code = codeOf(entry, base(entry), harnessOf(entry), "ko");
+      expect(code, entry.name).not.toMatch(/aria-label="[A-Za-z][A-Za-z ]*"/);
+    }
+  });
+
+  describe("the controls added for the registry audit", () => {
+    const entryOf = (slug: string) => REGISTRY.find((entry) => entry.slug === slug)!;
+    const draw = (slug: string, patch: State, locale: "ko" | "en" = "ko") => {
+      const entry = entryOf(slug);
+      const state = normalized(entry, { ...base(entry), ...patch });
+      const harness = harnessOf(entry);
+      return { html: markup(entry.subject(state, harness, locale)), code: codeOf(entry, state, harness, locale) };
+    };
+
+    it("lets Icon leave its label off and draw a hidden decoration", () => {
+      expect(draw("icon", { label: true }).html).toContain('role="img"');
+      const off = draw("icon", { label: false });
+      expect(off.html).not.toContain("aria-label");
+      expect(off.code).not.toContain("aria-label");
+    });
+
+    it("lets Link stand on a button", () => {
+      const on = draw("link", { as: "button" });
+      expect(on.html).toMatch(/^<button/);
+      expect(on.code).toContain('as="button"');
+      expect(draw("link", { as: "a" }).html).toMatch(/^<a/);
+    });
+
+    it("prints Slider\'s origin and min", () => {
+      const on = draw("slider", { origin: true, min: true });
+      expect(on.code).toContain("origin={0}");
+      expect(on.code).toContain("min={-100}");
+      expect(draw("slider", { origin: false }).code).not.toContain("origin");
+      expect(draw("slider", { step: "5" }).code).toContain("step={5}");
+    });
+
+    it("draws Progress without a value and prints no max", () => {
+      const on = draw("progress", { value: true });
+      expect(on.html).toContain('value="0.6"');
+      expect(on.code).not.toContain("max=");
+      const off = draw("progress", { value: false });
+      expect(off.html).not.toContain("value=");
+      expect(off.code).not.toContain("value=");
+    });
+
+    it("gives Textarea a shape without pill", () => {
+      const shape = entryOf("textarea").controls.find((control) => control.key === "shape");
+      expect(shape?.kind).toBe("enum");
+      if (shape?.kind === "enum") expect(shape.options).not.toContain("pill");
+      expect(draw("textarea", { shape: "sharp" }).code).toContain('shape="sharp"');
+    });
+
+    it("prints Grid's gap, rows and autoFlow", () => {
+      const code = draw("grid", { gap: "lg", autoFlow: "column", rows: "2" }).code;
+      expect(code).toContain('gap="lg"');
+      expect(code).toContain('autoFlow="column"');
+      expect(code).toContain("rows={2}");
+    });
+
+    it("lets IconButton stand on a link and Button leave selected unset", () => {
+      expect(draw("icon-button", { as: "a" }).html).toMatch(/^<a/);
+      const selected = entryOf("button").controls.find((control) => control.key === "selected");
+      expect(selected?.kind === "bool" && selected.type).toBe("boolean");
+    });
+
+    it("passes Selectable's role through", () => {
+      expect(draw("selectable", { role: "switch" }).html).toContain('role="switch"');
+    });
+
+    it("draws Draggable's transfer mode with items to carry and no move-only render prop", () => {
+      const move = draw("draggable", { mode: "move" });
+      expect(move.code).toContain("position");
+      const transfer = draw("draggable", { mode: "transfer" });
+      expect(transfer.code).toContain('mode="transfer"');
+      expect(transfer.code).toContain("getItems");
+      expect(transfer.code).not.toContain("position");
+      expect(transfer.html).not.toContain("translate");
+      expect(transfer.html).toContain("전달한 횟수: ");
+    });
+
+    it("draws SegmentControl's dir", () => {
+      expect(draw("segment-control", { dir: "rtl" }).code).toContain('dir="rtl"');
+    });
+  });
+
   it("reads a broken code panel's error in English", () => {
     const box = REGISTRY.find((entry) => entry.slug === "box")!;
     expect(stateFromCode(box, "const x = 1;", base(box), "en")).toEqual({ error: "Box JSX cannot be read." });

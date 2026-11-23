@@ -34,9 +34,9 @@ test("[components.range-calendar.preview] previews the band up to the hovered da
 test("[components.date-range-picker.pick] stays open for the start, then closes on the end with the period in the trigger and focus back on it", async ({ page }) => {
   await openPlayground(page, "date-range-picker", "DateRangePicker");
   await page.getByRole("switch", { name: /^defaultValue/ }).click();
-  const trigger = page.getByRole("button", { name: "Dates" });
+  const trigger = page.getByRole("button", { name: /^(기간|Dates)$/ });
   await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Dates" });
+  const dialog = page.getByRole("dialog", { name: /^(기간|Dates)$/ });
   await dialog.getByRole("button", { name: /11월 12일|November 12,/ }).click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: /11월 18일|November 18,/ }).click();

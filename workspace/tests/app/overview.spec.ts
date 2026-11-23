@@ -328,3 +328,27 @@ test("every testid on the Overview is one the tests above bind to a value", asyn
   const present = await page.locator("[data-testid]").evaluateAll((elements) => [...new Set(elements.map((element) => element.getAttribute("data-testid")!))]);
   expect(present.sort()).toEqual([...new Set(bound)].sort());
 });
+
+test("the Together and Other Atoms rows give every control an accessible name", async ({ page }) => {
+  await open(page);
+  const marks = page.getByTestId("spec-marks");
+  for (const [role, name] of [["checkbox", "켜진 체크박스"], ["radio", "켜진 라디오"], ["switch", "켜진 스위치"]] as const) {
+    await expect(marks.getByRole(role, { name, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole("combobox", { name: "기본 Select", exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "알약 Select", exact: true })).toBeVisible();
+  for (const name of ["아이콘이 있는 검색", "지울 값", "비밀번호", "금액 ($)", "무게 (kg)"]) {
+    await expect(page.getByRole("textbox", { name, exact: true }), name).toBeVisible();
+  }
+  const unnamed = await page.locator("#sec-together, #sec-other").locator("input:not([type=hidden]), select:not([aria-hidden=true]), textarea, [role=combobox]").evaluateAll((controls) => controls.filter((control) => {
+    const element = control as HTMLInputElement;
+    return !element.getAttribute("aria-label") && !element.getAttribute("aria-labelledby") && !(element.labels && element.labels.length > 0);
+  }).map((control) => control.outerHTML.slice(0, 80)));
+  expect(unnamed).toEqual([]);
+});
+
+test("the link demo stays on the page when pressed", async ({ page }) => {
+  await open(page);
+  await page.getByTestId("link").click();
+  await expect(page).toHaveURL(/\/playground$/);
+});
