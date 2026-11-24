@@ -2,7 +2,7 @@ import { DateRangePicker, type DateRangePickerProps } from "@studio-baeks/paper-
 
 import { named } from "../jsx";
 import { boolControl, defineSpec, enumControl, flag, pick, textControl, vocab, words } from "../schema";
-import { narrow } from "./examples.css";
+import { wide } from "./examples.css";
 import { pick as inLocale } from "../../../site/locale";
 
 const WORDS = {
@@ -56,5 +56,5 @@ export default defineSpec({
       />
     );
   },
-  Stage: ({ subject }) => <div className={narrow}>{subject}</div>,
+  Stage: ({ subject }) => <div className={wide}>{subject}</div>,
 });

@@ -46,6 +46,20 @@
         "docs/en/components/dialog.md"
       ]
     },
+    "/docs/components/panel": {
+      "status": "mod",
+      "files": [
+        "docs/components/panel.md",
+        "docs/en/components/panel.md"
+      ]
+    },
+    "/docs/components/sidebar": {
+      "status": "new",
+      "files": [
+        "docs/components/sidebar.md",
+        "docs/en/components/sidebar.md"
+      ]
+    },
     "/docs/components/table": {
       "status": "mod",
       "files": [
@@ -362,14 +376,16 @@
         "workspace/app/src/playground/registry/entries/calendar.tsx",
         "workspace/packages/paper-ui/src/components/Calendar.css.ts",
         "workspace/packages/paper-ui/src/components/Calendar.tsx",
-        "workspace/packages/paper-ui/src/internal/aria/calendar.ts"
+        "workspace/packages/paper-ui/src/internal/aria/calendar.ts",
+        "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
       ]
     },
     "/playground/checkbox": {
       "status": "mod",
       "files": [
         "docs/atoms/README.md",
-        "docs/en/atoms/README.md"
+        "docs/en/atoms/README.md",
+        "workspace/packages/paper-ui/src/atoms/Checkbox.tsx"
       ]
     },
     "/playground/confirm-dialog": {
@@ -471,6 +487,7 @@
       "files": [
         "docs/en/primitives/float.md",
         "docs/primitives/float.md",
+        "workspace/packages/paper-ui/src/primitives/float/Floating.css.ts",
         "workspace/packages/paper-ui/src/primitives/float/Floating.tsx"
       ]
     },
@@ -582,7 +599,10 @@
     "/playground/panel": {
       "status": "mod",
       "files": [
+        "docs/components/panel.md",
+        "docs/en/components/panel.md",
         "workspace/app/src/playground/registry/entries/panel.tsx",
+        "workspace/packages/paper-ui/src/components/Panel.css.ts",
         "workspace/packages/paper-ui/src/components/Panel.tsx"
       ]
     },
@@ -627,7 +647,8 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
-        "workspace/app/src/playground/registry/entries/segment-control.tsx"
+        "workspace/app/src/playground/registry/entries/segment-control.tsx",
+        "workspace/packages/paper-ui/src/atoms/SegmentControl.tsx"
       ]
     },
     "/playground/select": {
@@ -662,6 +683,9 @@
     "/playground/sidebar": {
       "status": "mod",
       "files": [
+        "docs/components/sidebar.md",
+        "docs/en/components/sidebar.md",
+        "workspace/app/src/playground/registry/entries/sidebar.tsx",
         "workspace/packages/paper-ui/src/components/Sidebar.tsx"
       ]
     },
@@ -686,7 +710,8 @@
       "status": "mod",
       "files": [
         "docs/en/primitives/paint.md",
-        "docs/primitives/paint.md"
+        "docs/primitives/paint.md",
+        "workspace/app/src/playground/registry/entries/surface.tsx"
       ]
     },
     "/playground/switch": {
@@ -805,6 +830,7 @@
     "workspace/app/src/playground/registry/jsx.ts",
     "workspace/app/src/playground/registry/registry.test.tsx",
     "workspace/app/src/playground/registry/schema.ts",
+    "workspace/app/src/playground/registry/stages.test.tsx",
     "workspace/app/src/playground/registry/urlState.test.ts",
     "workspace/app/src/playground/urlState.ts",
     "workspace/app/src/routes.tsx",
@@ -861,6 +887,7 @@
     "workspace/fixtures/harness/src/cases/control.tsx",
     "workspace/fixtures/harness/src/cases/dialog.tsx",
     "workspace/fixtures/harness/src/cases/exports.tsx",
+    "workspace/fixtures/harness/src/cases/forced.tsx",
     "workspace/fixtures/harness/src/cases/molecules.tsx",
     "workspace/fixtures/harness/src/cases/molecules/avatar.tsx",
     "workspace/fixtures/harness/src/cases/molecules/confirm-dialog.tsx",
@@ -885,12 +912,18 @@
     "workspace/packages/paper-ui/api/surface.json",
     "workspace/packages/paper-ui/package.json",
     "workspace/packages/paper-ui/src/atoms/Button.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/Checkbox.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Field.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Link.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/SegmentControl.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Select.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Slider.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/Textarea.test.tsx",
     "workspace/packages/paper-ui/src/atoms/button-base.tsx",
     "workspace/packages/paper-ui/src/atoms/contract.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/focusedFrame.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/formReset.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/input-control.ts",
     "workspace/packages/paper-ui/src/atoms/input-parts.css.ts",
     "workspace/packages/paper-ui/src/components/Calendar.test.tsx",
     "workspace/packages/paper-ui/src/components/DatePicker.test.tsx",
@@ -979,10 +1012,12 @@
     "workspace/tests/app/search.spec.ts",
     "workspace/tests/app/shell.spec.ts",
     "workspace/tests/app/sidebar-fold.spec.ts",
+    "workspace/tests/atoms/forced-colors.spec.ts",
     "workspace/tests/atoms/rtl.spec.ts",
     "workspace/tests/components/calendar-rtl.spec.ts",
     "workspace/tests/components/date-picker.spec.ts",
     "workspace/tests/components/date-range-picker.spec.ts",
+    "workspace/tests/components/forced-colors.spec.ts",
     "workspace/tests/components/rtl.spec.ts",
     "workspace/tests/components/sidebar.spec.ts",
     "workspace/tests/components/table.spec.ts",
@@ -991,6 +1026,7 @@
     "workspace/tests/components/toolbar.spec.ts",
     "workspace/tests/dist/consumer.spec.ts",
     "workspace/tests/foundations/shape.spec.ts",
+    "workspace/tests/foundations/theme.spec.ts",
     "workspace/tests/molecules/avatar-forced-colors.spec.ts",
     "workspace/tests/molecules/avatar.spec.ts",
     "workspace/tests/molecules/confirm-dialog.spec.ts",
@@ -1004,9 +1040,58 @@
     "workspace/tests/molecules/stat.spec.ts",
     "workspace/tests/primitives/a11y.spec.ts",
     "workspace/tests/primitives/control.spec.ts",
-    "workspace/tests/primitives/interaction.spec.ts"
+    "workspace/tests/primitives/interaction.spec.ts",
+    "workspace/tests/support/system-colors.ts"
   ],
   "commits": [
+    {
+      "hash": "402fc412",
+      "subject": "Merge branch 'wp/fix-forced-colors' into dev/overnight"
+    },
+    {
+      "hash": "44b6001c",
+      "subject": "docs: keep the sidebar section on its own page"
+    },
+    {
+      "hash": "d85f705a",
+      "subject": "docs: trim forced-colors claims to what tests cover"
+    },
+    {
+      "hash": "f35c1be4",
+      "subject": "Merge branch 'wp/fix2-site-route-focus' into dev/overnight"
+    },
+    {
+      "hash": "580e4139",
+      "subject": "Merge branch 'wp/fix2-visual-registry-stages' into dev/overnight"
+    },
+    {
+      "hash": "5d2b1f0b",
+      "subject": "Merge branch 'wp/fix2-visual-overview-boards' into dev/overnight"
+    },
+    {
+      "hash": "05f0f0cf",
+      "subject": "Merge branch 'wp/fix2-code-atom-state-tests' into dev/overnight"
+    },
+    {
+      "hash": "79839cae",
+      "subject": "Merge branch 'wp/fix-sidebar-docs' into dev/overnight"
+    },
+    {
+      "hash": "59073a2d",
+      "subject": "Merge branch 'wp/fix-playground-detail-nits' into dev/overnight"
+    },
+    {
+      "hash": "f248d1ba",
+      "subject": "Merge branch 'wp/fix-atoms-choices' into dev/overnight"
+    },
+    {
+      "hash": "c02dac0c",
+      "subject": "chore: refresh the change data"
+    },
+    {
+      "hash": "499bc027",
+      "subject": "test: cover palette route change and hash silence"
+    },
     {
       "hash": "f40303c9",
       "subject": "Merge branch 'wp/docs-followup' into dev/overnight"
@@ -1014,6 +1099,22 @@
     {
       "hash": "a7f5443b",
       "subject": "Merge branch 'wp/site-dogfood-molecules' into dev/overnight"
+    },
+    {
+      "hash": "fa141dd4",
+      "subject": "docs: describe forced-colors edges and range band"
+    },
+    {
+      "hash": "6469cce0",
+      "subject": "test: cover forced colors for floating, range, slider"
+    },
+    {
+      "hash": "7f2f10df",
+      "subject": "fix: draw the range band as lines in forced colors"
+    },
+    {
+      "hash": "f3201b57",
+      "subject": "fix: keep an edge on floating surfaces and Panel in forced colors"
     },
     {
       "hash": "bf58e268",
@@ -1024,12 +1125,116 @@
       "subject": "docs: separate row and bulk delete confirmations"
     },
     {
+      "hash": "392e65eb",
+      "subject": "fix: bind Checkbox listeners once per mount"
+    },
+    {
+      "hash": "deecfb12",
+      "subject": "test: pin the headline specimen to wrap at 390px"
+    },
+    {
+      "hash": "ea2b916a",
+      "subject": "refactor: use a switch for board size captions"
+    },
+    {
+      "hash": "79cb628a",
+      "subject": "test: pin data-focused on marks, slider and select"
+    },
+    {
+      "hash": "5bcb6eb9",
+      "subject": "docs: say when input frames carry data-focused"
+    },
+    {
       "hash": "3b118398",
       "subject": "test: pin more search aliases and the no-props line"
     },
     {
       "hash": "be7d25cf",
       "subject": "refactor: remove the unused initial helper"
+    },
+    {
+      "hash": "4d3cfa10",
+      "subject": "docs: note defaultOpen applies to collapsible groups"
+    },
+    {
+      "hash": "3ffc2647",
+      "subject": "test: check the swatch row clears the preview stage"
+    },
+    {
+      "hash": "8a43b908",
+      "subject": "fix: keep key flag across React listener phases"
+    },
+    {
+      "hash": "3775ed2d",
+      "subject": "test: cover route focus and drawer on Back"
+    },
+    {
+      "hash": "71c3c39d",
+      "subject": "fix: focus main and announce title on route change"
+    },
+    {
+      "hash": "c7d43614",
+      "subject": "test: follow the renamed Hover state label"
+    },
+    {
+      "hash": "b64c72e7",
+      "subject": "fix: let the headline specimen wrap"
+    },
+    {
+      "hash": "e17a459e",
+      "subject": "fix: caption board sizes by what is drawn"
+    },
+    {
+      "hash": "cb412fc1",
+      "subject": "test: pin native form reset for form atoms"
+    },
+    {
+      "hash": "c71dad89",
+      "subject": "fix: emit data-focused on input frames"
+    },
+    {
+      "hash": "26cd9e0f",
+      "subject": "test: cover the Sidebar footer contract"
+    },
+    {
+      "hash": "eb39b194",
+      "subject": "feat: add Sidebar width, shape and fold controls"
+    },
+    {
+      "hash": "a4871373",
+      "subject": "docs: give Sidebar a page with a parts table"
+    },
+    {
+      "hash": "13828ee2",
+      "subject": "test: pin the date and Surface specimens"
+    },
+    {
+      "hash": "c0f60235",
+      "subject": "fix: draw the Surface specimen's line by default"
+    },
+    {
+      "hash": "29149488",
+      "subject": "fix: type the date defaultValue rows as string"
+    },
+    {
+      "hash": "12e0fc07",
+      "subject": "fix: show the full range in the DateRangePicker stage"
+    },
+    {
+      "hash": "2e75be2c",
+      "subject": "docs: note segment focus and checkbox in changelog"
+    },
+    {
+      "hash": "755ef851",
+      "subject": "docs: add radiogroup example and choice notes"
+    },
+    {
+      "hash": "a7f6f63f",
+      "subject": "fix: keep Checkbox indeterminate through a click"
+    },
+    {
+      "hash": "42214334",
+      "subject": "fix: stop SegmentControl choosing on focus alone"
     },
     {
       "hash": "5859d1ac",
@@ -1070,6 +1275,14 @@
     {
       "hash": "84872f78",
       "subject": "docs: place the last parts in choosing"
+    },
+    {
+      "hash": "5df63050",
+      "subject": "fix: localize swatch names, share the copy hook"
+    },
+    {
+      "hash": "9f30417f",
+      "subject": "fix: clear the swatch row in the preview stage"
     },
     {
       "hash": "baa19046",

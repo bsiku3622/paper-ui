@@ -149,7 +149,7 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 ## Forced colors
 
 [contract:foundations.color.forced-colors]: #
-Windows 고대비처럼 OS가 색을 정하는 모드(`forced-colors: active`)에서는 대부분의 요소를 OS에 맡깁니다. 상태가 배경에만 기대는 자리 — 선택 표식, Spinner, selected 면, Badge의 점 — 만 `forced-color-adjust: none`으로 빼고 시스템 색으로 직접 그립니다. 시스템 색 이름은 `SYSTEM_COLORS`(`Canvas` · `CanvasText` · `ButtonFace` · `ButtonText` · `Highlight` · `HighlightText` · `GrayText` · `LinkText`)만 적어 두고, 값은 OS가 정합니다. hover는 Highlight 경계, 비활성은 GrayText, 포커스 링은 Highlight입니다. 선택 표식은 Canvas 면과 ButtonText 테에서 켜지면 Highlight 면과 HighlightText 표식이 되고, Switch의 테는 같은 안쪽 테(`strokeRing`)로 ButtonText · Highlight를 그립니다. Divider는 background가 아니라 border로 그어 이 모드에서도 남습니다. 이 모드의 표식별 모습은 [States](../atoms/states.md#대비--forced-colors--prefers-contrast--target)에 있습니다.
+Windows 고대비처럼 OS가 색을 정하는 모드(`forced-colors: active`)에서는 대부분의 요소를 OS에 맡깁니다. 상태가 배경에만 기대는 자리 — 선택 표식, Spinner, selected 면, Badge의 점 — 만 `forced-color-adjust: none`으로 빼고 시스템 색으로 직접 그립니다. 시스템 색 이름은 `SYSTEM_COLORS`(`Canvas` · `CanvasText` · `ButtonFace` · `ButtonText` · `Highlight` · `HighlightText` · `GrayText` · `LinkText`)만 적어 두고, 값은 OS가 정합니다. hover는 Highlight 경계, 비활성은 GrayText, 포커스 링은 Highlight입니다. 선택 표식은 Canvas 면과 ButtonText 테에서 켜지면 Highlight 면과 HighlightText 표식이 되고, Switch의 테는 같은 안쪽 테(`strokeRing`)로 ButtonText · Highlight를 그립니다. Divider는 background가 아니라 border로 그어 이 모드에서도 남습니다. 면과 그림자로만 서던 것 — 떠 있는 면(Select의 목록 · DatePicker의 패널 · Dialog)과 Panel — 은 1px 테두리를 얻고, RangeCalendar의 띠는 위아래 ButtonText 선으로 남습니다. 이 모드의 표식별 모습은 [States](../atoms/states.md#대비--forced-colors--prefers-contrast--target)에 있습니다.
 
 ## Accent
 

@@ -23,7 +23,7 @@
 | 구역 사이 | `xl` | `Stack`의 `gap` |
 | 레일이 서랍이 되는 폭 | `layout.breakpoint.md` | `Sidebar`의 `collapseBelow` |
 
-바의 높이는 코드에서 한 번만 적고 `Sidebar`의 `offset`에 그대로 건넵니다. `offset`은 레일의 sticky 위치, 서랍의 위쪽, 스크림의 안쪽 가장자리가 모두 읽는 변수 하나라서, 바 높이와 같은 값을 주면 셋이 어긋나지 않습니다([Components](../components/README.md#sidebar)).
+바의 높이는 코드에서 한 번만 적고 `Sidebar`의 `offset`에 그대로 건넵니다. `offset`은 레일의 sticky 위치, 서랍의 위쪽, 스크림의 안쪽 가장자리가 모두 읽는 변수 하나라서, 바 높이와 같은 값을 주면 셋이 어긋나지 않습니다([Components](../components/sidebar.md)).
 
 ## 전체 코드
 
@@ -115,7 +115,7 @@ export function AppShell({ pathname }: { pathname: string }) {
 
 바는 `Surface as="header"`입니다. `elevation="sticky"`가 position과 z를 함께 정하고, `top="none"`은 sticky 면이 멈추는 자리를 가장자리로 둡니다. sticky tier는 그림자가 없어서 내용과 나누는 것은 아래 선(`border="bottom"`)입니다. 그림자는 바탕 위의 첫 면과 떠 있는 것만 갖는 원칙이라([철학](../get-started/philosophy.md)) 바에는 두르지 않습니다. 같은 이유로 팝오버 · 대화상자 같은 떠 있는 층만 위 tier(`overlay` · `modal`)와 그림자를 가집니다([Layout의 elevation](../foundations/layout.md#elevation--위치와-쌓임과-그림자는-한-단위다)).
 
-메뉴 버튼은 서랍의 열기 버튼이고 앱의 것입니다. `aria-expanded`와 `aria-controls`를 직접 잇고, `Sidebar`는 같은 `id`를 받습니다. 서랍이 열려 있는 동안의 Escape · 스크림 누르기 · 항목 누르기로 닫기, 포커스 가두기와 돌려주기, 페이지 스크롤 잠금은 Sidebar의 계약이라 이 페이지는 다시 적지 않습니다([Sidebar의 계약](../components/README.md#sidebar)). 넓은 화면에서는 서랍이 아니라 레일이라 이 버튼이 할 일이 없습니다. 감추는 일은 패키지에 없고, 앱의 stylesheet가 `tokens.layout.breakpoint.md` 값으로 쓴 미디어 쿼리로 합니다(이 사이트의 `SiteHeader`가 그렇게 합니다).
+메뉴 버튼은 서랍의 열기 버튼이고 앱의 것입니다. `aria-expanded`와 `aria-controls`를 직접 잇고, `Sidebar`는 같은 `id`를 받습니다. 서랍이 열려 있는 동안의 Escape · 스크림 누르기 · 항목 누르기로 닫기, 포커스 가두기와 돌려주기, 페이지 스크롤 잠금은 Sidebar의 계약이라 이 페이지는 다시 적지 않습니다([Sidebar의 계약](../components/sidebar.md)). 넓은 화면에서는 서랍이 아니라 레일이라 이 버튼이 할 일이 없습니다. 감추는 일은 패키지에 없고, 앱의 stylesheet가 `tokens.layout.breakpoint.md` 값으로 쓴 미디어 쿼리로 합니다(이 사이트의 `SiteHeader`가 그렇게 합니다).
 
 ## Sidebar
 

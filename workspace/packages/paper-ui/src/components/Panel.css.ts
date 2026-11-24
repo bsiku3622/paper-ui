@@ -1,4 +1,4 @@
-import { lineRule, tokens, transition } from "../tokens";
+import { lineFrame, lineRule, tokens, transition } from "../tokens";
 import { layered } from "../tokens/layers.css";
 import { contentInset } from "./inset.css";
 
@@ -8,6 +8,7 @@ const inset = tokens.shape.inset.lg;
 const narrow = `not all and (min-width: ${tokens.layout.breakpoint.md})`;
 
 export const panelRoot = style({ overflow: "hidden" });
+export const panelEdge = style({ "@media": { "(forced-colors: active)": lineFrame() } });
 
 export const panelHead = style({
   display: "flex",

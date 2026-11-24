@@ -377,9 +377,11 @@ describe("Select", () => {
     fireEvent.keyDown(document.body, { key: "Tab" });
     act(() => select.focus());
     expect(select.parentElement!.getAttribute("data-focus-visible")).toBe("true");
+    expect(select.parentElement!.getAttribute("data-focused")).toBe("true");
     expect(select.hasAttribute("data-focus-visible")).toBe(false);
     act(() => select.blur());
     expect(select.parentElement!.hasAttribute("data-focus-visible")).toBe(false);
+    expect(select.parentElement!.hasAttribute("data-focused")).toBe(false);
   });
 
   it("[atoms.field.frame] says disabled on the wrapper, which is where the stylesheet reads it", () => {

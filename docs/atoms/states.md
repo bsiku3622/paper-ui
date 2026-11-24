@@ -12,7 +12,7 @@ Atom이 hover·focus·active·selected·disabled·invalid에 어떻게 반응하
 | 상태 | 속성 | 뜻 |
 | --- | --- | --- |
 | `active` | `data-active` | 눌리는 동안의 순간 상태. `pressed`는 `aria-pressed`만 뜻하고 이 이름과 겹치지 않습니다 |
-| `focused` · `focusVisible` | `data-focused` · `data-focus-visible` | 포커스가 있음 · 키보드가 포커스를 줬음(링이 그려지는 때) |
+| `focused` · `focusVisible` | `data-focused` · `data-focus-visible` | 포커스가 있음 · 키보드가 포커스를 줬음(링이 그려지는 때). 입력의 틀(Field · Select의 wrapper, Textarea, Slider, 선택 표식, DatePicker · DateRangePicker)은 포커스가 있는 동안 `data-focused`를, 키보드가 줬을 때만(텍스트 입력은 포커스마다) `data-focus-visible`을 답니다 |
 | `focusWithin` | `data-focus-within` | 포커스가 요소 안에 있음 |
 | `selected` | `data-selected` | 선택됨. 현재 항목의 `aria-current`도 같은 선택으로 읽습니다 |
 | `disabled` | `data-disabled` | 입력을 받지 않음. 막힌 대상은 늘 이 속성을 답니다 |
@@ -127,13 +127,13 @@ Checkbox · Radio · Switch는 포인터로 누르는 동안(`:active`) 표식 �
 focus ring은 패키지 전체가 하나의 스타일(`focusRing`)을 씁니다 — 색은 `interaction.focus`, 폭과 offset은 Shape의 `focus.width`·`focus.offset`(2px · 2px)입니다. Form wrapper가 focus의 주인이므로 안쪽 native control은 자기 outline을 끕니다. Pressable은 자기 판정에서 링을 그립니다([Press](../primitives/press.md#press)). 링 주인이 없는 요소는 전역 baseline `:where(:focus-visible)`이 링만 그리고 요소의 모양은 바꾸지 않으므로, 링은 요소 자신의 곡률을 따릅니다([Shape](../foundations/shape.md#stroke--focus)). 전이 시간은 Motion의 역할이 정합니다. Button · IconButton은 속성 묶음마다 역할을 고릅니다 — hover tint와 테두리는 `hover`(100ms), 면(`background-color`)과 글자색은 `state`(130ms), 눌림은 `press`(100ms)이고, 정본은 [Motion](../foundations/motion.md)입니다. `prefers-reduced-motion: reduce`에서는 전이가 즉시 끝납니다.
 
 [contract:atoms.focus.ring]: #
-Button · IconButton · Link는 키보드 포커스를 `useFocusRing`(Pressable 안에서도 같은 것)으로 판정해 자기 요소에 `data-focus-visible`을 달고, 링은 그 속성에서 자신의 곡률로 그립니다 — 알약 Button의 링은 알약이고 Link의 링은 `radius.text`입니다. 포인터로 포커스한 요소에는 링이 없습니다. 로딩 중인 Button도 포커스를 받으므로 키보드가 닿으면 링을 그립니다. Field · Select · Textarea도 같은 판정을 쓰며 링 주인이 입력의 틀입니다: 안쪽 native control이 `useFocusRing`(텍스트 입력은 `textInput`)을 받고 틀이 `data-focus-visible`을 답니다. Textarea는 틀이 자기 자신입니다. Field의 지우기나 보기 버튼에서 Shift+Tab으로 input에 돌아오면 wrapper가 링을 다시 그리고, 버튼의 링은 버튼 자신의 곡률(`radius.control`)을 따릅니다. Checkbox · Radio · Switch도 같은 판정을 쓰고 링 주인이 input 자신이라, 링이 상자 · 원 · 트랙의 곡률을 따릅니다.
+Button · IconButton · Link는 키보드 포커스를 `useFocusRing`(Pressable 안에서도 같은 것)으로 판정해 자기 요소에 `data-focus-visible`을 달고, 링은 그 속성에서 자신의 곡률로 그립니다 — 알약 Button의 링은 알약이고 Link의 링은 `radius.text`입니다. 포인터로 포커스한 요소에는 링이 없습니다. 로딩 중인 Button도 포커스를 받으므로 키보드가 닿으면 링을 그립니다. Field · Select · Textarea도 같은 판정을 쓰며 링 주인이 입력의 틀입니다: 안쪽 native control이 `useFocusRing`(텍스트 입력은 `textInput`)을 받고 틀이 `data-focus-visible`을 답니다. Textarea는 틀이 자기 자신입니다. 틀은 `data-focused`도 답니다 — 클릭이나 타이핑으로 포커스가 있을 때도 소비자가 읽을 수 있고, 링은 `data-focus-visible`만 따릅니다. Field의 지우기나 보기 버튼에서 Shift+Tab으로 input에 돌아오면 wrapper가 링을 다시 그리고, 버튼의 링은 버튼 자신의 곡률(`radius.control`)을 따릅니다. Checkbox · Radio · Switch도 같은 판정을 쓰고 링 주인이 input 자신이라, 링이 상자 · 원 · 트랙의 곡률을 따릅니다.
 
 ## 대비 · forced colors · prefers-contrast · target
 
 글자는 4.5:1, 컨트롤과 그 상태를 알리는 표식은 3:1을 지킵니다 — 켜진 트랙, 켜진 면과 그 위의 표식, 포커스 링, 오류 테. 명시된 예외 셋(입력과 꺼진 표식의 경계, 옅은 selected 면, 꺼진 Switch의 손잡이)과 그 보완은 [대비 계약](../foundations/color.md#대비-계약)에 있고, 수치는 단위 테스트가 두 테마에서 지킵니다.
 
-OS가 색을 정하는 모드(`forced-colors: active`)에서는 대부분의 요소를 OS에 맡깁니다. 상태가 배경에만 기대는 자리 — 선택 표식, Spinner, selected 면, Badge의 점 — 만 `forced-color-adjust: none`으로 빼고 시스템 색(`SYSTEM_COLORS`)으로 직접 그립니다. hover는 Highlight 경계, 비활성은 GrayText, 포커스 링은 Highlight이고, Divider는 border라 그대로 남습니다([Color](../foundations/color.md#forced-colors)). 오류는 이 모드에서 색을 고르지 못하므로 `aria-invalid`와 오류 문구가 알립니다.
+OS가 색을 정하는 모드(`forced-colors: active`)에서는 대부분의 요소를 OS에 맡깁니다. 상태가 배경에만 기대는 자리 — 선택 표식, Spinner, selected 면, Badge의 점 — 만 `forced-color-adjust: none`으로 빼고 시스템 색(`SYSTEM_COLORS`)으로 직접 그립니다. hover는 Highlight 경계, 비활성은 GrayText, 포커스 링은 Highlight이고, Divider는 border라 그대로 남습니다([Color](../foundations/color.md#forced-colors)). 면과 그림자로만 서던 떠 있는 면과 Panel은 1px 테두리를 얻고, Slider · SegmentControl · RangeCalendar의 띠도 시스템 색으로 남습니다. 오류는 이 모드에서 색을 고르지 못하므로 `aria-invalid`와 오류 문구가 알립니다.
 
 [contract:atoms.mark.forced-colors]: #
 forced colors에서 꺼진 Switch는 ButtonFace 트랙을 ButtonText 테와 손잡이가 두르고 켜진 Switch는 Highlight 트랙과 HighlightText 손잡이이며, Checkbox는 Canvas 면과 ButtonText 테에서 켜지거나 부분 선택이면 Highlight 면과 HighlightText 체크 · 대시, Radio는 켜지면 Highlight 면과 HighlightText 점입니다. 비활성 표식은 켜져 있든 아니든 GrayText이고, Spinner의 호는 CanvasText이며 Divider는 1px 실선으로 남습니다.

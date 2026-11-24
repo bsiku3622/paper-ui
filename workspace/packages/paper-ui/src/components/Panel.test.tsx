@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../atoms/Button";
 import { Icon } from "../primitives/Icon";
 import { Panel } from "./Panel";
-import { panelBody, panelBodyFlush, panelHead, panelHeadLine } from "./Panel.css";
+import { panelBody, panelBodyFlush, panelEdge, panelHead, panelHeadLine } from "./Panel.css";
 
 afterEach(cleanup);
 
@@ -52,9 +52,16 @@ describe("Panel", () => {
     const { rerender } = render(<Panel title="Camera" data-testid="panel">Body</Panel>);
     const plain = [...screen.getByTestId("panel").classList];
     rerender(<Panel title="Camera" border data-testid="panel">Body</Panel>);
-    expect([...screen.getByTestId("panel").classList].length).toBeGreaterThan(plain.length);
+    expect([...screen.getByTestId("panel").classList].some((name) => !plain.includes(name))).toBe(true);
     rerender(<Panel title="Camera" shadow data-testid="panel">Body</Panel>);
     expect([...screen.getByTestId("panel").classList].length).toBeGreaterThan(plain.length);
+  });
+
+  it("[components.panel.forced-colors] carries the forced-colours edge unless it has a border of its own", () => {
+    const { rerender } = render(<Panel title="Camera" data-testid="panel">Body</Panel>);
+    expect(screen.getByTestId("panel").classList.contains(panelEdge)).toBe(true);
+    rerender(<Panel title="Camera" border="top" data-testid="panel">Body</Panel>);
+    expect(screen.getByTestId("panel").classList.contains(panelEdge)).toBe(false);
   });
 
   it("[components.panel.header] draws the line under the header only while the body shows", () => {

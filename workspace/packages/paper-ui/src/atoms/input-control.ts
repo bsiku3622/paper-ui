@@ -18,13 +18,13 @@ type InputControlOptions = Pick<FormFieldControlOptions, "status"> & {
 export function useInputControl<Props extends Omit<FormFieldControlOptions, "status">>(props: Props, { status, textInput }: InputControlOptions = {}) {
   const { id, disabled, required, "aria-invalid": ariaInvalid, "aria-describedby": describedBy, ...rest } = props;
   const { controlProps, isInvalid, visualStatus } = useFormFieldControl({ id, disabled, required, "aria-invalid": ariaInvalid, "aria-describedby": describedBy, status });
-  const { focusProps, isFocusVisible } = useFocusRing({ textInput });
+  const { focusProps, isFocused, isFocusVisible } = useFocusRing({ textInput });
   const isDisabled = controlProps.disabled === true;
   return {
     isDisabled,
     inputProps: mergeProps(rest, { onFocus: focusProps.onFocus, onBlur: focusProps.onBlur }, controlProps),
     frameProps: {
-      ...stateAttributes({ focusVisible: isFocusVisible, disabled: isDisabled, invalid: isInvalid }),
+      ...stateAttributes({ focused: isFocused, focusVisible: isFocusVisible, disabled: isDisabled, invalid: isInvalid }),
       ...(visualStatus !== undefined && { [VALUE_ATTRIBUTE.status]: visualStatus }),
     },
   };

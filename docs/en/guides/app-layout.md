@@ -23,7 +23,7 @@ This page builds the frame of an app screen made of a top bar, a Sidebar beside 
 | Between sections | `xl` | `gap` of `Stack` |
 | Width where the rail becomes a drawer | `layout.breakpoint.md` | `collapseBelow` of `Sidebar` |
 
-Write the bar's height once in code and hand it as it is to the `offset` of `Sidebar`. `offset` is one variable that the rail's sticky position, the top of the drawer and the inner edge of the scrim all read, so giving it the same value as the bar's height keeps the three from drifting apart ([Components](../components/README.md#sidebar)).
+Write the bar's height once in code and hand it as it is to the `offset` of `Sidebar`. `offset` is one variable that the rail's sticky position, the top of the drawer and the inner edge of the scrim all read, so giving it the same value as the bar's height keeps the three from drifting apart ([Components](../components/sidebar.md)).
 
 ## The full code
 
@@ -115,7 +115,7 @@ export function AppShell({ pathname }: { pathname: string }) {
 
 The bar is a `Surface as="header"`. `elevation="sticky"` sets position and z together, and `top="none"` leaves the place where a sticky face stops at the edge. The sticky tier has no shadow, so what divides the bar from the content is the line below it (`border="bottom"`). Shadow belongs only to the first surface on the ground and to things that float ([philosophy](../get-started/philosophy.md)), so the bar does not wear one. For the same reason only floating layers such as popovers and dialogs take the higher tiers (`overlay`, `modal`) and a shadow ([Layout's elevation](../foundations/layout.md#elevation--position-stacking-and-shadow-are-one-unit)).
 
-The menu button is the drawer's opening button and it belongs to the app. It connects `aria-expanded` and `aria-controls` itself, and `Sidebar` takes the same `id`. Closing with Escape, a press on the scrim or a press on an item while the drawer is open, trapping and returning focus, and the page scroll lock are Sidebar's contracts, so this page does not restate them ([Sidebar's contracts](../components/README.md#sidebar)). On a wide screen it is a rail, not a drawer, so this button has nothing to do. Hiding it is not in the package; the app's stylesheet does it with a media query written with the value of `tokens.layout.breakpoint.md` (this site's `SiteHeader` does so).
+The menu button is the drawer's opening button and it belongs to the app. It connects `aria-expanded` and `aria-controls` itself, and `Sidebar` takes the same `id`. Closing with Escape, a press on the scrim or a press on an item while the drawer is open, trapping and returning focus, and the page scroll lock are Sidebar's contracts, so this page does not restate them ([Sidebar's contracts](../components/sidebar.md)). On a wide screen it is a rail, not a drawer, so this button has nothing to do. Hiding it is not in the package; the app's stylesheet does it with a media query written with the value of `tokens.layout.breakpoint.md` (this site's `SiteHeader` does so).
 
 ## Sidebar
 

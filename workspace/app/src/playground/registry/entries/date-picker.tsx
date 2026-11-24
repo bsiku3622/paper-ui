@@ -15,7 +15,7 @@ export default defineSpec({
   name: "DatePicker",
   blurb: { ko: "입력 틀 모습의 단추가 날짜 하나를 보여 주고, 누르면 Calendar가 든 팝업이 열립니다. 날을 고르면 값이 정해지고 팝업이 닫히며 포커스가 단추로 돌아옵니다. Field · Select와 같은 사다리와 status · variant · fill 축을 쓰고, name을 주면 숨은 입력이 ISO 값을 폼에 실어 보냅니다. 날짜를 직접 치는 입력은 아직 없고, 기간을 고르려면 DateRangePicker를 씁니다.", en: "A button in the shape of an input frame shows one date, and pressing it opens a popup holding a Calendar. Choosing a day sets the value, closes the popup and returns focus to the button. It uses the same ladder and the status, variant and fill axes as Field and Select, and with a name a hidden input carries the ISO value into a form. Typing a date is not there yet, and for choosing a period use DateRangePicker." },
   controls: [
-    enumControl<DatePickerProps, "defaultValue">("defaultValue", sample(["2026-11-20", "2026-12-05"] as const, "two fixed days, so the month shown does not follow the clock"), { initial: "2026-11-20" }),
+    enumControl<DatePickerProps, "defaultValue">("defaultValue", sample(["2026-11-20", "2026-12-05"] as const, "two fixed days, so the month shown does not follow the clock"), { initial: "2026-11-20", type: "string" }),
     textControl<DatePickerProps, "placeholder">("placeholder", { ko: "날짜 선택", en: "Pick a date" }),
     boolControl<DatePickerProps, "marked">("marked", false, { example: { ko: "2026-11-04 · 12 · 21", en: "2026-11-04 · 12 · 21" }, type: "readonly string[]", behaviorOnly: "it shows only once the popup is open" }),
     boolControl<DatePickerProps, "min">("min", false, { example: { ko: "2026-11-08", en: "2026-11-08" }, type: "string", behaviorOnly: "it shows only once the popup is open" }),

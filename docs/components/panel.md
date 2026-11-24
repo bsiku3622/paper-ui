@@ -51,6 +51,9 @@ export function Temperatures() {
 [contract:components.panel.surface]: #
 면은 `fill="raised"`, `radius="md"`인 Surface이고 안쪽 내용은 모서리에서 잘립니다. `shadow`와 `border`는 Surface로 그대로 갑니다. 둘 다 기본은 없습니다 — 다크에서는 raised 면이 면만으로 서고, 라이트에서 그림자나 테가 필요한 앱이 줍니다. `ref` · 네이티브 attribute · `className` · `style` · `data-testid`는 모두 `<section>`으로 갑니다.
 
+[contract:components.panel.forced-colors]: #
+forced colors에서는 raised 면과 그림자가 사라지므로, `border`를 주지 않은 Panel도 1px 실선 테두리(CanvasText)로 가장자리를 남깁니다. `border`를 준 Panel은 그 테를 그대로 씁니다.
+
 ## 제목 줄
 
 [contract:components.panel.header]: #

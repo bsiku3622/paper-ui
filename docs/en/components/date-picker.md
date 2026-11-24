@@ -37,6 +37,8 @@ With `name`, a hidden input sends the ISO value with the form (`form` can attach
 
 `status`, `size`, `fontSize`, `shape`, `variant`, `fill` and `shadow` are the same axes as in Field and Select and mean the same. `ref` goes to the button, and `className`, `style` and `data-testid` to the input frame (the outer element). The width fills the parent, so the app decides it.
 
+Under forced colors the open calendar panel of a DatePicker and a DateRangePicker has no face or shadow, so it keeps its edge as a 1px solid border (CanvasText).
+
 ```tsx
 <DatePicker
   aria-label="Due date"
@@ -52,6 +54,8 @@ With `name`, a hidden input sends the ISO value with the form (`form` can attach
 RangeCalendar chooses a period on the same grid as Calendar. The value is `{ start, end }` (both `"YYYY-MM-DD"`) and `null` is an empty value, with `value`, `defaultValue` and `onValueChange` as in Calendar. The first press is the start and the second the end: a second press that is earlier swaps the two days, and the same day twice is a one-day period. `onValueChange` is called once, when the end is set, and not while only the start is. With `value` the app holds the value.
 
 One soft band runs from the start to the end, both included. The cells touch side by side so the band never breaks, and it is cut straight at the ends of a week row. The start and end days are solid, with rounded outer corners and square inner corners that join the band; a one-day period is rounded all round. When today is not an end day its ring stays on the band, and the dot of `marked` sits in the same place on it.
+
+Under forced colors the soft face is gone, so the band continues as a 1px ButtonText line above and below. The start and end days keep the border the OS draws on every day.
 
 While the end is still to come, the band is drawn from the start day to the day the pointer or focus is on, and runs backwards if that day is earlier. Setting the start by keyboard moves the focus a day ahead so the band shows at once; choose the end with the arrow keys and Enter. The preview is not a value, so it does not call `onValueChange`.
 

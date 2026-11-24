@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Checkbox } from "./Checkbox";
@@ -15,6 +15,23 @@ describe("Checkbox", () => {
     view.rerender(<Checkbox aria-label="all" />);
     expect(box.indeterminate).toBe(false);
     view.rerender(<Checkbox aria-label="all" indeterminate />);
+    expect(box.indeterminate).toBe(true);
+  });
+
+  it("[atoms.checkbox.indeterminate] stays indeterminate through a click while the prop is held", async () => {
+    render(<Checkbox aria-label="all" indeterminate checked={false} onChange={() => {}} />);
+    const box = screen.getByLabelText("all") as HTMLInputElement;
+    fireEvent.click(box);
+    await Promise.resolve();
+    expect(box.indeterminate).toBe(true);
+  });
+
+  it("[atoms.checkbox.indeterminate] is put back after a change event while the prop is held", async () => {
+    render(<Checkbox aria-label="all" indeterminate checked={false} onChange={() => {}} />);
+    const box = screen.getByLabelText("all") as HTMLInputElement;
+    box.indeterminate = false;
+    fireEvent.change(box);
+    await Promise.resolve();
     expect(box.indeterminate).toBe(true);
   });
 

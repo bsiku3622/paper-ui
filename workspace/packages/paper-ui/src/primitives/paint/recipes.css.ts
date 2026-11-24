@@ -303,7 +303,7 @@ export const progressPaint = styleVariants(Object.fromEntries(ACCENTS.map((accen
 
 export const calendarRangePaint = style({
   backgroundColor: tokens.color.accent.primary.soft,
-  "@media": { [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.canvas } },
+  "@media": { [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.canvas, ...lineFrame({ side: "top" }), ...lineFrame({ side: "bottom" }), borderColor: SYSTEM_COLORS.buttonText } },
 });
 export const datePickerEmptyPaint = style({ color: tokens.color.ink.tertiary });
 export const datePickerIconPaint = style({ color: tokens.color.ink.secondary });

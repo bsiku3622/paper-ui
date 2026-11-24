@@ -46,6 +46,28 @@ describe("SegmentControl", () => {
     expect(screen.getByRole("radio", { name: "1달" }).getAttribute("aria-checked")).toBe("false");
   });
 
+  it("[atoms.segment.radiogroup] does not choose on focus alone, with or without a value held", () => {
+    const onValueChange = vi.fn();
+    const view = render(<SegmentControl aria-label="기간" onValueChange={onValueChange}>{items}</SegmentControl>);
+    act(() => screen.getByRole("radio", { name: "1일" }).focus());
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("radio", { name: "1일" }).getAttribute("aria-checked")).toBe("false");
+    view.rerender(<SegmentControl aria-label="기간" value="d" onValueChange={onValueChange}>{items}</SegmentControl>);
+    act(() => screen.getByRole("radio", { name: "7일" }).focus());
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("radio", { name: "1일" }).getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("[atoms.segment.radiogroup] does not choose the stop it falls on when the chosen item is disabled", () => {
+    const onValueChange = vi.fn();
+    render(<SegmentControl aria-label="기간" defaultValue="d" onValueChange={onValueChange}>
+      <SegmentControl.Item value="d" disabled>1일</SegmentControl.Item>
+      <SegmentControl.Item value="w">7일</SegmentControl.Item>
+    </SegmentControl>);
+    act(() => screen.getByRole("radio", { name: "7일" }).focus());
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("[atoms.segment.radiogroup] holds the value its owner gives and only asks for a change", () => {
     const onValueChange = vi.fn();
     render(<SegmentControl aria-label="기간" value="w" onValueChange={onValueChange}>{items}</SegmentControl>);

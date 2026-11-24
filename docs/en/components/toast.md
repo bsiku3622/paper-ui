@@ -78,7 +78,7 @@ Every notice has a dismiss button (a ghost, xs, rounded icon button) named by `d
 
 ## Stacking order
 
-A notice stands on the `toast` elevation and shows above a modal (`modal`). While a modal is open, though, focus is held inside the modal, so the buttons of a notice cannot be reached by keyboard, and pressing outside the modal closes the modal, because the buttons of a notice are outside it too. Take what happens over a modal to be read aloud only, and keep an action that has to be pressed inside the modal. The stack is attached to the window, so `bottom-end` does not meet the start edge where the rail of a [Sidebar](README.md#sidebar) stands; on a screen narrow enough for a centred notice (`bottom`) to touch the rail, use `bottom-end`.
+A notice stands on the `toast` elevation and shows above a modal (`modal`). While a modal is open, though, focus is held inside the modal, so the buttons of a notice cannot be reached by keyboard, and pressing outside the modal closes the modal, because the buttons of a notice are outside it too. Take what happens over a modal to be read aloud only, and keep an action that has to be pressed inside the modal. The stack is attached to the window, so `bottom-end` does not meet the start edge where the rail of a [Sidebar](sidebar.md) stands; on a screen narrow enough for a centred notice (`bottom`) to touch the rail, use `bottom-end`.
 
 ## Looks not shipped
 

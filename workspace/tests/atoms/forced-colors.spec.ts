@@ -7,23 +7,11 @@ import { px } from "../support/geometry";
 import { openHarness } from "../support/harness";
 import { paintedAt } from "../support/pixels";
 import { tab } from "../support/keyboard";
+import { swatch, system, systems } from "../support/system-colors";
 import { expectStyle } from "../support/style";
 
 type Fixtures = { contextOptions: { forcedColors?: string | null } };
 const isForced = ({ contextOptions }: Fixtures) => contextOptions.forcedColors === "active";
-
-const system = (page: Page, name: string) =>
-  page.evaluate((name) => {
-    const probe = document.createElement("span");
-    probe.style.backgroundColor = name;
-    document.body.append(probe);
-    const resolved = getComputedStyle(probe).backgroundColor;
-    probe.remove();
-    return resolved;
-  }, name);
-
-const systems = async <Name extends string>(page: Page, ...names: Name[]) =>
-  Object.fromEntries(await Promise.all(names.map(async (name) => [name, await system(page, name)]))) as Record<Name, string>;
 
 type Painted = { backgroundColor: string; borderTopColor: string; borderBottomColor: string; borderRightColor: string; boxShadow: string; color: string };
 const painted = (target: Locator, pseudo?: "::after"): Promise<Painted> =>
@@ -129,17 +117,7 @@ test.describe("the selection marks", () => {
   });
 
   test("[atoms.progress.forced-colors] a Progress is a Highlight fill in a ButtonFace groove, and an open-ended one is Highlight all through", async ({ page }) => {
-    // Forced colours paint a system colour with some alpha over the canvas, so the bar is compared with a swatch of the same colour as it lands.
-    const swatch = async (name: string) => {
-      await page.evaluate((name) => {
-        const probe = document.createElement("div");
-        probe.id = `swatch-${name}`;
-        Object.assign(probe.style, { width: "40px", height: "8px", backgroundColor: name });
-        document.body.append(probe);
-      }, name);
-      return (await paintedAt(page, page.locator(`#swatch-${name}`), [0.5]))[0]!;
-    };
-    const [highlight, buttonFace] = [await swatch("Highlight"), await swatch("ButtonFace")];
+    const [highlight, buttonFace] = [await swatch(page, "Highlight"), await swatch(page, "ButtonFace")];
     expect(await paintedAt(page, page.getByTestId("progress"), [0.2, 0.9])).toEqual([highlight, buttonFace]);
     await page.getByTestId("progress-pending").evaluate((element) => { element.style.animation = "none"; });
     expect(await paintedAt(page, page.getByTestId("progress-pending"), [0.1, 0.5, 0.9])).toEqual([highlight, highlight, highlight]);
@@ -199,12 +177,69 @@ test.describe("the input frames", () => {
     });
   }
 
+  test("[atoms.select.forced-colors] [primitives.floating.forced-colors] a Select's open list keeps a solid CanvasText border, one stroke wide, since its face and shadow drop", async ({ page }) => {
+    await openHarness(page, "forced");
+    await page.getByTestId("forced-select").getByRole("combobox").click();
+    const canvasText = await system(page, "CanvasText");
+    const line = await page.getByRole("listbox").evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { width: style.borderTopWidth, style: style.borderTopStyle, color: style.borderTopColor };
+    });
+    expect(line).toEqual({ width: px(SHAPE_SOURCE.stroke.border), style: "solid", color: canvasText });
+  });
+
   test("[atoms.select.listbox] [atoms.states.atom-table] a Select's list draws the option it points at in Highlight, as the OS draws a hover", async ({ page }) => {
     await openHarness(page, "states");
     await page.getByTestId("select").getByRole("combobox").click();
     const options = page.getByRole("listbox").getByRole("option");
     await expectStyle(options.first(), { backgroundColor: "Highlight", color: "HighlightText" });
     await expectStyle(options.last(), { color: "CanvasText" });
+  });
+});
+
+test.describe("the Slider and the SegmentControl", () => {
+  test.skip(({ contextOptions }) => !isForced({ contextOptions }), "forced colours are emulated only by chromium-forced-colors");
+
+  test.beforeEach(async ({ page }) => {
+    await openHarness(page, "forced");
+  });
+
+  test("[atoms.slider.forced-colors] a Slider's fill is Highlight in a ButtonFace groove, from the origin to the thumb when it has one, and from the right under dir=rtl", async ({ page }) => {
+    const [highlight, buttonFace] = [await swatch(page, "Highlight"), await swatch(page, "ButtonFace")];
+    // A gradient is rounded a channel differently from a flat swatch, so colours are compared within two steps.
+    const sampled = async (id: string, shares: number[]) => {
+      const colours = await paintedAt(page, page.getByTestId(id), shares);
+      const channels = (colour: string) => colour.match(/[\d.]+/g)!.map(Number);
+      return colours.map((colour) => [highlight, buttonFace].findIndex((target) => channels(target).every((channel, index) => Math.abs(channel - channels(colour)[index]!) <= 2)));
+    };
+    const [fill, groove] = [0, 1];
+    expect(await sampled("forced-slider", [0.1, 0.9])).toEqual([fill, groove]);
+    expect(await sampled("forced-slider-origin", [0.2, 0.65, 0.95])).toEqual([groove, fill, groove]);
+    expect(await sampled("forced-slider-rtl", [0.1, 0.9])).toEqual([groove, fill]);
+  });
+
+  test("[atoms.segment.forced-colors] a track SegmentControl is ButtonFace in a ButtonText ring with a Highlight chip and HighlightText on the chosen item", async ({ page }) => {
+    const { ButtonFace: buttonFace, ButtonText: buttonText, Highlight: highlight, HighlightText: highlightText } = await systems(page, "ButtonFace", "ButtonText", "Highlight", "HighlightText");
+    const track = page.getByTestId("forced-segment-track");
+    const root = await painted(track);
+    expect(root.backgroundColor).toBe(buttonFace);
+    expect(root.boxShadow).toContain(buttonText);
+    expect((await painted(track.locator(":scope > span[aria-hidden]"))).backgroundColor).toBe(highlight);
+    expect((await painted(track.getByRole("radio", { name: "Two" }))).color).toBe(highlightText);
+    expect((await painted(track.getByRole("radio", { name: "One" }))).color).toBe(buttonText);
+  });
+
+  test("[atoms.segment.forced-colors] an outline SegmentControl is ButtonFace in a ButtonText line with a Highlight chosen item, and an underline one has a ButtonText line under a Highlight bar", async ({ page }) => {
+    const { ButtonFace: buttonFace, ButtonText: buttonText, Highlight: highlight, HighlightText: highlightText } = await systems(page, "ButtonFace", "ButtonText", "Highlight", "HighlightText");
+    const outline = page.getByTestId("forced-segment-outline");
+    const frame = await painted(outline);
+    expect([frame.backgroundColor, frame.borderTopColor]).toEqual([buttonFace, buttonText]);
+    const chosen = await painted(outline.getByRole("radio", { name: "Two" }));
+    expect([chosen.backgroundColor, chosen.color]).toEqual([highlight, highlightText]);
+    expect((await painted(outline.getByRole("radio", { name: "One" }))).color).toBe(buttonText);
+    const underline = page.getByTestId("forced-segment-underline");
+    expect((await painted(underline)).borderBottomColor).toBe(buttonText);
+    expect((await painted(underline.locator(":scope > span[aria-hidden]"))).backgroundColor).toBe(highlight);
   });
 });
 

@@ -32,6 +32,7 @@ export const previewStage = style({
   justifyContent: "center",
   minHeight: tokens.shape.dimension.height.lg,
   padding: tokens.shape.inset["2xl"],
+  paddingTop: `calc(${tokens.layout.gap.sm} + ${tokens.shape.control.height.xs} + ${tokens.layout.gap.sm})`,
   borderRadius: tokens.shape.radius.surface.lg,
   overflow: "auto",
   isolation: "isolate",

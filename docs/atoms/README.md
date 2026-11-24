@@ -178,6 +178,9 @@ className으로 넘긴 앱 class는 패키지 CSS가 든 레이어 밖에 있어
 [contract:atoms.select.natural-width]: #
 폭을 정해 주지 않은 자리(Grid의 `auto` 칸)에서 Select는 가장 긴 선택지만큼 넓어집니다. 폭이 있는 자리에서는 그 폭을 채웁니다. 값의 안쪽 여백은 버튼이 갖고 버튼이 틀을 채우므로, 틀 어디를 눌러도 열립니다. 모든 선택지의 글자가 한 칸에 겹쳐 서고 고른 것만 보이므로, 값을 바꿔도 틀이 움직이지 않습니다.
 
+[contract:atoms.select.forced-colors]: #
+forced colors에서는 면과 그림자가 사라지므로, 열린 Select의 목록도 1px 실선 테두리(CanvasText)로 가장자리를 남깁니다. 가리키는 항목은 Highlight입니다.
+
 ## 상태와 접근성
 
 [contract:atoms.field.invalid]: #
@@ -201,17 +204,39 @@ Checkbox · Radio · Switch는 native input입니다. Checkbox는 `type=checkbox
 [contract:atoms.mark.invalid]: #
 Checkbox · Radio · Switch · Slider의 `status`는 `error`뿐입니다(`ChoiceStatus`). 오류는 입력과 같은 규칙으로 말합니다 — `aria-invalid`는 직접 준 값이 이기고, 없으면 `status="error"`이거나 FormField가 invalid일 때 `true`이며, 선택 표식 자신이 `data-invalid`와 `data-status`를 답니다. 직접 준 `aria-invalid={false}`는 속성을 `false`로 두면서 `status="error"`의 테는 그대로 둡니다. 꺼진 표식의 테만 error 잉크가 되고 켜진 표식은 그대로이며, 오류는 색만으로 알리지 않고 `aria-invalid`와 FormField의 오류 문구가 함께 알립니다. 한 묶음의 Radio는 모두 같은 `status`를 주거나 radiogroup에 `aria-invalid`를 줍니다.
 
+Radio와 Checkbox를 묶는 컴포넌트는 없습니다. 한 묶음은 호출자가 `role="radiogroup"`(Checkbox는 `role="group"`)에 이름과 `aria-invalid`를 주어 조립하고, 같은 `name`과 같은 `status`를 각 Radio에 줍니다.
+
+```tsx
+import { Inline, Radio, Stack, Text } from "@studio-baeks/paper-ui";
+
+export function PlanChoice({ value, onChange, invalid }: { value: string; onChange: (value: string) => void; invalid: boolean }) {
+  return (
+    <Stack gap="xs" role="radiogroup" aria-label="요금제" aria-invalid={invalid || undefined}>
+      {["free", "team"].map((plan) => (
+        <Inline key={plan} gap="sm" as="label" align="center">
+          <Radio name="plan" value={plan} checked={value === plan} status={invalid ? "error" : undefined} onChange={() => onChange(plan)} />
+          <Text>{plan}</Text>
+        </Inline>
+      ))}
+    </Stack>
+  );
+}
+```
+
 [contract:atoms.mark.paint]: #
 선택 표식의 stylesheet는 geometry만 갖습니다 — 색은 `markPaint`(`primitives/paint/recipes.css.ts`)가 입히고, 키보드 링과 비활성은 상태 recipe(`stateStyle.focusVisible` · `stateStyle.disabled`)가 입히며, hover는 없습니다(포인터가 올라가는 자리는 표식이 아니라 라벨과 행입니다). 표식을 누르는 동안에는 바깥에 눌림 고리(`markPressPaint`)가 섭니다([눌림, 비활성, 선택 표식](states.md#눌림-비활성-선택-표식)). 꺼진 표식은 `control.mark` 흰 면에 `border.base` 선 한 줄을 두르고, 그 선은 3:1 아래인 문서화된 예외입니다([비텍스트 대비](../foundations/color.md#대비-계약)). Switch의 꺼진 트랙은 `control.track` 면이고, 켜진 표식은 primary solid 면입니다.
 
 [contract:atoms.segment.radiogroup]: #
-SegmentControl은 `role=radiogroup`이고 SegmentControl.Item은 `role=radio`입니다. Tab 정지는 고른 칸 하나이고 방향키가 고르는 칸을 옮기며, 고른 칸을 다시 눌러도 선택이 비지 않습니다. `value`를 주면 호출자가 값을 쥐고 `onValueChange`로 변경을 요청받습니다. `disabled`는 묶음 전체를, Item의 `disabled`는 그 칸만 막습니다. 칸의 자리는 고른 항목을 재서 얻으므로 글자 폭이 달라도 맞습니다. 가로를 채우는 묶음(`fullWidth`)은 폭을 칸마다 같게 나누되, 어느 칸도 제 글자(outline의 고른 칸은 체크까지)보다 좁아지지 않습니다 — 더 필요한 칸은 제 폭을 갖고 나머지 칸이 남은 폭을 나눕니다.
+SegmentControl은 `role=radiogroup`이고 SegmentControl.Item은 `role=radio`입니다. Tab 정지는 고른 칸 하나이고 방향키(와 Home · End)가 고르는 칸을 옮기며, Tab이나 포커스만으로는 고르지 않고, 고른 칸을 다시 눌러도 선택이 비지 않습니다. `value`를 주면 호출자가 값을 쥐고 `onValueChange`로 변경을 요청받습니다. `disabled`는 묶음 전체를, Item의 `disabled`는 그 칸만 막습니다. 칸의 자리는 고른 항목을 재서 얻으므로 글자 폭이 달라도 맞습니다. 가로를 채우는 묶음(`fullWidth`)은 폭을 칸마다 같게 나누되, 어느 칸도 제 글자(outline의 고른 칸은 체크까지)보다 좁아지지 않습니다 — 더 필요한 칸은 제 폭을 갖고 나머지 칸이 남은 폭을 나눕니다.
 
 [contract:atoms.segment.outline]: #
 `variant="outline"`인 SegmentControl은 Field · Select의 틀과 같은 모습으로 섭니다 — `control.field` 흰 면에 `border.base` 선 한 줄, 같은 size Field와 같은 높이와 곡률입니다. 미끄러지는 칸은 없고, 둘째 칸부터 시작 쪽에 같은 선을 그어 칸을 나눕니다. 고른 칸은 틀의 선 안쪽을 `control.chosen` 면으로 채우고 글자 앞에 체크를 둡니다. 체크는 `aria-hidden`이라 칸의 이름은 글자 그대로입니다. 칸이 자기 아이콘을 가져오면 고른 동안에는 그 자리를 체크에 내줍니다. 폼 곁(Props 패널처럼 Select · Field와 한 줄에 놓이는 자리)에 씁니다. 기본은 `track`이고, `shape` 기본값(pill)은 variant와 따로 갑니다.
 
 [contract:atoms.segment.underline]: #
 `variant="underline"`인 SegmentControl은 탭처럼 섭니다. 면이 없고 묶음 아래에 `border.base` 선 한 줄을 그으며, 고른 칸 아래에서 `ink.primary` 막대(`stroke.emphasis`)가 그 선을 덮고 미끄러집니다. 칸에도 면이 없어서 hover는 글자색만 `ink.primary`로 올리고, 고르지 않은 칸은 `ink.secondary`입니다. 체크는 없고 모서리(`shape`)는 그려지지 않습니다. 아래 목록이나 내용을 바꾸는 자리, 곧 페이지 위에 홀로 놓인 줄에 씁니다.
+
+[contract:atoms.segment.forced-colors]: #
+forced colors에서 track SegmentControl은 ButtonFace 트랙을 ButtonText 테가 두르고 고른 칸의 칩은 Highlight, 글자는 HighlightText이며 고르지 않은 칸은 ButtonText입니다. outline은 ButtonFace 면에 ButtonText 선이고 고른 칸이 Highlight 면과 HighlightText 글자이며, underline은 ButtonText 선 위로 Highlight 막대가 미끄러집니다.
 
 [contract:atoms.slider.native]: #
 Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출은 브라우저가 맡고, `min` · `max` · `step`은 native 뜻 그대로입니다. FormField의 관계와 오류는 다른 입력과 같은 규칙으로 받습니다.
@@ -224,6 +249,9 @@ Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출�
 
 [contract:atoms.slider.origin]: #
 `origin`을 주면 채움이 그 값의 자리에서 손잡이까지 이어지고, 손잡이가 어느 쪽에 있든 그 사이만 칠합니다. -100 ~ 100처럼 0이 "바꾸지 않음"인 값은 `origin={0}`으로 가운데에서 채웁니다. 주지 않으면 채움은 `min`에서 시작합니다.
+
+[contract:atoms.slider.forced-colors]: #
+forced colors에서 Slider의 채움은 Highlight, 홈은 ButtonFace입니다. `origin`이 있으면 origin에서 손잡이까지만 Highlight이고, `dir=rtl`에서는 오른쪽에서 채웁니다.
 
 ## Progress
 
@@ -272,7 +300,7 @@ export function JobProgress({ file, done }: { file: string; done: number }) {
 forced colors에서는 채움이 `Highlight`, 홈이 `ButtonFace`로 Slider와 같이 그려집니다. `prefers-contrast: more`는 따로 고치는 것이 없습니다.
 
 [contract:atoms.checkbox.indeterminate]: #
-Checkbox의 `indeterminate`는 속성이 아니라 DOM 프로퍼티라 layout effect가 input에 직접 세웁니다. 넘어온 ref는 그대로 두므로 값이 바뀌어도 callback ref는 다시 불리지 않습니다.
+Checkbox의 `indeterminate`는 속성이 아니라 DOM 프로퍼티라 layout effect가 input에 직접 세웁니다. 넘어온 ref는 그대로 두므로 값이 바뀌어도 callback ref는 다시 불리지 않습니다. 클릭이 브라우저에서 프로퍼티를 지워도 prop이 true인 동안에는 이벤트 뒤에 다시 세웁니다.
 
 [contract:atoms.mark.target]: #
 선택 표식과 Field 액션은 보이는 크기와 별도로 24px hit area를 가집니다(WCAG 2.5.8). Checkbox · Radio는 상자 둘레로, Switch는 트랙 위아래로 넓어지는 보이지 않는 `::before`이고(가로는 트랙이 이미 충분합니다), 색을 칠하지 않습니다. 표식 중심에서 hit area의 절반인 12px 안쪽의 포인터는 그 표식에 닿고 14px 밖은 닿지 않습니다. 문장 안 Link는 inline 예외입니다.

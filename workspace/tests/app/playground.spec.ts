@@ -156,7 +156,7 @@ test("a select names the component's real default, a segment leaves the prop out
   await expect(control(page, "align")).toHaveText("center (default)");
   await expect(page.getByTestId("code-block").locator("pre")).not.toContainText("align=");
   await openPlayground(page, "surface", "Surface");
-  await expect(page.getByTestId("code-block").locator("pre")).toContainText('<Surface fill="raised" radius="md" padding="md" width="md">');
+  await expect(page.getByTestId("code-block").locator("pre")).toContainText('<Surface fill="raised" border radius="md" padding="md" width="md">');
   await openPlayground(page, "field", "Field");
   await page.getByRole("switch", { name: "leading(검색 아이콘)", exact: true }).check();
   await expect(page.getByTestId("code-block").locator("pre")).toContainText('<circle cx="11" cy="11" r="7" />');
@@ -185,22 +185,22 @@ test("the preview background switch is one group with one choice", async ({ page
   await openPlayground(page, "button", "Button");
   const group = page.getByRole("group", { name: "미리보기 배경" });
   await expect(group.getByRole("button", { pressed: true })).toHaveCount(1);
-  await group.getByRole("button", { name: "sunken background" }).click();
+  await group.getByRole("button", { name: "sunken 배경" }).click();
   await expect(page.locator("[data-preview-background]")).toHaveAttribute("data-preview-background", "sunken");
-  await expect(group.getByRole("button", { name: "sunken background" })).toHaveAttribute("aria-pressed", "true");
+  await expect(group.getByRole("button", { name: "sunken 배경" })).toHaveAttribute("aria-pressed", "true");
   await expect(group.getByRole("button", { pressed: true })).toHaveCount(1);
 });
 
 test("the preview background swatches draw their ring from Pressable: for the keyboard and not for the pointer", async ({ page }) => {
   await openPlayground(page, "button", "Button");
   const group = page.getByRole("group", { name: "미리보기 배경" });
-  const sunken = group.getByRole("button", { name: "sunken background" });
+  const sunken = group.getByRole("button", { name: "sunken 배경" });
   await sunken.click();
   await expect(sunken).toBeFocused();
   await expect(sunken).not.toHaveAttribute("data-focus-visible", /.*/);
   await expect(sunken).toHaveCSS("outline-style", "none");
   await page.keyboard.press("ArrowRight");
-  const track = group.getByRole("button", { name: "track background" });
+  const track = group.getByRole("button", { name: "track 배경" });
   await expect(track).toBeFocused();
   await expect(track).toHaveAttribute("data-focus-visible", "true");
   await expect(track).toHaveCSS("outline-style", "solid");
@@ -271,7 +271,7 @@ test("[app.playground.reference] an Atom page sets out its props with their type
   await expect(sheet).toHaveAttribute("inert", "");
   await expect(sheet).toHaveAttribute("aria-hidden", "true");
   await expect(page.getByRole("button", { name: "버튼", exact: true })).toHaveCount(1);
-  await page.getByRole("group", { name: "미리보기 배경" }).getByRole("button", { name: "sunken background" }).click();
+  await page.getByRole("group", { name: "미리보기 배경" }).getByRole("button", { name: "sunken 배경" }).click();
   const [r, g, b] = [1, 3, 5].map((at) => parseInt(COLOR_VALUES_BY_MODE.light.bg.sunken.slice(at, at + 2), 16));
   await expect(sheet).toHaveCSS("background-color", `rgb(${r}, ${g}, ${b})`);
   await openPlayground(page, "box", "Box");

@@ -136,6 +136,64 @@ test("a navigation starts at the top of the page", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test("a client-side route change announces the new title and focuses main; a hash change does neither", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/playground/button");
+  await settled(page);
+  const live = page.locator("[data-live-announcer] [aria-live=polite]");
+  const focusedId = () => page.evaluate(() => document.activeElement?.id ?? "");
+  await expect.poll(focusedId).not.toBe("main");
+  await playgroundNav(page).getByRole("link", { name: "Badge", exact: true }).click();
+  await expect(page).toHaveURL(/\/playground\/badge$/);
+  await expect(live).toContainText(`Badge${SUFFIX}`);
+  await expect.poll(focusedId).toBe("main");
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+  await expect.poll(() => live.evaluate((element) => { element.textContent = ""; return element.textContent; })).toBe("");
+  await page.evaluate(() => { location.hash = "#top"; });
+  await expect.poll(() => page.evaluate(() => location.hash)).toBe("#top");
+  await page.waitForTimeout(300);
+  expect(await focusedId()).not.toBe("main");
+  expect(await live.textContent()).toBe("");
+});
+
+test("a route change from the search palette lands focus in main and announces the new title", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/playground/button");
+  await settled(page);
+  const live = page.locator("[data-live-announcer] [aria-live=polite]");
+  await page.keyboard.press("Control+k");
+  const palette = page.getByTestId("search-palette");
+  await expect(palette).toBeVisible();
+  await palette.getByRole("combobox").fill("badge");
+  await page.getByTestId("search-option").first().click();
+  await expect(palette).toBeHidden();
+  await expect(page).toHaveURL(/\/playground\/badge$/);
+  await expect(live).toContainText(`Badge${SUFFIX}`);
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id ?? "")).toBe("main");
+});
+
+test("choosing a link in the drawer lands focus in main, not on the menu button, and Back closes an open drawer", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/playground/button");
+  await settled(page);
+  const list = playgroundNav(page);
+  const menu = page.getByRole("button", { name: "목차 열기" });
+  await menu.click();
+  await list.getByRole("link", { name: "Badge", exact: true }).click();
+  await expect(page).toHaveURL(/\/playground\/badge$/);
+  await expect(list).toHaveAttribute("inert", "");
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id ?? "")).toBe("main");
+
+  await page.getByRole("button", { name: "목차 열기" }).click();
+  await expect(list).not.toHaveAttribute("inert", "");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/playground\/button$/);
+  await expect(list).toHaveAttribute("inert", "");
+  await expect(page.getByRole("button", { name: "목차 열기" })).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).overflow + getComputedStyle(document.body).overflow)).not.toContain("hidden");
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id ?? "")).toBe("main");
+});
+
 test("the page loads under a visible header", async ({ page }) => {
   await page.route(/\/src\/pages\/Docs\.tsx/, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1500));
@@ -254,14 +312,14 @@ test("at 390 the header is static and the sidebars are closed drawers that a men
     await page.goto(route);
     await settled(page);
     const list = nav(page);
-    const menu = page.getByRole("button", { name: "목차 열기" });
-    await expect(menu).toBeVisible();
+    await expect(page.getByRole("button", { name: "목차 열기" })).toBeVisible();
+    const menu = page.locator(`button[aria-controls="${await list.getAttribute("id")}"]`);
     await expect(menu).toHaveAttribute("aria-expanded", "false");
-    await expect(menu).toHaveAttribute("aria-controls", (await list.getAttribute("id"))!);
     await expect(list).toHaveAttribute("inert", "");
     await expect(list.getByRole("link", { name: link, exact: true })).not.toBeInViewport();
     await menu.click();
-    await expect(page.getByRole("button", { name: "목차 닫기" })).toHaveAttribute("aria-expanded", "true");
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(menu).toHaveAttribute("aria-label", "목차 닫기");
     await expect(list.getByRole("link", { name: link, exact: true })).toBeInViewport();
     await list.getByRole("link", { name: link, exact: true }).click();
     await expect(list).toHaveAttribute("inert", "");

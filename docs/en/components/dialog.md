@@ -73,6 +73,8 @@ The children are the body under the title and description. `actions` is the row 
 
 When the content is taller than the window the dialog stops within the window's height and scrolls inside its face. The page's scroll is locked while it is open.
 
+Under forced colors the raised face, the shadow and the scrim are gone, so a dialog keeps its edge as a 1px solid border (CanvasText). Every floating surface, including the list of a Select and the calendar panel of a DatePicker, follows the same rule.
+
 ## Closing and first focus
 
 `ref`, native attributes, `className` and `data-testid` go to the modal face. The ways to close and the first focus are Floating's, handed through as they are: `dismissable` (close on pressing outside, on by default), `keyboardDismissDisabled` (do not close on Escape) and `initialFocusRef` (the element that takes focus when it opens). Without one, the first tab stop inside takes it, and focus returns to the element that opened the dialog when it closes.

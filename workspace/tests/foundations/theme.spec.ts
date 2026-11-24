@@ -186,10 +186,10 @@ test("[foundations.theme.provider-options] a stored dark choice applies under a 
 
 test("the sunken preview background says it is the canvas where the mode folds the two together", async ({ page }) => {
   await openSite(page, "dark", "light", "/playground/button");
-  const sunken = page.getByRole("group", { name: "미리보기 배경" }).getByRole("button", { name: "sunken background" });
+  const sunken = page.getByRole("group", { name: "미리보기 배경" }).getByRole("button", { name: "sunken 배경" });
   await expect(sunken).toHaveAttribute("title", "다크에서는 canvas와 같은 단계");
   await page.getByRole("button", { name: "라이트 테마로 전환" }).click();
-  await expect(sunken).toHaveAttribute("title", "sunken background");
+  await expect(sunken).toHaveAttribute("title", "sunken 배경");
   await page.getByRole("button", { name: "다크 테마로 전환" }).click();
   await expect(sunken).toHaveAttribute("title", "다크에서는 canvas와 같은 단계");
 });

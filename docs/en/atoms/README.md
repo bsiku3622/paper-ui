@@ -177,6 +177,8 @@ Pressing the button opens the list, and pressing again closes it. Pressing an it
 
 In a place where no width is given (an `auto` cell of Grid), Select grows as wide as the longest choice. Where there is a width, it fills it. The inner padding of the value belongs to the button and the button fills the frame, so pressing anywhere on the frame opens it. The text of all the choices overlaps in one cell and only the chosen one is shown, so the frame does not move when the value changes.
 
+Under forced colors the face and the shadow are gone, so the open list of a Select keeps its edge as a 1px solid border (CanvasText). The item it points at is Highlight.
+
 ## States and accessibility
 
 Field, Textarea and Select speak of errors with a single rule. Inside a [FormField](../primitives/field.md#input-and-description-relations), they receive the field's id, description, error, disabled and required through context and spread them last as `controlProps`; outside, they use only their own props. For `aria-invalid`, a directly given value wins; otherwise it is `true` when `status="error"` or when the field is invalid. You need give only one of the two, and even without `status`, if the field is invalid the frame draws the error boundary. A directly given `aria-invalid={false}` leaves the attribute `false` while keeping the boundary of `status="error"` as it is. The frame carries `data-invalid` on an error and `data-status` when there is a status. Checkbox · Radio · Switch call the same hook.
@@ -193,13 +195,34 @@ Checkbox · Radio · Switch are native inputs. Checkbox is `type=checkbox`, Radi
 
 The `status` of Checkbox · Radio · Switch · Slider is `error` only (`ChoiceStatus`). An error is spoken by the same rule as inputs: for `aria-invalid`, a directly given value wins; otherwise it is `true` when `status="error"` or when the FormField is invalid, and the selection mark itself carries `data-invalid` and `data-status`. A directly given `aria-invalid={false}` leaves the attribute `false` while keeping the rim of `status="error"`. Only the rim of an off mark becomes error ink and an on mark stays as it is, and an error is not announced by color alone: `aria-invalid` and the FormField's error text announce it together. All Radios in a group get the same `status`, or the radiogroup gets `aria-invalid`.
 
+There is no component that groups Radios or Checkboxes. The caller assembles a group: `role="radiogroup"` (`role="group"` for Checkboxes) with a name and `aria-invalid`, and the same `name` and the same `status` on each Radio.
+
+```tsx
+import { Inline, Radio, Stack, Text } from "@studio-baeks/paper-ui";
+
+export function PlanChoice({ value, onChange, invalid }: { value: string; onChange: (value: string) => void; invalid: boolean }) {
+  return (
+    <Stack gap="xs" role="radiogroup" aria-label="Plan" aria-invalid={invalid || undefined}>
+      {["free", "team"].map((plan) => (
+        <Inline key={plan} gap="sm" as="label" align="center">
+          <Radio name="plan" value={plan} checked={value === plan} status={invalid ? "error" : undefined} onChange={() => onChange(plan)} />
+          <Text>{plan}</Text>
+        </Inline>
+      ))}
+    </Stack>
+  );
+}
+```
+
 The stylesheet of a selection mark has only geometry. The color is applied by `markPaint` (`primitives/paint/recipes.css.ts`), the keyboard ring and inactivity are applied by the state recipes (`stateStyle.focusVisible` · `stateStyle.disabled`), and there is no hover (the places where a pointer rises are the label and the row, not the mark). While the mark is pressed, a press ring stands outside it (`markPressPaint`; see [Press, disabled, selection marks](states.md#press-disabled-selection-marks)). An off mark wears one `border.base` line on a `control.mark` white surface, and that line is a documented exception below 3:1 ([non-text contrast](../foundations/color.md#contrast-contract)). Switch's off track is a `control.track` surface, and an on mark is a primary solid surface.
 
-SegmentControl is `role=radiogroup` and SegmentControl.Item is `role=radio`. The Tab stop is the one chosen segment and the arrow keys move the chosen segment; pressing the chosen segment again does not empty the selection. If you give `value`, the caller holds the value and is asked for changes through `onValueChange`. `disabled` blocks the whole group, and an Item's `disabled` blocks only that segment. The position of the segment is obtained by measuring the chosen item, so it fits even when the text widths differ. A group that fills the width (`fullWidth`) divides the width equally among the segments, but no segment becomes narrower than its own text (for the chosen segment of outline, including the check): a segment that needs more keeps its own width and the remaining segments share the leftover.
+SegmentControl is `role=radiogroup` and SegmentControl.Item is `role=radio`. The Tab stop is the one chosen segment and the arrow keys (and Home · End) move the chosen segment; Tab and focus alone never choose; pressing the chosen segment again does not empty the selection. If you give `value`, the caller holds the value and is asked for changes through `onValueChange`. `disabled` blocks the whole group, and an Item's `disabled` blocks only that segment. The position of the segment is obtained by measuring the chosen item, so it fits even when the text widths differ. A group that fills the width (`fullWidth`) divides the width equally among the segments, but no segment becomes narrower than its own text (for the chosen segment of outline, including the check): a segment that needs more keeps its own width and the remaining segments share the leftover.
 
 A SegmentControl with `variant="outline"` stands in the same look as the frame of Field · Select: a `control.field` white surface with one `border.base` line, the same height and curvature as a Field of the same size. There is no sliding segment; from the second segment on, the same line is drawn on the start side to divide the segments. The chosen segment fills the inside of the frame's line with the `control.chosen` surface and puts a check before the text. The check is `aria-hidden`, so the segment's name is the text as it is. If a segment brings its own icon, that place is given to the check while it is chosen. Use it beside a form (a place where it sits on one line with a Select · Field, like the Props panel). The default is `track`, and the `shape` default (pill) goes separately from variant.
 
 A SegmentControl with `variant="underline"` stands like tabs. It has no surface and draws one `border.base` line under the group, and an `ink.primary` bar (`stroke.emphasis`) covers that line under the chosen segment and slides with the choice. The segments have no surface either, so hover only raises the text to `ink.primary`, and unchosen segments are `ink.secondary`. There is no check, and the corner (`shape`) is not drawn. Use it where the choice changes the list or content below, a row standing alone on the page.
+
+Under forced colors a track SegmentControl is a ButtonFace track in a ButtonText outline, the chip of the chosen segment is Highlight with HighlightText text, and unchosen segments are ButtonText. The outline variant is a ButtonFace face with a ButtonText line, the chosen segment a Highlight face with HighlightText text, and the underline variant slides a Highlight bar over a ButtonText line.
 
 Slider is a native `input type=range`. Dragging, arrow keys and form submission are handled by the browser, and `min` · `max` · `step` have their native meaning. It receives FormField's relations and errors by the same rules as other inputs.
 
@@ -209,7 +232,9 @@ An uncontrolled Slider draws its fill again from the reset value when its form r
 
 With `origin`, the fill runs from that value's place to the thumb and paints only what lies between, on whichever side the thumb stands. A value whose 0 means "unchanged", such as -100 to 100, fills from the middle with `origin={0}`. Without it the fill starts at `min`.
 
-Checkbox's `indeterminate` is a DOM property, not an attribute, so a layout effect sets it on the input directly. The ref passed in is left as it is, so the callback ref is not called again when the value changes.
+Under forced colors the fill of a Slider is Highlight and the groove is ButtonFace. With `origin` only the part from the origin to the thumb is Highlight, and under `dir=rtl` the fill starts from the right.
+
+Checkbox's `indeterminate` is a DOM property, not an attribute, so a layout effect sets it on the input directly. The ref passed in is left as it is, so the callback ref is not called again when the value changes. When a click clears the property in the browser, it is set again after the event while the prop is true.
 
 Selection marks and Field actions have a 24px hit area separate from their visible size (WCAG 2.5.8). For Checkbox · Radio it is an invisible `::before` that widens around the box, and for Switch it widens above and below the track (horizontally the track is already enough), and it paints no color. A pointer within 12px of the mark's center, half of the hit area, reaches that mark, and one beyond 14px does not. A Link inside a sentence is the inline exception.
 

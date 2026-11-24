@@ -18,9 +18,23 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   const { inputProps, frameProps } = useInputControl(rest, { status });
   const input = useRef<HTMLInputElement>(null);
   const setRef = useMergedRef(ref, input);
+  const held = useRef(indeterminate ?? false);
+  held.current = indeterminate ?? false;
   useIsomorphicLayoutEffect(() => {
-    if (input.current) input.current.indeterminate = indeterminate ?? false;
-  }, [indeterminate]);
+    if (input.current) input.current.indeterminate = held.current;
+  });
+  useIsomorphicLayoutEffect(() => {
+    const element = input.current;
+    if (!element) return;
+    // The browser clears the property on a click; it is put back after the event unless the owner let it go.
+    const reapply = () => queueMicrotask(() => { element.indeterminate = held.current; });
+    element.addEventListener("click", reapply);
+    element.addEventListener("change", reapply);
+    return () => {
+      element.removeEventListener("click", reapply);
+      element.removeEventListener("change", reapply);
+    };
+  }, []);
 
   return (
     <input

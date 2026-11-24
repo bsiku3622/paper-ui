@@ -9,6 +9,7 @@ import { useControlShape } from "../primitives/control/shape";
 import { Icon } from "../primitives/Icon";
 import { segmentPaint } from "../primitives/paint/recipes.css";
 import { trackInset } from "../primitives/paint/Surface.css";
+import { composeEventHandlers } from "../primitives/composition";
 import { Pressable } from "../primitives/press/Pressable";
 import { SelectableGroup } from "../primitives/select/SelectableGroup";
 import { stateAttributes, stateSelector, type SegmentVariant } from "../tokens";
@@ -33,15 +34,18 @@ export type SegmentControlItemProps = Omit<HTMLAttributes<HTMLButtonElement>, "c
   className?: string;
 };
 
+// Focus alone never chooses: only a move made by an arrow key, Home or End does.
+const ARROWS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"]);
 const SELECTED = stateSelector("selected");
 const VariantContext = createContext<SegmentVariant>("track");
 
 const SegmentControlRoot = forwardRef<HTMLDivElement, SegmentControlProps>(function SegmentControl(
-  { value, defaultValue, onValueChange, variant = "track", size, shape: givenShape, fullWidth, disabled = false, children, className, ...rest },
+  { value, defaultValue, onValueChange, variant = "track", size, shape: givenShape, fullWidth, disabled = false, children, className, onKeyDownCapture, ...rest },
   ref,
 ) {
   const [selected, setSelected] = useControllableState<string | null>({ value, defaultValue: defaultValue ?? null, onChange: (next) => { if (next !== null) onValueChange?.(next); } });
   const shape = useControlShape(givenShape, "pill");
+  const byKey = useRef(false);
   const root = useRef<HTMLDivElement>(null);
   const setRef = useMergedRef(ref, root);
   const thumb = useRef<HTMLSpanElement>(null);
@@ -58,7 +62,13 @@ const SegmentControlRoot = forwardRef<HTMLDivElement, SegmentControlProps>(funct
       selectedValues={selected === null ? [] : [selected]}
       onSelectedValuesChange={([next]: string[]) => { if (next !== undefined) setSelected(next); }}
       currentValue={selected ?? undefined}
-      onCurrentValueChange={setSelected}
+      onCurrentValueChange={(next) => { if (byKey.current) setSelected(next); }}
+      onKeyDownCapture={composeEventHandlers(onKeyDownCapture, (event) => {
+        if (!ARROWS.has(event.key)) return;
+        // A macrotask, not a microtask: React runs the capture and bubble handlers of one key in two native listeners, with a microtask checkpoint between.
+        byKey.current = true;
+        setTimeout(() => { byKey.current = false; });
+      })}
       className={joinClass(controlClass({ size, anatomy: "segment", shape }), outlined ? joinClass(segmentPaint.outline, segmentOutline) : underlined ? joinClass(segmentPaint.underline, segmentUnderline) : joinClass(trackInset, segmentPaint.track), segmentRoot, fullWidth && segmentFull, settled && segmentSettled, className)}
       {...stateAttributes({ disabled })}
       {...rest}

@@ -1,4 +1,4 @@
-import { Fragment, cloneElement, useState, type ReactElement } from "react";
+import { Fragment, cloneElement, useLayoutEffect, useRef, useState, type ReactElement } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
 import { Box, Checkbox, Inline, Link, Radio, SegmentControl, Stack, Surface, Switch, Text } from "@studio-baeks/paper-ui";
@@ -16,7 +16,7 @@ import * as b from "./boards.css";
 export type BoardState = "rest" | PreviewState | "disabled";
 export const STATE_LABELS: Record<BoardState, Bilingual> = {
   rest: { ko: "기본", en: "Rest" },
-  hover: { ko: "hover", en: "hover" },
+  hover: { ko: "가리킴", en: "Hover" },
   active: { ko: "눌림", en: "Pressed" },
   focus: { ko: "포커스", en: "Focus" },
   disabled: { ko: "꺼짐", en: "Disabled" },
@@ -54,6 +54,7 @@ export type BoardSpec = {
   draw?: (cell: Cell) => ReactElement;
   previewsParts?: true;
   sizesDown?: true;
+  sizeCaption?: "selection" | "drawn" | "none";
 };
 
 const INTERACTIVE: readonly BoardState[] = ["rest", "hover", "active", "focus", "disabled"];
@@ -91,17 +92,17 @@ const drawSegments = ({ state, preview, name, locale }: Cell) => {
 export const BOARDS: readonly BoardSpec[] = [
   { slug: "button", rows: "variant", states: INTERACTIVE, axes: ["accent", "shape", "fill", "shadow", "selected", "loading"] },
   { slug: "icon-button", rows: "variant", states: INTERACTIVE, axes: ["accent", "shape", "fill", "shadow"] },
-  { slug: "badge", rows: "variant", states: [], axes: ["accent", "shape", "fill", "shadow", "dot"] },
+  { slug: "badge", rows: "variant", states: [], axes: ["accent", "shape", "fill", "shadow", "dot"], sizeCaption: "drawn" },
   { slug: "field", rows: "variant", states: INPUT, axes: ["status", "shape", "fill", "shadow", "leading"], width: "6rem", named: true },
   { slug: "select", rows: "variant", states: INPUT, axes: ["status", "shape", "fill", "shadow"], width: "6rem", named: true },
   { slug: "textarea", rows: "variant", states: INPUT, axes: ["status", "fill", "shadow"], base: { rows: "2" }, width: "6rem", named: true },
-  { slug: "checkbox", rows: MARK_ROWS(true), states: MARK, axes: ["status"], draw: drawCheckbox },
-  { slug: "radio", rows: MARK_ROWS(false), states: MARK, axes: ["status"], draw: drawRadio },
-  { slug: "switch", rows: MARK_ROWS(false), states: MARK, axes: ["status"], draw: drawSwitch },
+  { slug: "checkbox", rows: MARK_ROWS(true), states: MARK, axes: ["status"], draw: drawCheckbox, sizeCaption: "selection" },
+  { slug: "radio", rows: MARK_ROWS(false), states: MARK, axes: ["status"], draw: drawRadio, sizeCaption: "selection" },
+  { slug: "switch", rows: MARK_ROWS(false), states: MARK, axes: ["status"], draw: drawSwitch, sizeCaption: "selection" },
   { slug: "segment-control", rows: "variant", states: INPUT, axes: ["shape"], draw: drawSegments, previewsParts: true, sizesDown: true },
-  { slug: "slider", rows: "status", states: ["rest", "focus", "disabled"], axes: [], width: "6.5rem", named: true },
-  { slug: "progress", rows: "variant", states: [], axes: ["accent"], width: "6.5rem", named: true },
-  { slug: "spinner", rows: [{ key: "ring", label: "ring", state: {} }], states: [], axes: [] },
+  { slug: "slider", rows: "status", states: ["rest", "focus", "disabled"], axes: [], width: "6.5rem", named: true, sizeCaption: "none" },
+  { slug: "progress", rows: "variant", states: [], axes: ["accent"], width: "6.5rem", named: true, sizeCaption: "none" },
+  { slug: "spinner", rows: [{ key: "ring", label: "ring", state: {} }], states: [], axes: [], sizeCaption: "none" },
 ];
 
 export const boardOf = (slug: string): BoardSpec | undefined => BOARDS.find((board) => board.slug === slug);
@@ -126,10 +127,10 @@ const rowsOf = (entry: Entry, board: BoardSpec): readonly Row[] =>
       })
     : board.rows;
 
-const SizeHead = ({ size, className }: { size: ControlSize; className: string }) => (
+const SizeHead = ({ size, caption, className }: { size: ControlSize; caption: string | undefined; className: string }) => (
   <span className={className}>
     <Text variant="caption" family="mono" ink="secondary">{size}</Text>
-    <Text variant="caption" family="mono" ink="tertiary">{px(tokens.shape.control.height[size])}</Text>
+    {caption ? <Text variant="caption" family="mono" ink="tertiary">{caption}</Text> : null}
   </span>
 );
 
@@ -139,6 +140,20 @@ const ValueHead = ({ row, className }: { row: Row; className: string }) => (
     {row.isDefault ? <Text variant="caption" family="mono" ink="tertiary">default</Text> : null}
   </span>
 );
+
+const useDrawnHeights = (watch: unknown) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [heights, setHeights] = useState<Partial<Record<ControlSize, string>>>({});
+  useLayoutEffect(() => {
+    const next: Partial<Record<ControlSize, string>> = {};
+    for (const size of CONTROL_SIZES) {
+      const drawn = ref.current?.querySelector(`[data-cell$=" ${size}"] > *`);
+      if (drawn) next[size] = `${Math.round(drawn.getBoundingClientRect().height * 100) / 100}px`;
+    }
+    setHeights((current) => (CONTROL_SIZES.every((size) => current[size] === next[size]) ? current : next));
+  }, [watch]);
+  return [ref, heights] as const;
+};
 
 const AtomBoard = ({ entry, board }: { entry: Entry; board: BoardSpec }) => {
   const { locale } = useSiteLocale();
@@ -154,6 +169,15 @@ const AtomBoard = ({ entry, board }: { entry: Entry; board: BoardSpec }) => {
     return control;
   });
   const groups = all ? board.states : [state];
+  const [sheetRef, drawnHeights] = useDrawnHeights(values);
+  const captionOf = (size: ControlSize) => {
+    switch (board.sizeCaption) {
+      case "none": return undefined;
+      case "selection": return px(tokens.shape.selection.size[size]);
+      case "drawn": return drawnHeights[size];
+      default: return px(tokens.shape.control.height[size]);
+    }
+  };
   const rowsName = typeof board.rows === "string" ? board.rows : rows.map((row) => row.key).join(" · ");
 
   const draw = (group: BoardState | undefined, row: Row, size: ControlSize) => {
@@ -178,9 +202,9 @@ const AtomBoard = ({ entry, board }: { entry: Entry; board: BoardSpec }) => {
           {(groups.length > 0 ? groups : [undefined]).map((group) => (
             <Fragment key={group ?? "rest"}>
               {all && group ? <Text className={b.groupHead} variant="label" ink="secondary">{inLocale(STATE_LABELS[group], locale)}</Text> : null}
-              <div className={joinClass(b.matrix, board.sizesDown ? b.sizesDown : b.sizesAcross)} data-board-sheet={group ?? "rest"}>
+              <div ref={group === groups[0] ? sheetRef : undefined} className={joinClass(b.matrix, board.sizesDown ? b.sizesDown : b.sizesAcross)} data-board-sheet={group ?? "rest"}>
                 <span />
-                {CONTROL_SIZES.map((size) => <SizeHead key={size} size={size} className={board.sizesDown ? b.rowHead : b.columnHead} />)}
+                {CONTROL_SIZES.map((size) => <SizeHead key={size} size={size} caption={captionOf(size)} className={board.sizesDown ? b.rowHead : b.columnHead} />)}
                 {rows.map((row) => (
                   <Fragment key={row.key}>
                     <ValueHead row={row} className={board.sizesDown ? b.columnHead : b.rowHead} />

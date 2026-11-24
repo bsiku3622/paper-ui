@@ -11,7 +11,7 @@ import { Surface } from "../primitives/paint/Surface";
 import { panelIconPaint } from "../primitives/paint/recipes.css";
 import { Text } from "../primitives/Text";
 import type { LineSide } from "../tokens";
-import { panelActions, panelBody, panelBodyFlush, panelChevron, panelHead, panelHeadLine, panelIcon, panelRoot, panelTitle } from "./Panel.css";
+import { panelActions, panelBody, panelBodyFlush, panelChevron, panelEdge, panelHead, panelHeadLine, panelIcon, panelRoot, panelTitle } from "./Panel.css";
 
 export type PanelTitleElement = "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
 
@@ -54,7 +54,7 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(function Panel(props, r
       shadow={shadow}
       border={border}
       aria-labelledby={named ? titleId : undefined}
-      className={joinClass(panelRoot, className)}
+      className={joinClass(panelRoot, !border && panelEdge, className)}
       {...rest}
     >
       {hasHead ? (

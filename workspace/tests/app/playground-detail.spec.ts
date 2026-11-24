@@ -44,6 +44,7 @@ test("[app.playground.code-imports] with imports on, Copy puts the import line a
   await expect(page.getByTestId("code-imports")).toHaveText('import { Button } from "@studio-baeks/paper-ui";');
   await page.getByRole("button", { name: "복사", exact: true }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`import { Button } from "@studio-baeks/paper-ui";\n\n${printed}`);
+  await expect(page.getByTestId("code-block").getByRole("status")).toHaveText("복사됨");
   await expect(page.getByTestId("code-block").locator("pre").first()).toHaveText(printed);
   await page.reload();
   await expect(segment(page, "복사할 내용").getByRole("radio", { name: "가져오기 포함", exact: true })).toBeChecked();
@@ -108,9 +109,9 @@ test("[app.playground.share-state] a saved background is not written to the addr
   await chooseProp(page, "variant", "soft");
   await expect.poll(() => new URL(page.url()).search).toBe("?c=variant:soft");
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await page.getByLabel("raised background", { exact: true }).click();
+  await page.getByLabel("raised 배경", { exact: true }).click();
   await expect.poll(() => new URL(page.url()).search).toBe("?c=variant:soft");
-  await page.getByLabel("canvas background", { exact: true }).click();
+  await page.getByLabel("canvas 배경", { exact: true }).click();
   await expect.poll(() => new URL(page.url()).search).toContain("bg=canvas");
 });
 
@@ -118,4 +119,13 @@ test("[app.playground.share-state] a component with no controls says so in a sma
   await page.goto("/playground/visually-hidden");
   await expect(page.getByText("토글할 prop 이 없는 컴포넌트입니다.")).toBeVisible();
   await expect(page.getByRole("button", { name: "초기화", exact: true })).toHaveCount(0);
+});
+
+test("[app.playground.preview-environment] the swatch row sits above the first item of a tall preview stage", async ({ page }) => {
+  await openPlayground(page, "droppable", "Droppable");
+  const swatches = await page.getByLabel("raised 배경", { exact: true }).boundingBox();
+  const item = await page.getByTestId("preview-stage").locator("> *").first().boundingBox();
+  expect(swatches).not.toBeNull();
+  expect(item).not.toBeNull();
+  expect(swatches!.y + swatches!.height).toBeLessThanOrEqual(item!.y);
 });

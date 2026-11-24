@@ -16,7 +16,7 @@ Each row holds only the keys written in that part's doc. A part whose doc does n
 
 | Part | Keys | What happens | Contract |
 |---|---|---|---|
-| Sidebar (drawer) | Escape | The drawer closes (`onOpenChange(false)`). While the drawer is open, focus is trapped inside it, and closing returns focus to the element that opened it | [Sidebar](../components/README.md#sidebar) |
+| Sidebar (drawer) | Escape | The drawer closes (`onOpenChange(false)`). While the drawer is open, focus is trapped inside it, and closing returns focus to the element that opened it | [Sidebar](../components/sidebar.md) |
 | Dialog | Escape | The modal closes and focus returns to the element that opened it. With `keyboardDismissDisabled`, Escape does not close it. Without `initialFocusRef`, the first tab stop inside receives the initial focus | [Dialog](../components/dialog.md#closing-and-first-focus) · [Floating](../primitives/float.md#floating) |
 | Select | ↓ ↑ Enter Space · Home End · PageDown PageUp · letters | When closed, it opens the list. When open, it moves the pointed item one step, to either end, or ten steps, and a letter points at the item that starts with it. Enter · Space · Alt+↑ choose the pointed item and close, Escape closes without choosing, and Tab closes without choosing and passes focus on | [Atoms](../atoms/README.md#ref-and-style-targets) |
 | SegmentControl | Tab · arrow keys | The tab stop is the one chosen segment, and the arrow keys move the chosen segment. Pressing the chosen segment again does not empty the choice | [Atoms](../atoms/README.md#ref-and-style-targets) |
@@ -44,8 +44,8 @@ Where a part's purpose would be unknown to assistive technology without a name, 
 |---|---|---|---|
 | IconButton | `aria-label` | Required prop (type) | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
 | Progress | `aria-label` | Required prop (type). Even with visible text beside it, give the same text | [Progress](../atoms/README.md#progress) |
-| Sidebar | `label` | Required prop (type). It becomes the name of the `<nav>` | [Sidebar](../components/README.md#sidebar) |
-| Sidebar.Group | the title | A collapsible Group used without a title raises an error in development | [Sidebar](../components/README.md#sidebar) |
+| Sidebar | `label` | Required prop (type). It becomes the name of the `<nav>` | [Sidebar](../components/sidebar.md) |
+| Sidebar.Group | the title | A collapsible Group used without a title raises an error in development | [Sidebar](../components/sidebar.md) |
 | Dialog | `title` | Required prop (type). It becomes the modal's name (`aria-labelledby`) | [Dialog](../components/dialog.md#name) |
 | Tabs.List | `aria-label` or `aria-labelledby` | One of the two is required (type) | [Tabs](../components/tabs.md#roles) |
 | Toolbar | `aria-label` | Required prop (type). A `Toolbar.Button` without text also requires `aria-label` | [Toolbar](../components/toolbar.md#navigation) |
@@ -77,7 +77,7 @@ Notice owns delivery rather than a name. A Notice that is not neutral puts its t
 
 ## Motion
 
-Under `prefers-reduced-motion: reduce`, every transition and finite animation ends instantly, and `reveal` is not played at all. Loops (`loop.spin`) do not stop but turn into a pulse (opacity 1 → 0.25 → 1) that signals waiting ([Reduced motion](../foundations/motion.md#reduced-motion)). One movement does not shrink. The Sidebar drawer's slide is the Motion `state` role, so it stays under reduced motion ([Sidebar](../components/README.md#sidebar)).
+Under `prefers-reduced-motion: reduce`, every transition and finite animation ends instantly, and `reveal` is not played at all. Loops (`loop.spin`) do not stop but turn into a pulse (opacity 1 → 0.25 → 1) that signals waiting ([Reduced motion](../foundations/motion.md#reduced-motion)). One movement does not shrink. The Sidebar drawer's slide is the Motion `state` role, so it stays under reduced motion ([Sidebar](../components/sidebar.md)).
 
 ## Announcements
 

@@ -33,6 +33,17 @@ test.describe("a wide screen", () => {
     expect(nav.y + nav.height - (last.y + last.height)).toBeLessThan(24);
     await expect(page.getByTestId("sidebar-menu")).toHaveAttribute("aria-expanded", "false");
   });
+
+  test("[components.sidebar.footer] scrolls with the list when the rail overflows instead of staying pinned", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 260 });
+    await openHarness(page, "sidebar");
+    const nav = page.getByTestId("sidebar");
+    const last = page.getByTestId("sidebar-last");
+    expect(await nav.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+    const before = (await last.boundingBox())!.y;
+    await nav.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+    expect((await last.boundingBox())!.y).toBeLessThan(before);
+  });
 });
 
 test.describe("a wide screen with an xl rail", () => {

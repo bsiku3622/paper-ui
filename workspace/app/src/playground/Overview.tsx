@@ -73,7 +73,7 @@ const TypeRow = ({ variant, family, name, testid, children }: { variant: (typeof
         <Text variant="caption" as="span">{name}</Text>
         <Text variant="caption" family="mono" ink="tertiary" as="span" data-testid={`drawn-${testid}`}>{drawn}</Text>
       </Stack>
-      <Text ref={ref} variant={variant} family={family} as="span" truncate data-testid={`text-${testid}`}>
+      <Text ref={ref} variant={variant} family={family} as="span" data-testid={`text-${testid}`}>
         {children}
       </Text>
     </Grid>

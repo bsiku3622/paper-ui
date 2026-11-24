@@ -74,7 +74,6 @@ const CLOSE_PATH = "M6 6l12 12M18 6 6 18";
 const TONE_MESSAGE = { info: "noticeInfo", success: "noticeSuccess", warning: "noticeWarning", error: "noticeError" } as const;
 const DEFAULT_DURATION = 5000;
 const DEFAULT_MAX = 3;
-const EXIT_MS = Number.parseFloat(MOTION.exit.duration);
 const INERT = Number.parseInt(version, 10) >= 19 ? true : "";
 
 type Entry = {
@@ -140,7 +139,7 @@ function ToastItem({ entry, dismissLabel, onDismiss, onRemove }: ItemProps) {
 
   useEffect(() => {
     if (!leaving) return;
-    const timer = setTimeout(() => onRemove(id), EXIT_MS);
+    const timer = setTimeout(() => onRemove(id), Number.parseFloat(MOTION.exit.duration));
     return () => clearTimeout(timer);
   }, [id, rev, leaving, onRemove]);
 

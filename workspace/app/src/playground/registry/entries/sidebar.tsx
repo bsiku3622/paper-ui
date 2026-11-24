@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Badge, IconButton, Sidebar, Stack, Text, type SidebarFooterProps, type SidebarGroupProps, type SidebarItemProps, type SidebarProps } from "@studio-baeks/paper-ui";
+import { Badge, IconButton, Sidebar, Stack, Text, type SidebarGroupProps, type SidebarItemProps, type SidebarProps } from "@studio-baeks/paper-ui";
 
 import { glyph } from "../demo";
 import { named } from "../jsx";
@@ -15,42 +15,48 @@ const WORDS = {
 
 export default defineSpec({
   name: "Sidebar",
-  blurb: { ko: "내비게이션 사이드바입니다. breakpoint 위에서는 화면 가장자리에 붙어 따라오는 레일이고, 그 아래에서는 스크림과 함께 미끄러져 나오는 서랍이 됩니다. 서랍은 닫혀 있으면 inert이고, 열리면 포커스를 가두며 Escape와 항목을 누르는 것으로 닫히고 페이지 스크롤을 잠급니다. 메뉴 버튼은 앱의 것이라 aria-expanded와 aria-controls로 직접 잇습니다. offset은 위의 바 높이이고, 레일의 sticky 위치와 서랍의 위쪽과 스크림의 안쪽 가장자리가 모두 이 한 값을 읽습니다.", en: "The navigation sidebar. Above its breakpoint it is a rail that sticks beside the page; below it, a drawer slides in over a scrim. A closed drawer is inert; an open one contains focus, closes on Escape and when an item is pressed, and locks the page scroll. The menu button is the app's own, joined by aria-expanded and aria-controls. offset is the height of the bar above, and the rail's sticky position, the drawer's top and the scrim's edge all read that one value." },
+  blurb: { ko: "내비게이션 사이드바입니다. breakpoint 위에서는 화면 가장자리에 붙어 따라오는 레일이고, 그 아래에서는 스크림과 함께 미끄러져 나오는 서랍이 됩니다. 서랍은 닫혀 있으면 inert이고, 열리면 포커스를 가두며 Escape와 항목을 누르는 것으로 닫히고 페이지 스크롤을 잠급니다. 메뉴 버튼은 앱의 것이라 aria-expanded와 aria-controls로 직접 잇습니다. Footer는 구분선으로 시작하고, 목록이 짧으면 레일 아래에 서며 넘치면 목록을 따라 스크롤됩니다. Item의 accent와 variant는 Button의 것입니다. Group의 defaultOpen은 collapsible일 때만 뜻이 있습니다. offset은 위의 바 높이이고, 레일의 sticky 위치와 서랍의 위쪽과 스크림의 안쪽 가장자리가 모두 이 한 값을 읽습니다.", en: "The navigation sidebar. Above its breakpoint it is a rail that sticks beside the page; below it, a drawer slides in over a scrim. A closed drawer is inert; an open one contains focus, closes on Escape and when an item is pressed, and locks the page scroll. The menu button is the app's own, joined by aria-expanded and aria-controls. The Footer begins with a divider, stands at the bottom of the rail while the list is short and follows the list when it overflows. An Item's accent and variant are Button's. A Group's defaultOpen matters only when it is collapsible. offset is the height of the bar above, and the rail's sticky position, the drawer's top and the scrim's edge all read that one value." },
   controls: [
     enumControl<SidebarProps, "collapseBelow">("collapseBelow", local<SidebarProps, "collapseBelow">()(["never", "always", "xl", "lg", "md", "sm"], "Sidebar's own union: a breakpoint from the Layout scale, never for a rail at every width, or always for a drawer at every width")),
     enumControl<SidebarProps, "size">("size", vocab("CONTROL_SIZES")),
+    enumControl<SidebarProps, "width">("width", vocab("DIMENSIONS")),
     boolControl<SidebarProps, "offset">("offset", true, { example: { ko: "상단 바 높이", en: "height of the bar" }, type: "string" }),
     boolControl<SidebarItemProps, "current">("current", true, { target: "Sidebar.Item" }),
     boolControl<SidebarGroupProps, "collapsible">("collapsible", false, { target: "Sidebar.Group" }),
-    boolControl<SidebarFooterProps, "hidden">("hidden", false, { target: "Sidebar.Footer" }),
+    boolControl<SidebarGroupProps, "defaultOpen">("defaultOpen", true, { target: "Sidebar.Group" }),
+    enumControl<SidebarItemProps, "shape">("shape", vocab("CONTROL_SHAPES"), { target: "Sidebar.Item" }),
   ],
-  defaults: { collapseBelow: "md", size: "sm" },
+  defaults: { collapseBelow: "md", size: "sm", width: "lg", defaultOpen: true, shape: "rounded" },
   useHarness: () => {
     const [open, setOpen] = useState(false);
     return { open, setOpen };
   },
   subject: (state, { open, setOpen }, locale) => {
     const w = inLocale(WORDS, locale);
+    // A plain Group ignores defaultOpen; it is passed anyway so the control reads back from the code.
+    const fold = { defaultOpen: flag(state, "defaultOpen") } as object;
+    const itemShape = pick<NonNullable<SidebarItemProps["shape"]>>(state, "shape");
     return (
       <Sidebar
         id="sidebar-preview"
         label={w.label}
         collapseBelow={pick<NonNullable<SidebarProps["collapseBelow"]>>(state, "collapseBelow")}
         size={pick<NonNullable<SidebarProps["size"]>>(state, "size")}
+        width={pick<NonNullable<SidebarProps["width"]>>(state, "width")}
         offset={flag(state, "offset") ? "3.5rem" : undefined}
         open={open}
         onOpenChange={named("setOpen", setOpen)}
         className={sidebarFit}
       >
-        <Sidebar.Group title={w.printer} {...(flag(state, "collapsible") ? { collapsible: true as const } : {})}>
-          <Sidebar.Item icon={glyph.home} current={flag(state, "current")}>{w.dashboard}</Sidebar.Item>
-          <Sidebar.Item icon={glyph.file} badge={<Badge size="xs">3</Badge>}>{w.files}</Sidebar.Item>
-          <Sidebar.Item icon={glyph.clock}>{w.history}</Sidebar.Item>
+        <Sidebar.Group key={String(flag(state, "defaultOpen"))} title={w.printer} {...(flag(state, "collapsible") ? { collapsible: true as const } : {})} {...fold}>
+          <Sidebar.Item shape={itemShape} icon={glyph.home} current={flag(state, "current")}>{w.dashboard}</Sidebar.Item>
+          <Sidebar.Item shape={itemShape} icon={glyph.file} badge={<Badge size="xs">3</Badge>}>{w.files}</Sidebar.Item>
+          <Sidebar.Item shape={itemShape} icon={glyph.clock}>{w.history}</Sidebar.Item>
         </Sidebar.Group>
         <Sidebar.Divider />
-        <Sidebar.Item icon={glyph.gear}>{w.settings}</Sidebar.Item>
-        <Sidebar.Footer hidden={flag(state, "hidden")}>
-          <Sidebar.Item icon={glyph.upload}>{w.upload}</Sidebar.Item>
+        <Sidebar.Item shape={itemShape} icon={glyph.gear}>{w.settings}</Sidebar.Item>
+        <Sidebar.Footer>
+          <Sidebar.Item shape={itemShape} icon={glyph.upload}>{w.upload}</Sidebar.Item>
         </Sidebar.Footer>
       </Sidebar>
     );

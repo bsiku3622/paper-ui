@@ -79,6 +79,9 @@ export function Rename() {
 [contract:components.dialog.scroll]: #
 내용이 창보다 길면 대화상자는 창의 높이 안에서 멈추고 면 안에서 스크롤합니다. 페이지는 열려 있는 동안 스크롤이 잠깁니다.
 
+[contract:components.dialog.forced-colors]: #
+forced colors에서는 raised 면과 그림자와 scrim이 사라지므로, 대화상자는 1px 실선 테두리(CanvasText)로 가장자리를 남깁니다. 떠 있는 면 전부(Select의 목록, DatePicker의 달력 패널 포함)가 같은 규칙입니다.
+
 ## 닫기와 처음 포커스
 
 [contract:components.dialog.behavior]: #

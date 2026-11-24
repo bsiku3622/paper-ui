@@ -333,6 +333,13 @@ describe("Sidebar", () => {
     error.mockRestore();
   });
 
+  it("[components.sidebar.footer] begins with a divider of its own, before the footer's children", () => {
+    render(<Shell />);
+    const footer = screen.getByRole("button", { name: "업로드" }).parentElement!;
+    expect(footer.firstElementChild?.tagName).toBe("HR");
+    expect(footer.lastElementChild).toBe(screen.getByRole("button", { name: "업로드" }));
+  });
+
   it("[components.sidebar.rail] takes the rail width from width, lg by default", () => {
     const { rerender } = render(<Sidebar label="Main" collapseBelow="never"><Sidebar.Item>하나</Sidebar.Item></Sidebar>);
     expect(document.querySelector("nav")!.classList.contains(sidebarWidth.lg)).toBe(true);

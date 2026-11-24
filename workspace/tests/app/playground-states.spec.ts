@@ -14,7 +14,7 @@ test("[app.playground.states-strip] the Button page draws five inert cells, and 
   await expect(strip(page)).toHaveAttribute("inert", "");
   await expect(strip(page)).toHaveAttribute("aria-hidden", "true");
   await expect(strip(page).locator("[data-state]")).toHaveCount(5);
-  await expect(strip(page).locator("[data-state] > :last-child")).toHaveText(["기본", "hover", "눌림", "포커스", "꺼짐"]);
+  await expect(strip(page).locator("[data-state] > :last-child")).toHaveText(["기본", "가리킴", "눌림", "포커스", "꺼짐"]);
   const face = (state: string) => strip(page).locator(`[data-state=${state}] button`).evaluate((element) => getComputedStyle(element).backgroundColor);
   const before = await face("rest");
   await chooseProp(page, "variant", "soft");
@@ -76,7 +76,7 @@ test.describe("on the English site", () => {
   test("[app.playground.a11y-panel] the panel and the strip read English", async ({ page }) => {
     await openPlayground(page, "button", "Button");
     await expect(page.getByRole("heading", { name: "States", exact: true })).toBeVisible();
-    await expect(strip(page).locator("[data-state] > :last-child")).toHaveText(["Rest", "hover", "Pressed", "Focus", "Disabled"]);
+    await expect(strip(page).locator("[data-state] > :last-child")).toHaveText(["Rest", "Hover", "Pressed", "Focus", "Disabled"]);
     await panel(page).getByRole("button", { name: "Keyboard & roles", exact: true }).click();
     await expect(page.getByTestId("a11y-roles").getByRole("columnheader", { name: "Tab stop", exact: true })).toBeVisible();
     await expect(page.getByTestId("a11y-keys").getByRole("cell", { name: "Presses it", exact: true })).toBeVisible();

@@ -16,7 +16,7 @@
 
 | 부품 | 키 | 일어나는 일 | 계약 |
 |---|---|---|---|
-| Sidebar(서랍) | Escape | 서랍이 닫힙니다(`onOpenChange(false)`). 서랍이 열려 있는 동안 포커스는 서랍 안에 갇히고, 닫으면 서랍을 연 요소로 돌아갑니다 | [Sidebar](../components/README.md#sidebar) |
+| Sidebar(서랍) | Escape | 서랍이 닫힙니다(`onOpenChange(false)`). 서랍이 열려 있는 동안 포커스는 서랍 안에 갇히고, 닫으면 서랍을 연 요소로 돌아갑니다 | [Sidebar](../components/sidebar.md) |
 | Dialog | Escape | 모달이 닫히고 포커스가 연 요소로 돌아갑니다. `keyboardDismissDisabled`를 주면 Escape로 닫지 않습니다. 처음 포커스는 `initialFocusRef`가 없으면 안의 첫 탭 정지가 받습니다 | [Dialog](../components/dialog.md#닫기와-처음-포커스) · [Floating](../primitives/float.md#floating) |
 | Select | ↓ ↑ Enter Space · Home End · PageDown PageUp · 글자 | 닫혀 있으면 목록을 엽니다. 열려 있으면 가리키는 항목을 한 칸씩, 양 끝으로, 열 칸씩 옮기고 글자는 그 글자로 시작하는 항목을 가리킵니다. Enter · Space · Alt+↑는 가리키는 항목을 고르고 닫으며, Escape는 고르지 않고 닫고, Tab은 고르지 않고 닫은 뒤 포커스를 넘깁니다 | [Atoms](../atoms/README.md#ref와-스타일-대상) |
 | SegmentControl | Tab · 방향키 | Tab 정지는 고른 칸 하나이고 방향키가 고르는 칸을 옮깁니다. 고른 칸을 다시 눌러도 선택이 비지 않습니다 | [Atoms](../atoms/README.md#ref와-스타일-대상) |
@@ -44,8 +44,8 @@ Avatar · Stat · DescriptionList에는 키보드로 닿는 곳이 없어서 표
 |---|---|---|---|
 | IconButton | `aria-label` | 필수 prop(타입) | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
 | Progress | `aria-label` | 필수 prop(타입). 곁에 보이는 글이 있어도 같은 글을 줍니다 | [Progress](../atoms/README.md#progress) |
-| Sidebar | `label` | 필수 prop(타입). `<nav>`의 이름이 됩니다 | [Sidebar](../components/README.md#sidebar) |
-| Sidebar.Group | 제목 | 접을 수 있는 Group이 제목 없이 쓰이면 개발 중에 오류를 냅니다 | [Sidebar](../components/README.md#sidebar) |
+| Sidebar | `label` | 필수 prop(타입). `<nav>`의 이름이 됩니다 | [Sidebar](../components/sidebar.md) |
+| Sidebar.Group | 제목 | 접을 수 있는 Group이 제목 없이 쓰이면 개발 중에 오류를 냅니다 | [Sidebar](../components/sidebar.md) |
 | Dialog | `title` | 필수 prop(타입). 모달의 이름(`aria-labelledby`)이 됩니다 | [Dialog](../components/dialog.md#이름) |
 | Tabs.List | `aria-label` 또는 `aria-labelledby` | 둘 중 하나가 필수(타입) | [Tabs](../components/tabs.md#역할) |
 | Toolbar | `aria-label` | 필수 prop(타입). 글자 없는 `Toolbar.Button`도 `aria-label`이 필수입니다 | [Toolbar](../components/toolbar.md#탐색) |
@@ -77,7 +77,7 @@ Notice는 이름이 아니라 전달을 맡습니다. 중립이 아닌 Notice는
 
 ## 움직임
 
-`prefers-reduced-motion: reduce`에서는 모든 transition과 유한한 animation이 즉시 끝나고, `reveal`은 아예 재생되지 않습니다. 반복(`loop.spin`)은 멈추지 않고 맥박(opacity 1 → 0.25 → 1)으로 바뀌어 기다리는 중임을 알립니다([Reduced motion](../foundations/motion.md#reduced-motion)). 줄지 않는 움직임이 하나 있습니다. Sidebar 서랍이 미끄러져 나오는 이동은 Motion의 `state` 역할이라 줄인 모션에서도 남습니다([Sidebar](../components/README.md#sidebar)).
+`prefers-reduced-motion: reduce`에서는 모든 transition과 유한한 animation이 즉시 끝나고, `reveal`은 아예 재생되지 않습니다. 반복(`loop.spin`)은 멈추지 않고 맥박(opacity 1 → 0.25 → 1)으로 바뀌어 기다리는 중임을 알립니다([Reduced motion](../foundations/motion.md#reduced-motion)). 줄지 않는 움직임이 하나 있습니다. Sidebar 서랍이 미끄러져 나오는 이동은 Motion의 `state` 역할이라 줄인 모션에서도 남습니다([Sidebar](../components/sidebar.md)).
 
 ## 알림
 

@@ -195,9 +195,12 @@ describe("Field", () => {
     fireEvent.keyDown(document.body, { key: "Tab" });
     act(() => input.focus());
     expect(wrapper.getAttribute("data-focus-visible")).toBe("true");
+    expect(wrapper.getAttribute("data-focused")).toBe("true");
     expect(input.hasAttribute("data-focus-visible")).toBe(false);
+    expect(input.hasAttribute("data-focused")).toBe(false);
     act(() => input.blur());
     expect(wrapper.hasAttribute("data-focus-visible")).toBe(false);
+    expect(wrapper.hasAttribute("data-focused")).toBe(false);
   });
 
   it("[atoms.focus.ring] leaves the caller's focus handlers running beside its own", () => {

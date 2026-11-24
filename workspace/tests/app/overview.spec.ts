@@ -76,13 +76,18 @@ test("[app.playground.overview-boards] gives every Atom with a size a board: its
     await expectStyle(cell(page, "Button", `rest solid ${size}`).getByRole("button"), { height: tokens.shape.control.height[size] });
     await expectStyle(cell(page, "Field", `rest hairline ${size}`).locator("input").locator("xpath=.."), { height: tokens.shape.control.height[size] });
   }
+  const heads = (name: keyof typeof BOARDS) => board(page, name).locator("[data-board-sheet] > span:nth-child(n+2):nth-child(-n+6)");
+  await expect(heads("Button")).toContainText([/32px/, /36px/, /40px/, /44px/, /48px/]);
+  await expect(heads("Badge")).toContainText([/20px/, /22px/, /22px/, /24px/, /26px/]);
+  await expect(heads("Checkbox")).toContainText([/16px/, /18px/, /18px/, /20px/, /20px/]);
+  await expect(board(page, "Slider").locator("[data-board-sheet]")).not.toContainText(/\d+px/);
 });
 
 test("[app.playground.overview-boards] draws every cell in the state its segment chooses, and lays the crossing out once per state on request", async ({ page }) => {
   await open(page);
   const solid = (state: string) => cell(page, "Button", `${state} solid md`).getByRole("button");
   await expectStyle(solid("rest"), { ...profile("primary", "solid"), ...tint("transparent"), transform: "none", outlineStyle: "none" });
-  await choose(page, "Button", "hover");
+  await choose(page, "Button", "가리킴");
   await expectStyle(solid("hover"), tint(hoverTint("solid")));
   await expectStyle(cell(page, "Button", "hover hairline md").getByRole("button"), { borderTopColor: tokens.color.border.hover });
   await choose(page, "Button", "눌림");
@@ -98,11 +103,11 @@ test("[app.playground.overview-boards] draws every cell in the state its segment
   await expectStyle(solid("hover"), tint(hoverTint("solid")));
   await expectStyle(solid("rest"), tint("transparent"));
 
-  await expect(board(page, "Checkbox").getByRole("radio", { name: "hover", exact: true })).toHaveCount(0);
+  await expect(board(page, "Checkbox").getByRole("radio", { name: "가리킴", exact: true })).toHaveCount(0);
   await choose(page, "Checkbox", "눌림");
   const { focus } = tokens.shape;
   await expectStyle(cell(page, "Checkbox", "active off md").getByRole("checkbox"), { outlineStyle: "solid", outlineWidth: `calc(${focus.width} + ${focus.offset})`, outlineColor: tokens.color.interaction.active });
-  await choose(page, "Field", "hover");
+  await choose(page, "Field", "가리킴");
   await expectStyle(cell(page, "Field", "hover hairline md").locator("input").locator("xpath=.."), { borderTopColor: tokens.color.border.hover });
   await choose(page, "Field", "포커스");
   await expectStyle(cell(page, "Field", "focus hairline md").locator("input").locator("xpath=.."), ring);
@@ -175,6 +180,14 @@ test("the Type scale names under each role what its specimen is drawn at: size /
   }
   const weights = await Promise.all(["hero", "headline", "display", "title", "heading", "subheading"].map((variant) => page.getByTestId(`text-${variant}`).evaluate((element) => getComputedStyle(element).fontWeight)));
   expect(new Set(weights).size).toBe(1);
+  await page.setViewportSize({ width: 390, height: 900 });
+  const headline = await page.getByTestId("text-headline").evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { overflow: style.textOverflow, wrap: style.whiteSpace, fits: element.scrollWidth <= element.clientWidth };
+  });
+  expect(headline.overflow).not.toBe("ellipsis");
+  expect(headline.wrap).not.toBe("nowrap");
+  expect(headline.fits).toBe(true);
 });
 
 test("the Color section shows each surface and each accent's solid and ink", async ({ page }) => {

@@ -1,12 +1,12 @@
-import { Suspense, useState } from "react";
-import { Outlet, ScrollRestoration } from "react-router-dom";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 
-import { Box, Link, Text, VisuallyHidden, surfaceClass } from "@studio-baeks/paper-ui";
+import { Box, Link, Text, VisuallyHidden, announce, surfaceClass } from "@studio-baeks/paper-ui";
 
 import { DocsNav } from "../docs/DocsNav";
 import { joinClass } from "../joinClass";
 import { PlaygroundNav } from "../playground/PlaygroundNav";
-import { useDocumentTitle, useSiteHandle } from "./handle";
+import { documentTitle, useDocumentTitle, useSiteHandle } from "./handle";
 import { useWords } from "./locale";
 import { SearchPalette, useSearchShortcut } from "./SearchPalette";
 import { SiteHeader } from "./SiteHeader";
@@ -33,6 +33,22 @@ export const SiteLayout = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const state = { open: menuOpen, onOpenChange: setMenuOpen };
+  const { pathname } = useLocation();
+  const shown = useRef(pathname);
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (shown.current === pathname) return;
+    shown.current = pathname;
+    arrived.current = true;
+    setMenuOpen(false);
+    announce(documentTitle(title));
+  }, [pathname, title]);
+  // Runs after the drawer's cleanup has handed focus back to its opener.
+  useEffect(() => {
+    if (!arrived.current || menuOpen) return;
+    arrived.current = false;
+    document.getElementById("main")?.focus({ preventScroll: true });
+  }, [pathname, menuOpen]);
   const [searchOpen, setSearchOpen] = useState(false);
   useSearchShortcut(chrome !== "none", searchOpen, setSearchOpen);
 

@@ -64,9 +64,11 @@ describe("Textarea", () => {
     fireEvent.keyDown(document.body, { key: "Tab" });
     act(() => textarea.focus());
     expect(textarea.getAttribute("data-focus-visible")).toBe("true");
+    expect(textarea.getAttribute("data-focused")).toBe("true");
     expect(onFocus).toHaveBeenCalledTimes(1);
     act(() => textarea.blur());
     expect(textarea.hasAttribute("data-focus-visible")).toBe(false);
+    expect(textarea.hasAttribute("data-focused")).toBe(false);
   });
 
   it("[atoms.field.frame] says disabled on itself, which is where the stylesheet reads it", () => {

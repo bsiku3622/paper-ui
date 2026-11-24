@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
-import { Button, EmptyState, IconButton, Inline, Pressable, SegmentControl, Stack, Surface, Text, SelectableGroup, useResolvedTheme } from "@studio-baeks/paper-ui";
+import { Button, EmptyState, IconButton, Inline, Pressable, SegmentControl, Stack, Surface, Text, SelectableGroup, VisuallyHidden, useResolvedTheme } from "@studio-baeks/paper-ui";
 import type { SurfaceFill } from "@studio-baeks/paper-ui/tokens";
 
 import { CheckIcon, CloseIcon, EditIcon } from "../compositions/icons";
@@ -9,6 +9,7 @@ import { joinClass } from "../joinClass";
 import { pick as inLocale, useSiteLocale, useWords, type Bilingual } from "../site/locale";
 import { PageHeader } from "../site/PageHeader";
 import { SectionHeading } from "../site/SectionHeading";
+import { useCopy } from "../site/useCopy";
 import { codeOf, entryBySlug, importsOf, initialState, normalized, stateFromCode, type State } from "./registry";
 import type { Entry } from "./registry";
 import { ControlRow } from "./ControlRow";
@@ -26,8 +27,8 @@ const FOLDED = { surface: "sunken", into: "canvas" } as const satisfies Record<s
 const FOLDED_TITLE: Bilingual = { ko: "다크에서는 canvas와 같은 단계", en: "In dark, the same step as canvas" };
 
 const DETAIL_WORDS = {
-  ko: { copied: "복사됨", copy: "복사", copyLink: "링크 복사", pin: "고정", copyAs: "복사할 내용", jsxOnly: "JSX", withImports: "가져오기 포함", closeEdit: "코드 편집 닫기", edit: "코드 편집", editor: "컴포넌트 코드 편집", background: "미리보기 배경", code: "코드", reset: "초기화", none: "토글할 prop 이 없는 컴포넌트입니다. 위 미리보기가 기본 형태입니다." },
-  en: { copied: "Copied", copy: "Copy", copyLink: "Copy link", pin: "Pin", copyAs: "What Copy puts on the clipboard", jsxOnly: "JSX", withImports: "With imports", closeEdit: "Close code editor", edit: "Edit code", editor: "Edit component code", background: "Preview background", code: "Code", reset: "Reset", none: "This component has no props to toggle. The preview above is its default form." },
+  ko: { copied: "복사됨", copy: "복사", copyLink: "링크 복사", pin: "고정", copyAs: "복사할 내용", jsxOnly: "JSX", withImports: "가져오기 포함", closeEdit: "코드 편집 닫기", edit: "코드 편집", editor: "컴포넌트 코드 편집", background: "미리보기 배경", backgroundSuffix: "배경", code: "코드", reset: "초기화", none: "토글할 prop 이 없는 컴포넌트입니다. 위 미리보기가 기본 형태입니다." },
+  en: { copied: "Copied", copy: "Copy", copyLink: "Copy link", pin: "Pin", copyAs: "What Copy puts on the clipboard", jsxOnly: "JSX", withImports: "With imports", closeEdit: "Close code editor", edit: "Edit code", editor: "Edit component code", background: "Preview background", backgroundSuffix: "background", code: "Code", reset: "Reset", none: "This component has no props to toggle. The preview above is its default form." },
 } as const satisfies Bilingual<Record<string, string>>;
 
 const readPreviewBackground = (given?: PreviewBackground): PreviewBackground => {
@@ -69,7 +70,6 @@ const readCopyImports = (): boolean => {
 
 const CodeBlock = ({ code, imports, onChange, error }: { code: string; imports: () => string; onChange: (code: string) => void; error?: string }) => {
   const w = useWords(DETAIL_WORDS);
-  const [copied, setCopied] = useState(false);
   const [editing, setEditing] = useState(false);
   const [withImports, setWithImports] = useState(readCopyImports);
   const chooseCopy = (next: string) => {
@@ -77,15 +77,7 @@ const CodeBlock = ({ code, imports, onChange, error }: { code: string; imports: 
     try { window.localStorage.setItem(COPY_IMPORTS_KEY, next === "imports" ? "1" : "0"); } catch { return; }
   };
   const lines = withImports ? imports() : "";
-  const copy = () => {
-    navigator.clipboard?.writeText(lines ? `${lines}\n\n${code}` : code).then(
-      () => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1200);
-      },
-      () => {},
-    );
-  };
+  const [copied, copy] = useCopy(lines ? `${lines}\n\n${code}` : code);
   return (
     <Surface fill={editing ? "sunken" : "raised"} radius="md" shadow className={joinClass(s.codeBlock, error && s.codeBlockError)} data-testid="code-block">
       <div className={s.codeActions}>
@@ -94,6 +86,7 @@ const CodeBlock = ({ code, imports, onChange, error }: { code: string; imports: 
           <SegmentControl.Item value="imports">{w.withImports}</SegmentControl.Item>
         </SegmentControl>
         <Button variant="soft" size="sm" fontSize="label" onClick={copy}>{copied ? w.copied : w.copy}</Button>
+        <VisuallyHidden role="status">{copied ? w.copied : ""}</VisuallyHidden>
         <IconButton
           variant="soft"
           size="sm"
@@ -213,8 +206,8 @@ const DetailView = ({ entry }: { entry: Entry }) => {
                         key={background}
                         value={background}
                         className={s.surfaceButton[background]}
-                        aria-label={`${background} background`}
-                        title={background === FOLDED.surface && folded ? inLocale(FOLDED_TITLE, locale) : `${background} background`}
+                        aria-label={`${background} ${w.backgroundSuffix}`}
+                        title={background === FOLDED.surface && folded ? inLocale(FOLDED_TITLE, locale) : `${background} ${w.backgroundSuffix}`}
                       >
                         {previewBackground === background ? <CheckIcon size="caption" /> : null}
                       </Pressable>

@@ -49,6 +49,8 @@ The root is a `<section>` and the title is its name (`aria-labelledby`). The tit
 
 The face is a Surface with `fill="raised"` and `radius="md"`, and what is inside is clipped to its corners. `shadow` and `border` go to the Surface as they are. Both are off by default: in dark a raised surface stands by its face alone, and an app that wants a shadow or an edge in light gives it. `ref`, native attributes, `className`, `style` and `data-testid` all go to the `<section>`.
 
+Under forced colors the raised face and the shadow are gone, so a Panel without `border` keeps its edge as a 1px solid border (CanvasText). A Panel given a `border` uses that border as it is.
+
 ## Header
 
 The header is at least as high as a control `sm` plus `sm` above and below (52), with an inline inset of `lg` (16). The title is the `subheading` role and shortens to one line. `actions` at the end wrap under the title when there is no room. One `border.base` line runs under the header only while the body shows; folded, the line is gone too. Below `md`, the header's block padding grows to `sm`, so a wrapped row has the same air.

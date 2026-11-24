@@ -1,5 +1,5 @@
 import { createVar, fallbackVar } from "@vanilla-extract/css";
-import { tokens, elevationCast, elevationStack } from "../../tokens";
+import { tokens, elevationCast, elevationStack, lineFrame } from "../../tokens";
 import { layered } from "../../tokens/layers.css";
 
 const { style, styleVariants } = layered("components");
@@ -13,4 +13,5 @@ export const stack = styleVariants({ overlay: elevationStack("overlay", nested),
 export const cast = styleVariants({ overlay: elevationCast("overlay"), modal: elevationCast("modal") });
 
 export const backdrop = style({ position: "fixed", inset: 0, display: "grid", placeItems: "center", padding: tokens.layout.gutter });
-export const surface = style({ position: "relative", maxWidth: "100%", maxHeight: "100%", overflow: "auto" });
+// No colour on purpose: the OS forces the border colour.
+export const surface = style({ position: "relative", maxWidth: "100%", maxHeight: "100%", overflow: "auto", "@media": { "(forced-colors: active)": lineFrame() } });

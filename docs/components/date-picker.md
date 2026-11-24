@@ -47,6 +47,9 @@ Calendar는 한 달 격자에서 날짜 하나를 고르는 Component이고, Dat
 [contract:components.date-picker.layout]: #
 `status` · `size` · `fontSize` · `shape` · `variant` · `fill` · `shadow`는 Field · Select와 같은 축이고 같은 뜻입니다. `ref`는 단추로, `className` · `style` · `data-testid`는 입력 틀(바깥 요소)로 갑니다. 폭은 부모를 가득 채우므로 앱이 정합니다.
 
+[contract:components.date-picker.forced-colors]: #
+forced colors에서 DatePicker와 DateRangePicker의 열린 달력 패널은 면과 그림자가 사라지므로 1px 실선 테두리(CanvasText)로 가장자리를 남깁니다.
+
 ```tsx
 <DatePicker
   aria-label="마감일"
@@ -64,6 +67,9 @@ RangeCalendar는 Calendar와 같은 격자에서 기간을 고릅니다. 값은 
 
 [contract:components.range-calendar.band]: #
 시작부터 끝까지(양끝 포함) soft 띠 하나가 이어집니다. 칸이 가로로 맞붙어 띠가 끊기지 않고, 주가 바뀌는 줄 끝에서는 곧게 잘립니다. 시작과 끝 날은 solid이고 바깥쪽 모서리는 둥글며 띠와 만나는 안쪽 모서리는 각이 져서 띠에 이어 붙습니다. 하루짜리 기간은 사방이 둥글습니다. 오늘이 끝 날이 아니면 오늘의 고리가 띠 위에 그대로 남고, `marked`의 점도 띠 위에서 같은 자리에 붙습니다.
+
+[contract:components.range-calendar.forced-colors]: #
+forced colors에서는 soft 면이 사라지므로 띠가 위아래 1px ButtonText 선으로 이어집니다. 시작과 끝 날은 다른 날처럼 OS가 그린 테를 그대로 둡니다.
 
 [contract:components.range-calendar.preview]: #
 끝을 기다리는 동안에는 시작 날부터 포인터나 포커스가 닿은 날까지 띠가 미리 그려지고, 그 날이 시작보다 이르면 띠도 거꾸로 뻗습니다. 키보드로 시작을 정하면 포커스가 하루 앞으로 옮겨 가 띠가 바로 보이고, 방향키로 끝을 고른 뒤 Enter로 정합니다. 미리 보기는 값이 아니라서 `onValueChange`를 부르지 않습니다.
