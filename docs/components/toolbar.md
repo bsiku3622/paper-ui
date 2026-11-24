@@ -13,7 +13,7 @@ Toolbar는 같은 모양의 버튼을 묶음으로 늘어놓은 줄입니다. �
 | --- | --- | --- |
 | `orientation` | `horizontal` · `vertical` | `horizontal` |
 | `size` | 모든 `Toolbar.Button`의 컨트롤 크기 | `sm` |
-| `Toolbar.Button` `icon` | 글자 앞의 그림. 글자(`children`)가 없으면 아이콘 버튼이 되어 `aria-label`이 필수 | 없음 |
+| `Toolbar.Button` `icon` | 글자 앞의 그림. 글자(`children`)가 없으면 아이콘 버튼이 되어 이름(`aria-label`이나 `aria-labelledby`)이 필수 | 없음 |
 | `Toolbar.Button` `selected` | 누름 상태. 주면 `aria-pressed`가 달립니다 | 없음(누름 상태 없음) |
 | `Toolbar.Button` `variant` · `shape` | Button과 같은 축 | `ghost` · `rounded` |
 

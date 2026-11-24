@@ -12,15 +12,14 @@ const WORDS = {
 export default defineSpec({
   name: "Scroll",
   blurb: {
-    ko: "넘칠 때만 키보드가 닿는 스크롤 상자입니다. 내용이 옆으로든 위아래로든 상자보다 크면 tabIndex 0과 region 역할, 필수 label이 붙고, 들어가면 평범한 상자입니다. 넘침은 크기 변화와 글꼴 로드 뒤에 다시 잽니다.",
-    en: "A scroll box the keyboard reaches only when it overflows. When its content is bigger than the box, sideways or vertically, it gets tabIndex 0, the region role and the required label, and when the content fits it is a plain box. The overflow is measured again on size changes and after fonts load.",
+    ko: "넘칠 때만 키보드가 닿는 스크롤 상자입니다. 내용이 옆으로든 위아래로든 상자보다 크면 Tab 정지와 region 역할, 필수 label이 붙고, 들어가면 평범한 상자입니다. 넘침은 크기 변화와 글꼴 로드 뒤에 다시 잽니다.",
+    en: "A scroll box the keyboard reaches only when it overflows. When its content is bigger than the box, sideways or vertically, it becomes a Tab stop and gets the region role and the required label, and when the content fits it is a plain box. The overflow is measured again on size changes and after fonts load.",
   },
   controls: [],
   defaults: {},
   omitted: {
     as: "the element the sample stands on; the sample draws the one element it is about",
     label: "the name the sample speaks in its own words",
-    children: "the sample's own content, written in the sample's words",
   },
   subject: (_state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

@@ -61,3 +61,10 @@ test("the English foundations tables carry the same numbers as the generated Kor
     korean.forEach((row, index) => assert.deepEqual(english[index], row, `${page}.md table row ${index + 1}`));
   }
 });
+
+test("the English primitives README states the same total as the Korean one", () => {
+  const korean = read("../../docs/primitives/README.md").match(/합계 (\d+)개/)?.[1];
+  const english = read("../../docs/en/primitives/README.md").match(/The total is (\d+)\./)?.[1];
+  assert.ok(korean, "the Korean README states a total");
+  assert.equal(english, korean);
+});

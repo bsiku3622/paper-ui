@@ -18,7 +18,7 @@ export default defineSpec({
     boolControl<CalendarProps, "marked">("marked", false, { example: { ko: "2026-11-04 · 12 · 21", en: "2026-11-04 · 12 · 21" }, type: "readonly string[]" }),
     boolControl<CalendarProps, "min">("min", false, { example: { ko: "2026-11-08", en: "2026-11-08" }, type: "string" }),
     boolControl<CalendarProps, "max">("max", false, { example: { ko: "2026-11-26", en: "2026-11-26" }, type: "string" }),
-    enumControl<CalendarProps, "firstDayOfWeek">("firstDayOfWeek", vocab("WEEKDAYS")),
+    enumControl<CalendarProps, "firstDayOfWeek">("firstDayOfWeek", vocab("WEEKDAYS"), { derived: "the omitted first day is the locale's own, so naming that day changes nothing" }),
     enumControl<CalendarProps, "size">("size", vocab("CONTROL_SIZES")),
     enumControl<CalendarProps, "shape">("shape", vocab("CONTROL_SHAPES")),
     boolControl<CalendarProps, "disabled">("disabled"),

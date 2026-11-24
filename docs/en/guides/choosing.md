@@ -17,7 +17,7 @@ A table to walk one line at a time. Every part is imported from `@studio-baeks/p
 | One date · a period | `DatePicker` · `DateRangePicker` | A button in the shape of an input field opens the calendar. The calendar left open is `Calendar` · `RangeCalendar` | [Calendar · DatePicker](../components/date-picker.md) |
 | Choosing files · dropping files | `FileTrigger` · `FileDrop` | Give the same `onFiles` to both and one function handles both | [Press](../primitives/press.md#filetrigger) · [Drag](../primitives/drag.md#filedrop) |
 | Progress with no known end | `Spinner` | For when you cannot say how long it takes. Its name comes from `label`, which defaults to the language's phrase | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
-| Progress with a value | `Progress` | With `value` it fills; without one, the whole bar pulses as an open-ended progress. `aria-label` is required | [Atoms](../atoms/README.md#progress) |
+| Progress with a value | `Progress` | With `value` it fills; without one, the whole bar pulses as an open-ended progress. A name through `aria-label` or `aria-labelledby` is required | [Atoms](../atoms/README.md#progress) |
 | A confirmation that ends in yes or no | `ConfirmDialog` | It brings cancel and confirm, a lock while it waits, and one line for a failure. For something that cannot be undone, `tone="danger"` makes it an `alertdialog` whose initial focus is the cancel button | [ConfirmDialog](../molecules/confirm-dialog.md) |
 | A dialog with input fields or several steps | `Dialog` | To build by hand a confirmation that must not close without a choice, give `role="alertdialog"` with `dismissable={false}` and `keyboardDismissDisabled` together | [Dialog](../components/dialog.md) |
 | Telling what just happened, then taking it away | `Toast` · `useToast` | It stacks at the bottom, leaves on its own, and is read once as it appears. It can carry one action such as undo | [Toast](../components/toast.md) |
@@ -39,7 +39,7 @@ A table to walk one line at a time. Every part is imported from `@studio-baeks/p
 | A short explanation beside a control | `Tooltip` | It opens when the control is pointed at or reached by the keyboard, and takes no focus. A layer with something to press in it is Floating, and text that touch users need too is not kept only in a Tooltip | [Tooltip](../components/tooltip.md) |
 | A small panel that floats open | `Floating` | A popover and a modal opened by pressing. The Content decides face and padding | [Float](../primitives/float.md) |
 | Going somewhere | `Link` · `<Button as={Link}>` | A link in a sentence is Link; a link that looks like a button draws a single tag through Button's `as` | [Atoms](../atoms/README.md#as--the-axis-that-changes-the-role-in-the-same-place) |
-| An action with no text | `IconButton` | `aria-label` is required and it keeps its square | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
+| An action with no text | `IconButton` | A name through `aria-label` or `aria-labelledby` is required and it keeps its square | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
 | Emphasis in a sentence · a rule · a name | `Marker` · `Divider` · `Label` | One highlighter stroke, one line, text in the label role | [Atoms](../atoms/README.md#list) |
 
 ## What the package does not have

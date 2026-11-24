@@ -191,6 +191,8 @@
         "MoveDragEvent",
         "MoveDragOptions",
         "NoticeProps",
+        "OverflowingOptions",
+        "OverflowingResult",
         "PageHeaderProps",
         "PageHeaderTitleElement",
         "PagerProps",
@@ -279,7 +281,1060 @@
         "TransferDragEvent",
         "TransferDragOptions",
         "VisuallyHiddenProps"
-      ]
+      ],
+      "components": {
+        "Avatar": {
+          "props": [
+            "accent",
+            "className",
+            "data-testid",
+            "decorative",
+            "name",
+            "shape",
+            "size",
+            "src"
+          ],
+          "statics": [
+            "Group"
+          ]
+        },
+        "Badge": {
+          "props": [
+            "accent",
+            "align",
+            "className",
+            "dot",
+            "fill",
+            "fontSize",
+            "gap",
+            "justify",
+            "shadow",
+            "shape",
+            "size",
+            "variant"
+          ],
+          "statics": []
+        },
+        "Box": {
+          "props": [
+            "as",
+            "children",
+            "className",
+            "height",
+            "hideBelow",
+            "maxHeight",
+            "maxWidth",
+            "minHeight",
+            "minWidth",
+            "overflow",
+            "overflowX",
+            "overflowY",
+            "padding",
+            "paddingX",
+            "paddingY",
+            "ref",
+            "width"
+          ],
+          "statics": []
+        },
+        "Button": {
+          "props": [
+            "accent",
+            "align",
+            "as",
+            "badge",
+            "children",
+            "className",
+            "disabled",
+            "fill",
+            "fontSize",
+            "fullWidth",
+            "gap",
+            "justify",
+            "loading",
+            "loadingLabel",
+            "ref",
+            "selected",
+            "shadow",
+            "shape",
+            "size",
+            "strong",
+            "variant"
+          ],
+          "statics": []
+        },
+        "Calendar": {
+          "props": [
+            "className",
+            "data-testid",
+            "defaultValue",
+            "disabled",
+            "firstDayOfWeek",
+            "focusOnMount",
+            "isDateUnavailable",
+            "marked",
+            "max",
+            "min",
+            "onValueChange",
+            "shape",
+            "size",
+            "value"
+          ],
+          "statics": []
+        },
+        "Checkbox": {
+          "props": [
+            "className",
+            "indeterminate",
+            "size",
+            "status"
+          ],
+          "statics": []
+        },
+        "ConfirmDialog": {
+          "props": [
+            "cancelLabel",
+            "children",
+            "confirmLabel",
+            "data-testid",
+            "defaultOpen",
+            "description",
+            "errorText",
+            "onConfirm",
+            "onOpenChange",
+            "open",
+            "size",
+            "title",
+            "tone",
+            "trigger"
+          ],
+          "statics": []
+        },
+        "Control": {
+          "props": [
+            "align",
+            "anatomy",
+            "as",
+            "children",
+            "className",
+            "fontSize",
+            "gap",
+            "height",
+            "hideBelow",
+            "iconSize",
+            "justify",
+            "maxHeight",
+            "maxWidth",
+            "minHeight",
+            "minWidth",
+            "overflow",
+            "overflowX",
+            "overflowY",
+            "padding",
+            "paddingX",
+            "paddingY",
+            "ref",
+            "shape",
+            "size",
+            "strong",
+            "width"
+          ],
+          "statics": []
+        },
+        "DatePicker": {
+          "props": [
+            "className",
+            "data-testid",
+            "defaultValue",
+            "fill",
+            "firstDayOfWeek",
+            "fontSize",
+            "isDateUnavailable",
+            "marked",
+            "max",
+            "min",
+            "onValueChange",
+            "placeholder",
+            "required",
+            "shadow",
+            "shape",
+            "size",
+            "status",
+            "style",
+            "value",
+            "variant"
+          ],
+          "statics": []
+        },
+        "DateRangePicker": {
+          "props": [
+            "className",
+            "data-testid",
+            "defaultValue",
+            "endName",
+            "fill",
+            "firstDayOfWeek",
+            "fontSize",
+            "isDateUnavailable",
+            "marked",
+            "max",
+            "min",
+            "onValueChange",
+            "placeholder",
+            "required",
+            "shadow",
+            "shape",
+            "size",
+            "startName",
+            "status",
+            "style",
+            "value",
+            "variant"
+          ],
+          "statics": []
+        },
+        "DescriptionList": {
+          "props": [
+            "children",
+            "className",
+            "data-testid",
+            "dividers",
+            "labelWidth",
+            "layout",
+            "min"
+          ],
+          "statics": [
+            "Item"
+          ]
+        },
+        "Dialog": {
+          "props": [
+            "children",
+            "defaultOpen",
+            "onOpenChange",
+            "open"
+          ],
+          "statics": [
+            "Close",
+            "Content",
+            "Trigger"
+          ]
+        },
+        "Divider": {
+          "props": [
+            "className",
+            "level",
+            "orientation"
+          ],
+          "statics": []
+        },
+        "Draggable": {
+          "props": [
+            "activation",
+            "as",
+            "axis",
+            "children",
+            "defaultPosition",
+            "disabled",
+            "getAllowedDropOperations",
+            "getItems",
+            "keyboardStep",
+            "mode",
+            "onDragCancel",
+            "onDragEnd",
+            "onDragMove",
+            "onDragStart",
+            "onPositionChange",
+            "position",
+            "ref"
+          ],
+          "statics": [
+            "Handle"
+          ]
+        },
+        "Droppable": {
+          "props": [
+            "as",
+            "children",
+            "disabled",
+            "getDropOperation",
+            "getDropOperationForPoint",
+            "onDrop",
+            "onDropActivate",
+            "onDropEnter",
+            "onDropExit",
+            "onDropMove",
+            "ref"
+          ],
+          "statics": []
+        },
+        "EmptyState": {
+          "props": [
+            "action",
+            "className",
+            "data-testid",
+            "description",
+            "icon",
+            "size",
+            "title",
+            "titleAs"
+          ],
+          "statics": []
+        },
+        "Field": {
+          "props": [
+            "className",
+            "clearLabel",
+            "clearable",
+            "data-testid",
+            "fill",
+            "fontSize",
+            "gap",
+            "leading",
+            "numeric",
+            "onClear",
+            "shadow",
+            "shape",
+            "showPasswordLabel",
+            "showPasswordToggle",
+            "size",
+            "status",
+            "textAlign",
+            "trailing",
+            "variant"
+          ],
+          "statics": []
+        },
+        "FileDrop": {
+          "props": [
+            "accept",
+            "as",
+            "children",
+            "disabled",
+            "multiple",
+            "onDrop",
+            "onFiles",
+            "onReject",
+            "ref"
+          ],
+          "statics": []
+        },
+        "FileTrigger": {
+          "props": [
+            "accept",
+            "as",
+            "capture",
+            "children",
+            "disabled",
+            "multiple",
+            "onFiles",
+            "ref"
+          ],
+          "statics": []
+        },
+        "Floating": {
+          "props": [
+            "children",
+            "defaultOpen",
+            "onOpenChange",
+            "open"
+          ],
+          "statics": [
+            "Close",
+            "Content",
+            "Trigger"
+          ]
+        },
+        "FocusScope": {
+          "props": [
+            "autoFocus",
+            "children",
+            "contain",
+            "restoreFocus"
+          ],
+          "statics": []
+        },
+        "FormField": {
+          "props": [
+            "children",
+            "description",
+            "disabled",
+            "error",
+            "id",
+            "invalid",
+            "label",
+            "required"
+          ],
+          "statics": []
+        },
+        "Grid": {
+          "props": [
+            "align",
+            "as",
+            "autoFlow",
+            "children",
+            "className",
+            "columnGap",
+            "columns",
+            "gap",
+            "height",
+            "hideBelow",
+            "justify",
+            "justifyItems",
+            "maxHeight",
+            "maxWidth",
+            "minHeight",
+            "minWidth",
+            "overflow",
+            "overflowX",
+            "overflowY",
+            "padding",
+            "paddingX",
+            "paddingY",
+            "ref",
+            "rowGap",
+            "rows",
+            "width"
+          ],
+          "statics": []
+        },
+        "Icon": {
+          "props": [
+            "ink",
+            "size"
+          ],
+          "statics": []
+        },
+        "IconButton": {
+          "props": [
+            "accent",
+            "aria-label",
+            "aria-labelledby",
+            "as",
+            "badge",
+            "children",
+            "className",
+            "disabled",
+            "fill",
+            "iconSize",
+            "ref",
+            "selected",
+            "shadow",
+            "shape",
+            "size",
+            "variant"
+          ],
+          "statics": []
+        },
+        "Inline": {
+          "props": [
+            "align",
+            "as",
+            "children",
+            "className",
+            "columnGap",
+            "gap",
+            "height",
+            "hideBelow",
+            "justify",
+            "maxHeight",
+            "maxWidth",
+            "minHeight",
+            "minWidth",
+            "overflow",
+            "overflowX",
+            "overflowY",
+            "padding",
+            "paddingX",
+            "paddingY",
+            "ref",
+            "rowGap",
+            "width",
+            "wrap"
+          ],
+          "statics": []
+        },
+        "Label": {
+          "props": [
+            "className"
+          ],
+          "statics": []
+        },
+        "Link": {
+          "props": [
+            "as",
+            "children",
+            "className",
+            "ref",
+            "underline"
+          ],
+          "statics": []
+        },
+        "LiveRegion": {
+          "props": [
+            "atomic",
+            "politeness"
+          ],
+          "statics": []
+        },
+        "Marker": {
+          "props": [
+            "className"
+          ],
+          "statics": []
+        },
+        "Menu": {
+          "props": [
+            "children",
+            "defaultOpen",
+            "onOpenChange",
+            "open"
+          ],
+          "statics": [
+            "CheckItem",
+            "Content",
+            "Divider",
+            "Heading",
+            "Item",
+            "Trigger"
+          ]
+        },
+        "Notice": {
+          "props": [
+            "action",
+            "className",
+            "data-testid",
+            "icon",
+            "live",
+            "title",
+            "tone",
+            "toneLabel"
+          ],
+          "statics": []
+        },
+        "PageHeader": {
+          "props": [
+            "actions",
+            "back",
+            "className",
+            "data-testid",
+            "description",
+            "eyebrow",
+            "level",
+            "meta",
+            "title",
+            "titleAs"
+          ],
+          "statics": []
+        },
+        "Pager": {
+          "props": [
+            "as",
+            "boundary",
+            "className",
+            "data-testid",
+            "defaultPage",
+            "label",
+            "linkProps",
+            "nextLabel",
+            "onPageChange",
+            "page",
+            "pageLabel",
+            "pages",
+            "previousLabel",
+            "shape",
+            "siblings",
+            "size"
+          ],
+          "statics": []
+        },
+        "Paint": {
+          "props": [
+            "accent",
+            "as",
+            "children",
+            "className",
+            "fill",
+            "height",
+            "hideBelow",
+            "hoverable",
+            "maxHeight",
+            "maxWidth",
+            "minHeight",
+            "minWidth",
+            "overflow",
+            "overflowX",
+            "overflowY",
+            "padding",
+            "paddingX",
+            "paddingY",
+            "ref",
+            "selected",
+            "shadow",
+            "variant",
+            "width"
+          ],
+          "statics": []
+        },
+        "Panel": {
+          "props": [
+            "actions",
+            "border",
+            "children",
+            "className",
+            "collapsible",
+            "data-testid",
+            "defaultOpen",
+            "flush",
+            "icon",
+            "onOpenChange",
+            "open",
+            "shadow",
+            "title",
+            "titleAs"
+          ],
+          "statics": []
+        },
+        "PaperProvider": {
+          "props": [
+            "children",
+            "color",
+            "controlShape",
+            "defaultTheme",
+            "layout",
+            "locale",
+            "messages",
+            "opacity",
+            "palette",
+            "shadow",
+            "shape",
+            "storageKey",
+            "typography"
+          ],
+          "statics": []
+        },
+        "Portal": {
+          "props": [
+            "children",
+            "container",
+            "opener",
+            "topLayer"
+          ],
+          "statics": []
+        },
+        "Pressable": {
+          "props": [
+            "allowTextSelection",
+            "as",
+            "cancelOnPointerExit",
+            "children",
+            "disabled",
+            "focusable",
+            "motion",
+            "onPress",
+            "onPressChange",
+            "onPressEnd",
+            "onPressStart",
+            "onPressUp",
+            "preventFocusOnPress",
+            "ref"
+          ],
+          "statics": []
+        },
+        "Progress": {
+          "props": [
+            "accent",
+            "aria-label",
+            "aria-labelledby",
+            "className",
+            "max",
+            "size",
+            "value",
+            "variant"
+          ],
+          "statics": []
+        },
+        "Radio": {
+          "props": [
+            "className",
+            "size",
+            "status"
+          ],
+          "statics": []
+        },
+        "RangeCalendar": {
+          "props": [
+            "className",
+            "data-testid",
+            "defaultValue",
+            "disabled",
+            "firstDayOfWeek",
+            "focusOnMount",
+            "isDateUnavailable",
+            "marked",
+            "max",
+            "min",
+            "onValueChange",
+            "shape",
+            "size",
+            "value"
+          ],
+          "statics": []
+        },
+        "RovingFocus": {
+          "props": [
+            "as",
+            "children",
+            "currentValue",
+            "defaultCurrentValue",
+            "dir",
+            "disabled",
+            "loop",
+            "onCurrentValueChange",
+            "orientation",
+            "ref"
+          ],
+          "statics": [
+            "Item"
+          ]
+        },
+        "Scroll": {
+          "props": [
+            "as",
+            "label"
+          ],
+          "statics": []
+        },
+        "SegmentControl": {
+          "props": [
+            "children",
+            "className",
+            "defaultValue",
+            "dir",
+            "disabled",
+            "fullWidth",
+            "onValueChange",
+            "shape",
+            "size",
+            "value",
+            "variant"
+          ],
+          "statics": [
+            "Item"
+          ]
+        },
+        "Select": {
+          "props": [
+            "children",
+            "className",
+            "data-testid",
+            "fill",
+            "fontSize",
+            "shadow",
+            "shape",
+            "size",
+            "status",
+            "style",
+            "variant"
+          ],
+          "statics": [
+            "Group",
+            "Option"
+          ]
+        },
+        "Selectable": {
+          "props": [
+            "as",
+            "children",
+            "current",
+            "defaultSelected",
+            "disabled",
+            "onSelectedChange",
+            "ref",
+            "role",
+            "selected"
+          ],
+          "statics": []
+        },
+        "SelectableGroup": {
+          "props": [
+            "as",
+            "children",
+            "currentValue",
+            "defaultCurrentValue",
+            "defaultSelectedValues",
+            "dir",
+            "disabled",
+            "loop",
+            "onChange",
+            "onCurrentValueChange",
+            "onSelectedValuesChange",
+            "orientation",
+            "ref",
+            "selectedValues",
+            "selectionMode",
+            "selectionRequired"
+          ],
+          "statics": [
+            "Item"
+          ]
+        },
+        "SettingRow": {
+          "props": [
+            "children",
+            "className",
+            "data-testid",
+            "description",
+            "disabled",
+            "id",
+            "label",
+            "orientation",
+            "required"
+          ],
+          "statics": [
+            "List"
+          ]
+        },
+        "Sidebar": {
+          "props": [
+            "children",
+            "className",
+            "collapseBelow",
+            "defaultOpen",
+            "label",
+            "offset",
+            "onOpenChange",
+            "open",
+            "size",
+            "width"
+          ],
+          "statics": [
+            "Divider",
+            "Footer",
+            "Group",
+            "Item"
+          ]
+        },
+        "Slider": {
+          "props": [
+            "className",
+            "defaultValue",
+            "max",
+            "min",
+            "onValueCommit",
+            "origin",
+            "size",
+            "status",
+            "value"
+          ],
+          "statics": []
+        },
+        "Spinner": {
+          "props": [
+            "className",
+            "decorative",
+            "ink",
+            "label",
+            "size"
+          ],
+          "statics": []
+        },
+        "Stack": {
+          "props": [
+            "align",
+            "as",
+            "children",
+            "className",
+            "gap",
+            "height",
+            "hideBelow",
+            "justify",
+            "maxHeight",
+            "maxWidth",
+            "minHeight",
+            "minWidth",
+            "overflow",
+            "overflowX",
+            "overflowY",
+            "padding",
+            "paddingX",
+            "paddingY",
+            "ref",
+            "width"
+          ],
+          "statics": []
+        },
+        "Stat": {
+          "props": [
+            "className",
+            "data-testid",
+            "label",
+            "note",
+            "size",
+            "tone",
+            "unit",
+            "value"
+          ],
+          "statics": [
+            "Group"
+          ]
+        },
+        "Surface": {
+          "props": [
+            "as",
+            "border",
+            "children",
+            "className",
+            "elevation",
+            "fill",
+            "height",
+            "hideBelow",
+            "hoverable",
+            "maxHeight",
+            "maxWidth",
+            "minHeight",
+            "minWidth",
+            "overflow",
+            "overflowX",
+            "overflowY",
+            "padding",
+            "paddingX",
+            "paddingY",
+            "radius",
+            "ref",
+            "selected",
+            "shadow",
+            "theme",
+            "top",
+            "width"
+          ],
+          "statics": []
+        },
+        "Switch": {
+          "props": [
+            "className",
+            "size",
+            "status"
+          ],
+          "statics": []
+        },
+        "Table": {
+          "props": [
+            "children",
+            "className",
+            "data-testid",
+            "density",
+            "inset",
+            "maxHeight",
+            "stickyHeader",
+            "style"
+          ],
+          "statics": [
+            "Body",
+            "Cell",
+            "Head",
+            "Header",
+            "Row"
+          ]
+        },
+        "Tabs": {
+          "props": [
+            "activation",
+            "className",
+            "data-testid",
+            "defaultValue",
+            "onValueChange",
+            "size",
+            "value",
+            "variant"
+          ],
+          "statics": [
+            "List",
+            "Panel",
+            "Tab"
+          ]
+        },
+        "Text": {
+          "props": [
+            "as",
+            "children",
+            "className",
+            "family",
+            "ink",
+            "numeric",
+            "ref",
+            "strong",
+            "truncate",
+            "variant"
+          ],
+          "statics": []
+        },
+        "Textarea": {
+          "props": [
+            "autosize",
+            "className",
+            "fill",
+            "fontSize",
+            "shadow",
+            "shape",
+            "size",
+            "status",
+            "variant"
+          ],
+          "statics": []
+        },
+        "Toast": {
+          "props": [
+            "children",
+            "className",
+            "data-testid",
+            "dismissLabel",
+            "duration",
+            "label",
+            "max",
+            "placement"
+          ],
+          "statics": []
+        },
+        "Toolbar": {
+          "props": [
+            "className",
+            "data-testid",
+            "dir",
+            "orientation",
+            "size"
+          ],
+          "statics": [
+            "Button",
+            "Divider",
+            "Group"
+          ]
+        },
+        "Tooltip": {
+          "props": [
+            "children",
+            "closeDelay",
+            "defaultOpen",
+            "disabled",
+            "onOpenChange",
+            "open",
+            "openDelay",
+            "placement"
+          ],
+          "statics": [
+            "Content",
+            "Trigger"
+          ]
+        },
+        "VisuallyHidden": {
+          "props": [
+            "as",
+            "disabled",
+            "focusable"
+          ],
+          "statics": []
+        }
+      }
     },
     "./tokens": {
       "values": [

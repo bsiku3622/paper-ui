@@ -1,5 +1,6 @@
-import { Icon, IconButton, Tooltip, type TooltipProps } from "@studio-baeks/paper-ui";
+import { IconButton, Tooltip, type TooltipProps } from "@studio-baeks/paper-ui";
 
+import { glyph } from "../demo";
 import { boolControl, defineSpec, enumControl, flag, local, pick, sample } from "../schema";
 import { pick as inLocale } from "../../../site/locale";
 
@@ -43,7 +44,7 @@ export default defineSpec({
         disabled={flag(state, "disabled")}
       >
         <IconButton as={Tooltip.Trigger} aria-label={w.label} variant="hairline">
-          <Icon><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" /></Icon>
+          {glyph.file}
         </IconButton>
         <Tooltip.Content>{w.text}</Tooltip.Content>
       </Tooltip>

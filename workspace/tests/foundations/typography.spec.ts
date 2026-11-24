@@ -361,23 +361,26 @@ test.describe("what line breaking leaves to the shell", () => {
     expect(errors).toEqual([]);
   });
 
-  test("below md the GNB puts its links on a second row instead of breaking them per character", async ({ page }) => {
+  test("below md the GNB moves into the menu drawer, and from md up it stays on the header row without breaking a link", async ({ page }) => {
     const { md } = LAYOUT_SOURCE.breakpoint;
+    const row = roleDp(tokens.shape.control.height.sm) + roleDp(tokens.shape.inset.lg) * 2;
     for (const width of [1440, md + 1, md, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/docs");
       const header = page.getByRole("banner");
       const links = page.getByRole("navigation", { name: "주요 메뉴" });
+      const height = (await header.boundingBox())!.height;
+      expect(height, `${width}: the header is one row`).toBe(row);
+      expect(await header.evaluate((element) => element.scrollWidth <= element.clientWidth), `${width}: the header holds its content`).toBe(true);
+      if (width < md) {
+        await expect(links, `${width}: the links live in the drawer`).toBeHidden();
+        continue;
+      }
       await expect(links).toBeVisible();
       const brand = (await page.getByRole("link", { name: "Paper UI 홈" }).boundingBox())!;
       const line = (await links.boundingBox())!;
-      const stacked = width <= md;
-      expect(line.y >= brand.y + brand.height - 1, `${width}: links on their own row`).toBe(stacked);
+      expect(line.y < brand.y + brand.height - 1, `${width}: links on the brand row`).toBe(true);
       for (const link of await links.getByRole("link").all()) expect((await link.boundingBox())!.height, `${width}: no link wraps`).toBeLessThanOrEqual(line.height);
-      const height = (await header.boundingBox())!.height;
-      const row = roleDp(tokens.shape.control.height.sm) + roleDp(tokens.shape.inset.lg) * 2;
-      expect(stacked ? height > row : height === row, `${width}: header height ${height}`).toBe(true);
-      expect(await header.evaluate((element) => element.scrollWidth <= element.clientWidth), `${width}: the header holds its content`).toBe(true);
     }
   });
 

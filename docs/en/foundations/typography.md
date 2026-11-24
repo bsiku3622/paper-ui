@@ -21,7 +21,7 @@ Sizes and leading use the actual px value as the name (`fontSize.14`), so that d
 
 **The one declared exception to the fixed ladder is `hero`.** The size of `hero` is `clamp(2.75rem, 5.2vw, 4.75rem)`, which grows between 44px and 76px with the viewport width, and its leading is not px but a unitless ratio of 1.12. Only the one place whose size must vary with the screen width, like the headline on a landing page's first screen, uses this exception. All other sizes and leading are fixed px values.
 
-On a screen narrower than 923px (a phone is one), `hero` can render smaller than `headline` (48). The floor of `hero` is 44px, so below a width of 846px it stays at 44px. This inversion is stated here, not hidden. Raising the floor would change the rendered sizes that the Overview reads and the golden values together, so the current floor stays.
+On a narrow screen (a phone is one), `hero` can render smaller than `headline` (48). `hero` grows with 5.2% of the screen width and never shrinks below its 44px floor, so on a still narrower screen it stays at 44px. This inversion is stated here, not hidden. Raising the floor would change the rendered sizes that the Overview reads and the golden values together, so the current floor stays.
 
 ## Typefaces
 

@@ -13,7 +13,7 @@ Toolbar is a row of same-looking buttons set out in groups. Twenty buttons are s
 | --- | --- | --- |
 | `orientation` | `horizontal` · `vertical` | `horizontal` |
 | `size` | The control size of every `Toolbar.Button` | `sm` |
-| `Toolbar.Button` `icon` | A picture before the text. Without text (`children`) the button is an icon button and `aria-label` is required | none |
+| `Toolbar.Button` `icon` | A picture before the text. Without text (`children`) the button is an icon button and a name (`aria-label` or `aria-labelledby`) is required | none |
 | `Toolbar.Button` `selected` | The pressed state. It puts `aria-pressed` on the button | none (no pressed state) |
 | `Toolbar.Button` `variant` · `shape` | The same axes as Button | `ghost` · `rounded` |
 

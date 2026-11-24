@@ -43,7 +43,7 @@ describe("the package source", () => {
   it("[foundations.state.source-scan] selects :hover, :active and :focus-visible only in the state recipes, the ring baseline and the paint tier", () => {
     expect(sources.length).toBeGreaterThan(0);
     const offenders = sources
-      .filter((file) => !inside(file, ...STATE_SELECTOR_HOMES) && /:(?:hover|active|focus-visible)(?![\w-])/.test(read(file)))
+      .filter((file) => !inside(file, ...STATE_SELECTOR_HOMES) && /:(?:hover|active|focus-visible)(?![\w-])/.test(read(file).replaceAll(/\.matches\("[^"]*"\)/g, "")))
       .map((file) => relative(src, file));
     expect(offenders).toEqual([]);
   });

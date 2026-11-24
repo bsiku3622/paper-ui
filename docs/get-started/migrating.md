@@ -25,7 +25,7 @@
 | `Progress` · `ProgressProps` | Atom | 네이티브 `<progress>`로 그린 진행 막대입니다. `value`가 없으면 맥동하는 미정 진행입니다 | [Progress](../atoms/README.md#progress) |
 | `PROGRESS_VARIANTS` · `ProgressVariant` | Foundations | 진행 막대의 두 모습(`track` · `line`) 어휘입니다 | [Progress](../atoms/README.md#progress) |
 | `FileTrigger` · `FileTriggerProps` | Primitive | 누르면 파일 선택창을 여는 부품입니다. `onFiles`가 `File` 배열을 받습니다 | [Press](../primitives/press.md#filetrigger) |
-| `Scroll` · `ScrollProps` · `useOverflowing` | Primitive | 넘칠 때만 Tab 정지와 이름 있는 `region`이 되는 스크롤 상자와 그 측정 훅입니다 | [A11y](../primitives/a11y.md#scroll) |
+| `Scroll` · `ScrollProps` · `useOverflowing` · `OverflowingOptions` · `OverflowingResult` | Primitive | 넘칠 때만 Tab 정지와 이름 있는 `region`이 되는 스크롤 상자와 그 측정 훅입니다 | [A11y](../primitives/a11y.md#scroll) |
 | `isTextEntryTarget` | Primitive | 이벤트 대상이 키 입력을 글자로 받는 자리인지 알려 주는 함수입니다. 전역 단축키가 입력 안에서 비켜설 때 씁니다 | [A11y](../primitives/a11y.md#글자를-받는-자리) |
 | `FileDrop` · `FileDropProps` · `FileDropState` | Primitive | 끌어 온 파일을 받는 부품으로 `FileTrigger`의 짝입니다 | [Drag](../primitives/drag.md#filedrop) |
 | `Notice` · `NoticeProps` | Molecule | 자리에 남는 한 줄 안내입니다. tone이 role을 정합니다 | [Notice](../molecules/notice.md) |
@@ -42,6 +42,7 @@
 | `Pager` · `PagerProps` | Molecule | 쪽 수를 아는 목록의 쪽 이동입니다. 번호는 자리 수가 정해진 창으로 보입니다 | [Pager](../molecules/pager.md) |
 | `Avatar` · `AvatarProps` · `AvatarGroupProps` | Molecule | 사람이나 대상의 표식입니다. `Avatar.Group`이 넘치는 수를 칩 하나로 줄입니다 | [Avatar](../molecules/avatar.md) |
 | `ConfirmDialog` · `ConfirmDialogProps` | Molecule | `Dialog` 위의 예·아니오 확인입니다. 기다리는 동안의 잠금과 실패한 한 줄을 갖춥니다 | [ConfirmDialog](../molecules/confirm-dialog.md) |
+| `WEEKDAYS` · `Weekday` | Foundations | 한 주가 시작하는 요일(`sun` · `mon` · … · `sat`) 어휘입니다. 날짜 부품의 `firstDayOfWeek`가 받습니다 | [DatePicker](../components/date-picker.md) |
 
 이미 있던 이름에 새로 생긴 자리도 하나 있습니다. `Droppable`의 `getDropOperation`이 받는 `DragTypes`에 `hasFiles`가 더해졌습니다. 드래그가 파일을 싣고 있는지를 알려 주며, 파일의 종류를 드래그 도중에 알려 주지 않는 엔진에서도 같은 답을 줍니다([Drag](../primitives/drag.md)).
 

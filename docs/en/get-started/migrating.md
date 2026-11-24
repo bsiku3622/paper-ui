@@ -25,7 +25,7 @@ The types beside a name are the ones exported in the same place. Every name in t
 | `Progress` · `ProgressProps` | Atom | A progress bar drawn by the native `<progress>`. Without `value` it is an open-ended progress that pulses | [Progress](../atoms/README.md#progress) |
 | `PROGRESS_VARIANTS` · `ProgressVariant` | Foundations | The vocabulary of the two looks of a progress bar (`track`, `line`) | [Progress](../atoms/README.md#progress) |
 | `FileTrigger` · `FileTriggerProps` | Primitive | A part that opens the file chooser when pressed. `onFiles` receives an array of `File` | [Press](../primitives/press.md#filetrigger) |
-| `Scroll` · `ScrollProps` · `useOverflowing` | Primitive | A scroll box that is a Tab stop and a named `region` only while it overflows, and the hook that measures it | [A11y](../primitives/a11y.md#scroll) |
+| `Scroll` · `ScrollProps` · `useOverflowing` · `OverflowingOptions` · `OverflowingResult` | Primitive | A scroll box that is a Tab stop and a named `region` only while it overflows, and the hook that measures it | [A11y](../primitives/a11y.md#scroll) |
 | `isTextEntryTarget` | Primitive | A function that tells whether an event target takes key presses as text, for a global shortcut to step aside inside an input | [A11y](../primitives/a11y.md#where-typing-goes) |
 | `FileDrop` · `FileDropProps` · `FileDropState` | Primitive | A part that receives dragged-in files, the twin of `FileTrigger` | [Drag](../primitives/drag.md#filedrop) |
 | `Notice` · `NoticeProps` | Molecule | One inline message that stays in its place. The tone decides the role | [Notice](../molecules/notice.md) |
@@ -42,6 +42,7 @@ The types beside a name are the ones exported in the same place. Every name in t
 | `Pager` · `PagerProps` | Molecule | Moving between the pages of a list whose page count you know. The numbers show as a window with a fixed number of slots | [Pager](../molecules/pager.md) |
 | `Avatar` · `AvatarProps` · `AvatarGroupProps` | Molecule | The mark of a person or a thing. `Avatar.Group` folds the overflow into one chip | [Avatar](../molecules/avatar.md) |
 | `ConfirmDialog` · `ConfirmDialogProps` | Molecule | A yes/no confirmation on `Dialog`. It brings a lock while it waits and one line for a failure | [ConfirmDialog](../molecules/confirm-dialog.md) |
+| `WEEKDAYS` · `Weekday` | Foundations | The vocabulary of the day a week starts on (`sun`, `mon`, …, `sat`). The date parts' `firstDayOfWeek` takes it | [DatePicker](../components/date-picker.md) |
 
 One existing name gained a member. `DragTypes`, which a `Droppable`'s `getDropOperation` receives, now has `hasFiles`. It says whether the drag carries files, and it answers the same even in engines that do not list the kinds of the files during the drag ([Drag](../primitives/drag.md)).
 

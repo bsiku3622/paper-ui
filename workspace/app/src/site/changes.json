@@ -95,6 +95,13 @@
         "docs/en/components/toolbar.md"
       ]
     },
+    "/docs/components/tooltip": {
+      "status": "new",
+      "files": [
+        "docs/components/tooltip.md",
+        "docs/en/components/tooltip.md"
+      ]
+    },
     "/docs/foundations": {
       "status": "mod",
       "files": [
@@ -481,6 +488,7 @@
       "status": "mod",
       "files": [
         "workspace/app/src/playground/registry/entries/draggable.tsx",
+        "workspace/packages/paper-ui/src/primitives/drag/Draggable.tsx",
         "workspace/packages/paper-ui/src/primitives/drag/useDraggable.ts"
       ]
     },
@@ -547,6 +555,7 @@
         "docs/en/primitives/field.md",
         "docs/primitives/field.md",
         "workspace/app/src/playground/registry/entries/form-field.tsx",
+        "workspace/packages/paper-ui/src/primitives/field/FormField.css.ts",
         "workspace/packages/paper-ui/src/primitives/field/FormField.tsx"
       ]
     },
@@ -874,7 +883,9 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
-        "workspace/app/src/playground/registry/entries/textarea.tsx"
+        "workspace/app/src/playground/registry/entries/textarea.tsx",
+        "workspace/packages/paper-ui/src/atoms/Textarea.css.ts",
+        "workspace/packages/paper-ui/src/atoms/Textarea.tsx"
       ]
     },
     "/playground/theme": {
@@ -900,6 +911,16 @@
         "docs/en/components/toolbar.md",
         "workspace/app/src/playground/registry/entries/toolbar.tsx",
         "workspace/packages/paper-ui/src/components/Toolbar.tsx"
+      ]
+    },
+    "/playground/tooltip": {
+      "status": "new",
+      "files": [
+        "docs/components/tooltip.md",
+        "docs/en/components/tooltip.md",
+        "workspace/app/src/playground/registry/entries/tooltip.tsx",
+        "workspace/packages/paper-ui/src/components/Tooltip.css.ts",
+        "workspace/packages/paper-ui/src/components/Tooltip.tsx"
       ]
     },
     "/playground/visually-hidden": {
@@ -1067,6 +1088,7 @@
     "workspace/fixtures/harness/src/cases/dialog.tsx",
     "workspace/fixtures/harness/src/cases/exports.tsx",
     "workspace/fixtures/harness/src/cases/forced.tsx",
+    "workspace/fixtures/harness/src/cases/forms.tsx",
     "workspace/fixtures/harness/src/cases/menu.tsx",
     "workspace/fixtures/harness/src/cases/molecules.tsx",
     "workspace/fixtures/harness/src/cases/molecules/avatar.tsx",
@@ -1086,6 +1108,7 @@
     "workspace/fixtures/harness/src/cases/tabs.tsx",
     "workspace/fixtures/harness/src/cases/toast.tsx",
     "workspace/fixtures/harness/src/cases/toolbar.tsx",
+    "workspace/fixtures/harness/src/cases/tooltip.tsx",
     "workspace/fixtures/harness/src/main.tsx",
     "workspace/package.json",
     "workspace/packages/paper-ui/CHANGELOG.md",
@@ -1093,6 +1116,7 @@
     "workspace/packages/paper-ui/api/size-budget.json",
     "workspace/packages/paper-ui/api/surface.json",
     "workspace/packages/paper-ui/package.json",
+    "workspace/packages/paper-ui/src/api.test.ts",
     "workspace/packages/paper-ui/src/atoms/Button.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Checkbox.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Divider.test.tsx",
@@ -1123,6 +1147,7 @@
     "workspace/packages/paper-ui/src/components/Tabs.test.tsx",
     "workspace/packages/paper-ui/src/components/Toast.test.tsx",
     "workspace/packages/paper-ui/src/components/Toolbar.test.tsx",
+    "workspace/packages/paper-ui/src/components/Tooltip.test.tsx",
     "workspace/packages/paper-ui/src/components/contract.test.tsx",
     "workspace/packages/paper-ui/src/index.ts",
     "workspace/packages/paper-ui/src/internal/aria/i18n.tsx",
@@ -1135,6 +1160,7 @@
     "workspace/packages/paper-ui/src/internal/render-target.ts",
     "workspace/packages/paper-ui/src/internal/useAriaDrop.test.tsx",
     "workspace/packages/paper-ui/src/internal/useAriaPress.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useAutosize.ts",
     "workspace/packages/paper-ui/src/internal/useControllableState.test.tsx",
     "workspace/packages/paper-ui/src/internal/useControllableState.ts",
     "workspace/packages/paper-ui/src/internal/useFormReset.ts",
@@ -1159,6 +1185,8 @@
     "workspace/packages/paper-ui/src/molecules/orders.test.ts",
     "workspace/packages/paper-ui/src/primitives/a11y.test.tsx",
     "workspace/packages/paper-ui/src/primitives/a11y/Scroll.test.tsx",
+    "workspace/packages/paper-ui/src/primitives/a11y/textEntry.test.tsx",
+    "workspace/packages/paper-ui/src/primitives/a11y/textEntry.ts",
     "workspace/packages/paper-ui/src/primitives/composition.test.ts",
     "workspace/packages/paper-ui/src/primitives/drag/FileDrop.test.tsx",
     "workspace/packages/paper-ui/src/primitives/float/nestElevation.ts",
@@ -1167,6 +1195,7 @@
     "workspace/packages/paper-ui/src/primitives/naming.test.ts",
     "workspace/packages/paper-ui/src/primitives/paint.test.tsx",
     "workspace/packages/paper-ui/src/styles/motion.css.ts",
+    "workspace/packages/paper-ui/src/styles/states.test.ts",
     "workspace/packages/paper-ui/src/theme/PaperProvider.tsx",
     "workspace/packages/paper-ui/src/theme/provider.test.tsx",
     "workspace/packages/paper-ui/src/theme/scope.test.tsx",
@@ -1222,6 +1251,7 @@
     "workspace/tests/app/sidebar-fold.spec.ts",
     "workspace/tests/atoms/focus.spec.ts",
     "workspace/tests/atoms/forced-colors.spec.ts",
+    "workspace/tests/atoms/forms.spec.ts",
     "workspace/tests/atoms/progress.spec.ts",
     "workspace/tests/atoms/rtl.spec.ts",
     "workspace/tests/atoms/select.spec.ts",
@@ -1239,10 +1269,12 @@
     "workspace/tests/components/tabs.spec.ts",
     "workspace/tests/components/toast.spec.ts",
     "workspace/tests/components/toolbar.spec.ts",
+    "workspace/tests/components/tooltip.spec.ts",
     "workspace/tests/dist/consumer.spec.ts",
     "workspace/tests/dist/stylesheet.spec.ts",
     "workspace/tests/foundations/shape.spec.ts",
     "workspace/tests/foundations/theme.spec.ts",
+    "workspace/tests/foundations/typography.spec.ts",
     "workspace/tests/install/layers.spec.ts",
     "workspace/tests/molecules/avatar-forced-colors.spec.ts",
     "workspace/tests/molecules/avatar.spec.ts",
@@ -1257,17 +1289,240 @@
     "workspace/tests/molecules/stat.spec.ts",
     "workspace/tests/primitives/a11y.spec.ts",
     "workspace/tests/primitives/control.spec.ts",
+    "workspace/tests/primitives/file-drop.spec.ts",
+    "workspace/tests/primitives/file-trigger.spec.ts",
     "workspace/tests/primitives/interaction.spec.ts",
     "workspace/tests/primitives/paint.spec.ts",
     "workspace/tests/primitives/scroll.spec.ts",
     "workspace/tests/support/harness.ts",
     "workspace/tests/support/keyboard.ts",
     "workspace/tests/support/layers.ts",
+    "workspace/tests/support/mode.ts",
     "workspace/tests/support/style.ts",
     "workspace/tests/support/system-colors.ts",
     "workspace/tsconfig.base.json"
   ],
   "commits": [
+    {
+      "hash": "1614ba6b",
+      "subject": "test: follow the one-row phone header"
+    },
+    {
+      "hash": "e05b5fb8",
+      "subject": "test: turn required on before checking relations"
+    },
+    {
+      "hash": "3f61bfdb",
+      "subject": "chore: refresh the change data"
+    },
+    {
+      "hash": "4e8fd9e8",
+      "subject": "docs: name rules and overflowing types after merges"
+    },
+    {
+      "hash": "586fc592",
+      "subject": "fix: correct the English primitives total"
+    },
+    {
+      "hash": "aa9fa338",
+      "subject": "fix: scan selectors, not focus-visible queries"
+    },
+    {
+      "hash": "aeca2947",
+      "subject": "fix: gate docs hover rules and reuse a glyph"
+    },
+    {
+      "hash": "665b8bea",
+      "subject": "chore: regenerate records after merges"
+    },
+    {
+      "hash": "985bd1d5",
+      "subject": "test: skip heading anchors and tolerate badges"
+    },
+    {
+      "hash": "2f48e404",
+      "subject": "fix: tooltip reads keyboard focus from the hook"
+    },
+    {
+      "hash": "d5d0028b",
+      "subject": "docs: list new exports, drop derived widths"
+    },
+    {
+      "hash": "54a0603c",
+      "subject": "fix: settle scroll and calendar registry rows"
+    },
+    {
+      "hash": "278ab4b8",
+      "subject": "fix: publish the overflowing hook types"
+    },
+    {
+      "hash": "14e88ec7",
+      "subject": "chore: regenerate records after merges"
+    },
+    {
+      "hash": "6af62b48",
+      "subject": "test: keep one cross-engine list after merges"
+    },
+    {
+      "hash": "6eb236df",
+      "subject": "Merge branch 'wp/rec-api-build' into dev/overnight"
+    },
+    {
+      "hash": "51c2c608",
+      "subject": "Merge branch 'wp/rec-tests-tooling' into dev/overnight"
+    },
+    {
+      "hash": "6f6550d7",
+      "subject": "Merge branch 'wp/rec-names' into dev/overnight"
+    },
+    {
+      "hash": "593ee09f",
+      "subject": "Merge branch 'wp/rec-atoms-forms' into dev/overnight"
+    },
+    {
+      "hash": "957e71b8",
+      "subject": "Merge branch 'wp/rec-cmp-tooltip' into dev/overnight"
+    },
+    {
+      "hash": "bc421b62",
+      "subject": "chore: drop comment above splitRow"
+    },
+    {
+      "hash": "3792ec21",
+      "subject": "fix: keep Textarea height when autosize is off"
+    },
+    {
+      "hash": "49afeae3",
+      "subject": "fix: give bare tooltip trigger type button"
+    },
+    {
+      "hash": "62638280",
+      "subject": "docs: add tooltip changelog bullets"
+    },
+    {
+      "hash": "0eefe0e1",
+      "subject": "docs: add tooltip page and float role notes"
+    },
+    {
+      "hash": "7f33ae16",
+      "subject": "feat: add tooltip playground entry"
+    },
+    {
+      "hash": "bb1eaae1",
+      "subject": "test: add tooltip harness case and spec"
+    },
+    {
+      "hash": "00ee0013",
+      "subject": "docs: add isTextEntryTarget to migrating page"
+    },
+    {
+      "hash": "7ad62b00",
+      "subject": "chore: raise stylesheet size budget to 16000"
+    },
+    {
+      "hash": "0ebfa3ec",
+      "subject": "fix: read tooltip delays at render"
+    },
+    {
+      "hash": "f4534719",
+      "subject": "test: cover autosize and FormField group in e2e"
+    },
+    {
+      "hash": "07714ef7",
+      "subject": "feat: connect SegmentControl and mark required in FormField"
+    },
+    {
+      "hash": "b8a39fb8",
+      "subject": "test: move Select option passthrough contract"
+    },
+    {
+      "hash": "95ce5fdc",
+      "subject": "docs: reorder the api record paragraph in install"
+    },
+    {
+      "hash": "4707c3ca",
+      "subject": "docs: note the prop names in the api record"
+    },
+    {
+      "hash": "34dd141c",
+      "subject": "docs: name the titleless parts in the warning"
+    },
+    {
+      "hash": "99329742",
+      "subject": "refactor: tidy name warning call sites"
+    },
+    {
+      "hash": "b7c13777",
+      "subject": "test: note why two proofs compare as they do"
+    },
+    {
+      "hash": "2e56cdc9",
+      "subject": "feat: add Textarea autosize"
+    },
+    {
+      "hash": "2d9c3f94",
+      "subject": "test: drop the until field from its type"
+    },
+    {
+      "hash": "41d12d04",
+      "subject": "test: add dialog and sidebar to cross-engine; drop until"
+    },
+    {
+      "hash": "89fd21fe",
+      "subject": "test: run component specs in dark mode"
+    },
+    {
+      "hash": "b06e5126",
+      "subject": "test: prove no-ops by a later valid action"
+    },
+    {
+      "hash": "e31c060d",
+      "subject": "feat: add tooltip component"
+    },
+    {
+      "hash": "bbedbb93",
+      "subject": "feat: add tooltip role to Floating"
+    },
+    {
+      "hash": "86112d88",
+      "subject": "docs: note shared name warning"
+    },
+    {
+      "hash": "c38a1286",
+      "subject": "feat: warn on unnamed handle and empty dialog title"
+    },
+    {
+      "hash": "5a97a755",
+      "subject": "refactor: share the name warning in panel and sidebar"
+    },
+    {
+      "hash": "f2a81795",
+      "subject": "feat: let the name warning take its own need"
+    },
+    {
+      "hash": "0d07eb27",
+      "subject": "feat: pass Select row props, skip IME keys"
+    },
+    {
+      "hash": "e8dd91e4",
+      "subject": "feat: record prop names and statics in the api test"
+    },
+    {
+      "hash": "9a8f8a05",
+      "subject": "docs: list isTextEntryTarget beside announce"
+    },
+    {
+      "hash": "ed7188cb",
+      "subject": "feat: add isTextEntryTarget"
+    },
+    {
+      "hash": "8e5b876e",
+      "subject": "test: pair the 0.1.6 vocabularies with their maps"
+    },
+    {
+      "hash": "50fb8dba",
+      "subject": "chore: refresh the change data"
+    },
     {
       "hash": "5174dcb4",
       "subject": "Merge branch 'wp/rec-cmp-menu' into dev/overnight"

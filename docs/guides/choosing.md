@@ -17,7 +17,7 @@
 | 날짜 하나 · 기간 | `DatePicker` · `DateRangePicker` | 입력 틀 모습의 단추가 달력을 엽니다. 열어 둔 달력 자체는 `Calendar` · `RangeCalendar`입니다 | [Calendar · DatePicker](../components/date-picker.md) |
 | 파일 고르기 · 끌어 놓기 | `FileTrigger` · `FileDrop` | 같은 `onFiles`를 두 부품에 건네면 한 함수로 끝납니다 | [Press](../primitives/press.md#filetrigger) · [Drag](../primitives/drag.md#filedrop) |
 | 끝을 모르는 진행 | `Spinner` | 얼마나 걸릴지 모를 때 씁니다. 이름은 `label`이 말하고, 주지 않으면 언어별 기본 문구입니다 | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
-| 값이 있는 진행 | `Progress` | `value`가 있으면 채워지고, 주지 않으면 막대 전체가 맥동하는 미정 진행입니다. `aria-label`이 필수입니다 | [Atoms](../atoms/README.md#progress) |
+| 값이 있는 진행 | `Progress` | `value`가 있으면 채워지고, 주지 않으면 막대 전체가 맥동하는 미정 진행입니다. `aria-label`이나 `aria-labelledby`로 이름이 필수입니다 | [Atoms](../atoms/README.md#progress) |
 | 예·아니오로 끝나는 확인 | `ConfirmDialog` | 취소와 확인, 기다리는 동안의 잠금, 실패한 한 줄을 갖추고 있습니다. 되돌릴 수 없는 일은 `tone="danger"`로, 곧 `alertdialog`에 처음 포커스가 취소 버튼입니다 | [ConfirmDialog](../molecules/confirm-dialog.md) |
 | 입력칸이 있거나 단계가 여럿인 대화상자 | `Dialog` | 선택 없이 닫히면 안 되는 확인을 직접 짜려면 `role="alertdialog"`에 `dismissable={false}`와 `keyboardDismissDisabled`를 함께 줍니다 | [Dialog](../components/dialog.md) |
 | 방금 일어난 일을 알렸다 거두기 | `Toast` · `useToast` | 바닥에 쌓였다가 저절로 사라지고, 뜨는 순간 한 번 읽힙니다. 되돌리기 같은 행동 하나를 붙일 수 있습니다 | [Toast](../components/toast.md) |
@@ -39,7 +39,7 @@
 | 컨트롤 곁에 뜨는 짧은 설명 | `Tooltip` | 가리키거나 키보드로 닿으면 열리고 포커스를 가져가지 않습니다. 눌러야 하는 것이 든 층은 Floating이고, 터치 사용자에게도 꼭 필요한 글은 Tooltip에만 두지 않습니다 | [Tooltip](../components/tooltip.md) |
 | 떠서 열리는 작은 패널 | `Floating` | 누르면 여는 popover와 modal입니다. 면 · 여백은 Content가 정합니다 | [Float](../primitives/float.md) |
 | 이동 | `Link` · `<Button as={Link}>` | 문장 안의 이동은 Link, 버튼 모양의 이동은 Button의 `as`로 태그 하나만 그립니다 | [Atoms](../atoms/README.md#as--같은-자리의-역할을-바꾸는-축) |
-| 글자 없는 행동 | `IconButton` | `aria-label`이 필수이고 정사각형을 지킵니다 | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
+| 글자 없는 행동 | `IconButton` | `aria-label`이나 `aria-labelledby`로 이름이 필수이고 정사각형을 지킵니다 | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
 | 문장 안의 강조 · 구분선 · 이름 | `Marker` · `Divider` · `Label` | 형광펜 한 줄, 선 한 줄, label 역할의 글입니다 | [Atoms](../atoms/README.md#목록) |
 
 ## 패키지에 없는 것

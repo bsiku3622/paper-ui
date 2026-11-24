@@ -220,7 +220,7 @@ test("[atoms.link.underline] [atoms.states.hover-table] [atoms.states.atom-table
 
 test("[atoms.link.underline] a link in a documentation page is the Link Atom: underlined at rest, in the link ink, with the Link's corner", async ({ page }) => {
   await page.goto("/docs/atoms");
-  const link = page.getByTestId("prose").locator("a").first();
+  const link = page.getByTestId("prose").locator("p a, td a").first();
   await expect(link).toBeVisible();
   await expectStyle(link, { color: tokens.color.interaction.link, textDecorationLine: "underline", borderTopLeftRadius: tokens.shape.radius.text });
 });

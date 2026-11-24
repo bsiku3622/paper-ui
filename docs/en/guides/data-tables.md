@@ -159,13 +159,13 @@ A row itself is not a Tab stop. If a press on the row opens something, the same 
 
 Loading, an empty list and an error are different states, and each uses a different part.
 
-- **Loading**: a `Progress` without a value shows an open-ended pulse. It needs a name (`aria-label`). The bar is only for the eyes, so also tell it once with `announce` when loading starts. The code above calls it when `status` becomes `loading`.
+- **Loading**: a `Progress` without a value shows an open-ended pulse. It needs a name (`aria-label` or `aria-labelledby`). The bar is only for the eyes, so also tell it once with `announce` when loading starts. The code above calls it when `status` becomes `loading`.
 - **Empty list**: when the filter leaves no result, keep the header and put an `EmptyState` with `size="sm"` in a cell that spans the row. Whether to keep or remove the header is a choice, and the code above keeps it, because the column names left on screen make it readable what is missing. There is one next action (`Clear filters`), and when there was no data from the start, that action becomes "Create new".
 - **Error**: something that could not be loaded is not empty. Write one sentence in the panel with a [Notice](../molecules/notice.md) `tone="error"` and put a retry button in the `action` at its end. A Notice is `role="alert"` by itself when it is an `error`, so you do not announce it separately.
 
 ## Row actions
 
-A row's action is an `IconButton`, and `aria-label` is required. Put the row's name in it so you can tell which row it is. Deleting something that cannot be undone is confirmed by opening a [Dialog](../components/dialog.md) as `role="alertdialog"`. Give `dismissable={false}` and `keyboardDismissDisabled` together so it cannot close without a choice, and deleting one row and deleting in bulk use the same dialog.
+A row's action is an `IconButton`, and a name (`aria-label` or `aria-labelledby`) is required. Put the row's name in it so you can tell which row it is. Deleting something that cannot be undone is confirmed by opening a [Dialog](../components/dialog.md) as `role="alertdialog"`. Give `dismissable={false}` and `keyboardDismissDisabled` together so it cannot close without a choice, and deleting one row and deleting in bulk use the same dialog.
 
 When the delete asks a server and so can fail, [ConfirmDialog](../molecules/confirm-dialog.md) takes the same work off your hands. What the `Dialog` arrangement above made the app hold, that is, the cancel and confirm buttons, the lock while it waits and the one line for a failure, the part already has. `tone="danger"` makes it an `alertdialog` whose initial focus is the cancel button, so one Enter does not delete. Until the promise that `onConfirm` returned settles, the confirm button is `loading` and neither an outside press nor Escape closes it, and if the promise rejects, the dialog stays open and an error line appears so you can try again. Hand the opening button in as `trigger`. The example below is the delete of a single row; bulk delete from the selection toolbar uses its own `ConfirmDialog` whose title carries the count.
 

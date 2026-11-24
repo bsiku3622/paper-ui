@@ -47,8 +47,8 @@ export const copy = style({
   insetBlockStart: tokens.shape.inset.sm,
   insetInlineEnd: tokens.shape.inset.sm,
   opacity: 0,
-  selectors: { [`${codeBlock}:hover &, ${codeBlock}:focus-within &`]: { opacity: 1 } },
-  "@media": { "(hover: none)": { opacity: 1 }, print: { display: "none" } },
+  selectors: { [`${codeBlock}:focus-within &`]: { opacity: 1 } },
+  "@media": { "(hover: hover)": { selectors: { [`${codeBlock}:hover &`]: { opacity: 1 } } }, "(hover: none)": { opacity: 1 }, print: { display: "none" } },
 });
 
 export const anchor = style({
@@ -56,9 +56,8 @@ export const anchor = style({
   opacity: 0,
   textDecoration: "none",
   selectors: { "&:focus-visible": { opacity: 1 } },
-  "@media": { "(hover: none)": { opacity: 1 }, print: { display: "none" } },
+  "@media": { "(hover: hover)": { selectors: { [`${prose} :is(h2, h3):hover > &`]: { opacity: 1 } } }, "(hover: none)": { opacity: 1 }, print: { display: "none" } },
 });
-globalStyle(`${prose} :is(h2, h3):hover > ${anchor}`, { opacity: 1 });
 
 export const tableScroll = style({ overflowX: "auto", margin: `0 0 ${tokens.layout.gap.lg}`, selectors: { "&:focus-visible": focusRing }, "@media": { print: { overflow: "visible" } } });
 globalStyle(`${prose} table`, { width: "100%", borderCollapse: "collapse" });

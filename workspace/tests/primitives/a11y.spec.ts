@@ -77,6 +77,7 @@ test("[primitives.form-field.spacing] [primitives.form-field.status-link] a fiel
 
 test("[primitives.form-field.relations] field labels, descriptions and errors point to the actual native input", async ({ page }) => {
   await page.goto("/playground/form-field");
+  await page.getByRole("switch", { name: /^required/ }).check();
   const input = page.getByRole("textbox", { name: "이메일", exact: true });
   await expect(input).toHaveAccessibleDescription("연락받을 이메일을 입력해주세요.");
   await page.getByText("이메일", { exact: true }).click();

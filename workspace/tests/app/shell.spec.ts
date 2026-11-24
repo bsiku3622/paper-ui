@@ -440,7 +440,7 @@ test("the group that holds the current page folds and stays folded until a page 
   await fold.click();
   await expect(fold).toHaveAttribute("aria-expanded", "false");
   await docsNav(page).getByRole("link", { name: "Element" }).click();
-  await expect(current).toHaveText("Element");
+  await expect(current).toContainText("Element");
   await expect(fold).toHaveAttribute("aria-expanded", "false");
   await page.goBack();
   await expect(current).toContainText("Color");

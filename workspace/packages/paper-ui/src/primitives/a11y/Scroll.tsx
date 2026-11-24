@@ -6,7 +6,10 @@ import { mergeProps, mergeRefs } from "../composition";
 import { useFocusRing } from "./focus";
 import { scrollBox } from "./Scroll.css";
 
-export function useOverflowing(box: RefObject<HTMLElement | null>): boolean {
+export type OverflowingOptions = RefObject<HTMLElement | null>;
+export type OverflowingResult = boolean;
+
+export function useOverflowing(box: OverflowingOptions): OverflowingResult {
   const [overflowing, setOverflowing] = useState(false);
   useEffect(() => {
     const element = box.current;

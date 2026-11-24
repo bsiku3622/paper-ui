@@ -33,7 +33,7 @@ Colour rules live only in the [Paint](paint.md) layer (`primitives/paint/`). Und
 | Layout | Second | Stack · Inline · Grid | — | [Layout](layout.md) |
 | Composition tools (outside the categories) | — | — | mergeProps · mergeRefs · composeEventHandlers | [Composition tools](#composition-tools) |
 
-`Draggable.Handle` is part of Draggable's anatomy and is not counted separately. The composition tools and `announce` · `clearAnnouncements` · `isTextEntryTarget` are not components, so they sit outside the twelve categories above. The total is 23.
+`Draggable.Handle` is part of Draggable's anatomy and is not counted separately. The composition tools and `announce` · `clearAnnouncements` · `isTextEntryTarget` are not components, so they sit outside the twelve categories above. The total is 24.
 
 ## Shared contract
 

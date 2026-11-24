@@ -159,13 +159,13 @@ export function JobsPanel({ jobs, status, retry, remove }: { jobs: Job[]; status
 
 로딩, 빈 목록, 오류는 서로 다른 상태이고 각각 다른 부품을 씁니다.
 
-- **로딩**: 값이 없는 `Progress`가 맥동하는 미정 진행을 보입니다. 이름(`aria-label`)이 필수입니다. 막대는 눈에만 보이므로 시작할 때 `announce`로도 한 번 알립니다. 위 코드는 `status`가 `loading`이 될 때 부릅니다.
+- **로딩**: 값이 없는 `Progress`가 맥동하는 미정 진행을 보입니다. 이름(`aria-label`이나 `aria-labelledby`)이 필수입니다. 막대는 눈에만 보이므로 시작할 때 `announce`로도 한 번 알립니다. 위 코드는 `status`가 `loading`이 될 때 부릅니다.
 - **빈 목록**: 걸러낸 결과가 없을 때는 머리를 그대로 두고 한 칸을 가로지르는 셀에 `EmptyState`를 `size="sm"`로 놓습니다. 머리를 남길지 지울지는 선택이고, 위 코드는 남깁니다. 열의 이름이 남아야 무엇이 없는지가 읽히기 때문입니다. 다음 행동은 하나이고(`Clear filters`), 데이터 자체가 처음부터 없을 때는 그 행동이 "새로 만들기"가 됩니다.
 - **오류**: 불러오지 못한 것은 비어 있는 것이 아닙니다. 패널 안에 [Notice](../molecules/notice.md) `tone="error"`로 한 문장을 쓰고 끝 칸의 `action`에 다시 시도 버튼을 둡니다. Notice는 `error`일 때 스스로 `role="alert"`라서 따로 알리지 않습니다.
 
 ## 행 동작
 
-행의 동작은 `IconButton`이고 `aria-label`이 필수입니다. 어느 행인지 알 수 있도록 이름에 행의 이름을 넣습니다. 되돌릴 수 없는 삭제는 [Dialog](../components/dialog.md)를 `role="alertdialog"`로 열어 확인합니다. `dismissable={false}`와 `keyboardDismissDisabled`를 함께 주어 선택 없이 닫히지 않게 하고, 한 행의 삭제와 일괄 삭제가 같은 대화상자를 씁니다.
+행의 동작은 `IconButton`이고 이름(`aria-label`이나 `aria-labelledby`)이 필수입니다. 어느 행인지 알 수 있도록 이름에 행의 이름을 넣습니다. 되돌릴 수 없는 삭제는 [Dialog](../components/dialog.md)를 `role="alertdialog"`로 열어 확인합니다. `dismissable={false}`와 `keyboardDismissDisabled`를 함께 주어 선택 없이 닫히지 않게 하고, 한 행의 삭제와 일괄 삭제가 같은 대화상자를 씁니다.
 
 삭제가 서버에 요청하는 일이라 실패할 수 있으면 [ConfirmDialog](../molecules/confirm-dialog.md)가 같은 일을 덜어 줍니다. 위 `Dialog` 짜임에서 앱이 직접 쥐던 것, 곧 취소와 확인 두 버튼과 기다리는 동안의 잠금과 실패한 한 줄을 부품이 갖고 있습니다. `tone="danger"`는 `alertdialog`가 되어 처음 포커스가 취소 버튼에 놓이므로 Enter 한 번으로 지워지지 않습니다. `onConfirm`이 돌려준 promise가 끝날 때까지 확인 버튼은 `loading`이고 바깥 누르기와 Escape로는 닫히지 않으며, promise가 거부되면 대화상자가 열린 채 오류 줄이 나타나 다시 시도할 수 있습니다. 여는 단추는 `trigger`로 건네며, 아래 예는 한 행의 삭제입니다. 선택 도구 띠의 일괄 삭제는 제목에 개수를 담은 별도의 `ConfirmDialog`를 씁니다.
 
