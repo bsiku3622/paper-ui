@@ -11,7 +11,7 @@ const WORDS = {
 
 export default defineSpec({
   name: "Slider",
-  blurb: { ko: "범위 안의 값 하나를 끌어서 고릅니다. native range라 끌기 · 방향키 · 폼은 브라우저가 맡고, 막대는 Switch 트랙과 같은 높이입니다. 채워진 부분은 primary의 solid 면이고, 손잡이는 흰 면에 solid 테를 두른 원이고, 지름이 막대 높이입니다. origin을 주면 채움이 그 값에서 손잡이까지 이어집니다.", en: "Chooses one value in a range by dragging. It is a native range, so dragging, arrow keys and forms are the browser's, and the bar has the same height as the Switch track. The filled part is a primary solid face, and the thumb is a circle with a solid ring on a white face whose diameter is the bar height. With origin, the fill runs from that value to the thumb." },
+  blurb: { ko: "범위 안의 값 하나를 끌어서 고릅니다. native range라 끌기 · 방향키 · 폼은 브라우저가 맡고, 막대는 Switch 트랙과 같은 높이입니다. 채워진 부분은 primary의 solid 면이고, 손잡이는 control.thumb 면에 primary solid 테를 두른 원이고, 지름이 막대 높이입니다. origin을 주면 채움이 그 값에서 손잡이까지 이어집니다.", en: "Chooses one value in a range by dragging. It is a native range, so dragging, arrow keys and forms are the browser's, and the bar has the same height as the Switch track. The filled part is a primary solid face, and the thumb is a circle with a primary solid ring on a control.thumb face whose diameter is the bar height. With origin, the fill runs from that value to the thumb." },
   controls: [
     boolControl<SliderProps, "min">("min", false, { example: { ko: "-100", en: "-100" }, type: "number" }),
     boolControl<SliderProps, "max">("max", false, { example: { ko: "200", en: "200" }, type: "number" }),
@@ -26,7 +26,7 @@ export default defineSpec({
     value: "state the sample drives itself as it is used, not a value to choose",
     defaultValue: "the sample starts at its own value",
   },
-  sheet: { strips: [{ key: "size" }, { key: "status" }] },
+  sheet: { strips: [{ key: "size" }, { key: "status" }, { key: "disabled" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     const [min, max, origin] = [flag(state, "min"), flag(state, "max"), flag(state, "origin")];

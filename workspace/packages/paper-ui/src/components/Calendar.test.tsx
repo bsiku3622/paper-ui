@@ -145,6 +145,20 @@ describe("Calendar", () => {
     expect(onValueChange).toHaveBeenCalledWith("2026-12-01");
   });
 
+  it("[components.calendar.keyboard] moves a month back with PageUp and a year with Shift+PageUp and Shift+PageDown, keeping the day", () => {
+    render(<Calendar aria-label="Date" defaultValue="2026-11-15" />);
+    const press = (key: string, init: Record<string, unknown> = {}) => fireEvent.keyDown(document.activeElement!, { key, ...init });
+    act(() => day(/November 15, 2026/).focus());
+    press("PageUp");
+    expect(document.activeElement!.getAttribute("aria-label")).toMatch(/October 15, 2026/);
+    press("PageDown", { shiftKey: true });
+    expect(document.activeElement!.getAttribute("aria-label")).toMatch(/October 15, 2027/);
+    press("PageUp", { shiftKey: true });
+    press("PageUp", { shiftKey: true });
+    expect(document.activeElement!.getAttribute("aria-label")).toMatch(/October 15, 2025/);
+    expect(screen.getAllByText("October 2025").length).toBeGreaterThan(0);
+  });
+
   it("[components.calendar.keyboard] follows a dir ancestor and not the locale when it turns the arrows", () => {
     render(<div dir="rtl"><Calendar aria-label="Date" defaultValue="2026-11-15" /></div>);
     const press = (key: string) => fireEvent.keyDown(document.activeElement!, { key });

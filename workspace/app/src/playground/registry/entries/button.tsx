@@ -18,7 +18,7 @@ export default defineSpec({
     answerControl("strong", "strong takes a boolean: false is the regular weight", { derived: "the preset is already strong, so true changes nothing" }),
     boolControl<ButtonProps, "selected">("selected", false, { type: "boolean", behaviorOnly: "selected shows only on hairline, ghost and muted" }),
     boolControl<ButtonProps, "loading">("loading"),
-    textControl<ButtonProps, "loadingLabel">("loadingLabel", ""),
+    textControl<ButtonProps, "loadingLabel">("loadingLabel", "", { placeholder: { ko: "불러오는 중", en: "Loading" } }),
     boolControl<ButtonProps, "fullWidth">("fullWidth"),
     enumControl<ButtonProps, "gap">("gap", vocab("SPACES"), { rootDefault: "sm", behaviorOnly: "it shows once the button holds an icon beside its label" }),
     enumControl<ButtonProps, "align">("align", vocab("ALIGNS"), { rootDefault: "center" }),

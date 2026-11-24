@@ -5,7 +5,9 @@ const glyph = <Icon><path d="M4 11 12 4l8 7v9H4z" /></Icon>;
 
 export const SidebarCase = () => {
   const [open, setOpen] = useState(false);
-  const width = new URLSearchParams(window.location.search).get("width") === "xl" ? "xl" : "lg";
+  const params = new URLSearchParams(window.location.search);
+  const width = params.get("width") === "xl" ? "xl" : "lg";
+  const longTitle = params.get("title") === "long";
   return (
     <>
       <div style={{ position: "sticky", top: 0, zIndex: 20, display: "flex", alignItems: "center", boxSizing: "border-box", height: "3.5rem", padding: "0 16px", background: "Canvas", borderBottom: "1px solid #ccc" }}>
@@ -19,6 +21,11 @@ export const SidebarCase = () => {
             <Sidebar.Item data-testid="sidebar-first" icon={glyph} current>Dashboard</Sidebar.Item>
             <Sidebar.Item icon={glyph}>Files</Sidebar.Item>
           </Sidebar.Group>
+          {longTitle ? (
+            <Sidebar.Group title="A group title far longer than the rail is wide, so it has to be cut" data-testid="sidebar-long">
+              <Sidebar.Item>Files</Sidebar.Item>
+            </Sidebar.Group>
+          ) : null}
           <Sidebar.Divider />
           <Sidebar.Footer>
             <Select aria-label="Printer" data-testid="sidebar-select"><Select.Option value="a">Ender</Select.Option><Select.Option value="b">Voron</Select.Option></Select>

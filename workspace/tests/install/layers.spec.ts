@@ -1,8 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { openHarness } from "../support/harness";
-
-const SUBLAYERS = ["reset", "theme", "base", "utilities", "components"];
+import { SUBLAYERS } from "../support/layers";
 
 test("[install.layers.app-css-wins] app CSS linked before the package beats its component and state rules", async ({ page }) => {
   await openHarness(page, "layers");

@@ -28,8 +28,8 @@ const FOLDED = { surface: "sunken", into: "canvas" } as const satisfies Record<s
 const FOLDED_TITLE: Bilingual = { ko: "다크에서는 canvas와 같은 단계", en: "In dark, the same step as canvas" };
 
 const DETAIL_WORDS = {
-  ko: { copied: "복사됨", copy: "복사", copyLink: "링크 복사", pin: "고정", copyAs: "복사할 내용", jsxOnly: "JSX", withImports: "가져오기 포함", closeEdit: "코드 편집 닫기", edit: "코드 편집", editor: "컴포넌트 코드 편집", background: "미리보기 배경", backgroundSuffix: "배경", code: "코드", reset: "초기화", none: "토글할 prop 이 없는 컴포넌트입니다. 위 미리보기가 기본 형태입니다." },
-  en: { copied: "Copied", copy: "Copy", copyLink: "Copy link", pin: "Pin", copyAs: "What Copy puts on the clipboard", jsxOnly: "JSX", withImports: "With imports", closeEdit: "Close code editor", edit: "Edit code", editor: "Edit component code", background: "Preview background", backgroundSuffix: "background", code: "Code", reset: "Reset", none: "This component has no props to toggle. The preview above is its default form." },
+  ko: { copied: "복사됨", copy: "복사", copyLink: "링크 복사", pin: "고정", copyAs: "복사할 내용", jsxOnly: "JSX", withImports: "가져오기 포함", closeEdit: "코드 편집 닫기", edit: "코드 편집", editor: "컴포넌트 코드 편집", background: "미리보기 배경", backgroundSuffix: "배경", code: "코드", props: "Props", reset: "초기화", none: "토글할 prop이 없습니다. 위 미리보기가 기본 형태입니다." },
+  en: { copied: "Copied", copy: "Copy", copyLink: "Copy link", pin: "Pin", copyAs: "What Copy puts on the clipboard", jsxOnly: "JSX", withImports: "With imports", closeEdit: "Close code editor", edit: "Edit code", editor: "Edit component code", background: "Preview background", backgroundSuffix: "background", code: "Code", props: "Props", reset: "Reset", none: "There are no props to toggle. The preview above is its default form." },
 } as const satisfies Bilingual<Record<string, string>>;
 
 const CODE_NAME: Bilingual = { ko: "코드", en: "Code" };
@@ -71,7 +71,7 @@ const readCopyImports = (): boolean => {
   }
 };
 
-const CodeBlock = ({ code, imports, onChange, error }: { code: string; imports: () => string; onChange: (code: string) => void; error?: string }) => {
+export const CodeBlock = ({ code, imports, onChange, error }: { code: string; imports: () => string; onChange: (code: string) => void; error?: string }) => {
   const w = useWords(DETAIL_WORDS);
   const scrollLabel = useScrollLabel(CODE_NAME);
   const errorId = useId();
@@ -241,7 +241,7 @@ const DetailView = ({ entry }: { entry: Entry }) => {
         <Surface fill="raised" radius="lg" padding="lg" elevation="sticky" shadow className={s.propsPanel}>
           <Stack gap="lg">
             <Inline justify="between" align="center" wrap gap="xs">
-              <SectionHeading title="Props" variant="label" />
+              <SectionHeading title={w.props} variant="label" />
               <Inline gap="xs" align="center" wrap>
                 <Button variant="muted" size="sm" shape="rounded" onClick={() => setPin({ state, theme: environment.theme })}>{w.pin}</Button>
                 <Button variant="soft" size="sm" shape="rounded" onClick={copyLink}>{copiedLink ? w.copied : w.copyLink}</Button>

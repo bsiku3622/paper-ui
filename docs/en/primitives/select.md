@@ -28,7 +28,7 @@ An example that builds a controlled selectable.
 </Selectable>
 ```
 
-`as` can choose another target and it follows the projection of the [shared contract](README.md#shared-contract). `<Selectable as="div">` gets `role="button"`, tabIndex 0 and `aria-pressed`, and can also be pressed with Enter · Space. When disabled, `data-disabled` is set on the target, and a target that cannot be blocked natively receives neither clicks nor keys.
+`as` can choose another target and it follows the projection of the [shared contract](README.md#shared-contract). `<Selectable as="div">` gets `role="button"`, tabIndex 0 and `aria-pressed`, and can also be pressed with Enter · Space: Enter clicks on key down and Space on key up, as a native button does ([Press](README.md#shared-contract)). When disabled, `data-disabled` is set on the target, and a target that cannot be blocked natively receives neither clicks nor keys.
 
 Selectable is a native button that receives only clicks, so it has no `onPress`, `data-active` or `data-focus-visible`, and in Safari no focus after mouse and touch either. When these are needed, lift it onto the Pressable of [Press](press.md) with `as`.
 

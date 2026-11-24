@@ -271,6 +271,27 @@ describe("non-text contrast", () => {
     }
   });
 
+  it("[foundations.color.non-text-contrast] [foundations.color.non-text-exceptions] states the status solids' range: 2.2 to 3.4 in dark on the raised face and the off track, light warning 2.6 to 2.9 on canvas and sunken, every other light one at 3:1", () => {
+    const measured = (mode: ColorMode, status: (typeof STATUSES)[number], roles: readonly ("raised" | "canvas" | "sunken" | "track")[]) => {
+      const values = COLOR_VALUES_BY_MODE[mode];
+      return roles.map((role) => contrast(values.accent[status].solid, role === "track" ? values.control.track : values.bg[role]));
+    };
+    for (const status of STATUSES) {
+      for (const ratio of measured("dark", status, ["raised", "track"])) {
+        expect(ratio, `dark ${status}`).toBeGreaterThanOrEqual(2.2);
+        expect(ratio, `dark ${status}`).toBeLessThan(3.4);
+      }
+      if (status === "warning") {
+        for (const ratio of measured("light", status, ["canvas", "sunken"])) {
+          expect(ratio, "light warning").toBeGreaterThanOrEqual(2.6);
+          expect(ratio, "light warning").toBeLessThan(2.9);
+        }
+      } else {
+        for (const ratio of measured("light", status, ["raised", "canvas", "sunken"])) expect(ratio, `light ${status}`).toBeGreaterThanOrEqual(NON_TEXT);
+      }
+    }
+  });
+
   it("[foundations.color.non-text-contrast] keeps the dark accent ink readable as text, as the light one is", () => {
     for (const [surface, background] of surfaces("dark")) {
       for (const [name, accent] of Object.entries(COLOR_VALUES_DARK.accent)) expect(contrast(accent.ink, background), `dark ${name}.ink on ${surface}`).toBeGreaterThanOrEqual(4.5);

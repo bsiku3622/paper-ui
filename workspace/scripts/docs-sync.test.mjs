@@ -21,6 +21,13 @@ test("[install.fonts.snippet-matches-app] the app and install.md load exactly th
   assert.ok(snippet, "install.md 폰트 has an html code block");
   assert.deepEqual(stylesheets(snippet), expected);
   assert.deepEqual(stylesheets(read("../app/index.html")), expected);
+  assert.deepEqual(stylesheets(read("../demos/index.html")), expected);
+
+  const english = read("../../docs/en/get-started/install.md").split(/^## Fonts$/m)[1]?.split(/^## /m)[0] ?? "";
+  const englishSnippet = english.match(/```html\n([\s\S]*?)```/)?.[1];
+  assert.ok(englishSnippet, "docs/en install.md Fonts has an html code block");
+  assert.deepEqual(stylesheets(englishSnippet), expected);
+  assert.deepEqual(stylesheets(read("../packages/paper-ui/README.md").match(/```html\n([\s\S]*?)```/)?.[1] ?? ""), expected);
 });
 
 test("[guardrails.verify.order] runs lint, typecheck, unit tests, build, the tarball smoke and e2e in the order the docs name, in CI and before publishing, and a package build lints and type-checks first", () => {
@@ -42,4 +49,15 @@ test("Vercel installs the pnpm version package.json pins in packageManager", () 
   assert.ok(pinned, "package.json packageManager names pnpm");
   const install = JSON.parse(read("../../vercel.json")).installCommand;
   assert.ok(install.includes(`npm install -g pnpm@${pinned} `), `vercel.json installCommand installs pnpm@${pinned}`);
+});
+
+test("the English foundations tables carry the same numbers as the generated Korean ones (digits only, row by row)", () => {
+  const numbers = (path) =>
+    read(path).split("\n").filter((line) => line.startsWith("|")).map((line) => line.replace(/\d+분의\s*\d+|\d+줄/g, "").match(/\d+(?:\.\d+)?/g) ?? []);
+  for (const page of ["color", "layout", "motion", "shape", "typography"]) {
+    const korean = numbers(`../../docs/foundations/${page}.md`);
+    const english = numbers(`../../docs/en/foundations/${page}.md`);
+    assert.equal(english.length, korean.length, `${page}.md has the same number of table rows in both languages`);
+    korean.forEach((row, index) => assert.deepEqual(english[index], row, `${page}.md table row ${index + 1}`));
+  }
 });

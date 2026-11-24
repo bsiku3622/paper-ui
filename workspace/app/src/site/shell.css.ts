@@ -101,3 +101,8 @@ export const content = style({
   "@media": { [narrow]: { paddingInline: tokens.layout.gutter, paddingBlockStart: tokens.shape.inset.xl } },
 });
 
+const printOnly = (rule: object) => ({ "@media": { print: rule } });
+for (const hidden of [header, skipLink, menuButton]) globalStyle(hidden, printOnly({ display: "none" }));
+globalStyle(`${sidebarFrame} > :not(main)`, printOnly({ display: "none" }));
+globalStyle(sidebarFrame, printOnly({ display: "block", paddingInline: 0 }));
+globalStyle(content, printOnly({ paddingInline: 0 }));

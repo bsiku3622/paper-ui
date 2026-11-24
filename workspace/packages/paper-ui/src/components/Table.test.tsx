@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { tableStickyPaint } from "../primitives/paint/recipes.css";
 import { DENSITIES } from "../tokens";
 import { Table } from "./Table";
-import { tableDensity, tableInset, tableNumeric, tableTruncate } from "./Table.css";
+import { tableBox, tableDensity, tableInset, tableNumeric, tableTruncate } from "./Table.css";
 
 afterEach(cleanup);
 
@@ -185,6 +185,27 @@ describe("Table", () => {
     rerender(sample({ "aria-label": undefined, "aria-labelledby": "caption" }));
     expect(box.getAttribute("role")).toBe("region");
     expect(box.getAttribute("aria-labelledby")).toBe("caption");
+    cleanup();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("[components.table.overflow] marks the scroll box data-focus-visible for a keyboard focus only, which draws Paper's ring", () => {
+    vi.stubGlobal("ResizeObserver", class { constructor(callback: () => void) { callback(); } observe() {} disconnect() {} });
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(() => 300);
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => 100);
+    const { container } = render(sample());
+    const box = container.firstElementChild as HTMLElement;
+    expect(box.classList.contains(tableBox)).toBe(true);
+    fireEvent.pointerDown(box, { pointerType: "mouse" });
+    act(() => box.focus());
+    expect(box.hasAttribute("data-focus-visible")).toBe(false);
+    act(() => box.blur());
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => box.focus());
+    expect(box.hasAttribute("data-focus-visible")).toBe(true);
+    act(() => box.blur());
+    expect(box.hasAttribute("data-focus-visible")).toBe(false);
     cleanup();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();

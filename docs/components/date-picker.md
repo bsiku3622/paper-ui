@@ -23,7 +23,7 @@ Calendar는 한 달 격자에서 날짜 하나를 고르는 Component이고, Dat
 ## 키보드와 locale
 
 [contract:components.calendar.keyboard]: #
-날 하나만 탭 정지이고, 안에서는 방향키가 하루 · 한 주씩, PageUp · PageDown이 한 달씩, Home · End가 그 달의 첫날과 끝날로 옮깁니다. Enter와 Space가 고릅니다. 방향키의 왼쪽 · 오른쪽은 글 방향을 따라 `dir="rtl"`인 조상 안에서는 뒤집히고(글 방향은 Calendar가 그려질 때마다 다시 읽습니다), 이전 · 다음 단추의 화살표도 함께 뒤집힙니다. 달을 넘어가면 보이는 달도 따라가고, 이전 · 다음 단추가 있는 머리는 Tab으로 닿습니다.
+날 하나만 탭 정지이고, 안에서는 방향키가 하루 · 한 주씩, PageUp · PageDown이 한 달씩(Shift를 더하면 한 해씩), Home · End가 그 달의 첫날과 끝날로 옮깁니다. Enter와 Space가 고릅니다. 방향키의 왼쪽 · 오른쪽은 글 방향을 따라 `dir="rtl"`인 조상 안에서는 뒤집히고(글 방향은 Calendar가 그려질 때마다 다시 읽습니다), 이전 · 다음 단추의 화살표도 함께 뒤집힙니다. 달을 넘어가면 보이는 달도 따라가고, 이전 · 다음 단추가 있는 머리는 Tab으로 닿습니다.
 
 [contract:components.calendar.locale]: #
 달 이름 · 요일 이름 · 한 주의 시작 · 날의 이름표(`aria-label`)는 [PaperProvider](../primitives/README.md)의 `locale`(없으면 문서의 `lang`)을 따릅니다. `ko`는 일요일 시작, `en-GB`는 월요일 시작입니다. 이전 · 다음 단추의 이름도 locale 문구이고 Paper의 `messages` 목록에는 없습니다. 날짜 표기는 `Intl`이 정합니다.
@@ -32,6 +32,9 @@ Calendar는 한 달 격자에서 날짜 하나를 고르는 Component이고, Dat
 
 [contract:components.calendar.layout]: #
 날 칸은 Control의 icon anatomy라 `size`의 사다리를 그대로 따릅니다 — 기본은 xs(32)이고, 머리의 이전 · 다음 `IconButton`(`muted`)도 같은 size입니다. `shape`는 앱의 [controlShape](../foundations/shape.md)를 따르고 기본은 rounded입니다. Calendar는 면을 입히지 않는 격자라서, 카드에 놓을 때는 부모가 면을 정합니다(DatePicker의 팝업은 raised 면). `ref`는 바깥 요소로, `className` · `data-testid`와 나머지 attribute는 같은 요소로 갑니다. `disabled`면 날과 단추가 모두 비활성이 됩니다.
+
+[contract:components.calendar.forced-colors]: #
+forced colors에서는 고른 날이 Highlight 면에 HighlightText 글자이고, 기간의 시작과 끝 날도 같습니다. 오늘이기만 한 날은 Highlight 면이 아니며, 고를 수 없는 날을 고른 채로 두면 Highlight가 아니라 GrayText 면입니다.
 
 ## DatePicker
 

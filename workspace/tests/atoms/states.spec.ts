@@ -4,19 +4,11 @@ import { insetCast, tokens } from "../../packages/paper-ui/src/tokens";
 import { accentProfile, itemProfile } from "../../packages/paper-ui/src/tokens/color-recipes";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { SHAPE_RECIPES, strokeRing } from "../../packages/paper-ui/src/tokens/shape-recipes";
-import type { Accent, Variant } from "../../packages/paper-ui/src/tokens";
 import { px, roleDp } from "../support/geometry";
 import { openHarness } from "../support/harness";
 import { tab } from "../support/keyboard";
 import { chooseOption, optionValues } from "../support/select";
-import { expectStyle } from "../support/style";
-
-const tint = (color: string) => ({ backgroundImage: `linear-gradient(${color}, ${color})` });
-const hoverTint = (accent: Accent, variant: Variant) => {
-  const { hover } = accentProfile(accent, variant);
-  if (!("tint" in hover)) throw new Error(`${variant} answers a hover by its border`);
-  return hover.tint;
-};
+import { expectStyle, hoverTint, tint } from "../support/style";
 
 const TINTED = [["solid", "primary", "solid"], ["soft", "primary", "soft"], ["ghost", "primary", "ghost"], ["error", "error", "solid"]] as const;
 

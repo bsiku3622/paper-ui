@@ -6,9 +6,8 @@ import { accentProfile } from "../../packages/paper-ui/src/tokens/color-recipes"
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { chooseProp, openHarness, openPlayground } from "../support/harness";
 import { tab } from "../support/keyboard";
-import { expectStyle } from "../support/style";
+import { expectStyle, tint } from "../support/style";
 
-const tint = (color: string) => ({ backgroundImage: `linear-gradient(${color}, ${color})` });
 const solid = accentProfile("primary", "solid");
 
 const dragBy = async (page: Page, locator: ReturnType<Page["locator"]>, x: number, y: number, release = true) => {

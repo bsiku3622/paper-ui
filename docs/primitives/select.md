@@ -33,7 +33,7 @@ Controlled selectable을 만드는 예시입니다.
 ```
 
 [contract:primitives.selectable.target]: #
-`as`로 다른 대상을 고를 수 있고 [공통 계약](README.md#공통-계약)의 투영을 따릅니다. `<Selectable as="div">`는 `role="button"`과 tabIndex 0, `aria-pressed`를 얻고 Enter · Space로도 눌립니다. 비활성이면 대상에 `data-disabled`가 붙고 native로 막을 수 없는 대상은 클릭과 키를 받지 않습니다.
+`as`로 다른 대상을 고를 수 있고 [공통 계약](README.md#공통-계약)의 투영을 따릅니다. `<Selectable as="div">`는 `role="button"`과 tabIndex 0, `aria-pressed`를 얻고 Enter · Space로도 눌립니다. Enter는 누를 때, Space는 뗄 때 click을 냅니다([Press](README.md#공통-계약)의 native button과 같은 규칙). 비활성이면 대상에 `data-disabled`가 붙고 native로 막을 수 없는 대상은 클릭과 키를 받지 않습니다.
 
 [contract:primitives.selectable.click-only]: #
 Selectable은 click만 받는 native button이라 `onPress`와 `data-active` · `data-focus-visible`이 없고, Safari에서는 마우스·터치 뒤의 focus도 없습니다. 이것들이 필요하면 [Press](press.md)의 Pressable에 `as`로 올립니다.

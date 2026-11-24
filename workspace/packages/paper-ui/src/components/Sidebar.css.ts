@@ -48,7 +48,8 @@ const drawerRules = {
   transition: transition("state", "transform"),
 } as const;
 
-const closedRules = { transform: towardStart } as const;
+// Only the closing transition carries visibility: opening must be visible at once, or the drawer cannot take focus.
+const closedRules = { transform: towardStart, visibility: "hidden", transition: transition("state", "transform", "visibility") } as const;
 
 export const sidebarDrawer = styleVariants({
   ...(Object.fromEntries(BREAKPOINTS.map((breakpoint) => [breakpoint, { "@media": { [below(breakpoint)]: drawerRules } }])) as Record<Breakpoint, StyleRule>),

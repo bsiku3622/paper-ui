@@ -32,4 +32,16 @@ describe("rangeShare", () => {
     expect(rangeShare(Infinity)).toBe(1);
     expect(rangeShare(-Infinity)).toBe(0);
   });
+
+  it("follows the step the native thumb snaps to", () => {
+    expect(rangeShare(55, 0, 100, 10)).toBe(0.6);
+    expect(rangeShare(54, 0, 100, 10)).toBe(0.5);
+    expect(rangeShare(17, 5, 105, 10)).toBe(0.1);
+    expect(rangeShare(100, 0, 95, 10)).toBe(0.9473684210526315);
+    expect(rangeShare(55.4, 0, 100, 0)).toBe(0.55);
+    expect(rangeShare(55.4, 0, 100, -5)).toBe(0.55);
+    expect(rangeShare(55.4, 0, 100, NaN)).toBeCloseTo(0.554, 10);
+    expect(rangeShare(55, 0, 100)).toBe(0.55);
+    expect(rangeShare(55.4, 0, 100)).toBe(0.55);
+  });
 });

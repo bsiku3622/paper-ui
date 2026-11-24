@@ -9,8 +9,8 @@ import { pick as inLocale, useSiteLocale } from "../../../site/locale";
 import { sidebarBar, sidebarFit, sidebarMenu, sidebarPage, sidebarShell } from "./examples.css";
 
 const WORDS = {
-  ko: { label: "주 메뉴", menu: "메뉴 열기", close: "메뉴 닫기", printer: "프린터", dashboard: "대시보드", files: "파일", history: "기록", settings: "설정", upload: "업로드", title: "페이지 내용", note: "collapseBelow를 always로 두면 이 틀 안에서 메뉴 버튼으로 서랍을 열고 닫아 볼 수 있습니다. breakpoint로 두면 창을 그 폭 아래로 줄였을 때 서랍이 되고, 메뉴 버튼도 그때만 보입니다." },
-  en: { label: "Main", menu: "Open menu", close: "Close menu", printer: "Printer", dashboard: "Dashboard", files: "Files", history: "History", settings: "Settings", upload: "Upload", title: "Page content", note: "Set collapseBelow to always to open and close the drawer inside this frame with the menu button. With a breakpoint it becomes a drawer once the window is narrower than that width, and the menu button shows only then." },
+  ko: { label: "주 메뉴", menu: "메뉴 열기", close: "메뉴 닫기", printer: "프린터", dashboard: "대시보드", files: "파일", history: "기록", settings: "설정", upload: "업로드", long: "레일보다 긴 그룹 제목은 한 줄에서 줄임표로 잘립니다", title: "페이지 내용", note: "collapseBelow를 always로 두면 이 틀 안에서 메뉴 버튼으로 서랍을 열고 닫아 볼 수 있습니다. breakpoint로 두면 창을 그 폭 아래로 줄였을 때 서랍이 되고, 메뉴 버튼도 그때만 보입니다." },
+  en: { label: "Main", menu: "Open menu", close: "Close menu", printer: "Printer", dashboard: "Dashboard", files: "Files", history: "History", settings: "Settings", upload: "Upload", long: "A group title longer than the rail is cut to one line with an ellipsis", title: "Page content", note: "Set collapseBelow to always to open and close the drawer inside this frame with the menu button. With a breakpoint it becomes a drawer once the window is narrower than that width, and the menu button shows only then." },
 };
 
 export default defineSpec({
@@ -67,7 +67,9 @@ export default defineSpec({
           <Sidebar.Item shape={itemShape} icon={glyph.clock}>{w.history}</Sidebar.Item>
         </Sidebar.Group>
         <Sidebar.Divider />
-        <Sidebar.Item shape={itemShape} icon={glyph.gear}>{w.settings}</Sidebar.Item>
+        <Sidebar.Group title={w.long}>
+          <Sidebar.Item shape={itemShape} icon={glyph.gear}>{w.settings}</Sidebar.Item>
+        </Sidebar.Group>
         <Sidebar.Footer>
           <Sidebar.Item shape={itemShape} icon={glyph.upload}>{w.upload}</Sidebar.Item>
         </Sidebar.Footer>

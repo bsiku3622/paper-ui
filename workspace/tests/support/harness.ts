@@ -7,7 +7,10 @@ import { chooseOption } from "./select";
 export const APP_PORT = Number(process.env.E2E_APP_PORT ?? 41731);
 export const HARNESS_PORT = Number(process.env.E2E_HARNESS_PORT ?? 41732);
 
+export const DEMOS_PORT = Number(process.env.E2E_DEMOS_PORT ?? process.env.DEV_PORT ?? 41733);
+
 export const app = (path = "/") => new URL(path, `http://localhost:${APP_PORT}`).href;
+export const demos = (path = "/") => new URL(path, `http://localhost:${DEMOS_PORT}`).href;
 export const harness = (name?: CaseName, params: Record<string, string> = {}) => {
   const url = new URL(`http://localhost:${HARNESS_PORT}/`);
   if (name) url.searchParams.set("case", name);

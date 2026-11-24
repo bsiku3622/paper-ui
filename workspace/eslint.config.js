@@ -21,6 +21,19 @@ export default [
   },
 
   {
+    files: ["**/*.{js,mjs}"],
+    languageOptions: {
+      globals: Object.fromEntries(
+        [
+          "process", "console", "Buffer", "URL", "URLSearchParams", "TextDecoder", "TextEncoder", "AbortController",
+          "setTimeout", "clearTimeout", "setInterval", "clearInterval", "setImmediate", "queueMicrotask", "structuredClone", "fetch",
+        ].map((name) => [name, "readonly"]),
+      ),
+    },
+    rules: { "no-undef": "error", "no-unused-vars": "error", "no-empty": "error", "prefer-const": "error" },
+  },
+
+  {
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
       parser: tsparser,

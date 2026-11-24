@@ -1,8 +1,8 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { tokens } from "../../packages/paper-ui/src/tokens";
 import { openHarness } from "../support/harness";
-import { tab } from "../support/keyboard";
+import { reachByKeyboard, tab } from "../support/keyboard";
 import { expectStyle } from "../support/style";
 
 const OWNERS = [
@@ -20,16 +20,6 @@ const ringOf = {
   outlineWidth: tokens.shape.focus.width,
   outlineOffset: tokens.shape.focus.offset,
   outlineColor: tokens.color.interaction.focus,
-};
-
-// Focus the element before the target, then press Tab, so the focus the target gets is the keyboard's.
-const reachByKeyboard = async (page: Page, target: Locator) => {
-  await target.evaluate((element) => {
-    const tabbable = [...document.querySelectorAll<HTMLElement>("button, a[href], input, [tabindex]")].filter((candidate) => !candidate.hasAttribute("disabled") && candidate.tabIndex >= 0);
-    tabbable[tabbable.indexOf(element as HTMLElement) - 1]?.focus();
-  });
-  await tab(page);
-  await expect(target).toBeFocused();
 };
 
 test.beforeEach(async ({ page }) => {

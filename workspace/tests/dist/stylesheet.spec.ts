@@ -2,12 +2,14 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
 
+import { SUBLAYERS } from "../support/layers";
+
 // dist/paper-ui.css of the tarball (the smoke hands its path over), loaded into a blank page. The rules that carry no
 // class are the ones that reach elements the package does not own, so they are the rules the docs declare.
 const STYLESHEET = process.env.DIST_STYLESHEET;
 if (!STYLESHEET) throw new Error("DIST_STYLESHEET is not set: the dist specs run only through `pnpm smoke:dist`.");
 
-const SUBLAYERS = ["pui.reset", "pui.theme", "pui.base", "pui.utilities", "pui.components"];
+const PUI_SUBLAYERS = SUBLAYERS.map((name) => `pui.${name}`);
 
 // A selector as the docs write it and the browser serialises it, compared without quotes or extra spaces.
 const normal = (selector: string) => selector.replace(/["']/g, "").replace(/\s+/g, " ").trim();
@@ -59,7 +61,7 @@ const readStylesheet = async (page: Page) => {
     };
     for (const sheet of Array.from(document.styleSheets)) walk(sheet.cssRules, []);
     return { classless: Object.fromEntries([...classless].map(([layer, selectors]) => [layer, [...selectors]])), outside };
-  }, SUBLAYERS);
+  }, PUI_SUBLAYERS);
 };
 
 // The rows of the table under a heading: layer → the selectors its second cell names.

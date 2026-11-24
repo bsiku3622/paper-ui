@@ -1,27 +1,12 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { TYPOGRAPHY_SOURCE } from "../../packages/paper-ui/src/tokens/typography";
 import { openHarness } from "../support/harness";
+import { resolved, style } from "../support/style";
 
 const LIGHT = COLOR_VALUES_BY_MODE.light;
-
-const resolved = (page: Page, value: string) =>
-  page.evaluate((value) => {
-    const probe = document.createElement("i");
-    probe.style.color = value;
-    document.body.append(probe);
-    const color = getComputedStyle(probe).color;
-    probe.remove();
-    return color;
-  }, value);
-
-const style = (target: Locator, ...keys: string[]) =>
-  target.evaluate((element, keys) => {
-    const computed = getComputedStyle(element) as unknown as Record<string, string>;
-    return Object.fromEntries(keys.map((key) => [key, computed[key]!]));
-  }, keys);
 
 test.use({ viewport: { width: 1440, height: 1000 } });
 
@@ -189,6 +174,35 @@ test("[components.table.overflow] scrolls sideways in its box, reachable by keyb
   await page.setViewportSize({ width: 600, height: 900 });
   await expect(page.getByTestId("hidden-header")).toBeHidden();
   expect(await box.locator("tbody td").evaluateAll((cells) => cells.filter((cell) => getComputedStyle(cell).display !== "none").length)).toBe(3);
+});
+
+test("[components.table.overflow] draws Paper's focus ring on the scroll box for a keyboard focus only, not for a mouse press", async ({ page }) => {
+  const box = page.getByTestId("overflow");
+  const ring = () => style(box, "outlineStyle", "outlineWidth", "outlineOffset", "outlineColor");
+  await box.click({ position: { x: 4, y: 4 } });
+  await expect(box).toBeFocused();
+  expect((await ring()).outlineStyle).toBe("none");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(box).toBeFocused();
+  await expect(box).toHaveAttribute("data-focus-visible", "true");
+  expect(await ring()).toEqual({
+    outlineStyle: "solid",
+    outlineWidth: `${SHAPE_SOURCE.focus.width}px`,
+    outlineOffset: `${SHAPE_SOURCE.focus.offset}px`,
+    outlineColor: await resolved(page, LIGHT.interaction.focus),
+  });
+});
+
+test("[components.table.overflow] draws the scroll box's focus ring in Highlight under forced colors", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  const box = page.getByTestId("overflow");
+  await box.click({ position: { x: 4, y: 4 } });
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(box).toHaveAttribute("data-focus-visible", "true");
+  const highlight = await resolved(page, "Highlight");
+  await expect.poll(async () => (await style(box, "outlineStyle", "outlineColor"))).toEqual({ outlineStyle: "solid", outlineColor: highlight });
 });
 
 test("[components.table.sticky] keeps the header at the top of its scroll box over the rows that pass under it", async ({ page }) => {

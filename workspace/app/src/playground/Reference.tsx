@@ -5,7 +5,8 @@ import { Link, Stack, Surface, Table, Text, useResolvedTheme } from "@studio-bae
 import type { SurfaceFill } from "@studio-baeks/paper-ui/tokens";
 
 import { joinClass } from "../joinClass";
-import { pick as inLocale, useSiteLocale, useWords, type SiteLocale } from "../site/locale";
+import { pick as inLocale, useSiteLocale, useWords, type Bilingual, type SiteLocale } from "../site/locale";
+import { ScrollRegion, useScrollLabel } from "../site/ScrollRegion";
 import { SectionHeading } from "../site/SectionHeading";
 import { previewStageTrack } from "./detail.css";
 import { initialState, normalized, type Control, type Entry, type SheetAxis, type State } from "./registry";
@@ -37,6 +38,8 @@ const REFERENCE_WORDS = {
     all: "All combinations",
   },
 } as const;
+
+const REFERENCE_WORDS_ALL: Bilingual = { ko: REFERENCE_WORDS.ko.all, en: REFERENCE_WORDS.en.all };
 
 const isAnswer = (control: Control) => control.kind === "enum" && control.options.length === 2 && control.options.includes("true") && control.options.includes("false");
 
@@ -74,7 +77,7 @@ export const PropsTable = ({ entry }: { entry: Entry }) => {
           <Table.Head>
             <Table.Row>
               <Table.Header>Prop</Table.Header>
-              <Table.Header minWidth="md">{w.type}</Table.Header>
+              <Table.Header>{w.type}</Table.Header>
               <Table.Header>{w.default}</Table.Header>
             </Table.Row>
           </Table.Head>
@@ -128,6 +131,7 @@ export const VariantSheet = ({ entry, harness, ground }: { entry: Entry; harness
   const { locale } = useSiteLocale();
   const w = useWords(REFERENCE_WORDS);
   const theme = useResolvedTheme();
+  const scrollLabel = useScrollLabel(REFERENCE_WORDS_ALL);
   const { sheet, Stage } = entry;
   if (!sheet) return null;
   const base = normalized(entry, { ...initialState(entry, locale), ...sheet.base });
@@ -143,37 +147,41 @@ export const VariantSheet = ({ entry, harness, ground }: { entry: Entry; harness
   return (
     <Stack as="section" gap="sm">
       <SectionHeading title={w.all} variant="label" />
-      <Surface {...card} inert aria-hidden data-testid="variant-sheet">
-        <Stack gap="xl">
-          {matrix ? (
-            <Stack gap="sm">
-              <Text variant="caption" family="mono" ink="secondary">{`${matrix.rows} × ${matrix.columns}`}</Text>
-              <div className={r.matrix} style={{ gridTemplateColumns: `max-content repeat(${columns.length}, max-content)` }} data-sheet="matrix">
-                <span />
-                {columns.map((column) => <Text key={column.label} variant="caption" family="mono" ink="tertiary">{column.label}</Text>)}
-                {rows.map((row) => (
-                  <Fragment key={row.label}>
-                    <Text className={r.rowHead} variant="caption" family="mono" ink="tertiary">{row.label}</Text>
-                    {columns.map((column) => <Fragment key={column.label}>{draw({ [matrix.rows]: row.value, [matrix.columns]: column.value })}</Fragment>)}
-                  </Fragment>
-                ))}
-              </div>
-            </Stack>
-          ) : null}
-          {strips.map((axis) => (
-            <Stack key={axis.key} gap="sm">
-              <Text variant="caption" family="mono" ink="secondary">{stripTitle(axis)}</Text>
-              <div className={r.strip} data-sheet="strip">
-                {axisValues(entry, axis.key).map((step) => (
-                  <div key={step.label} className={r.stripCell}>
-                    {draw({ ...axis.with, [axis.key]: step.value })}
-                    <Text variant="caption" family="mono" ink="tertiary">{step.label}</Text>
+      <Surface {...card} data-testid="variant-sheet">
+        <ScrollRegion key={`${entry.name}-${locale}`} className={r.sheetScroll} label={scrollLabel}>
+          <div inert aria-hidden>
+            <Stack gap="xl">
+              {matrix ? (
+                <Stack gap="sm">
+                  <Text variant="caption" family="mono" ink="secondary">{`${matrix.rows} × ${matrix.columns}`}</Text>
+                  <div className={r.matrix} style={{ gridTemplateColumns: `max-content repeat(${columns.length}, max-content)` }} data-sheet="matrix">
+                    <span />
+                    {columns.map((column) => <Text key={column.label} variant="caption" family="mono" ink="tertiary">{column.label}</Text>)}
+                    {rows.map((row) => (
+                      <Fragment key={row.label}>
+                        <Text className={r.rowHead} variant="caption" family="mono" ink="tertiary">{row.label}</Text>
+                        {columns.map((column) => <Fragment key={column.label}>{draw({ [matrix.rows]: row.value, [matrix.columns]: column.value })}</Fragment>)}
+                      </Fragment>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </Stack>
+              ) : null}
+              {strips.map((axis) => (
+                <Stack key={stripTitle(axis)} gap="sm">
+                  <Text variant="caption" family="mono" ink="secondary">{stripTitle(axis)}</Text>
+                  <div className={r.strip} data-sheet="strip">
+                    {axisValues(entry, axis.key).map((step) => (
+                      <div key={step.label} className={r.stripCell}>
+                        {draw({ ...axis.with, [axis.key]: step.value })}
+                        <Text variant="caption" family="mono" ink="tertiary">{step.label}</Text>
+                      </div>
+                    ))}
+                  </div>
+                </Stack>
+              ))}
             </Stack>
-          ))}
-        </Stack>
+          </div>
+        </ScrollRegion>
       </Surface>
     </Stack>
   );

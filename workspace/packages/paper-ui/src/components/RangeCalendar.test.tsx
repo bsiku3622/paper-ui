@@ -113,6 +113,15 @@ describe("RangeCalendar", () => {
     expect(band(/November 16, 2026/)).toBeNull();
   });
 
+  it("[components.calendar.keyboard] moves a range's focus to the month's first and last day with Home and End", () => {
+    render(<RangeCalendar aria-label="Dates" defaultValue={null} />);
+    act(() => day(/November 12, 2026/).focus());
+    fireEvent.keyDown(document.activeElement!, { key: "End" });
+    expect(document.activeElement).toBe(day(/November 30, 2026/));
+    fireEvent.keyDown(document.activeElement!, { key: "Home" });
+    expect(document.activeElement).toBe(day(/November 1, 2026/));
+  });
+
   it("[components.range-calendar.preview] previews with the keys too, and keeps the old range under the preview's end", () => {
     const onValueChange = vi.fn();
     render(<RangeCalendar aria-label="Dates" defaultValue={null} onValueChange={onValueChange} />);

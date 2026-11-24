@@ -1,5 +1,5 @@
-import { createElement, type ElementType } from "react";
-import { render } from "@testing-library/react";
+import { createElement, createRef, type ElementType } from "react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import * as pkg from "./index";
@@ -77,6 +77,26 @@ describe("INVENTORY", () => {
         : createElement(Root, { as: "section" });
       const view = render(element);
       expect(document.querySelector("section"), name).not.toBeNull();
+      view.unmount();
+    }
+  });
+
+  it("[primitives.polymorphic.default-tags] gives ref, id, data-*, aria-label, className, style and data-testid to the one element that as='section' makes", () => {
+    for (const name of INVENTORY.polymorphic) {
+      const [head = "", member] = name.split(".");
+      const Root = exported[head] as ElementType;
+      const panel = name === "Floating.Content";
+      const ref = createRef<HTMLElement>();
+      const props = { as: "section", ref, id: "the-id", "data-x": "x", "aria-label": "named", className: "mine", style: { width: 77 }, "data-testid": "part", ...(panel ? { presentation: "modal" } : member ? { value: "item" } : null) };
+      const view = render(member ? createElement(Root, panel ? { defaultOpen: true } : null, createElement((Root as unknown as Record<string, ElementType>)[member]!, props)) : createElement(Root, props));
+      const element = screen.getByTestId("part");
+      expect(element.tagName, name).toBe("SECTION");
+      expect(ref.current, name).toBe(element);
+      if (!panel) expect(element.id, name).toBe("the-id");
+      expect(element.getAttribute("data-x"), name).toBe("x");
+      expect(element.getAttribute("aria-label"), name).toBe("named");
+      expect(element.classList.contains("mine"), name).toBe(true);
+      expect(element.style.width, name).toBe("77px");
       view.unmount();
     }
   });

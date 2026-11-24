@@ -46,6 +46,26 @@ test.describe("a wide screen", () => {
   });
 });
 
+test.describe("a wide screen with a long group title", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("[components.sidebar.rail] cuts a group title that does not fold to one line with an ellipsis, the height of an xs control", async ({ page }) => {
+    await page.goto(harness("sidebar", { title: "long" }));
+    const title = page.getByTestId("sidebar-long").locator("span").first();
+    await expect(title).toBeVisible();
+    const read = await title.evaluate((element) => ({
+      height: element.getBoundingClientRect().height,
+      overflow: getComputedStyle(element).textOverflow,
+      clipped: element.scrollWidth > element.clientWidth,
+      width: element.getBoundingClientRect().width,
+    }));
+    expect(read.height).toBe(SHAPE_SOURCE.control.height.xs);
+    expect(read.overflow).toBe("ellipsis");
+    expect(read.clipped).toBe(true);
+    expect(read.width).toBeLessThanOrEqual(240);
+  });
+});
+
 test.describe("a wide screen with an xl rail", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -94,6 +114,22 @@ test.describe("a narrow screen", () => {
     expect(scrim).toMatchObject({ tag: "DIV", top: BAR, position: "fixed" });
     expect(scrim.background).not.toBe("rgba(0, 0, 0, 0)");
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
+  });
+
+  test("[components.sidebar.drawer] hides a closed drawer from focus with its style, shows it at once on opening and keeps it visible while it slides out", async ({ page }) => {
+    await openHarness(page, "sidebar");
+    const nav = page.getByTestId("sidebar");
+    const visibility = () => nav.evaluate((element) => getComputedStyle(element).visibility);
+    expect(await visibility()).toBe("hidden");
+    await page.getByTestId("sidebar-menu").click();
+    expect(await visibility()).toBe("visible");
+    await expect.poll(async () => (await nav.boundingBox())!.x).toBe(0);
+    const sliding = await nav.evaluate((element) => {
+      document.querySelector<HTMLElement>("[data-testid=sidebar-menu]")!.click();
+      return new Promise<string>((resolve) => requestAnimationFrame(() => resolve(getComputedStyle(element).visibility)));
+    });
+    expect(sliding).toBe("visible");
+    await expect.poll(visibility).toBe("hidden");
   });
 
   test("[components.sidebar.dismiss] closes on the scrim, on Escape and on an item, and gives focus back to the menu button", async ({ page }) => {

@@ -70,4 +70,4 @@ Molecule 계층은 2026-10-08에 한 번 없앤 적이 있습니다. 정리 비�
 
 ## 말하는 문구
 
-Molecule이 스스로 말하는 문구는 `PaperProvider`의 `locale`이 고르는 목록에서 오고, Provider의 `messages`로 키마다 덮습니다. 키는 [Primitives](../primitives/README.md#테마와-언어)에 있는 `PaperMessages`이고, Molecule에 쓰이는 것은 `notice*`(Notice) · `pager*`(Pager) · `avatarMore`(Avatar.Group) · `confirm*`(ConfirmDialog) · `toast*`(Toast)입니다. 자리 표시 `{page}` · `{count}`는 문자열만 채우는 `formatMessage`가 채웁니다. 부품마다 한 줄 덮어쓰는 prop을 둡니다(예: Notice의 `toneLabel`).
+Molecule이 스스로 말하는 문구는 `PaperProvider`의 `locale`이 고르는 목록에서 오고, Provider의 `messages`로 키마다 덮습니다. 키는 [Primitives](../primitives/README.md#테마와-언어)에 있는 `PaperMessages`이고, Molecule에 쓰이는 것은 `notice*`(Notice) · `pager*`(Pager) · `avatarMore`(Avatar.Group) · `confirm*`(ConfirmDialog)입니다. `toast*`는 Component인 Toast의 문구라 그 문서 쪽에서 설명합니다. 자리 표시 `{page}` · `{count}`는 문자열만 채우는 `formatMessage`가 채웁니다. 부품마다 한 줄 덮어쓰는 prop을 둡니다(예: Notice의 `toneLabel`).

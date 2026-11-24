@@ -1,23 +1,14 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import { tokens } from "../../packages/paper-ui/src/tokens";
 import { roleDp } from "../support/geometry";
 import { openHarness } from "../support/harness";
-import { tab } from "../support/keyboard";
+import { reachByKeyboard, tab } from "../support/keyboard";
 import { nativeSelect } from "../support/select";
 
 test.beforeEach(async ({ page }) => {
   await openHarness(page, "states");
 });
-
-const reachByKeyboard = async (page: Page, target: Locator) => {
-  await target.evaluate((element) => {
-    const tabbable = [...document.querySelectorAll<HTMLElement>("button, a[href], input, textarea, select, [tabindex]")].filter((candidate) => !candidate.hasAttribute("disabled") && candidate.tabIndex >= 0);
-    tabbable[tabbable.indexOf(element as HTMLElement) - 1]?.focus();
-  });
-  await tab(page);
-  await expect(target).toBeFocused();
-};
 
 test("[atoms.select.listbox] [primitives.floating.content-options] opens its list under the frame (over it without room) from its start edge, never narrower than the frame, with rows of the Select's own height", async ({ page }) => {
   const frame = page.getByTestId("select-auto");

@@ -10,7 +10,7 @@ export default defineSpec({
     enumControl<SpinnerProps, "size">("size", local<SpinnerProps, "size">()([...CONTROL_SIZES, "inline"], "the control size ladder, and inline, the size of the line of text the ring sits in")),
     enumControl<SpinnerProps, "ink">("ink", local<SpinnerProps, "ink">()(["inherit"], "the one ink a spinner takes beyond its own: the colour of the text around it")),
     boolControl<SpinnerProps, "decorative">("decorative"),
-    textControl<SpinnerProps, "label">("label", ""),
+    textControl<SpinnerProps, "label">("label", "", { placeholder: { ko: "불러오는 중", en: "Loading" } }),
   ],
   defaults: { size: "md" },
   sheet: { strips: [{ key: "size" }] },

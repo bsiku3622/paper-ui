@@ -190,7 +190,7 @@ export const spinnerPaint = styleVariants({
   },
 });
 
-const itemOff = "&:is(:disabled, [aria-disabled=true], [data-disabled])";
+const itemOff = `&:is(:disabled, [aria-disabled=true], ${stateSelector("disabled")})`;
 const segmentOff = { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.grayText, borderColor: SYSTEM_COLORS.grayText, color: SYSTEM_COLORS.canvas } as const;
 export const segmentPaint = {
   track: style({
@@ -201,7 +201,7 @@ export const segmentPaint = {
     backgroundColor: tokens.color.control.thumb,
     "@media": {
       [CONTRAST]: { boxShadow: strokeRing(tokens.color.ink.primary) },
-      [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.highlight, selectors: { "[data-disabled] > &": { backgroundColor: SYSTEM_COLORS.grayText } } },
+      [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.highlight, selectors: { [`${stateSelector("disabled")} > &`]: { backgroundColor: SYSTEM_COLORS.grayText } } },
     },
   }),
   item: style({
@@ -250,7 +250,7 @@ const sliderEnd = `calc(${sliderVars.thumb} / 2 + (100% - ${sliderVars.thumb}) *
 const sliderFill = (fill: string, track: string, side: string) => `linear-gradient(to ${side}, ${fill} ${sliderEnd}, ${track} ${sliderEnd})`;
 const sliderThumbPaint = { backgroundColor: tokens.color.accent.primary.wash, borderColor: tokens.color.accent.primary.solid };
 const sliderForcedThumb = { backgroundColor: SYSTEM_COLORS.buttonFace, borderColor: SYSTEM_COLORS.buttonText };
-const sliderOff = ":is(:disabled, [data-disabled])";
+const sliderOff = `:is(:disabled, ${stateSelector("disabled")})`;
 const sliderOffThumb = { backgroundColor: SYSTEM_COLORS.buttonFace, borderColor: SYSTEM_COLORS.grayText };
 export const sliderPaint = style({
   backgroundImage: sliderFill(tokens.color.accent.primary.solid, tokens.color.control.track, "right"),

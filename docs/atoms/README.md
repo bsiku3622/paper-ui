@@ -49,7 +49,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | Link | as(`a` · `button` · 앵커를 그리는 컴포넌트) · underline(always · hover) · native anchor props | a, `interaction.link` 잉크, 늘 밑줄(`always`), 단독 링크는 hover 때만(`hover`). 라우터의 Link는 `as`로 받음 |
 | Marker | native 속성 · ref | mark. 칠은 `marker.fill`, 글자는 `marker.ink`이고 글자의 크기와 굵기는 둘러싼 글자를 따름 |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props, SegmentControl.Item은 value · disabled | track / md / pill. `role=radiogroup`이고 높이는 컨트롤 높이. track은 칸이 트랙 안쪽으로 inset xs에 앉고, outline은 칸이 틀 안을 채우며 칸 사이에 같은 선을 그음. underline은 면 없이 묶음 아래 선 위로 고른 칸의 막대가 미끄러짐. 고르지 않은 칸의 글자는 읽어야 할 선택지라 `ink.secondary`, 고른 칸은 `ink.primary`. 글자가 폭을 정하고, fullWidth면 칸이 폭을 같게 나눔 |
-| Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 ~ 100. input type=range. 막대는 Switch 트랙과 같은 높이, 손잡이는 지름이 막대 높이인 원(흰 면에 emphasis 테). 끌기와 키보드는 native |
+| Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 ~ 100. input type=range. 막대는 Switch 트랙과 같은 높이, 손잡이는 지름이 막대 높이인 원(`control.thumb` 면에 primary solid 테). 끌기와 키보드는 native |
 | Progress | accent · variant(track · line) · size · value · max · 필수 aria-label · native progress props | primary / track / md. native `progress`, `max`는 native처럼 1. 막대는 같은 size의 Slider 트랙과 같은 높이이고, `line`은 size를 읽지 않는 얇은 줄. 값이 없으면 막대 전체가 맥동하는 미정 진행. 홈은 `control.track`, 채움은 accent의 solid 면 |
 
 [contract:atoms.select.anatomy]: #
@@ -194,7 +194,7 @@ Field의 지우기는 값이 있고 Field를 쓸 수 있으며 읽기 전용이 
 Field · Textarea · Select의 틀은 `variant`(hairline · ghost)로 선을, `fill`(raised · canvas · sunken)로 면을 고릅니다. 기본은 `hairline`이고 면은 `control.field`(흰 면)라, 흰 카드 위에서도 선이 경계를 세웁니다. hairline Button과 같은 가장자리입니다. 검색칸처럼 면의 색이 경계가 되는 자리는 `variant="ghost"`에 `fill="sunken"`을 줍니다. 글자를 넣는 칸이라 면이 늘 있으므로 `shadow`를 언제든 받지만 기본 그림자는 없습니다. `ghost`도 상태의 선은 그립니다.
 
 [contract:atoms.input.ground]: #
-면을 고르지 않은 입력 틀과 꺼진 Checkbox · Radio는 어디에 놓이든 같은 모습입니다. 입력 틀은 `control.field`, 꺼진 표식은 `control.mark` 흰 면에 회색 선 한 줄(`border.base`)로 서고, 그림자는 없습니다. 흰 카드 안에서도 선이 경계를 세웁니다. 다크에서는 두 면이 카드보다 한 단계 밝은 neutral.875입니다. 회색은 화면이 고릅니다 — `variant="ghost"`에 `fill="sunken"`을 준 입력 틀은 선 없는 회색 면입니다. 면이 놓인 바닥을 읽어 모습을 바꾸지 않습니다. Switch와 SegmentControl의 트랙은 어디에 놓이든 inset 그림자를 갖는 홈입니다(Slider는 hit area 여백 때문에 아직 없습니다).
+면을 고르지 않은 입력 틀과 꺼진 Checkbox · Radio는 어디에 놓이든 같은 모습입니다. 입력 틀은 `control.field`, 꺼진 표식은 `control.mark` 면에 라이트는 흰 면에 회색 선 한 줄(`border.base`)로 서고, 그림자는 없습니다. 흰 카드 안에서도 선이 경계를 세웁니다. 다크에서는 두 면이 카드보다 한 단계 밝은 neutral.875이고, 선(`border.base`)도 neutral.875라 면과 같은 색이어서 틀이 선 없는 면으로 읽힙니다. hairline과 ghost의 차이는 라이트에서 드러납니다. 회색은 화면이 고릅니다 — `variant="ghost"`에 `fill="sunken"`을 준 입력 틀은 선 없는 회색 면입니다. 면이 놓인 바닥을 읽어 모습을 바꾸지 않습니다. Switch와 SegmentControl의 트랙은 어디에 놓이든 inset 그림자를 갖는 홈입니다(Slider는 hit area 여백 때문에 아직 없습니다).
 
 Textarea의 높이는 `rows`(기본 4)가 정하고 최소 높이는 없습니다. 한 줄(`rows={1}`)은 같은 size의 Field와 같은 높이이고, 기본 4줄은 xs 92 · sm 96 · md 100 · lg 104 · xl 108입니다(컨트롤 높이 + 60: 글자 줄 20 × 4줄에 위아래 여백과 테두리). 면은 Field와 같은 `fill`이 고르고 안 주면 `control.field` 흰 면이며, 틀은 Field · Select와 같은 `inputFrame`이라 Field의 stylesheet에는 기대지 않습니다.
 
@@ -245,7 +245,7 @@ forced colors에서 track SegmentControl은 ButtonFace 트랙을 ButtonText 테�
 Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출은 브라우저가 맡고, `min` · `max` · `step`은 native 뜻 그대로입니다. FormField의 관계와 오류는 다른 입력과 같은 규칙으로 받습니다.
 
 [contract:atoms.slider.fill]: #
-채워진 부분은 값이 선 자리까지입니다. 값이 없으면 native range와 같은 가운데에서 시작하고, 범위를 벗어난 값은 막대 안에 머뭅니다.
+채워진 부분은 값이 선 자리까지입니다. 값이 없으면 native range와 같은 가운데에서 시작하고, 범위를 벗어난 값은 막대 안에 머뭅니다. `step`에 맞지 않는 값은 native 손잡이가 멈추는 칸으로 맞춰서, 채움과 손잡이가 같은 자리에 섭니다.
 
 [contract:atoms.slider.form-reset]: #
 비제어 Slider는 폼이 reset되면 채움을 reset된 값의 자리에서 다시 그립니다. native reset은 change 이벤트를 내지 않으므로 Slider가 폼의 `reset`을 듣고 native 값을 다시 읽습니다.

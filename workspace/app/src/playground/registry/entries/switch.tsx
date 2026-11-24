@@ -13,7 +13,7 @@ export default defineSpec({
     textControl<TextProps, "children">("children", { ko: "알림 받기", en: "Notifications" }, { key: "label", target: "Text" }),
   ],
   defaults: { size: "md" },
-  sheet: { matrix: { rows: "status", columns: "checked" }, strips: [{ key: "size" }] },
+  sheet: { matrix: { rows: "status", columns: "checked" }, strips: [{ key: "size" }, { key: "disabled" }, { key: "disabled", with: { checked: false } }] },
   subject: (state) => (
     <Inline as="label" gap="sm" align="center">
       <Switch checked={flag(state, "checked")} status={pick<NonNullable<SwitchProps["status"]>>(state, "status")} size={pick<NonNullable<SwitchProps["size"]>>(state, "size")} disabled={flag(state, "disabled")} readOnly />

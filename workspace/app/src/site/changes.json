@@ -398,6 +398,7 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/checkbox.tsx",
         "workspace/packages/paper-ui/src/atoms/Checkbox.tsx"
       ]
     },
@@ -668,7 +669,8 @@
       "status": "mod",
       "files": [
         "docs/atoms/README.md",
-        "docs/en/atoms/README.md"
+        "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/radio.tsx"
       ]
     },
     "/playground/range-calendar": {
@@ -709,6 +711,8 @@
     "/playground/selectable": {
       "status": "mod",
       "files": [
+        "docs/en/primitives/select.md",
+        "docs/primitives/select.md",
         "workspace/app/src/playground/registry/entries/selectable.tsx"
       ]
     },
@@ -733,6 +737,7 @@
         "docs/components/sidebar.md",
         "docs/en/components/sidebar.md",
         "workspace/app/src/playground/registry/entries/sidebar.tsx",
+        "workspace/packages/paper-ui/src/components/Sidebar.css.ts",
         "workspace/packages/paper-ui/src/components/Sidebar.tsx"
       ]
     },
@@ -744,6 +749,12 @@
         "workspace/app/src/playground/registry/entries/slider.tsx",
         "workspace/packages/paper-ui/src/atoms/Slider.tsx",
         "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
+      ]
+    },
+    "/playground/spinner": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/spinner.tsx"
       ]
     },
     "/playground/stack": {
@@ -772,7 +783,8 @@
       "status": "mod",
       "files": [
         "docs/atoms/README.md",
-        "docs/en/atoms/README.md"
+        "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/switch.tsx"
       ]
     },
     "/playground/table": {
@@ -781,6 +793,7 @@
         "docs/components/table.md",
         "docs/en/components/table.md",
         "workspace/app/src/playground/registry/entries/table.tsx",
+        "workspace/packages/paper-ui/src/components/Table.css.ts",
         "workspace/packages/paper-ui/src/components/Table.tsx",
         "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
       ]
@@ -881,7 +894,9 @@
     "workspace/app/src/pages/showcase/apps.test.ts",
     "workspace/app/src/paperdown-markdown.test.ts",
     "workspace/app/src/playground/A11yPanel.tsx",
+    "workspace/app/src/playground/CodeBlock.test.tsx",
     "workspace/app/src/playground/Compare.tsx",
+    "workspace/app/src/playground/ControlRow.test.tsx",
     "workspace/app/src/playground/ControlRow.tsx",
     "workspace/app/src/playground/Detail.tsx",
     "workspace/app/src/playground/PlaygroundNav.tsx",
@@ -905,6 +920,7 @@
     "workspace/app/src/playground/registry/registry.test.tsx",
     "workspace/app/src/playground/registry/schema.ts",
     "workspace/app/src/playground/registry/stages.test.tsx",
+    "workspace/app/src/playground/registry/states.test.tsx",
     "workspace/app/src/playground/registry/urlState.test.ts",
     "workspace/app/src/playground/urlState.ts",
     "workspace/app/src/routes.tsx",
@@ -929,7 +945,9 @@
     "workspace/app/src/site/site-map.ts",
     "workspace/app/src/site/useCopy.test.tsx",
     "workspace/app/src/site/useCopy.ts",
+    "workspace/app/src/site/usePrintLight.ts",
     "workspace/demos/README.md",
+    "workspace/demos/index.html",
     "workspace/demos/package.json",
     "workspace/demos/src/apps/admin/auth/LoginGate.tsx",
     "workspace/demos/src/apps/admin/ui/Summary.tsx",
@@ -1033,6 +1051,7 @@
     "workspace/packages/paper-ui/src/components/Tabs.test.tsx",
     "workspace/packages/paper-ui/src/components/Toast.test.tsx",
     "workspace/packages/paper-ui/src/components/Toolbar.test.tsx",
+    "workspace/packages/paper-ui/src/components/contract.test.tsx",
     "workspace/packages/paper-ui/src/index.ts",
     "workspace/packages/paper-ui/src/internal/aria/i18n.tsx",
     "workspace/packages/paper-ui/src/internal/aria/overlay.ts",
@@ -1100,10 +1119,12 @@
     "workspace/scripts/smoke-dist.mjs",
     "workspace/scripts/smoke-dist.test.mjs",
     "workspace/tests/app/demo.spec.ts",
+    "workspace/tests/app/demos-crawl.spec.ts",
     "workspace/tests/app/docs.spec.ts",
     "workspace/tests/app/foundations-boards.spec.ts",
     "workspace/tests/app/foundations-color.spec.ts",
     "workspace/tests/app/overview.spec.ts",
+    "workspace/tests/app/phone-overflow.spec.ts",
     "workspace/tests/app/playground-controls.spec.ts",
     "workspace/tests/app/playground-detail.spec.ts",
     "workspace/tests/app/playground-en.spec.ts",
@@ -1112,12 +1133,17 @@
     "workspace/tests/app/search.spec.ts",
     "workspace/tests/app/shell.spec.ts",
     "workspace/tests/app/sidebar-fold.spec.ts",
+    "workspace/tests/atoms/focus.spec.ts",
     "workspace/tests/atoms/forced-colors.spec.ts",
     "workspace/tests/atoms/rtl.spec.ts",
+    "workspace/tests/atoms/select.spec.ts",
+    "workspace/tests/atoms/states.spec.ts",
     "workspace/tests/components/calendar-rtl.spec.ts",
     "workspace/tests/components/date-picker.spec.ts",
     "workspace/tests/components/date-range-picker.spec.ts",
+    "workspace/tests/components/dialog.spec.ts",
     "workspace/tests/components/forced-colors.spec.ts",
+    "workspace/tests/components/panel.spec.ts",
     "workspace/tests/components/rtl.spec.ts",
     "workspace/tests/components/sidebar.spec.ts",
     "workspace/tests/components/table.spec.ts",
@@ -1125,8 +1151,10 @@
     "workspace/tests/components/toast.spec.ts",
     "workspace/tests/components/toolbar.spec.ts",
     "workspace/tests/dist/consumer.spec.ts",
+    "workspace/tests/dist/stylesheet.spec.ts",
     "workspace/tests/foundations/shape.spec.ts",
     "workspace/tests/foundations/theme.spec.ts",
+    "workspace/tests/install/layers.spec.ts",
     "workspace/tests/molecules/avatar-forced-colors.spec.ts",
     "workspace/tests/molecules/avatar.spec.ts",
     "workspace/tests/molecules/confirm-dialog.spec.ts",
@@ -1141,16 +1169,310 @@
     "workspace/tests/primitives/a11y.spec.ts",
     "workspace/tests/primitives/control.spec.ts",
     "workspace/tests/primitives/interaction.spec.ts",
-    "workspace/tests/support/system-colors.ts"
+    "workspace/tests/primitives/paint.spec.ts",
+    "workspace/tests/support/harness.ts",
+    "workspace/tests/support/keyboard.ts",
+    "workspace/tests/support/layers.ts",
+    "workspace/tests/support/style.ts",
+    "workspace/tests/support/system-colors.ts",
+    "workspace/tsconfig.base.json"
   ],
   "commits": [
+    {
+      "hash": "1e9c990c",
+      "subject": "Merge branch 'wp/fix-crosscheck-polish' into dev/overnight"
+    },
+    {
+      "hash": "d228d126",
+      "subject": "Merge branch 'wp/fix-test-helpers' into dev/overnight"
+    },
+    {
+      "hash": "4d4ff7cd",
+      "subject": "style: drop stray blank line in paint spec"
+    },
+    {
+      "hash": "f11d740a",
+      "subject": "test: share the sublayer list across specs"
+    },
+    {
+      "hash": "113b0de7",
+      "subject": "test: share reachByKeyboard across specs"
+    },
+    {
+      "hash": "717df8d7",
+      "subject": "test: share style helpers across specs"
+    },
+    {
+      "hash": "fef75b2f",
+      "subject": "docs: fix molecule list and spinner changelog bullet"
+    },
+    {
+      "hash": "709c569e",
+      "subject": "docs: link the key rule to the shared contract"
+    },
+    {
+      "hash": "5c64bc9b",
+      "subject": "Merge branch 'wp/fix2-code-strict-checks' into dev/overnight"
+    },
+    {
+      "hash": "8cf3acf6",
+      "subject": "fix: spell the disabled state through stateSelector"
+    },
+    {
+      "hash": "506a7f0d",
+      "subject": "chore: remove unused slugOf helper"
+    },
+    {
+      "hash": "5f820d73",
+      "subject": "chore: add base lint and tsc strictness flags"
+    },
+    {
+      "hash": "d30cc656",
+      "subject": "test: read tabIndex from an HTMLElement"
+    },
+    {
+      "hash": "d57f88fa",
+      "subject": "docs: align 0.1.6 changelog bullets"
+    },
+    {
+      "hash": "4fc0d8de",
+      "subject": "docs: state surface border default in playground"
+    },
+    {
+      "hash": "e267bf15",
+      "subject": "docs: keep toast keys out of the molecule list"
+    },
+    {
+      "hash": "ea1a64b0",
+      "subject": "docs: say when a div target clicks on keys"
+    },
+    {
+      "hash": "f721d820",
+      "subject": "chore: refresh the change data"
+    },
+    {
+      "hash": "bcf7e6c3",
+      "subject": "Merge branch 'wp/fix2-visual-reference-scroll' into dev/overnight"
+    },
+    {
+      "hash": "0455602b",
+      "subject": "Merge branch 'wp/fix2-visual-detail-code-block' into dev/overnight"
+    },
+    {
+      "hash": "5a01d1d8",
+      "subject": "Merge branch 'wp/fix2-site-table-keys' into dev/overnight"
+    },
+    {
+      "hash": "3161a08c",
+      "subject": "Merge branch 'wp/fix2-code-doc-guards' into dev/overnight"
+    },
+    {
+      "hash": "41a062f5",
+      "subject": "Merge branch 'wp/fix2-visual-registry-states' into dev/overnight"
+    },
+    {
+      "hash": "660a0412",
+      "subject": "Merge branch 'wp/fix2-site-demos-smoke' into dev/overnight"
+    },
+    {
+      "hash": "657a31c2",
+      "subject": "Merge branch 'wp/fix2-site-print-reflow' into dev/overnight"
+    },
+    {
+      "hash": "12010a19",
+      "subject": "Merge branch 'wp/fix2-code-forced-components' into dev/overnight"
+    },
+    {
+      "hash": "67d286ec",
+      "subject": "Merge branch 'wp/fix2-code-sidebar-guards' into dev/overnight"
+    },
+    {
+      "hash": "bb788db0",
+      "subject": "test: reword hidden drawer test title"
+    },
+    {
+      "hash": "c256e3ef",
+      "subject": "test: assert aria-label and id in contract test"
+    },
+    {
+      "hash": "4b3943d1",
+      "subject": "style: restore drawer transition indent"
+    },
+    {
+      "hash": "70e8fc83",
+      "subject": "test: compare the unsnapped share with a tolerance"
+    },
+    {
+      "hash": "df925d55",
+      "subject": "fix: re-measure the variant sheet scroll region"
+    },
+    {
+      "hash": "7658df83",
+      "subject": "docs: align slider ring and mark face wording"
+    },
+    {
+      "hash": "9afb2093",
+      "subject": "fix: fall back to step 1 for a zero or negative step"
+    },
+    {
+      "hash": "9a547c58",
+      "subject": "fix: truncate a plain Sidebar.Group title"
+    },
+    {
+      "hash": "e0e1dea1",
+      "subject": "fix: hide a closed Sidebar drawer without js"
+    },
+    {
+      "hash": "12fcdc26",
+      "subject": "test: cover Sidebar.Group title errors"
+    },
+    {
+      "hash": "961751d0",
+      "subject": "test: pin pass-through of polymorphic as"
+    },
+    {
+      "hash": "d9609714",
+      "subject": "test: pin ref and rest placement of components"
+    },
+    {
+      "hash": "d835dc59",
+      "subject": "fix: print docs in the light theme"
+    },
+    {
+      "hash": "13c6ddbb",
+      "subject": "fix: print the playground table and hide the toolbar"
+    },
+    {
+      "hash": "d60527e5",
+      "subject": "test: pin sideways scroll boxes at phone width"
+    },
+    {
+      "hash": "fb0ad1ed",
+      "subject": "fix: scroll the playground variant sheet"
+    },
+    {
+      "hash": "265a6ceb",
+      "subject": "refactor: drop unused relative position on code block"
+    },
+    {
+      "hash": "cf9fc8c1",
+      "subject": "docs: drop the internal recipe name from the table ring sentence"
+    },
+    {
+      "hash": "a571abaf",
+      "subject": "test: cover the table focus ring under forced colors"
+    },
+    {
+      "hash": "8facaa82",
+      "subject": "test: read demo app ids without the kit import"
+    },
+    {
+      "hash": "783cc3d4",
+      "subject": "chore: regenerate records after merges"
+    },
+    {
+      "hash": "939eb7a4",
+      "subject": "fix: key sheet strips by their title"
+    },
     {
       "hash": "b27524a7",
       "subject": "Merge branch 'int/batch5' into dev/overnight"
     },
     {
+      "hash": "f9a91663",
+      "subject": "test: hoist forced colors faces helper"
+    },
+    {
+      "hash": "c364008b",
+      "subject": "docs: keep calendar and sidebar markers over their text"
+    },
+    {
+      "hash": "429a080c",
+      "subject": "test: label the English tables test as digits only"
+    },
+    {
+      "hash": "d8b7170f",
+      "subject": "fix: keep code clear of the copy and edit buttons"
+    },
+    {
+      "hash": "949e6499",
+      "subject": "test: crawl the eight demo apps"
+    },
+    {
+      "hash": "c2ccabb7",
+      "subject": "docs: pin the calendar year-jump keys"
+    },
+    {
+      "hash": "c03f90fc",
+      "subject": "fix: draw the focus ring on the table scroll box"
+    },
+    {
+      "hash": "ad807501",
+      "subject": "test: file the step test under the fill contract"
+    },
+    {
+      "hash": "2746ef24",
+      "subject": "feat: add a print layer to the site chrome and docs"
+    },
+    {
+      "hash": "57ae8c5a",
+      "subject": "fix: reflow and print the playground detail"
+    },
+    {
+      "hash": "246074f7",
+      "subject": "test: cover sheet states and dark blurbs"
+    },
+    {
       "hash": "5b398be7",
       "subject": "fix: read the toast exit time when it is used"
+    },
+    {
+      "hash": "405d35e2",
+      "subject": "docs: note status solids and Mark colors"
+    },
+    {
+      "hash": "08b8bb91",
+      "subject": "test: cover forced colors for select, calendar, sidebar"
+    },
+    {
+      "hash": "4a0d4ad9",
+      "subject": "docs: describe dark colours in roles for marks"
+    },
+    {
+      "hash": "eed6dcc1",
+      "subject": "fix: stop repeating underline rows in segment sheet"
+    },
+    {
+      "hash": "0820b4df",
+      "subject": "feat: show disabled and mixed states in sheets"
+    },
+    {
+      "hash": "d649f119",
+      "subject": "feat: show the fallback word as a label placeholder"
+    },
+    {
+      "hash": "e92745c1",
+      "subject": "fix: read the Atom count from the inventory"
+    },
+    {
+      "hash": "0a774ae7",
+      "subject": "test: guard font URLs and English value tables"
+    },
+    {
+      "hash": "c7528637",
+      "subject": "fix: load D2Coding in the demos page"
+    },
+    {
+      "hash": "793a6908",
+      "subject": "test: type-check docs/en code snippets"
+    },
+    {
+      "hash": "2e3c7a01",
+      "subject": "fix: default the snap step to the native one"
+    },
+    {
+      "hash": "44806c6a",
+      "subject": "fix: snap the slider fill to the step"
     },
     {
       "hash": "23bb999c",

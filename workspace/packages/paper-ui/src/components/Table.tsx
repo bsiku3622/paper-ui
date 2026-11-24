@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type RefObject, type ReactNode, type TdHTMLAttributes, type ThHTMLAttributes, type TableHTMLAttributes } from "react";
 
 import { joinClass } from "../internal/joinClass";
+import { useFocusRing } from "../primitives/a11y/focus";
 import { Box, type BoxLayoutProps } from "../primitives/Box";
 import { tableCellPaint, tableHeaderPaint, tableRowItemPaint, tableRowPaint, tableSortPaint, tableStickyPaint } from "../primitives/paint/recipes.css";
 import { Icon } from "../primitives/Icon";
@@ -65,6 +66,7 @@ const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table(
 ) {
   const box = useRef<HTMLDivElement>(null);
   const overflowing = useOverflowing(box);
+  const { focusProps, isFocusVisible } = useFocusRing();
   const region = overflowing && (rest["aria-label"] !== undefined || rest["aria-labelledby"] !== undefined);
   return (
     <Box
@@ -73,6 +75,8 @@ const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table(
       className={joinClass(tableBox, inset !== undefined && tableInset[inset], className)}
       style={style}
       data-testid={testid}
+      {...focusProps}
+      {...stateAttributes({ focusVisible: isFocusVisible })}
       tabIndex={overflowing ? 0 : undefined}
       role={region ? "region" : undefined}
       aria-label={region ? rest["aria-label"] : undefined}

@@ -11,7 +11,6 @@ const FOUNDATION_TOKENS = { color: ["palette", "colors"], shape: ["control-", "l
 const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
 const lowerFirst = (name) => name.charAt(0).toLowerCase() + name.slice(1);
 const baseOf = (path) => path.slice(path.lastIndexOf("/") + 1).replace(/\.css\.ts$|\.[cm]?[jt]sx?$/, "");
-const slugOf = (name) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
 export const docRoute = (slug) => (slug ? `/docs/${slug}` : "/docs");
 

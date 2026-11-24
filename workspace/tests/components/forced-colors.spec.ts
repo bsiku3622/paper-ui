@@ -7,6 +7,7 @@ import { system, systems } from "../support/system-colors";
 
 test.skip(({ contextOptions }) => contextOptions.forcedColors !== "active", "forced colours are emulated only by chromium-forced-colors");
 
+const faces = (target: Locator) => target.evaluate((element) => ({ face: getComputedStyle(element).backgroundColor, text: getComputedStyle(element).color }));
 const borders = (target: Locator) =>
   target.evaluate((element) => {
     const style = getComputedStyle(element);
@@ -69,3 +70,36 @@ async function openThen(page: import("@playwright/test").Page, name: "panel" | "
   await openHarness(page, name);
   return system(page, "CanvasText");
 }
+
+test("[components.dialog.forced-colors] a Select's open list keeps a solid CanvasText border, one stroke wide, since its face and shadow drop", async ({ page }) => {
+  await openHarness(page, "forced");
+  const canvasText = await system(page, "CanvasText");
+  await page.getByTestId("forced-select").getByRole("combobox").click();
+  const list = page.getByRole("listbox");
+  await expect(list).toBeVisible();
+  const edge = await borders(list);
+  for (const side of [edge.top, edge.bottom, edge.left, edge.right]) expect(side).toEqual([stroke, "solid", canvasText]);
+});
+
+test("[components.calendar.forced-colors] the chosen day of a Calendar and the ends of a RangeCalendar are a Highlight face with HighlightText, a day that is only today is not, and an unavailable chosen day is GrayText", async ({ page }) => {
+  await openHarness(page, "forced");
+  const { Highlight: highlight, HighlightText: highlightText } = await systems(page, "Highlight", "HighlightText");
+  const chosen = page.getByTestId("forced-calendar").locator("[data-selected]");
+  await expect(chosen).toHaveCount(1);
+  expect(await faces(chosen)).toEqual({ face: highlight, text: highlightText });
+  const ends = page.getByTestId("forced-range").locator("[data-selected]");
+  await expect(ends).toHaveCount(2);
+  for (const end of await ends.all()) expect(await faces(end)).toEqual({ face: highlight, text: highlightText });
+  const { GrayText: gray } = await systems(page, "GrayText");
+  expect((await faces(page.getByTestId("forced-calendar-disabled").locator("[data-selected]"))).face).toBe(gray);
+  for (const day of await page.getByTestId("forced-calendar-today").locator("[role=button]").all()) expect((await faces(day)).face).not.toBe(highlight);
+});
+
+test("[components.sidebar.forced-colors] the current row is a Highlight face with HighlightText, and a row that is not current is not", async ({ page }) => {
+  await openHarness(page, "sidebar");
+  const { Highlight: highlight, HighlightText: highlightText } = await systems(page, "Highlight", "HighlightText");
+  const current = page.getByTestId("sidebar-first");
+  await expect(current).toHaveAttribute("aria-current", "page");
+  expect(await faces(current)).toEqual({ face: highlight, text: highlightText });
+  expect((await faces(page.getByTestId("sidebar-last"))).face).not.toBe(highlight);
+});

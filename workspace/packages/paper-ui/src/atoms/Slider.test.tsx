@@ -31,6 +31,16 @@ describe("Slider", () => {
     expect(input.value).toBe("50");
   });
 
+  it("[atoms.slider.fill] on a step the fill follows the value the thumb snaps to, from a default, a controlled value and an origin", () => {
+    render(<Slider aria-label="a" min={0} max={100} step={10} defaultValue={55} origin={34} />);
+    const input = screen.getByRole("slider");
+    expect(share(input)).toBe("0.6");
+    expect(input.style.getPropertyValue(sliderOriginProperty)).toBe("0.3");
+    cleanup();
+    render(<Slider aria-label="a" min={0} max={100} step={10} value={42} onChange={() => {}} />);
+    expect(share(screen.getByRole("slider"))).toBe("0.4");
+  });
+
   it("[atoms.slider.fill] fills as far as the value stands, starts in the middle when it has none, and follows a change", () => {
     const { rerender } = render(<Slider aria-label="a" />);
     const input = screen.getByRole("slider");

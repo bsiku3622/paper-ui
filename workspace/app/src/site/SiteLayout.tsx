@@ -10,6 +10,7 @@ import { documentTitle, useDocumentTitle, useSiteHandle } from "./handle";
 import { useWords } from "./locale";
 import { SearchPalette, useSearchShortcut } from "./SearchPalette";
 import { SiteHeader } from "./SiteHeader";
+import { usePrintLight } from "./usePrintLight";
 import * as s from "./shell.css";
 
 const SKIP = { ko: "본문으로 건너뛰기", en: "Skip to content" } as const;
@@ -30,6 +31,7 @@ const PageLoading = () => (
 export const SiteLayout = () => {
   const { title, chrome, sidebar, frame } = useSiteHandle();
   useDocumentTitle(title);
+  usePrintLight();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const state = { open: menuOpen, onOpenChange: setMenuOpen };

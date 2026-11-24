@@ -40,7 +40,7 @@ export const PreviewToolbar = ({ value, onChange }: { value: PreviewEnvironment;
   const noteId = useId();
   const labels: Record<PreviewWidth | PreviewTheme, string> = { fluid: w.fluid, 390: "390", 768: "768", page: w.page, light: w.light, dark: w.dark };
   return (
-    <Inline gap="sm" align="center" wrap role="group" aria-label={w.toolbar} aria-describedby={noteId}>
+    <Inline gap="sm" align="center" wrap className={s.previewToolbar} role="group" aria-label={w.toolbar} aria-describedby={noteId}>
       <SegmentControl aria-label={w.dir} variant="outline" shape="rounded" size="sm" value={value.dir} onValueChange={(dir) => onChange({ ...value, dir: dir as PreviewDir })}>
         {PREVIEW_DIRS.map((dir) => <SegmentControl.Item key={dir} value={dir}>{dir.toUpperCase()}</SegmentControl.Item>)}
       </SegmentControl>

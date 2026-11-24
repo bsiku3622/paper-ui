@@ -6,9 +6,7 @@ import { accentProfile, itemProfile } from "../../packages/paper-ui/src/tokens/c
 import { MOTION } from "../../packages/paper-ui/src/tokens/motion-recipes";
 import { chooseProp, openHarness, openPlayground } from "../support/harness";
 import { chooseOption } from "../support/select";
-import { expectStyle } from "../support/style";
-
-const tint = (color: string) => ({ backgroundImage: `linear-gradient(${color}, ${color})` });
+import { expectStyle, tint } from "../support/style";
 
 test("[primitives.surface.prop-table] each prop of a Surface comes from the role the table names: fill from bg, border from the border role and stroke, radius from the surface family and the pill", async ({ page }) => {
   await openHarness(page, "layout");

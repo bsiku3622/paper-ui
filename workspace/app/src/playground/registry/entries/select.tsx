@@ -11,7 +11,7 @@ const WORDS = {
 
 export default defineSpec({
   name: "Select",
-  blurb: { ko: "native select anatomy를 Select.Option과 Select.Group으로 드러냅니다. Button·Field와 같은 사다리와 status·variant·fill 축을 쓰고, 면을 고르지 않으면 Field처럼 흰 면에 회색 선 한 줄로 서며, option 안에는 native 계약에 맞게 텍스트만 둡니다.", en: "Exposes the native select anatomy as Select.Option and Select.Group. It uses the same ladder and the status, variant and fill axes as Button and Field; without a face it stands like Field, a white face with one grey line, and an option holds only text, as the native contract requires." },
+  blurb: { ko: "native select anatomy를 Select.Option과 Select.Group으로 드러냅니다. Button·Field와 같은 사다리와 status·variant·fill 축을 쓰고, 면을 고르지 않으면 Field처럼 control.field 면에 border.base 선 한 줄(라이트는 흰 면에 회색 선)로 서며, 다크에서는 선이 면과 같은 색이라 틀이 선 없는 면으로 읽힙니다. hairline과 ghost의 차이는 라이트에서 드러납니다. option 안에는 native 계약에 맞게 텍스트만 둡니다.", en: "Exposes the native select anatomy as Select.Option and Select.Group. It uses the same ladder and the status, variant and fill axes as Button and Field; without a face it stands like Field, a control.field face with one border.base line (white with grey in light). In dark the line is the colour of the face, so the frame reads as a lineless face; hairline and ghost differ in light. An option holds only text, as the native contract requires." },
   controls: [
     enumControl<SelectProps, "status">("status", vocab("STATUSES")),
     enumControl<SelectProps, "size">("size", vocab("CONTROL_SIZES")),

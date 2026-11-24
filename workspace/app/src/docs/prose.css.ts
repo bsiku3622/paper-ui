@@ -28,6 +28,7 @@ globalStyle(`${prose} pre`, {
   padding: tokens.shape.inset.lg,
   overflow: "auto",
   margin: `0 0 ${tokens.layout.gap.lg}`,
+  "@media": { print: { overflow: "visible", whiteSpace: "pre-wrap", overflowWrap: "anywhere" } },
 });
 globalStyle(`${prose} pre:focus-visible`, focusRing);
 globalStyle(`${prose} pre code`, { ...codeRule("block"), ...emphasisRule("regular"), background: "none", padding: 0 });
@@ -39,7 +40,7 @@ globalStyle(`${prose} blockquote`, {
   color: tokens.color.ink.secondary,
 });
 
-export const tableScroll = style({ overflowX: "auto", margin: `0 0 ${tokens.layout.gap.lg}`, selectors: { "&:focus-visible": focusRing } });
+export const tableScroll = style({ overflowX: "auto", margin: `0 0 ${tokens.layout.gap.lg}`, selectors: { "&:focus-visible": focusRing }, "@media": { print: { overflow: "visible" } } });
 globalStyle(`${prose} table`, { width: "100%", borderCollapse: "collapse" });
 globalStyle(`${prose} th`, {
   textAlign: "left",

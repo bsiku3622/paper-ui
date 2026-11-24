@@ -97,7 +97,7 @@ export function SortableHeader() {
 `Table.Cell`의 `truncate`는 칸의 글자를 한 줄로 자르고 줄임표를 붙입니다. 네이티브 표에서는 칸이 폭을 정해야 자를 수 있어서, 줄이는 칸의 열은 다른 열이 남긴 자리를 받습니다. 그 열의 하한이나 폭은 그 열의 머리에 `minWidth` · `width` · `maxWidth`(Box의 크기 이름이나 CSS 길이)로 줍니다. 열이 이 하한과 다른 열의 합보다 표가 좁아지면 표가 상자 안에서 옆으로 스크롤됩니다. 이런 제약 때문에 `layout` prop은 두지 않습니다. 잘린 글자의 전문은 앱이 `title` 등으로 알립니다.
 
 [contract:components.table.overflow]: #
-표가 상자보다 넓거나 `maxHeight`보다 길면 스크롤 상자가 옆으로 또는 위아래로 스크롤되고, 그럴 때만 키보드가 닿는 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다. 탭 정지가 된 상자는 표에 `aria-label`이나 `aria-labelledby`가 있을 때 같은 이름의 `region`이 되고(이름이 없으면 `role`도 붙지 않습니다), 표의 `aria-*` 이름은 `<table>`에도 그대로 남습니다. `Table.Header`와 `Table.Cell`은 `hideBelow`(breakpoint 이름)를 받아 그 창 폭보다 좁은 창에서 칸을 뺍니다. 한 열을 빼려면 머리와 칸 모두에 줍니다. 좁은 화면에 카드 목록을 보이는 일은 앱이 합니다.
+표가 상자보다 넓거나 `maxHeight`보다 길면 스크롤 상자가 옆으로 또는 위아래로 스크롤되고, 그럴 때만 키보드가 닿는 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다. 키보드로 닿았을 때만 상자에 Paper의 포커스 링(포커스 색의 outline, forced colors에서는 `Highlight`)이 그려지고, 마우스로 누른 포커스에는 그려지지 않습니다. 탭 정지가 된 상자는 표에 `aria-label`이나 `aria-labelledby`가 있을 때 같은 이름의 `region`이 되고(이름이 없으면 `role`도 붙지 않습니다), 표의 `aria-*` 이름은 `<table>`에도 그대로 남습니다. `Table.Header`와 `Table.Cell`은 `hideBelow`(breakpoint 이름)를 받아 그 창 폭보다 좁은 창에서 칸을 뺍니다. 한 열을 빼려면 머리와 칸 모두에 줍니다. 좁은 화면에 카드 목록을 보이는 일은 앱이 합니다.
 
 ## 머리 고정
 

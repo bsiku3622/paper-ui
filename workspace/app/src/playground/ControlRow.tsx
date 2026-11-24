@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { Field, Inline, SegmentControl, Select, Stack, Switch, Text } from "@studio-baeks/paper-ui";
 
-import { useSiteLocale } from "../site/locale";
+import { pick as inLocale, useSiteLocale } from "../site/locale";
 import { DEFAULT_MARK } from "./Reference";
 import type { Control } from "./registry";
 import { labelOf } from "./registry/schema";
@@ -100,6 +100,7 @@ export const ControlRow = ({ control, value, defaults, onChange }: { control: Co
           value={value === undefined ? "" : String(value)}
           onChange={(e) => onChange(e.currentTarget.value)}
           aria-label={label}
+          placeholder={control.placeholder ? inLocale(control.placeholder, locale) : undefined}
         />
       )}
     </Stack>

@@ -59,7 +59,7 @@ export type Control = ControlBase &
   (
     | { kind: "bool"; initial: boolean }
     | { kind: "enum"; options: readonly string[]; source: Source; initial?: string; labels?: Readonly<Record<string, string>>; required?: true }
-    | { kind: "text"; initial: Bilingual<string>; bind: "children" | "attribute" }
+    | { kind: "text"; initial: Bilingual<string>; bind: "children" | "attribute"; placeholder?: Bilingual<string> }
   );
 
 type Extra = { key?: string; label?: string; example?: Bilingual<string>; target?: string; behaviorOnly?: string; derived?: string; rootDefault?: string; omitted?: string; type?: string };
@@ -97,9 +97,10 @@ export const boolControl = <P, K extends keyof P & string>(prop: K, initial = fa
   initial,
 });
 
-export const textControl = <P, K extends keyof P & string>(prop: K, initial: string | Bilingual<string>, extra: Extra & { bind?: "children" | "attribute" } = {}): Control => ({
+export const textControl = <P, K extends keyof P & string>(prop: K, initial: string | Bilingual<string>, extra: Extra & { bind?: "children" | "attribute"; placeholder?: Bilingual<string> } = {}): Control => ({
   ...base(prop, extra),
   kind: "text",
+  ...(extra.placeholder ? { placeholder: extra.placeholder } : {}),
   initial: typeof initial === "string" ? { ko: initial, en: initial } : initial,
   bind: extra.bind ?? (prop === "children" ? "children" : "attribute"),
 });

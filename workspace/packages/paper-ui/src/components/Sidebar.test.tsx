@@ -333,6 +333,28 @@ describe("Sidebar", () => {
     error.mockRestore();
   });
 
+  it("[components.sidebar.fold] reports the development error for a collapsible group given no title at all, and leaves the items in a plain wrapper", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    // @ts-expect-error a collapsible Sidebar.Group has a title
+    render(<Sidebar label="Main"><Sidebar.Group collapsible><Sidebar.Item>하나</Sidebar.Item></Sidebar.Group></Sidebar>);
+    expect(error.mock.calls.filter(([message]) => String(message).startsWith("[paper-ui] A collapsible Sidebar.Group needs a title"))).toHaveLength(1);
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(screen.getByRole("button", { name: "하나" })).toBeTruthy();
+    error.mockRestore();
+  });
+
+  it("[components.sidebar.rail] truncates a group title the same way whether or not the group folds", () => {
+    render(
+      <Sidebar label="Main">
+        <Sidebar.Group title="Plain title"><Sidebar.Item>하나</Sidebar.Item></Sidebar.Group>
+        <Sidebar.Group title="Folding title" collapsible><Sidebar.Item>둘</Sidebar.Item></Sidebar.Group>
+      </Sidebar>,
+    );
+    const plain = classesOf(screen.getByText("Plain title"));
+    const folding = classesOf(screen.getByText("Folding title"));
+    expect(plain.sort()).toEqual(folding.sort());
+  });
+
   it("[components.sidebar.footer] begins with a divider of its own, before the footer's children", () => {
     render(<Shell />);
     const footer = screen.getByRole("button", { name: "업로드" }).parentElement!;

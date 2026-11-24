@@ -1,26 +1,11 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { openHarness } from "../support/harness";
+import { resolved, style } from "../support/style";
 
 const LIGHT = COLOR_VALUES_BY_MODE.light;
-
-const resolved = (page: Page, value: string) =>
-  page.evaluate((value) => {
-    const probe = document.createElement("i");
-    probe.style.color = value;
-    document.body.append(probe);
-    const color = getComputedStyle(probe).color;
-    probe.remove();
-    return color;
-  }, value);
-
-const style = (target: Locator, ...keys: string[]) =>
-  target.evaluate((element, keys) => {
-    const computed = getComputedStyle(element) as unknown as Record<string, string>;
-    return Object.fromEntries(keys.map((key) => [key, computed[key]!]));
-  }, keys);
 
 const tab = (root: Locator, name: string) => root.getByRole("tab", { name, exact: false }).filter({ hasText: name });
 const panel = (root: Locator) => root.getByRole("tabpanel");

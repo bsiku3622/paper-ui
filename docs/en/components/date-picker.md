@@ -19,13 +19,15 @@ Days outside `min` and `max` (the same strings) and days that `isDateUnavailable
 
 ## Keyboard and locale
 
-One day is the tab stop, and inside it the arrow keys move by a day or a week, PageUp and PageDown by a month, and Home and End to the first and last day of the month. Enter and Space choose. The left and right arrows follow the writing direction, so inside an ancestor with `dir="rtl"` they swap (the direction is read again each time the Calendar renders), and the arrows on the previous and next buttons are mirrored with them. Crossing a month takes the shown month along, and the header with the previous and next buttons is reached with Tab.
+One day is the tab stop, and inside it the arrow keys move by a day or a week, PageUp and PageDown by a month (with Shift, by a year), and Home and End to the first and last day of the month. Enter and Space choose. The left and right arrows follow the writing direction, so inside an ancestor with `dir="rtl"` they swap (the direction is read again each time the Calendar renders), and the arrows on the previous and next buttons are mirrored with them. Crossing a month takes the shown month along, and the header with the previous and next buttons is reached with Tab.
 
 Month names, weekday names, the first day of the week and the labels of the days (`aria-label`) follow the `locale` of [PaperProvider](../primitives/README.md), or the document's `lang` without one. `ko` starts on Sunday and `en-GB` on Monday. The names of the previous and next buttons are locale words too, and they are not in the `messages` list of Paper. `Intl` decides how a date is written.
 
 ## Form
 
 A day is a Control icon anatomy, so it follows the ladder of `size`: xs (32) by default, and the previous and next `IconButton` (`muted`) in the header have the same size. `shape` follows the app's [controlShape](../foundations/shape.md) and is rounded by default. Calendar is a grid that puts on no face, so on a card the parent decides the face (the popup of DatePicker is a raised face). `ref` goes to the outer element, and `className`, `data-testid` and the other attributes go to the same element. With `disabled` every day and button is disabled.
+
+Under forced colors the chosen day is a Highlight face with HighlightText, and so are the start and end days of a range. A day that is only today is not a Highlight face, and an unavailable day left chosen is a GrayText face, not Highlight.
 
 ## DatePicker
 

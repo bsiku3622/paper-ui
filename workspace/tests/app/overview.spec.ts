@@ -1,7 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { INVENTORY } from "../../packages/paper-ui/src/inventory";
-import { accentProfile } from "../../packages/paper-ui/src/tokens/color-recipes";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { TYPOGRAPHY } from "../../packages/paper-ui/src/tokens/typography";
 import {
@@ -10,7 +9,7 @@ import {
 import { pageErrors } from "../support/console";
 import { roleDp } from "../support/geometry";
 import { chooseOption } from "../support/select";
-import { expectStyle, profile, type Style } from "../support/style";
+import { expectStyle, hoverTint, profile, tint, type Style } from "../support/style";
 
 const role = (variant: TextVariant) => {
   const spec = tokens.typography.role[variant];
@@ -54,12 +53,6 @@ const SIZELESS = ["Label", "Divider", "Link", "Marker"];
 const board = (page: Page, name: keyof typeof BOARDS) => page.getByTestId(`board-${BOARDS[name].slug}`);
 const cell = (page: Page, name: keyof typeof BOARDS, key: string) => board(page, name).locator(`[data-cell="${key}"]`);
 const choose = (page: Page, name: keyof typeof BOARDS, state: string) => board(page, name).getByRole("radiogroup", { name: `${name} 상태` }).getByRole("radio", { name: state, exact: true }).click();
-const tint = (color: string): Style => ({ backgroundImage: `linear-gradient(${color}, ${color})` });
-const hoverTint = (variant: "solid" | "soft") => {
-  const { hover } = accentProfile("primary", variant);
-  if (!("tint" in hover)) throw new Error(`${variant} answers a hover by its border`);
-  return hover.tint;
-};
 const ring: Style = { outlineStyle: "solid", outlineColor: tokens.color.interaction.focus, outlineWidth: tokens.shape.focus.width };
 
 test("[app.playground.overview-boards] gives every Atom with a size a board: its name, every value of its axis against every size, and the way to its page", async ({ page }) => {
@@ -88,10 +81,10 @@ test("[app.playground.overview-boards] draws every cell in the state its segment
   const solid = (state: string) => cell(page, "Button", `${state} solid md`).getByRole("button");
   await expectStyle(solid("rest"), { ...profile("primary", "solid"), ...tint("transparent"), transform: "none", outlineStyle: "none" });
   await choose(page, "Button", "가리킴");
-  await expectStyle(solid("hover"), tint(hoverTint("solid")));
+  await expectStyle(solid("hover"), tint(hoverTint("primary", "solid")));
   await expectStyle(cell(page, "Button", "hover hairline md").getByRole("button"), { borderTopColor: tokens.color.border.hover });
   await choose(page, "Button", "눌림");
-  await expectStyle(solid("active"), { transform: `translateY(${tokens.motion.role.press.offset})`, ...tint(hoverTint("solid")) });
+  await expectStyle(solid("active"), { transform: `translateY(${tokens.motion.role.press.offset})`, ...tint(hoverTint("primary", "solid")) });
   await choose(page, "Button", "포커스");
   await expectStyle(solid("focus"), ring);
   await choose(page, "Button", "꺼짐");
@@ -100,7 +93,7 @@ test("[app.playground.overview-boards] draws every cell in the state its segment
   await board(page, "Button").getByRole("switch", { name: "모든 상태 펼치기" }).check();
   await expect(board(page, "Button").locator("[data-board-sheet]")).toHaveCount(5);
   await expect(board(page, "Button").locator("[data-cell]")).toHaveCount(5 * VARIANTS.length * CONTROL_SIZES.length);
-  await expectStyle(solid("hover"), tint(hoverTint("solid")));
+  await expectStyle(solid("hover"), tint(hoverTint("primary", "solid")));
   await expectStyle(solid("rest"), tint("transparent"));
 
   await expect(board(page, "Checkbox").getByRole("radio", { name: "가리킴", exact: true })).toHaveCount(0);
@@ -135,7 +128,7 @@ test("[app.playground.overview-boards] keeps every drawing live: the pointer hov
   await open(page);
   const soft = cell(page, "Button", "rest soft md").getByRole("button");
   await soft.hover();
-  await expectStyle(soft, tint(hoverTint("soft")));
+  await expectStyle(soft, tint(hoverTint("primary", "soft")));
   await page.mouse.move(0, 0);
   const off = board(page, "Checkbox").getByRole("checkbox", { name: "Checkbox off md", exact: true });
   await expect(off).not.toBeChecked();

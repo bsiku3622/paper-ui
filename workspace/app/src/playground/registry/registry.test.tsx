@@ -75,8 +75,12 @@ describe("the references under an Atom", () => {
   it("[app.playground.reference] draws every sheet as a picture nothing can reach, without an error", () => {
     for (const entry of REGISTRY.filter((candidate) => candidate.sheet)) {
       const sheet = markup(createElement(VariantSheet, { entry, harness: harnessOf(entry), ground: "raised" }));
-      expect(sheet, entry.name).toContain('inert=""');
-      expect(sheet, entry.name).toContain('aria-hidden="true"');
+      const dom = new DOMParser().parseFromString(sheet, "text/html");
+      const card = dom.querySelector("[data-testid=variant-sheet]");
+      expect(card, entry.name).not.toBeNull();
+      expect(card?.hasAttribute("inert"), entry.name).toBe(false);
+      const drawing = card?.querySelector("[inert]");
+      expect(drawing?.getAttribute("aria-hidden"), entry.name).toBe("true");
     }
  }, 60_000);
 });

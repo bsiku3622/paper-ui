@@ -28,7 +28,7 @@ export default defineSpec({
     onValueChange: "a function; a select cannot hold one",
     children: "the sample's own content, written in the sample's words",
   },
-  sheet: { matrix: { rows: "shape", columns: "variant" }, strips: [{ key: "size" }] },
+  sheet: { strips: [{ key: "variant" }, { key: "shape", with: { variant: "track" } }, { key: "shape", with: { variant: "outline" } }, { key: "size" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     return (

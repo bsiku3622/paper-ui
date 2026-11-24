@@ -117,7 +117,7 @@ test("[app.playground.share-state] a saved background is not written to the addr
 
 test("[app.playground.share-state] a component with no controls says so in a small empty state and offers no Reset", async ({ page }) => {
   await page.goto("/playground/visually-hidden");
-  await expect(page.getByText("토글할 prop 이 없는 컴포넌트입니다.")).toBeVisible();
+  await expect(page.getByText("토글할 prop이 없습니다.")).toBeVisible();
   await expect(page.getByRole("button", { name: "초기화", exact: true })).toHaveCount(0);
 });
 
@@ -129,3 +129,14 @@ test("[app.playground.preview-environment] the swatch row sits above the first i
   expect(item).not.toBeNull();
   expect(swatches!.y + swatches!.height).toBeLessThanOrEqual(item!.y);
 });
+
+for (const width of [1440, 390]) {
+  test(`[app.playground.code-panel] the code starts below the Copy and Edit buttons at ${width}px, even for a long first line`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await openPlayground(page, "form-field", "FormField");
+    const block = page.getByTestId("code-block");
+    const actions = await block.getByRole("button", { name: "복사", exact: true }).locator("xpath=..").boundingBox();
+    const code = await block.locator("pre code").boundingBox();
+    expect(actions && code && code.y >= actions.y + actions.height).toBe(true);
+  });
+}

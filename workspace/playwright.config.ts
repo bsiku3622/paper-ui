@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-import { APP_PORT, HARNESS_PORT, app, harness } from "./tests/support/harness";
+import { APP_PORT, DEMOS_PORT, HARNESS_PORT, app, demos, harness } from "./tests/support/harness";
 
 // Fixed ports with --strictPort and no server reuse, so a server from another worktree never answers for this one.
 type Engine = "firefox" | "webkit";
@@ -74,6 +74,13 @@ export default defineConfig({
       name: "app",
       command: `pnpm --filter @paper-ui/app dev --port ${APP_PORT} --strictPort`,
       url: app(),
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      name: "demos",
+      command: `pnpm --filter @paper-ui/demos dev --port ${DEMOS_PORT} --strictPort`,
+      url: demos("/demos/"),
       reuseExistingServer: false,
       timeout: 60_000,
     },

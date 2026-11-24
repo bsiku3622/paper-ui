@@ -20,10 +20,11 @@ export type SliderProps = Omit<MarkProps, "value" | "defaultValue" | "min" | "ma
 };
 
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
-  { status, size, value, defaultValue, min, max, origin, onChange, className, style, ...rest },
+  { status, size, value, defaultValue, min, max, step, origin, onChange, className, style, ...rest },
   ref,
 ) {
   const { inputProps, frameProps } = useInputControl(rest, { status });
+  const stepSize = step === undefined ? undefined : Number(step);
   const [inner, setInner] = useState(defaultValue);
   const input = useRef<HTMLInputElement>(null);
   const setRef = useMergedRef(ref, input);
@@ -40,13 +41,14 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
       ref={setRef}
       min={min}
       max={max}
+      step={step}
       value={value}
       defaultValue={value === undefined ? defaultValue : undefined}
       onChange={handleChange}
       style={{
         ...style,
-        [sliderShareProperty]: String(rangeShare(value ?? inner, min, max)),
-        ...(origin === undefined ? {} : { [sliderOriginProperty]: String(rangeShare(origin, min, max)) }),
+        [sliderShareProperty]: String(rangeShare(value ?? inner, min, max, stepSize)),
+        ...(origin === undefined ? {} : { [sliderOriginProperty]: String(rangeShare(origin, min, max, stepSize)) }),
       }}
       className={joinClass(controlClass({ size, anatomy: "slider" }), sliderPaint, origin !== undefined && sliderOriginPaint, sliderRoot, className)}
       {...frameProps}

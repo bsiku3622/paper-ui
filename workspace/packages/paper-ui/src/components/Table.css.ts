@@ -1,6 +1,6 @@
 import { createVar, fallbackVar } from "@vanilla-extract/css";
 
-import { STATE_TINT_PROPERTY, elevationStack, emphasisRule, lineRule, tokens, transition, typographyRule, type Density, type Space } from "../tokens";
+import { STATE_TINT_PROPERTY, elevationStack, emphasisRule, lineRule, stateStyle, tokens, transition, typographyRule, type Density, type Space } from "../tokens";
 import { layered } from "../tokens/layers.css";
 import { tableStickyPaint } from "../primitives/paint/recipes.css";
 import { contentInset } from "./inset.css";
@@ -11,7 +11,7 @@ const blockPadding = createVar();
 const DENSITY_SPACE = { compact: "xs", regular: "sm", comfortable: "md" } as const satisfies Record<Density, Space>;
 const outer = fallbackVar(contentInset, tokens.shape.inset.md);
 
-export const tableBox = style({ overflowX: "auto", maxInlineSize: "100%" });
+export const tableBox = style([stateStyle.focusVisible, { overflowX: "auto", maxInlineSize: "100%" }]);
 
 export const tableInset = styleVariants(tokens.shape.inset, (inset) => ({ vars: { [contentInset]: inset } }));
 

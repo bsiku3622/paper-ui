@@ -62,8 +62,15 @@ export function useSlidingThumb(root: RefObject<HTMLElement | null>, thumb: RefO
   return settled;
 }
 
-export function rangeShare(value: number | undefined, min = 0, max = 100): number {
-  const at = value ?? (min + max) / 2;
+export function snapToStep(value: number, min = 0, max = 100, wanted = 1): number {
+  if (Number.isNaN(wanted) || !Number.isFinite(value) || !Number.isFinite(min) || !Number.isFinite(max) || max < min) return value;
+  const step = wanted > 0 ? wanted : 1;
+  const top = min + Math.floor((max - min) / step) * step;
+  return Math.min(Math.max(min + Math.round((value - min) / step) * step, min), top);
+}
+
+export function rangeShare(value: number | undefined, min = 0, max = 100, step?: number): number {
+  const at = snapToStep(value ?? (min + max) / 2, min, max, step);
   const share = max > min ? (at - min) / (max - min) : 0;
   return Number.isNaN(share) ? 0 : Math.min(Math.max(share, 0), 1);
 }

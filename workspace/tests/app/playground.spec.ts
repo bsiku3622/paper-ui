@@ -290,8 +290,8 @@ test("[app.playground.reference] an Atom page sets out its props with their type
   await expect(sheet.locator("[data-sheet=strip]")).toHaveCount(3);
   await expect(sheet.locator("[data-sheet=strip]").first().locator("button")).toHaveCount(CONTROL_SIZES.length);
   await expect(sheet).toContainText("solid (default)");
-  await expect(sheet).toHaveAttribute("inert", "");
-  await expect(sheet).toHaveAttribute("aria-hidden", "true");
+  await expect(sheet.locator("[inert]")).toHaveAttribute("aria-hidden", "true");
+  await expect(sheet).not.toHaveAttribute("inert", "");
   await expect(page.getByRole("button", { name: "버튼", exact: true })).toHaveCount(1);
   await page.getByRole("group", { name: "미리보기 배경" }).getByRole("button", { name: "sunken 배경" }).click();
   const [r, g, b] = [1, 3, 5].map((at) => parseInt(COLOR_VALUES_BY_MODE.light.bg.sunken.slice(at, at + 2), 16));

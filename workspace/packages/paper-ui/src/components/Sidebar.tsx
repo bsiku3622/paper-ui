@@ -201,7 +201,7 @@ const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(function Side
   if (!collapsible || !hasTitle(title)) {
     return (
       <div ref={ref} role={hasTitle(title) ? "group" : undefined} aria-labelledby={hasTitle(title) ? titleId : undefined} className={joinClass(sidebarGroup, className)} {...rest}>
-        {hasTitle(title) ? <Text id={titleId} as="span" variant="label" ink="tertiary" className={joinClass(controlSize[size], sidebarGroupTitle)}>{title}</Text> : null}
+        {hasTitle(title) ? <Text id={titleId} as="span" variant="label" ink="tertiary" truncate className={joinClass(controlSize[size], sidebarGroupTitle)}>{title}</Text> : null}
         {children}
       </div>
     );
