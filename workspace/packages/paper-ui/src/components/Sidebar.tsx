@@ -1,7 +1,6 @@
 import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, type ElementType, type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode } from "react";
 
 import { Divider } from "../atoms/Divider";
-import { paperError } from "../internal/errors";
 import { Button } from "../atoms/Button";
 import { IconButton } from "../atoms/IconButton";
 import { useScopeFocus } from "../internal/aria/focus";
@@ -11,6 +10,7 @@ import { joinClass } from "../internal/joinClass";
 import { useMergedRef } from "../internal/refs";
 import { useControllableState } from "../internal/useControllableState";
 import { useMediaQuery } from "../internal/useMediaQuery";
+import { useNameWarning } from "../internal/useNameWarning";
 import { FocusScope } from "../primitives/a11y/focus";
 import { ElevationContext } from "../primitives/float/nestElevation";
 import type { ControlForm } from "../primitives/control/Control";
@@ -171,7 +171,6 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
 });
 
 const ItemButton = Button as unknown as ElementType;
-const GroupToggle = IconButton as unknown as ElementType;
 
 const SidebarItemImpl = forwardRef<HTMLElement, Omit<SidebarItemProps, "as" | "ref"> & { as?: ElementType }>(function SidebarItem(
   { current = false, icon, badge, variant, shape = "rounded", children, className, onClick, ...rest },
@@ -214,9 +213,7 @@ const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(function Side
   const titleId = useId();
   const listId = useId();
   const [expanded, setExpanded] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
-  if (collapsible && !hasTitle(title) && process.env.NODE_ENV !== "production") {
-    console.error(paperError("A collapsible Sidebar.Group needs a title: the title names the button that folds it.").message);
-  }
+  useNameWarning("A collapsible Sidebar.Group", !collapsible || hasTitle(title), "a title: the title names the button that folds it.");
   if (!collapsible || !hasTitle(title)) {
     return (
       <div ref={ref} role={hasTitle(title) ? "group" : undefined} aria-labelledby={hasTitle(title) ? titleId : undefined} className={joinClass(sidebarGroup, className)} {...rest}>
@@ -229,9 +226,9 @@ const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(function Side
     <div ref={ref} role="group" aria-labelledby={titleId} className={joinClass(sidebarGroup, className)} {...rest}>
       <div className={sidebarGroupHead}>
         <Text id={titleId} as="span" variant="label" ink="tertiary" truncate className={joinClass(controlSize[size], sidebarGroupTitle)}>{title}</Text>
-        <GroupToggle size="xs" shape="rounded" variant="ghost" aria-labelledby={titleId} aria-expanded={expanded} aria-controls={listId} onClick={() => setExpanded(!expanded)}>
+        <IconButton size="xs" shape="rounded" variant="ghost" aria-labelledby={titleId} aria-expanded={expanded} aria-controls={listId} onClick={() => setExpanded(!expanded)}>
           <Icon className={sidebarGroupChevron}><path d="m6 9 6 6 6-6" /></Icon>
-        </GroupToggle>
+        </IconButton>
       </div>
       <div id={listId} hidden={!expanded} className={sidebarGroup}>{children}</div>
     </div>

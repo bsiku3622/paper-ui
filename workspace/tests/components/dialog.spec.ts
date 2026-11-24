@@ -1,12 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { LAYOUT_SOURCE } from "../../packages/paper-ui/src/tokens/layout";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { openHarness } from "../support/harness";
+import { colors } from "../support/mode";
 import { resolved, style } from "../support/style";
-
-const LIGHT = COLOR_VALUES_BY_MODE.light;
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -20,7 +18,7 @@ test("[components.dialog.anatomy] opens over a scrim as a raised face with lg co
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAttribute("aria-modal", "true");
   expect(await style(dialog, "backgroundColor", "borderTopLeftRadius", "paddingLeft", "paddingTop")).toEqual({
-    backgroundColor: await resolved(page, LIGHT.bg.raised),
+    backgroundColor: await resolved(page, colors().bg.raised),
     borderTopLeftRadius: `${SHAPE_SOURCE.radius.surface.lg}px`,
     paddingLeft: `${SHAPE_SOURCE.space.xl}px`,
     paddingTop: `${SHAPE_SOURCE.space.xl}px`,

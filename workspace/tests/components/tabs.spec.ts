@@ -1,11 +1,9 @@
 import { expect, test, type Locator } from "@playwright/test";
 
-import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { openHarness } from "../support/harness";
+import { colors } from "../support/mode";
 import { resolved, style } from "../support/style";
-
-const LIGHT = COLOR_VALUES_BY_MODE.light;
 
 const tab = (root: Locator, name: string) => root.getByRole("tab", { name, exact: false }).filter({ hasText: name });
 const panel = (root: Locator) => root.getByRole("tabpanel");
@@ -130,12 +128,12 @@ test("[components.tabs.paint] draws the underline look: one border.base line und
   expect(await style(list, "borderBottomWidth", "borderTopWidth", "borderBottomColor")).toEqual({
     borderBottomWidth: "1px",
     borderTopWidth: "0px",
-    borderBottomColor: await resolved(page, LIGHT.border.base),
+    borderBottomColor: await resolved(page, colors().border.base),
   });
   expect(Math.round((await list.boundingBox())!.width)).toBe(Math.round((await root.boundingBox())!.width));
   const rule = list.locator(":scope > span[aria-hidden=true]");
   await expect(rule).toHaveCount(1);
-  expect((await style(rule, "backgroundColor")).backgroundColor).toBe(await resolved(page, LIGHT.ink.primary));
+  expect((await style(rule, "backgroundColor")).backgroundColor).toBe(await resolved(page, colors().ink.primary));
   const under = async (name: string) => {
     const [item, mark] = [(await tab(root, name).boundingBox())!, (await rule.boundingBox())!];
     return { x: Math.abs(mark.x - item.x), width: Math.abs(mark.width - item.width), bottom: Math.abs(mark.y + mark.height - (item.y + item.height)) };
@@ -153,17 +151,17 @@ test("[components.tabs.paint] draws the underline look: one border.base line und
 test("[components.tabs.paint] draws the pill look: a field-faced row split by lines, the chosen tab on the chosen face, no rule and no check", async ({ page }) => {
   const list = page.getByTestId("pill-list");
   const root = page.getByTestId("pill");
-  expect((await style(list, "backgroundColor", "borderTopColor")).borderTopColor).toBe(await resolved(page, LIGHT.border.base));
+  expect((await style(list, "backgroundColor", "borderTopColor")).borderTopColor).toBe(await resolved(page, colors().border.base));
   await expect(list.locator(":scope > span[aria-hidden=true]")).toHaveCount(0);
   const chosen = tab(root, "Overview");
-  expect((await style(chosen, "backgroundColor", "color"))).toEqual({ backgroundColor: await resolved(page, LIGHT.control.chosen), color: await resolved(page, LIGHT.ink.primary) });
+  expect((await style(chosen, "backgroundColor", "color"))).toEqual({ backgroundColor: await resolved(page, colors().control.chosen), color: await resolved(page, colors().ink.primary) });
   expect((await style(tab(root, "Files"), "backgroundColor")).backgroundColor).toBe("rgba(0, 0, 0, 0)");
   await expect(chosen.locator("svg")).toBeVisible();
   await expect(chosen.locator("svg")).toHaveCount(1);
   await tab(root, "Files").click();
   await expect(tab(root, "Files")).toHaveAttribute("aria-selected", "true");
   await page.mouse.move(0, 0);
-  const face = await resolved(page, LIGHT.control.chosen);
+  const face = await resolved(page, colors().control.chosen);
   await expect.poll(async () => (await style(tab(root, "Files"), "backgroundColor")).backgroundColor).toBe(face);
 });
 

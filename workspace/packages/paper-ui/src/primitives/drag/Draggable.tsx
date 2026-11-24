@@ -4,6 +4,7 @@ import { paperError } from "../../internal/errors";
 import { joinClass } from "../../internal/joinClass";
 import { useMergedRef } from "../../internal/refs";
 import { registerPart, targetProps } from "../../internal/render-target";
+import { useNameWarning } from "../../internal/useNameWarning";
 import { stateAttributes } from "../../tokens";
 import { bareButton } from "../bare-button.css";
 import { mergeProps } from "../composition";
@@ -52,6 +53,8 @@ export type DraggableHandleOwnProps = { "aria-label": string; disabled?: boolean
 export type DraggableHandleProps<As extends ElementType = "button"> = PolymorphicProps<DraggableHandleOwnProps, As>;
 const HandleImpl = forwardRef<HTMLElement, Omit<DraggableHandleProps, "as" | "ref"> & { as?: ElementType }>(function DraggableHandle({ as, className, disabled = false, ...props }, ref) {
   const drag = useContext(DragContext);
+  const labelledBy = (props as { "aria-labelledby"?: string })["aria-labelledby"];
+  useNameWarning("Draggable.Handle", props["aria-label"] !== undefined || labelledBy !== undefined);
   if (!drag) throw paperError("Draggable.Handle must be used inside <Draggable>.");
   const Tag = as ?? "button";
   const { type, href } = props as { type?: string; href?: string };

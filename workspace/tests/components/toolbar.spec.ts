@@ -3,6 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { openHarness } from "../support/harness";
 import { tab } from "../support/keyboard";
+import { colors } from "../support/mode";
+import { resolved } from "../support/style";
 
 test.use({ viewport: { width: 1024, height: 900 } });
 
@@ -89,7 +91,8 @@ test("[components.toolbar.pressed] a selected button is pressed and framed, and 
   expect(off.line).toBe("0px");
   expect(on.line).toBe("1px");
   expect(on.lineColor).not.toBe("rgba(0, 0, 0, 0)");
-  expect(on.lineColor).not.toBe(on.face);
+  // Dark framed has its line equal to the face on purpose, so compare with border.base, not the face.
+  expect(on.lineColor).toBe(await resolved(page, colors().border.base));
   expect(on.shape).toBe(`${SHAPE_SOURCE.radius.control.sm}px`);
   await bold.click();
   await expect(bold).toHaveAttribute("aria-pressed", "true");

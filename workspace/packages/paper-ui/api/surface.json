@@ -75,6 +75,7 @@
         "composeEventHandlers",
         "controlClass",
         "elevation",
+        "isTextEntryTarget",
         "loop",
         "mergeProps",
         "mergeRefs",

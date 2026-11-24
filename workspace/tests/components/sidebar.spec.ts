@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { harness, openHarness } from "../support/harness";
+import { colors } from "../support/mode";
+import { resolved } from "../support/style";
 
 const BAR = 56;
 
@@ -23,7 +24,7 @@ test.describe("a wide screen", () => {
       return { position: style.position, edge: style.borderInlineEndWidth, color: style.borderInlineEndColor, start: style.borderInlineStartWidth, overflow: style.overflowY, inert: element.hasAttribute("inert") };
     });
     expect(read).toMatchObject({ position: "sticky", edge: "1px", start: "0px", overflow: "auto", inert: false });
-    expect(read.color).toBe(await page.evaluate((hex) => { const probe = document.createElement("i"); probe.style.color = hex; document.body.append(probe); const resolved = getComputedStyle(probe).color; probe.remove(); return resolved; }, COLOR_VALUES_BY_MODE.light.border.base));
+    expect(read.color).toBe(await resolved(page, colors().border.base));
   });
 
   test("[components.sidebar.rail] keeps the footer at the bottom of the rail", async ({ page }) => {

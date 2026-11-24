@@ -28,7 +28,7 @@ Atom과 호출자 말고는 아무도 Press에 닿지 않습니다. 부품에 pr
 | --- | --- | --- | --- | --- |
 | Element | 1차 | Box | — | [Element](element.md) |
 | Content | 1차 | Text · Icon | — | [Content](content.md) |
-| A11y | 1차 | FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion | useFocusRing · useFocusWithin · useOverflowing (함수 announce · clearAnnouncements) | [A11y](a11y.md) |
+| A11y | 1차 | FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion | useFocusRing · useFocusWithin · useOverflowing (함수 announce · clearAnnouncements · isTextEntryTarget) | [A11y](a11y.md) |
 | Paint | 2차 | Surface · Paint | — (class 함수 surfaceClass · paintClass, class 지도 elevation · reveal · revealAfter) | [Paint](paint.md) |
 | Control | 2차 | Control | — (class 함수 controlClass) | [Control](control.md) |
 | Press | 2차 | Pressable · FileTrigger | usePressable | [Press](press.md) |
@@ -40,7 +40,7 @@ Atom과 호출자 말고는 아무도 Press에 닿지 않습니다. 부품에 pr
 | Layout | 2차 | Stack · Inline · Grid | — | [Layout](layout.md) |
 | 합성 도구 (분류 밖) | — | — | mergeProps · mergeRefs · composeEventHandlers | [합성 도구](#합성-도구) |
 
-`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, 합성 도구와 `announce` · `clearAnnouncements`는 컴포넌트가 아니라서 위 열두 분류 밖에 따로 둡니다. 합계 24개입니다.
+`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, 합성 도구와 `announce` · `clearAnnouncements` · `isTextEntryTarget`는 컴포넌트가 아니라서 위 열두 분류 밖에 따로 둡니다. 합계 24개입니다.
 <!-- /generated:inventory.primitives -->
 
 ## 공통 계약

@@ -13,6 +13,20 @@ const open = (content: Parameters<typeof Dialog.Content>[0] = { title: "Delete b
   render(<Dialog {...root}><Dialog.Content {...content} /></Dialog>);
 
 describe("Dialog", () => {
+  it("[atoms.names.dev-warning] logs one development error on mount for a title that draws no text, and none for a title", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      open({ title: "Delete benchy.gcode?" });
+      expect(error).not.toHaveBeenCalled();
+      cleanup();
+      open({ title: "  " });
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(String(error.mock.calls[0]?.[0])).toBe("[paper-ui] Dialog needs a title: the title names the dialog.");
+    } finally {
+      error.mockRestore();
+    }
+  });
+
   it("[components.dialog.anatomy] is a modal dialog on Floating: aria-modal, a scrim, and no content while closed", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const { rerender } = render(<Dialog><Dialog.Content title="Title">Body</Dialog.Content></Dialog>);

@@ -37,7 +37,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | Button | as · accent · variant · fill · shadow · size · fontSize · strong · shape · selected · disabled · loading · loadingLabel · fullWidth · gap · align · justify · badge | button / primary / solid / md / pill, type=button. 글자는 variant와 무관하게 `button` preset. selected는 hairline · ghost · muted에서 aria-pressed(앵커에서는 aria-current)와 선택된 면. loading은 spinner·aria-busy, 포커스는 유지하고 누름과 제출만 막음 |
 | IconButton | as · accent · variant · fill · shadow · size · shape · disabled · selected · iconSize · badge · `aria-label` 또는 `aria-labelledby` 중 하나 · 단일 children | 정사각형, 높이가 변. 안의 Icon은 iconSize를 주지 않으면 컨트롤 높이를 따름. loading · fullWidth · fontSize는 없음 |
 | Field | status · size · variant · fill · shadow · fontSize · shape · numeric · textAlign · gap · leading / trailing · clearable · clearLabel · showPasswordToggle · showPasswordLabel · onClear | 중립 / md / hairline / 흰 면(`control.field`) / rounded, type=text. wrapper가 면·높이·상태·포커스를 소유. 지우기와 보기 버튼의 이름은 locale 문구이고 label prop으로 바꿈. 브라우저의 search 취소 ×와 Edge 비밀번호 보기 장치는 Field가 소유해 숨기고, number 증감·date 선택 장치는 브라우저에 남음 |
-| Textarea | status · size · variant · fill · shadow · fontSize · shape · rows · native textarea props | 중립 / md / hairline / 흰 면(`control.field`), 기본 4줄. rows가 높이를 정하고(최소 높이 없음) 한 줄 = 같은 size Field, 세로 resize. pill 없음 |
+| Textarea | status · size · variant · fill · shadow · fontSize · shape · rows · autosize · native textarea props | 중립 / md / hairline / 흰 면(`control.field`), 기본 4줄. rows가 높이를 정하고(최소 높이 없음) 한 줄 = 같은 size Field, 세로 resize(`autosize`면 내용을 따라 늘고 resize 손잡이가 없음). pill 없음 |
 | Select | status · size · variant · fill · shadow · fontSize · shape · children · native select props | 중립 / md / hairline / 흰 면(`control.field`) / rounded. 버튼(combobox)이 값을 보이고 Paper가 그린 목록(listbox)이 열림. Option·Group, multiple 없음. 폼과 ref는 보이지 않는 native select. 화살표는 trailing Icon. className · style · data-testid는 wrapper |
 | Checkbox | status · size · indeterminate · native input props | md. 상자는 `selection.size`, 체크는 그 절반. 꺼진 면은 `control.mark` 흰 면에 `border.base` 선이고 `status="error"`면 error 잉크 테. 켜지면 primary solid 면. 누르는 동안 바깥에 눌림 고리. 24px hit area |
 | Switch | status · size · native input props | md. input type=checkbox + role=switch. 트랙 폭 = 높이의 1.5배(`anatomy.switch.length`). 꺼진 트랙은 `control.track` 면이고 선이 없음. 손잡이는 사방 테만큼 안쪽에 앉는 원이고, `inset-inline-start`로 움직여 RTL에서 저절로 뒤집힘. 누르는 동안 바깥에 눌림 고리 |
@@ -79,10 +79,10 @@ Divider의 `orientation`은 선의 방향을 고르고 `aria-orientation`으로 
 SegmentControl과 Selectable은 상태 컨트롤이지 폼의 값이 아닙니다. `name`이 없고 `FormData`에 아무 항목도 넣지 않습니다. 폼으로 보내야 하면 호출자가 값을 숨은 input이나 제출 함수에서 직접 옮깁니다.
 
 [contract:atoms.names.optional-with-formfield]: #
-Slider · SegmentControl · 선택 표식(Checkbox · Radio · Switch)은 접근성 이름을 타입에서 필수로 요구하지 않습니다. [FormField](../primitives/field.md#입력과-설명의-관계)의 라벨이 이름을 주는 자리가 있기 때문입니다. Slider와 선택 표식은 FormField 안에서 그 라벨로 이름을 얻고, 밖에서는 `aria-label`이나 `aria-labelledby`를 직접 줍니다.
+Slider · SegmentControl · 선택 표식(Checkbox · Radio · Switch)은 접근성 이름을 타입에서 필수로 요구하지 않습니다. [FormField](../primitives/field.md#입력과-설명의-관계)의 라벨이 이름을 주는 자리가 있기 때문입니다. Slider와 선택 표식은 FormField 안에서 그 라벨로 이름을 얻고(SegmentControl은 라벨이 `aria-labelledby`로 이어집니다), 밖에서는 `aria-label`이나 `aria-labelledby`를 직접 줍니다.
 
 [contract:atoms.names.dev-warning]: #
-이름이 필수인 부품이 이름 없이 마운트되면(타입을 건너뛴 JavaScript) 개발 중에 마운트마다 한 번 `[paper-ui] <부품> needs an accessible name` 오류를 기록합니다. IconButton과 Progress가 그렇고, 운영 빌드에서는 기록하지 않습니다.
+이름이 필수인 부품이 이름 없이 마운트되면(타입을 건너뛴 JavaScript) 개발 중에 마운트마다 한 번 `[paper-ui] <부품> needs an accessible name` 오류를 기록합니다. IconButton · Progress · Draggable.Handle이 그렇습니다. 제목 없는 접는 Panel · 제목 없는 접는 Sidebar.Group, 그리고 제목이 글자를 그리지 않는 Dialog는 `<부품> needs a title` 오류를 같은 방식으로 기록합니다. 운영 빌드에서는 기록하지 않습니다.
 
 ## Primitive 위의 Atom
 
@@ -187,7 +187,7 @@ Field · Textarea는 `ref`와 native 속성을 안쪽 native control에, `classN
 | Select | ref · 폼 속성은 보이지 않는 native select, id · aria · data-* · 핸들러는 버튼(combobox) | 보이는 span wrapper | wrapper |
 | Textarea · Checkbox · Radio · Switch · Slider · Progress · Badge · Label · Divider | 각 native element(Label은 label, Divider는 hr) | 같은 element | 같은 element |
 | SegmentControl | radiogroup div | 같은 div | 같은 div |
-| Select.Option · Select.Group | native select 안의 option · optgroup | 같은 element | 같은 element |
+| Select.Option · Select.Group | ref · 폼 속성은 native select 안의 option · optgroup | 목록의 행(Option) · 그룹 상자(Group) | 같은 행 · 상자 |
 
 [contract:atoms.label.text-role]: #
 Label은 `<Text as="label" variant="label">`입니다. ref와 native label 속성은 label 요소로 가고, 글자 크기·굵기·잉크는 Text의 `label` 역할이 정합니다.
@@ -199,13 +199,22 @@ Badge는 `Paint as="span"` 위에 서서 accent × variant 면을 Paint에서 �
 Divider는 `Box as="hr"`이고 선을 background가 아니라 border로 긋습니다. ref와 native 속성은 hr로 가고, 가로는 높이가 0인 hr의 위쪽 border 한 줄, 세로는 폭이 0인 hr의 시작 쪽 border 한 줄이라 `stroke.border`만큼만 자리를 차지합니다(높이는 `align-self: stretch`라 flex나 grid 부모가 줍니다). 색은 `linePaint`(`border.base` · `border.strong`)이고, 선이 border라 색을 OS가 정하는 모드에서도 CanvasText로 남습니다.
 
 [contract:atoms.select.native-form]: #
-className으로 넘긴 앱 class는 패키지 CSS가 든 레이어 밖에 있어, 로드 순서와 무관하게 Atom의 상태 규칙까지 이깁니다([우선순위](../get-started/install.md#우선순위)). Field와 Select는 wrapper가 면·테두리·포커스 링을 갖습니다. Select의 폼은 보이지 않는 native select가 맡습니다 — Option · Group이 그 안에 그대로 그려지고, 목록에서 고르면 그 select의 값이 바뀌며 native `input` · `change` 이벤트가 납니다. 그래서 `name` · `required` · `form` · reset · FormData, `onChange`의 `e.currentTarget.value`, `ref`가 native select와 같습니다. 같은 항목을 다시 고르면 아무 이벤트도 나지 않습니다. 그 select는 접근성 트리와 Tab 순서에 없고, 무엇이 그리로 포커스를 보내면(빈 필수값을 가리키는 폼) 버튼이 받습니다. Select 화살표는 포커스를 받거나 클릭을 가로채지 않습니다. Option · Group은 Select의 직접 자식(Fragment로 묶은 것 포함)이어야 합니다 — 다른 컴포넌트가 `Select.Option`을 그려 내면 native select에는 들어가도 Paper의 목록과 폭 계산에는 빠지므로 개발 중에 컴포넌트마다 한 번 오류를 기록합니다. 값이 `""`인 선택지는 비어 있는 선택(placeholder)이라 값 없음의 글자색(`ink.tertiary`)으로 그려지니, 실제로 고를 수 있는 선택지에는 비어 있지 않은 값을 줍니다. 비제어 Select는 고른 선택지가 사라지면 native select가 넘어간 선택지를 보입니다.
+className으로 넘긴 앱 class는 패키지 CSS가 든 레이어 밖에 있어, 로드 순서와 무관하게 Atom의 상태 규칙까지 이깁니다([우선순위](../get-started/install.md#우선순위)). Field와 Select는 wrapper가 면·테두리·포커스 링을 갖습니다. Select의 폼은 보이지 않는 native select가 맡습니다 — Option · Group이 그 안에 그대로 그려지고, 목록에서 고르면 그 select의 값이 바뀌며 native `input` · `change` 이벤트가 납니다. 그래서 `name` · `required` · `form` · reset · FormData, `onChange`의 `e.currentTarget.value`, `ref`가 native select와 같습니다. 같은 항목을 다시 고르면 아무 이벤트도 나지 않습니다. 그 select는 접근성 트리와 Tab 순서에 없고, 무엇이 그리로 포커스를 보내면(빈 필수값을 가리키는 폼) 버튼이 받습니다. Select 화살표는 포커스를 받거나 클릭을 가로채지 않습니다. 값이 `""`인 선택지는 비어 있는 선택(placeholder)이라 값 없음의 글자색(`ink.tertiary`)으로 그려지니, 실제로 고를 수 있는 선택지에는 비어 있지 않은 값을 줍니다. 비제어 Select는 고른 선택지가 사라지면 native select가 넘어간 선택지를 보입니다.
+
+[contract:atoms.select.direct-children]: #
+Select는 Option · Group을 직접 자식(Fragment로 묶은 것 포함)에서만 읽습니다. 다른 컴포넌트가 `Select.Option`을 그려 내면 native select에는 들어가도 Paper의 목록과 폭 계산에는 빠지므로, 개발 중에 컴포넌트마다 한 번 오류를 기록합니다. 감싼 컴포넌트를 풀어 주지는 않습니다 — 선택지는 `Select` 바로 아래에서 `Select.Option`으로 적습니다.
+
+[contract:atoms.select.option-passthrough]: #
+`Select.Option`과 `Select.Group`의 `className` · `style` · `data-*`(`data-testid` 포함)는 목록에 그려지는 눈에 보이는 자리로 갑니다 — Option은 `role=option` 행, Group은 이름 있는 `role=group`을 감싼 상자입니다. 그 자리의 `id`와 상태 attribute는 Select가 정하므로 덮이지 않습니다. 보이지 않는 native select 안의 option · optgroup은 `value` · `disabled` · `label` 같은 폼이 읽는 속성만 받아서 같은 `data-testid`가 두 번 나지 않습니다. `ref`는 그대로 native option · optgroup으로 갑니다(목록의 행은 열려 있을 때만 있기 때문입니다).
 
 [contract:atoms.select.listbox]: #
 값을 보이는 버튼은 `role=combobox` · `aria-haspopup=listbox` · `aria-expanded`입니다. 열리면 `aria-controls`가 목록을, `aria-activedescendant`가 목록에서 가리키는 항목을 가리키고, 포커스는 버튼에 머뭅니다. 목록은 [Floating](../primitives/float.md)의 listbox panel로 틀 아래 시작 쪽에 열리고(아래에 자리가 없으면 위로), 틀보다 좁지 않되 창의 `layout.gutter` 안쪽을 넘지 않습니다. 항목은 Select의 size 높이로 inset xs 안쪽에 섭니다. 항목은 `role=option`과 `aria-selected`이고, 고를 수 없는 항목은 `aria-disabled`로 흐려지며, Group은 이름이 있는 `role=group`입니다. 고른 항목은 앞의 체크로, 가리키는 항목은 hover tint로 보여 둘이 섞이지 않습니다. 체크 자리는 모든 항목에 비워 두어 글자가 한 줄에서 시작합니다. 목록의 이름은 Select의 이름과 같습니다.
 
 [contract:atoms.select.keyboard]: #
 닫혀 있을 때 ↓ · ↑ · Enter · Space는 고른 항목을 가리킨 채 목록을 열고, Home · End는 처음 · 마지막 항목을 가리키며 엽니다. 열려 있으면 ↓ · ↑가 한 칸씩(끝에서 돌지 않음), Home · End가 양 끝으로, PageDown · PageUp이 열 칸씩 옮기고, 고를 수 없는 항목은 건너뜁니다. Enter · Space · Alt+↑는 가리키는 항목을 고르고 닫으며, Escape는 고르지 않고 닫고(Select가 선 dialog는 닫지 않습니다), Tab은 고르지 않고 닫은 뒤 포커스를 넘깁니다. 글자를 치면 열려 있든 닫혀 있든 그 글자로 시작하는 다음 항목을 가리키며, 잠깐(0.5초) 사이에 이어 친 글자는 한 낱말이 되고 같은 글자를 되풀이하면 그 글자로 시작하는 항목을 차례로 돕니다. 낱말을 치는 동안의 Space는 고르지 않고 글자가 됩니다.
+
+[contract:atoms.select.composition]: #
+닫혀 있을 때 PageDown · PageUp은 고른 항목에서 열 칸 옮긴 항목(고를 수 없는 항목은 건너뜀)을 가리키며 목록을 엽니다. 입력기(IME)가 글자를 조합하는 동안(`isComposing`이거나 `key`가 `Process`)에는 버튼이 닫혀 있든 열려 있든 키를 받지 않으므로, 조합을 끝내는 Enter · Space가 목록을 열거나 고르지 않고 조합 중의 글자가 타이프어헤드로 새지 않습니다. 한글 초성 검색은 지원하지 않습니다.
 
 [contract:atoms.select.pointer]: #
 버튼을 누르면 목록이 열리고 다시 누르면 닫힙니다. 항목을 누르면 고르고 닫히며, 목록 밖을 누르면 고르지 않고 닫힙니다. 목록을 누르는 동안에도 포커스는 버튼에 있어 키보드가 이어집니다. 포인터가 지나는 항목이 가리키는 항목이 됩니다.
@@ -232,6 +241,9 @@ Field · Textarea · Select의 틀은 `variant`(hairline · ghost)로 선을, `f
 면을 고르지 않은 입력 틀과 꺼진 Checkbox · Radio는 어디에 놓이든 같은 모습입니다. 입력 틀은 `control.field`, 꺼진 표식은 `control.mark` 면에 라이트는 흰 면에 회색 선 한 줄(`border.base`)로 서고, 그림자는 없습니다. 흰 카드 안에서도 선이 경계를 세웁니다. 다크에서는 두 면이 카드보다 한 단계 밝은 neutral.875이고, 선(`border.base`)도 neutral.875라 면과 같은 색이어서 틀이 선 없는 면으로 읽힙니다. hairline과 ghost의 차이는 라이트에서 드러납니다. 회색은 화면이 고릅니다 — `variant="ghost"`에 `fill="sunken"`을 준 입력 틀은 선 없는 회색 면입니다. 면이 놓인 바닥을 읽어 모습을 바꾸지 않습니다. Switch와 SegmentControl의 트랙은 어디에 놓이든 inset 그림자를 갖는 홈입니다(Slider는 hit area 여백 때문에 아직 없습니다).
 
 Textarea의 높이는 `rows`(기본 4)가 정하고 최소 높이는 없습니다. 한 줄(`rows={1}`)은 같은 size의 Field와 같은 높이이고, 기본 4줄은 xs 92 · sm 96 · md 100 · lg 104 · xl 108입니다(컨트롤 높이 + 60: 글자 줄 20 × 4줄에 위아래 여백과 테두리). 면은 Field와 같은 `fill`이 고르고 안 주면 `control.field` 흰 면이며, 틀은 Field · Select와 같은 `inputFrame`이라 Field의 stylesheet에는 기대지 않습니다.
+
+[contract:atoms.textarea.autosize]: #
+`autosize`를 켜면 Textarea의 높이가 내용을 따라갑니다. `rows`가 최소 높이이고 그보다 짧아지지 않으며, 내용이 늘면 커지고 줄면 다시 줄어듭니다. 타이핑, 제어 `value`의 변경, 폼의 reset, 글꼴 로딩 완료, 틀의 폭 변화(줄바꿈이 달라지는 때)에서 그리기 전에 다시 잽니다. 그래서 호출하는 쪽이 `scrollHeight`로 높이를 맞출 필요가 없습니다. 위쪽 한계는 두지 않으므로, 한계가 필요하면 `style`이나 `className`으로 `max-height`를 주면 그 높이에서 안쪽이 스크롤됩니다. 늘어나는 상자라 resize 손잡이는 없습니다. 끄면 높이는 `rows`가 정합니다.
 
 [contract:atoms.mark.roles]: #
 Checkbox · Radio · Switch는 native input입니다. Checkbox는 `type=checkbox`, Radio는 `type=radio`이고, Switch는 `type=checkbox`에 `role=switch`를 붙여 켬/끔으로 읽힙니다. 선택 상태는 input 자신의 `checked`가 말하고 `aria-checked`로 한 번 더 쓰지 않으며, 같은 `name`의 Radio는 하나만 서고 폼은 그 값을 읽습니다. 비활성은 native `disabled`입니다.

@@ -342,6 +342,19 @@ describe("Sidebar", () => {
     error.mockRestore();
   });
 
+  it("[atoms.names.dev-warning] a collapsible Sidebar.Group without a title logs the development error once per mount, not on each render", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      // @ts-expect-error a collapsible Sidebar.Group has a title
+      const view = render(<Sidebar label="Main"><Sidebar.Group collapsible><Sidebar.Item>하나</Sidebar.Item></Sidebar.Group></Sidebar>);
+      // @ts-expect-error a collapsible Sidebar.Group has a title
+      view.rerender(<Sidebar label="Main"><Sidebar.Group collapsible className="again"><Sidebar.Item>하나</Sidebar.Item></Sidebar.Group></Sidebar>);
+      expect(error).toHaveBeenCalledTimes(1);
+    } finally {
+      error.mockRestore();
+    }
+  });
+
   it("[components.sidebar.rail] truncates a group title the same way whether or not the group folds", () => {
     render(
       <Sidebar label="Main">

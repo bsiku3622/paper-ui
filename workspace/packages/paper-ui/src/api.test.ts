@@ -20,10 +20,11 @@ const RELEASED = join(API_DIR, "released");
 const CHANGELOG = join(packageDir, "CHANGELOG.md");
 
 type Entry = { values: string[]; types: string[] };
+type Component = { props: string[]; statics: string[] };
 type Surface = {
   version: string;
   entries: {
-    ".": Entry;
+    ".": Entry & { components?: Record<string, Component> };
     "./tokens": Entry & { tokens: string[] };
     "./theme-boot": Entry;
     "./styles.css": { layers: string[]; cssVariables: Record<string, string[]> };
@@ -45,9 +46,40 @@ const exportsOf = (entries: Record<string, string>) => {
         const target = member.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(member) : member;
         return { name: member.name, value: (target.flags & ts.SymbolFlags.Value) !== 0, type: (target.flags & ts.SymbolFlags.Type) !== 0 };
       });
-      return [entry, { values: sorted(members.filter((member) => member.value).map((member) => member.name)), types: sorted(members.filter((member) => member.type).map((member) => member.name)) }];
+      const record: Entry & { components?: Record<string, Component> } = {
+        values: sorted(members.filter((member) => member.value).map((member) => member.name)),
+        types: sorted(members.filter((member) => member.type).map((member) => member.name)),
+      };
+      if (entry === ".") record.components = componentsOf(checker, source, symbol);
+      return [entry, record];
     }),
-  ) as Record<string, Entry>;
+  ) as Record<string, Entry & { components?: Record<string, Component> }>;
+};
+
+const ownSource = (symbol: ts.Symbol) => !symbol.name.startsWith("__@") && (symbol.declarations ?? []).length > 0 && symbol.declarations!.every((declaration) => {
+  const file = declaration.getSourceFile().fileName;
+  return file.startsWith(join(packageDir, "src") + "/") && !file.includes("/node_modules/");
+});
+
+// Only members declared under pkg/src count, so native attributes, React members and symbol keys stay out.
+const componentsOf = (checker: ts.TypeChecker, source: ts.SourceFile, module: ts.Symbol): Record<string, Component> => {
+  const components: Record<string, Component> = {};
+  for (const member of checker.getExportsOfModule(module)) {
+    if (!/^[A-Z]/.test(member.name)) continue;
+    const target = member.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(member) : member;
+    if ((target.flags & ts.SymbolFlags.Value) === 0) continue;
+    const type = checker.getTypeOfSymbolAtLocation(target, source);
+    const [signature] = type.getCallSignatures();
+    if (!signature) continue;
+    const parameter = signature.getParameters()[0];
+    const parts = (given: ts.Type): ts.Type[] => (given.isUnion() ? given.types.flatMap(parts) : [given]);
+    const props = parameter ? parts(checker.getTypeOfSymbolAtLocation(parameter, source)).flatMap((part) => checker.getPropertiesOfType(part)) : [];
+    components[member.name] = {
+      props: sorted(props.filter(ownSource).map((prop) => prop.name)),
+      statics: sorted(checker.getPropertiesOfType(type).filter(ownSource).map((prop) => prop.name)),
+    };
+  }
+  return Object.fromEntries(Object.entries(components).sort(([a], [b]) => (a < b ? -1 : 1)));
 };
 
 const leafPaths = (value: unknown, path: string[] = []): string[] =>
@@ -117,8 +149,12 @@ const bumpOf = (from: Version, to: Version): Level | null =>
 const keysOf = (surface: Surface): Set<string> => {
   const keys = new Set<string>();
   for (const [entry, record] of Object.entries(surface.entries)) {
-    const body = record as Partial<Entry> & { tokens?: string[]; layers?: string[]; cssVariables?: Record<string, string[]> };
+    const body = record as Partial<Entry> & { tokens?: string[]; layers?: string[]; cssVariables?: Record<string, string[]>; components?: Record<string, Component> };
     for (const kind of ["values", "types", "tokens", "layers"] as const) for (const name of body[kind] ?? []) keys.add(`${entry} ${kind} ${name}`);
+    for (const [component, { props, statics }] of Object.entries(body.components ?? {})) {
+      for (const name of props) keys.add(`${entry} props ${component}.${name}`);
+      for (const name of statics) keys.add(`${entry} statics ${component}.${name}`);
+    }
     for (const [scope, names] of Object.entries(body.cssVariables ?? {})) for (const name of names) keys.add(`${entry} cssVariables.${scope} ${name}`);
   }
   return keys;
@@ -215,6 +251,20 @@ describe("the API surface", () => {
     expect(light).toEqual(dark);
   });
 
+  it("[install.api.surface-recorded] records the prop names and anatomy statics of each component, and only the ones the package declares", () => {
+    const { components } = surface.entries["."];
+    expect(components).toBeDefined();
+    expect(Object.keys(components!)).toEqual(sorted(Object.keys(components!)));
+    expect(components!.Button!.props).toEqual(expect.arrayContaining(["variant", "size", "shape"]));
+    expect(components!.Button!.props).not.toContain("onClick");
+    expect(components!.Select!.statics).toContain("Option");
+    expect(components!.Dialog!.statics).toContain("Content");
+    for (const [name, { statics }] of Object.entries(components!)) expect(statics, name).not.toEqual(expect.arrayContaining(["displayName", "$$typeof"]));
+    for (const name of surface.entries["."].values.filter((value) => /^[A-Z]/.test(value) && components![value] === undefined)) {
+      expect(typeof (root as Record<string, unknown>)[name], name).not.toBe("function");
+    }
+  });
+
   it("records the release of every published version once, under the version it names", () => {
     for (const version of releasedVersions(RELEASED)) expect(readSurface(join(RELEASED, `${version}.json`)).version).toBe(version);
   });
@@ -245,6 +295,29 @@ describe("the version gate", () => {
     return dir;
   };
   const notes = (...versions: string[]) => versions.map((version) => `## ${version}\n\n- notes\n`).join("\n");
+
+  const withComponents = (version: string, components: Record<string, Component>): Surface => ({
+    version,
+    entries: { ...surface.entries, ".": { values: ["Button"], types: [], components } },
+  });
+
+  it("[install.api.surface-recorded] reads a prop or static that disappears as a removed name, and ignores records that list none", () => {
+    const before = withComponents("0.1.0", { Select: { props: ["size", "variant"], statics: ["Option"] } });
+    const gone = withComponents("0.1.0", { Select: { props: ["size"], statics: [] } });
+    expect(difference(keysOf(before), keysOf(gone))).toEqual([". props Select.variant", ". statics Select.Option"]);
+    expect(difference(keysOf(gone), keysOf(before))).toEqual([]);
+    const namesOnly = surfaceWith("0.1.0", ["Button"]);
+    expect(difference(keysOf(namesOnly), keysOf(before))).toEqual([]);
+    expect(difference(keysOf(before), keysOf(namesOnly))).toEqual([". props Select.size", ". props Select.variant", ". statics Select.Option"]);
+  });
+
+  it("[install.api.bump-required] counts a removed prop against a released record that lists props, and passes one that lists names only", () => {
+    const released = releasedAt("props", withComponents("0.1.0", { Select: { props: ["size", "variant"], statics: [] } }));
+    expect(refusals({ released, changelog: notes("0.1.1"), surface: withComponents("0.1.1", { Select: { props: ["size", "variant", "tone"], statics: [] } }) })).toEqual([]);
+    expect(refusals({ released, changelog: notes("0.1.1"), surface: withComponents("0.1.1", { Select: { props: ["size"], statics: [] } }) })).toEqual(["1 removed and 0 added names since 0.1.0 need a minor bump or more, and 0.1.1 is a patch bump"]);
+    const names = releasedAt("props-names", surfaceWith("0.1.0", ["Button"]));
+    expect(refusals({ released: names, changelog: notes("0.1.1"), surface: withComponents("0.1.1", { Select: { props: ["size"], statics: [] } }) })).toEqual([]);
+  });
 
   it("[install.api.bump-required] lets the first release be recorded with nothing before it", () => {
     expect(refusals({ released: releasedAt("none"), changelog: notes("0.1.0"), surface: surfaceWith("0.1.0", ["A"]) })).toEqual([]);

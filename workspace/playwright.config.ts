@@ -5,7 +5,7 @@ import { APP_PORT, DEMOS_PORT, HARNESS_PORT, app, demos, harness } from "./tests
 // Fixed ports with --strictPort and no server reuse, so a server from another worktree never answers for this one.
 type Engine = "firefox" | "webkit";
 
-type EngineExclusion = { spec: string; test: string; engine: Engine; platform?: NodeJS.Platform; reason: string; until: string };
+type EngineExclusion = { spec: string; test: string; engine: Engine; platform?: NodeJS.Platform; reason: string };
 
 const ENGINE_EXCLUSIONS: readonly EngineExclusion[] = [
   {
@@ -14,7 +14,6 @@ const ENGINE_EXCLUSIONS: readonly EngineExclusion[] = [
     engine: "webkit",
     platform: "darwin",
     reason: "macOS WebKit tabs to a button only with Option+Tab, and React Aria's contain leaves a Tab with Alt held to the browser, so the third press leaves the page instead of wrapping to the first input. WebKit on other platforms tabs with Tab and runs the test.",
-    until: "engine",
   },
 ];
 
@@ -26,6 +25,7 @@ const excludedIn = (engine: Engine) => {
 };
 
 const CROSS_ENGINE = ["foundations/shape.spec.ts", "primitives/**/*.spec.ts", "atoms/**/*.spec.ts", "components/tabs.spec.ts", "components/toolbar.spec.ts", "components/menu.spec.ts", "components/tooltip.spec.ts", "molecules/setting-row.spec.ts", "components/toast.spec.ts", "molecules/confirm-dialog.spec.ts"];
+const CROSS_ENGINE = ["foundations/shape.spec.ts", "primitives/**/*.spec.ts", "atoms/**/*.spec.ts", "components/tabs.spec.ts", "components/toolbar.spec.ts", "components/menu.spec.ts", "molecules/setting-row.spec.ts", "components/toast.spec.ts", "components/dialog.spec.ts", "components/sidebar.spec.ts", "molecules/confirm-dialog.spec.ts"];
 
 export default defineConfig({
   testDir: "./tests",
@@ -43,7 +43,8 @@ export default defineConfig({
     {
       name: "chromium-dark",
       use: { ...devices["Desktop Chrome"], colorScheme: "dark" },
-      testMatch: ["foundations/theme.spec.ts", "foundations/color.spec.ts", "app/routes.spec.ts"],
+      testMatch: ["foundations/theme.spec.ts", "foundations/color.spec.ts", "app/routes.spec.ts", "components/*.spec.ts"],
+      testIgnore: ["components/forced-colors.spec.ts"],
     },
     {
       name: "chromium-reduced-motion",

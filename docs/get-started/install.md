@@ -275,7 +275,7 @@ const ThemeToggle = () => {
 ## 공개 이름의 기록
 
 [contract:install.api.surface-recorded]: #
-패키지가 내보내는 이름은 `packages/paper-ui/api/surface.json`에 기록됩니다. 네 entry의 값과 타입 이름, `tokens`의 leaf 경로, 스타일시트가 내는 CSS 변수와 레이어의 이름, 버전이 들어 있고, `api.test.ts`가 소스에서 계산한 값과 같은지 확인합니다. 이름이 생기거나 사라지거나 옮겨 가면 같은 변경에서 `pnpm api:update`로 기록을 고치고, 그 diff가 리뷰에서 API 변경으로 읽힙니다.
+패키지가 내보내는 이름은 `packages/paper-ui/api/surface.json`에 기록됩니다. 네 entry의 값과 타입 이름, `tokens`의 leaf 경로, 스타일시트가 내는 CSS 변수와 레이어의 이름, 버전이 들어 있고, `.` entry에는 컴포넌트마다 `components.<이름>.props`(패키지 소스가 선언한 prop 이름)와 `components.<이름>.statics`(`Select.Option`, `Dialog.Content` 같은 구성 요소)도 들어 있습니다. `api.test.ts`는 이 기록이 소스에서 계산한 값과 같은지 확인합니다. 네이티브 속성과 React 자체 멤버는 적지 않습니다. `api.test.ts`는 prop이나 static이 사라지면 이름이 사라진 것과 똑같이 실패시키고, 발행한 버전의 기록에는 그 기록이 가진 항목만 견줍니다(이름만 있는 0.1.5 기록은 그대로 통과합니다). 이름이 생기거나 사라지거나 옮겨 가면 같은 변경에서 `pnpm api:update`로 기록을 고치고, 그 diff가 리뷰에서 API 변경으로 읽힙니다.
 
 [contract:install.api.bump-required]: #
 이미 낸 버전의 기록(`api/released/<버전>.json`)은 바꿀 수 없고, `pnpm api:update`는 그 버전의 이름을 바꾸려는 시도를 거부합니다. 새 버전은 변경에 맞게 올라야 합니다 — 0.x에서는 이름이 사라지거나 바뀌면 minor, 더하기만 하면 patch이고, 1.0 이후에는 각각 major와 minor입니다. 새 버전은 `CHANGELOG.md`에 `## <버전>` 제목도 가져야 합니다. 발행 직전(`prepublishOnly`)에 그 버전의 기록이 `api/released/`에 남습니다. pre-release(`x.y.z-alpha` · `x.y.z-beta` · `x.y.z-rc.n`)의 기록도 똑같이 고정되지만 다음 버전에 이름을 약속하지 않으므로, bump는 마지막 정식 버전에서 잽니다. 이 검사는 첫 발행부터 잽니다. 첫 발행(0.1.0)에는 잴 기준이 없어 `pnpm api:update`가 기록을 그대로 고쳤고, 그 뒤의 bump는 `api/released/`의 마지막 기록에서 잽니다.

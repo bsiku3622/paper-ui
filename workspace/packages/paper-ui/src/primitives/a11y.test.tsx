@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Checkbox } from "../atoms/Checkbox";
 import { Field } from "../atoms/Field";
 import { Radio } from "../atoms/Radio";
+import { SegmentControl } from "../atoms/SegmentControl";
 import { Select } from "../atoms/Select";
 import { Switch } from "../atoms/Switch";
 import { Textarea } from "../atoms/Textarea";
@@ -13,7 +14,7 @@ import { ScopeModeContext } from "../theme/context";
 import { THEME_ATTRIBUTE } from "../tokens";
 import { portalRoot } from "./a11y/Portal.css";
 import { FormField, useFormField, useFormFieldControl } from "./field/FormField";
-import { formField } from "./field/FormField.css";
+import { formField, formFieldRequired } from "./field/FormField.css";
 import { Floating } from "./float/Floating";
 import { Icon } from "./Icon";
 import { LiveRegion, announce, clearAnnouncements } from "./a11y/LiveRegion";
@@ -477,6 +478,57 @@ describe("field control", () => {
     expect(inner.id).toBe((screen.getByText("Inner") as HTMLLabelElement).htmlFor);
     expect(inner.required).toBe(false);
     expect((screen.getByLabelText("near") as HTMLInputElement).required).toBe(true);
+  });
+
+  it("[primitives.field.group-controls] names a SegmentControl by the field's label and describes it by the description and the error", () => {
+    render(<FormField label="Range" description="How far back" invalid error="Pick one"><SegmentControl defaultValue="d"><SegmentControl.Item value="d">Day</SegmentControl.Item><SegmentControl.Item value="w">Week</SegmentControl.Item></SegmentControl></FormField>);
+    const group = screen.getByRole("radiogroup", { name: "Range" });
+    expect(group.getAttribute("aria-labelledby")).toBe(screen.getByText("Range").id);
+    const described = (group.getAttribute("aria-describedby") ?? "").split(" ").map((id) => document.getElementById(id)?.textContent);
+    expect(described).toEqual(["How far back", "Pick one"]);
+    expect(group.getAttribute("aria-invalid")).toBe("true");
+  });
+
+  it("[primitives.field.group-controls] leaves a SegmentControl's own aria-label, aria-labelledby and aria-invalid alone, and joins its describedby with the field's", () => {
+    const { unmount } = render(<FormField label="Range" description="Hint" invalid><SegmentControl aria-label="Own name" aria-describedby="mine" aria-invalid={false}><SegmentControl.Item value="d">Day</SegmentControl.Item></SegmentControl></FormField>);
+    const group = screen.getByRole("radiogroup", { name: "Own name" });
+    expect(group.hasAttribute("aria-labelledby")).toBe(false);
+    expect(group.getAttribute("aria-invalid")).toBe("false");
+    expect(group.getAttribute("aria-describedby")?.split(" ")[0]).toBe("mine");
+    unmount();
+    render(<FormField label="Range"><SegmentControl aria-labelledby="elsewhere"><SegmentControl.Item value="d">Day</SegmentControl.Item></SegmentControl></FormField>);
+    expect(screen.getByRole("radiogroup").getAttribute("aria-labelledby")).toBe("elsewhere");
+  });
+
+  it("[primitives.field.group-controls] changes nothing for a SegmentControl outside a field, and does not count as the field's one control", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { unmount } = render(<SegmentControl aria-label="Alone"><SegmentControl.Item value="d">Day</SegmentControl.Item></SegmentControl>);
+    const alone = screen.getByRole("radiogroup", { name: "Alone" });
+    for (const name of ["aria-labelledby", "aria-describedby", "aria-invalid"]) expect(alone.hasAttribute(name), name).toBe(false);
+    unmount();
+    render(<FormField label="Both"><Field /><SegmentControl aria-label="Extra"><SegmentControl.Item value="d">Day</SegmentControl.Item></SegmentControl></FormField>);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
+  it("[primitives.field.required-mark] draws an aria-hidden dot after a required field's label, and the control keeps its native required", () => {
+    render(<FormField label="Name" required><Field /></FormField>);
+    const label = screen.getByText("Name");
+    const dot = label.querySelector("[aria-hidden]") as HTMLElement;
+    expect(dot).not.toBeNull();
+    expect(dot.getAttribute("aria-hidden")).toBe("true");
+    expect(dot.className).toContain(formFieldRequired);
+    expect(dot.textContent).toBe("");
+    expect(screen.getByLabelText("Name")).toHaveProperty("required", true);
+    expect(label.closest("[data-required]")).not.toBeNull();
+  });
+
+  it("[primitives.field.required-mark] draws no dot for a field that is not required, and the label's name stays its words", () => {
+    render(<FormField label="Nick"><Field /></FormField>);
+    expect(screen.getByText("Nick").querySelector("[aria-hidden]")).toBeNull();
+    cleanup();
+    render(<FormField label="Name" required><Field /></FormField>);
+    expect(screen.getByRole("textbox", { name: "Name" })).toBeTruthy();
   });
 
   it("[primitives.form-field.snapshot] hands a children function the field's state and renders a plain child as it is", () => {

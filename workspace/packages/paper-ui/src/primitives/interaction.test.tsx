@@ -364,6 +364,25 @@ describe("interaction primitives", () => {
     expect(screen.getByText("Item").getAttribute("aria-current")).toBe("true");
   });
 
+  it("[atoms.names.dev-warning] Draggable.Handle logs one development error on mount without aria-label or aria-labelledby", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      render(<Draggable activation="handle"><Draggable.Handle aria-label="Move">Grip</Draggable.Handle></Draggable>);
+      expect(error).not.toHaveBeenCalled();
+      cleanup();
+      const Bare = ({ again }: { again?: boolean }) => <Draggable activation="handle" className={again ? "again" : undefined}>
+        {/* @ts-expect-error a handle needs a name */}
+        <Draggable.Handle>Grip</Draggable.Handle>
+      </Draggable>;
+      const bare = render(<Bare />);
+      bare.rerender(<Bare again />);
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(String(error.mock.calls[0]?.[0])).toBe("[paper-ui] Draggable.Handle needs an accessible name: pass aria-label or aria-labelledby.");
+    } finally {
+      error.mockRestore();
+    }
+  });
+
   it("[primitives.draggable.controlled] controlled drag reports requested movement without taking ownership of position", () => {
     const change = vi.fn();
     render(<Draggable position={{ x: 10, y: 20 }} activation="handle" onPositionChange={change} data-testid="drag">

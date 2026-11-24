@@ -6,3 +6,7 @@ export const textareaRoot = style({
   width: "100%",
   resize: "vertical",
 });
+
+export const textareaAutosize = style({
+  resize: "none",
+});

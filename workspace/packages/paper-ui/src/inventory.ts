@@ -10,7 +10,7 @@ export const INVENTORY = {
   primitives: {
     Element: { components: ["Box"], hooks: [] },
     Content: { components: ["Text", "Icon"], hooks: [] },
-    A11y: { components: ["FocusScope", "VisuallyHidden", "Scroll", "Portal", "LiveRegion"], hooks: ["useFocusRing", "useFocusWithin", "useOverflowing"], functions: ["announce", "clearAnnouncements"] },
+    A11y: { components: ["FocusScope", "VisuallyHidden", "Scroll", "Portal", "LiveRegion"], hooks: ["useFocusRing", "useFocusWithin", "useOverflowing"], functions: ["announce", "clearAnnouncements", "isTextEntryTarget"] },
     Paint: { components: ["Surface", "Paint"], hooks: [] },
     Control: { components: ["Control"], hooks: [] },
     Press: { components: ["Pressable", "FileTrigger"], hooks: ["usePressable"] },

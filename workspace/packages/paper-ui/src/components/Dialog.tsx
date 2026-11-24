@@ -1,9 +1,11 @@
 import { forwardRef, useId, type ElementType, type HTMLAttributes, type ReactNode, type RefObject } from "react";
 
 import { IconButton } from "../atoms/IconButton";
+import { hasTitle } from "../internal/hasTitle";
 import { joinClass } from "../internal/joinClass";
 import { useMessages } from "../internal/locale";
 import { registerPart } from "../internal/render-target";
+import { useNameWarning } from "../internal/useNameWarning";
 import { Floating, type FloatingProps } from "../primitives/float/Floating";
 import { Icon } from "../primitives/Icon";
 import { Inline } from "../primitives/layout/Inline";
@@ -43,6 +45,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function Di
   const titleId = useId();
   const descriptionId = useId();
   const messages = useMessages();
+  useNameWarning("Dialog", hasTitle(title), "a title: the title names the dialog.");
   return (
     <Floating.Content
       as={Surface}

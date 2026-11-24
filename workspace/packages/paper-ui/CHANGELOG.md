@@ -5,6 +5,12 @@ moves only with a version that has one: `pnpm api:update` refuses otherwise.
 
 ## 0.1.6
 
+- A `FormField` now reaches a `SegmentControl` inside it: the field's label names the radiogroup (`aria-labelledby`), its description and error join `aria-describedby`, and an invalid field sets `aria-invalid`. What the `SegmentControl` was given itself wins, and nothing changes outside a `FormField`. The label now carries an `id` (`labelProps.id` of `useFormField`).
+- A `required` `FormField` draws a small dot after its label, `aria-hidden` and in `ink.secondary`; the input keeps its native `required`.
+- `Textarea` takes `autosize`: its height follows its content, never under `rows`, and is measured again before paint on typing, on a controlled `value`, on a form reset, when fonts load and when the width changes. There is no resize handle while it is on; a `max-height` from the caller stops the growth and scrolls the inside.
+- `Select.Option` and `Select.Group` now hand their `className`, `style` and `data-*` (`data-testid` too) to the visible row and group box of the list, where they only reached the hidden native option. The native option keeps what a form reads, and `ref` still goes to it.
+- `Select` ignores keys while an input method is composing, closed or open (`isComposing` or `key` `Process`), and PageDown and PageUp on the closed button now open the list ten options on from the chosen one.
+- `isTextEntryTarget(target)` tells whether an event target takes typing: text inputs, `textarea`, `select`, `contenteditable` and the text roles, which counts the `Select` button. A global shortcut calls it to step aside while focus is in one.
 - A component whose state is controlled by `value` now says so in development when `value` goes from `undefined` to a value or back: one error per component instance, "A component changed from uncontrolled to controlled (or back): choose `value` or `defaultValue` for its whole life." Production builds say nothing.
 - The `locale` of a `PaperProvider` inside another no longer rewrites `<html lang>` and `<html dir>`; only the outermost Provider writes them, and an inner `locale` changes the wording and formatting of its own subtree alone.
 - `Dialog.Content` takes `closeLabel`, the accessible name of its close button; without it the name stays the locale's message (`messages.close`).
@@ -95,6 +101,8 @@ moves only with a version that has one: `pnpm api:update` refuses otherwise.
 - `Floating.Trigger` lets the caller's `aria-haspopup`, `aria-expanded` and `aria-controls` win over its own, where a caller's value was dropped.
 - `Tooltip`, a Component for a short text that appears when a control is pointed at or reached by the keyboard, on `Floating`'s popover: `Tooltip` (`open`, `defaultOpen`, `onOpenChange`, `openDelay`, `closeDelay`, `placement`, `disabled`), `Tooltip.Trigger` (given to an Atom as `<IconButton as={Tooltip.Trigger}>`, or wrapped as `<Tooltip.Trigger as="span">` around a disabled control) and `Tooltip.Content` (`role="tooltip"`, text only). Pointing opens it after `openDelay` (200 ms by default), keyboard focus that is `:focus-visible` opens it at once, and leaving or blur closes it after `closeDelay` (100 ms); the pointer may move onto the content, a touch pointer does not open it, and Escape closes it without moving focus or closing a `Dialog` or `Menu` around it. The trigger points at the content with `aria-describedby` while it is open, and the content logs a development error if it holds an interactive element.
 - `Floating.Content` takes `role="tooltip"`: it needs no name, takes no focus, is not focusable, and stays out of React Aria's dismiss stack so it never takes a dialog's Escape or outside press.
+- An unnamed `Draggable.Handle`, a collapsible `Panel` or `Sidebar.Group` without a title, and a `Dialog` whose title draws no text now share one development warning: one error per mount, nothing in production. `Panel` and `Sidebar.Group` no longer need type casts to name their fold button with `aria-labelledby`.
+- The API record (`api/surface.json`) now lists each component's prop names and anatomy statics (`Select.Option`, `Dialog.Content`), and the API test fails when one of them disappears, as it already did for a removed export name. Released records that list only names keep passing.
 
 ## 0.1.5
 

@@ -7,6 +7,7 @@ export { FocusScope, useFocusRing, useFocusWithin, type FocusRingResult, type Fo
 export { VisuallyHidden, type VisuallyHiddenProps } from "./primitives/a11y/VisuallyHidden";
 export { Scroll, useOverflowing, type ScrollProps } from "./primitives/a11y/Scroll";
 export { Portal, type PortalProps } from "./primitives/a11y/Portal";
+export { isTextEntryTarget } from "./primitives/a11y/textEntry";
 export { LiveRegion, announce, clearAnnouncements, type LiveRegionProps, type LivePoliteness, type AnnounceOptions } from "./primitives/a11y/LiveRegion";
 
 export { Surface, surfaceClass, type SurfaceProps } from "./primitives/paint/Surface";

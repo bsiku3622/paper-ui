@@ -4,6 +4,7 @@ import { joinClass } from "../internal/joinClass";
 import { useSlidingThumb } from "../internal/measure";
 import { useMergedRef } from "../internal/refs";
 import { useControllableState } from "../internal/useControllableState";
+import { useFormFieldGroup } from "../primitives/field/FormField";
 import { controlClass, type ControlForm } from "../primitives/control/Control";
 import { useControlShape } from "../primitives/control/shape";
 import { Icon } from "../primitives/Icon";
@@ -40,9 +41,10 @@ const SELECTED = stateSelector("selected");
 const VariantContext = createContext<SegmentVariant>("track");
 
 const SegmentControlRoot = forwardRef<HTMLDivElement, SegmentControlProps>(function SegmentControl(
-  { value, defaultValue, onValueChange, variant = "track", size, shape: givenShape, fullWidth, disabled = false, children, className, onKeyDownCapture, ...rest },
+  { value, defaultValue, onValueChange, variant = "track", size, shape: givenShape, fullWidth, disabled = false, children, className, onKeyDownCapture, "aria-labelledby": labelledBy, "aria-describedby": describedBy, "aria-invalid": invalid, ...rest },
   ref,
 ) {
+  const group = useFormFieldGroup({ "aria-label": rest["aria-label"], "aria-labelledby": labelledBy, "aria-describedby": describedBy, "aria-invalid": invalid });
   const [selected, setSelected] = useControllableState<string | null>({ value, defaultValue: defaultValue ?? null, onChange: (next) => { if (next !== null) onValueChange?.(next); } });
   const shape = useControlShape(givenShape, "pill");
   const byKey = useRef(false);
@@ -72,6 +74,7 @@ const SegmentControlRoot = forwardRef<HTMLDivElement, SegmentControlProps>(funct
       className={joinClass(controlClass({ size, anatomy: "segment", shape }), outlined ? joinClass(segmentPaint.outline, segmentOutline) : underlined ? joinClass(segmentPaint.underline, segmentUnderline) : joinClass(trackInset, segmentPaint.track), segmentRoot, fullWidth && segmentFull, settled && segmentSettled, className)}
       {...stateAttributes({ disabled })}
       {...rest}
+      {...group}
     >
       {outlined ? null : <span ref={thumb} aria-hidden className={joinClass(segmentThumb, underlined ? joinClass(segmentUnderlineThumb, segmentPaint.underlineThumb) : segmentPaint.thumb)} />}
       <VariantContext.Provider value={variant}>{children}</VariantContext.Provider>

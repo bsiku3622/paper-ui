@@ -147,7 +147,7 @@ Under `prefers-contrast: more` the `pui.theme` selectors redeclare the border ro
 <!-- 이 블록은 생성됩니다 — pnpm docs:sync -->
 |  | Exports |
 | --- | --- |
-| Primitives, first order | `Box · Text · Icon · FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion` (and `announce · clearAnnouncements`) |
+| Primitives, first order | `Box · Text · Icon · FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion` (and `announce · clearAnnouncements · isTextEntryTarget`) |
 | Primitives, second order | `Surface · Paint · Control · Pressable · FileTrigger · Selectable · SelectableGroup · Floating · Draggable · Droppable · FileDrop · RovingFocus · FormField · Stack · Inline · Grid` |
 | Atoms | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider · Progress` |
 | Molecules | `Notice · EmptyState · Stat · DescriptionList · PageHeader · SettingRow · Pager · Avatar · ConfirmDialog` |

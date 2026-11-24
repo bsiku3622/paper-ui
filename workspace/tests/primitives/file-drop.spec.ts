@@ -57,11 +57,10 @@ test("[primitives.filedrop.multiple] a zone without multiple takes the first acc
 });
 
 test("[primitives.filedrop.accept] [primitives.filedrop.files] extensions are matched by name when the browser knows no type, and a drop with nothing accepted calls nothing", async ({ page }) => {
-  await drop(page, "extension", [GCODE, PNG]);
-  await expect.poll(() => taken(page, "extension")).toBe("benchy.gcode");
   await drop(page, "extension", [PNG]);
   await drop(page, "extension", [], "just text");
-  await page.waitForTimeout(150);
+  await drop(page, "extension", [GCODE, PNG]);
+  await expect.poll(() => taken(page, "extension")).toBe("benchy.gcode");
   expect(await times(page, "extension")).toBe("1");
 });
 
@@ -104,25 +103,27 @@ test("[primitives.filedrop.drag] a drag of text lights no zone, with an extensio
     expect(await data.evaluate((transferred) => transferred.dropEffect), id).toBe("none");
   }
   await drop(page, "any", [], "hello");
-  await page.waitForTimeout(150);
-  expect(await times(page, "any")).toBe("0");
+  await drop(page, "any", [PNG]);
+  await expect.poll(() => taken(page, "any")).toBe("logo.png");
+  expect(await times(page, "any")).toBe("1");
   await hover(page, "extension", [GCODE]);
   await expect(page.getByTestId("extension")).toHaveAttribute("data-drop-target", "true");
 });
 
 test("[primitives.filedrop.disabled] a disabled zone takes no drag and no drop", async ({ page }) => {
   await drop(page, "off", [PNG]);
-  await page.waitForTimeout(150);
+  // The harness cannot enable "off", so a drop on a sibling zone proves the pipeline had run.
+  await drop(page, "images", [PNG]);
+  await expect.poll(() => taken(page, "images")).toBe("logo.png");
   await expect(page.getByTestId("off")).not.toHaveAttribute("data-drop-target", /.*/);
   await expect(page.getByTestId("off")).toHaveAttribute("data-disabled", "true");
   expect(await times(page, "off")).toBe("0");
 });
 
 test("[primitives.filedrop.nesting] the inner zone takes a drop and the outer one does not hear it, whatever the inner one refuses", async ({ page }) => {
+  await drop(page, "inner", [JSON_FILE]);
   await drop(page, "inner", [PNG]);
   await expect.poll(() => taken(page, "inner")).toBe("logo.png");
-  await drop(page, "inner", [JSON_FILE]);
-  await page.waitForTimeout(150);
   expect(await times(page, "inner")).toBe("1");
   expect(await times(page, "outer")).toBe("0");
   await drop(page, "outer", [JSON_FILE]);

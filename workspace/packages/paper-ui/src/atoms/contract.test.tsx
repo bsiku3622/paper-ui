@@ -291,7 +291,7 @@ describe("every Atom", () => {
     });
   }
 
-  it("[atoms.contract.targets] [atoms.contract.target-table] Select.Option and Select.Group give their ref, attributes, className, style and data-testid to the option and the optgroup", () => {
+  it("[atoms.contract.targets] [atoms.contract.target-table] Select.Option and Select.Group give ref and native attributes to the option and the optgroup, and className, style and data-testid to the row and the group box of the list", () => {
     const option = createRef<HTMLOptionElement>();
     const group = createRef<HTMLOptGroupElement>();
     render(
@@ -303,16 +303,23 @@ describe("every Atom", () => {
     );
     expect(option.current?.tagName).toBe("OPTION");
     expect(option.current?.id).toBe("option-id");
-    expect(option.current?.getAttribute("data-x")).toBe("option");
-    expect(option.current?.classList.contains("mine-option")).toBe(true);
-    expect(option.current?.style.width).toBe("88px");
-    expect(option.current?.getAttribute("data-testid")).toBe("option");
     expect(group.current?.tagName).toBe("OPTGROUP");
     expect(group.current?.id).toBe("group-id");
-    expect(group.current?.getAttribute("data-x")).toBe("group");
-    expect(group.current?.classList.contains("mine-group")).toBe(true);
-    expect(group.current?.style.width).toBe("77px");
-    expect(group.current?.getAttribute("data-testid")).toBe("group");
+    for (const element of [option.current!, group.current!]) {
+      expect(element.classList.contains("mine-option") || element.classList.contains("mine-group")).toBe(false);
+      expect(element.hasAttribute("data-testid") || element.hasAttribute("data-x") || element.hasAttribute("style")).toBe(false);
+    }
+    fireEvent.click(screen.getByRole("combobox"));
+    const row = screen.getByTestId("option");
+    expect(row.getAttribute("role")).toBe("option");
+    expect(row.getAttribute("data-x")).toBe("option");
+    expect(row.classList.contains("mine-option")).toBe(true);
+    expect(row.style.width).toBe("88px");
+    const box = screen.getByTestId("group");
+    expect(box.getAttribute("data-x")).toBe("group");
+    expect(box.classList.contains("mine-group")).toBe(true);
+    expect(box.style.width).toBe("77px");
+    expect(box.contains(row)).toBe(true);
   });
 
   it("[atoms.label.text-role] Label draws the same classes as the label role of Text, on a label element", () => {

@@ -26,6 +26,7 @@
 | `PROGRESS_VARIANTS` · `ProgressVariant` | Foundations | 진행 막대의 두 모습(`track` · `line`) 어휘입니다 | [Progress](../atoms/README.md#progress) |
 | `FileTrigger` · `FileTriggerProps` | Primitive | 누르면 파일 선택창을 여는 부품입니다. `onFiles`가 `File` 배열을 받습니다 | [Press](../primitives/press.md#filetrigger) |
 | `Scroll` · `ScrollProps` · `useOverflowing` | Primitive | 넘칠 때만 Tab 정지와 이름 있는 `region`이 되는 스크롤 상자와 그 측정 훅입니다 | [A11y](../primitives/a11y.md#scroll) |
+| `isTextEntryTarget` | Primitive | 이벤트 대상이 키 입력을 글자로 받는 자리인지 알려 주는 함수입니다. 전역 단축키가 입력 안에서 비켜설 때 씁니다 | [A11y](../primitives/a11y.md#글자를-받는-자리) |
 | `FileDrop` · `FileDropProps` · `FileDropState` | Primitive | 끌어 온 파일을 받는 부품으로 `FileTrigger`의 짝입니다 | [Drag](../primitives/drag.md#filedrop) |
 | `Notice` · `NoticeProps` | Molecule | 자리에 남는 한 줄 안내입니다. tone이 role을 정합니다 | [Notice](../molecules/notice.md) |
 | `NOTICE_TONES` · `NoticeTone` | Foundations | `neutral`과 네 상태로 이루어진 tone 어휘입니다. Toast도 씁니다 | [Notice](../molecules/notice.md) |

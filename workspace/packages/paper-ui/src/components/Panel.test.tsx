@@ -111,6 +111,23 @@ describe("Panel", () => {
     error.mockRestore();
   });
 
+  it("[atoms.names.dev-warning] a collapsible Panel without a title logs the development error once per mount, not on each render", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      // @ts-expect-error a collapsible Panel has a title
+      const view = render(<Panel collapsible>Body</Panel>);
+      // @ts-expect-error a collapsible Panel has a title
+      view.rerender(<Panel collapsible className="again">Body</Panel>);
+      expect(error).toHaveBeenCalledTimes(1);
+      cleanup();
+      error.mockClear();
+      render(<Panel>No fold</Panel>);
+      expect(error).not.toHaveBeenCalled();
+    } finally {
+      error.mockRestore();
+    }
+  });
+
   it("[components.panel.body] pads the body, or leaves it to its content with flush", () => {
     const { rerender } = render(<Panel title="Camera">Body</Panel>);
     const body = () => screen.getByText("Body");

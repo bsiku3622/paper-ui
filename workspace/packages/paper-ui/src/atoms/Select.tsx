@@ -59,16 +59,25 @@ export type SelectGroupProps = Omit<OptgroupHTMLAttributes<HTMLOptGroupElement>,
   children: ReactNode;
 };
 
+type RowProps = { className?: string; style?: CSSProperties } & Record<`data-${string}`, string | number | boolean | undefined>;
+
+function splitRow<P extends { className?: string; style?: CSSProperties }>(props: P): { row: RowProps; native: Omit<P, "className" | "style"> } {
+  const row: Record<string, unknown> = {};
+  const native: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(props)) (name === "className" || name === "style" || name.startsWith("data-") ? row : native)[name] = value;
+  return { row: row as RowProps, native: native as Omit<P, "className" | "style"> };
+}
+
 const SelectOption = forwardRef<HTMLOptionElement, SelectOptionProps>(function SelectOption({ children, ...rest }, ref) {
-  return <option ref={ref} {...rest}>{children}</option>;
+  return <option ref={ref} {...splitRow(rest).native}>{children}</option>;
 });
 
 const SelectGroup = forwardRef<HTMLOptGroupElement, SelectGroupProps>(function SelectGroup({ children, ...rest }, ref) {
-  return <optgroup ref={ref} {...rest}>{children}</optgroup>;
+  return <optgroup ref={ref} {...splitRow(rest).native}>{children}</optgroup>;
 });
 
-type SelectItem = { index: number; value: string; label: string; disabled: boolean };
-type SelectEntry = { kind: "option"; item: SelectItem } | { kind: "group"; label: string; items: SelectItem[] };
+type SelectItem = { index: number; value: string; label: string; disabled: boolean; row: RowProps };
+type SelectEntry = { kind: "option"; item: SelectItem } | { kind: "group"; label: string; items: SelectItem[]; row: RowProps };
 
 const reportedKinds = new Set<unknown>();
 
@@ -80,13 +89,13 @@ function collect(children: ReactNode, items: SelectItem[], disabled: boolean): S
       entries.push(...collect((child.props as { children?: ReactNode }).children, items, disabled));
     } else if (child.type === SelectOption) {
       const props = child.props as SelectOptionProps;
-      const item: SelectItem = { index: items.length, value: String(props.value ?? props.children), label: String(props.children), disabled: disabled || props.disabled === true };
+      const item: SelectItem = { index: items.length, value: String(props.value ?? props.children), label: String(props.children), disabled: disabled || props.disabled === true, row: splitRow(props).row };
       items.push(item);
       entries.push({ kind: "option", item });
     } else if (child.type === SelectGroup) {
       const props = child.props as SelectGroupProps;
       const inner = collect(props.children, items, disabled || props.disabled === true);
-      entries.push({ kind: "group", label: props.label, items: inner.flatMap((entry) => (entry.kind === "option" ? [entry.item] : entry.items)) });
+      entries.push({ kind: "group", label: props.label, items: inner.flatMap((entry) => (entry.kind === "option" ? [entry.item] : entry.items)), row: splitRow(props).row });
     } else if (process.env.NODE_ENV !== "production" && !reportedKinds.has(child.type)) {
       const kind = child.type;
       reportedKinds.add(kind);
@@ -147,9 +156,9 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
   const first = () => seek(0, 1);
   const last = () => seek(items.length - 1, -1);
   const resting = () => (usable(chosen) ? chosen : first());
-  const page = (step: 1 | -1) => {
-    const found = seek(Math.max(0, Math.min(items.length - 1, active + step * PAGE)), step === 1 ? -1 : 1);
-    return found >= 0 && (found - active) * step > 0 ? found : active;
+  const page = (step: 1 | -1, from = active) => {
+    const found = seek(Math.max(0, Math.min(items.length - 1, from + step * PAGE)), step === 1 ? -1 : 1);
+    return found >= 0 && (found - from) * step > 0 ? found : from;
   };
 
   const open = (index: number) => {
@@ -198,13 +207,15 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (isDisabled) return;
+    if (isDisabled || event.nativeEvent.isComposing || event.key === "Process") return;
     const { key } = event;
     const typing = key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
     if (!isOpen) {
       if (key === "ArrowDown" || key === "ArrowUp" || key === "Enter" || key === " ") open(resting());
       else if (key === "Home") open(first());
       else if (key === "End") open(last());
+      else if (key === "PageDown") open(page(1, resting()));
+      else if (key === "PageUp") open(page(-1, resting()));
       else if (typing) {
         const found = typeahead(key, chosen);
         open(found >= 0 ? found : resting());
@@ -282,13 +293,14 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
     const isChosen = item.index === chosen;
     return (
       <div
+        {...item.row}
         key={item.index}
         id={optionId(item.index)}
         role="option"
         aria-selected={isChosen}
         aria-disabled={item.disabled || undefined}
         {...stateAttributes({ focused: item.index === active, selected: isChosen, disabled: item.disabled })}
-        className={joinClass(optionRow, styles.selectOption, selectOptionPaint)}
+        className={joinClass(optionRow, styles.selectOption, selectOptionPaint, item.row.className)}
       >
         {isChosen ? <Icon className={joinClass(styles.selectCheck, selectCheckPaint)}><path d="M20 6 9 17l-5-5" /></Icon> : <span aria-hidden className={styles.selectCheck} />}
         <span className={styles.selectOptionLabel}>{item.label}</span>
@@ -365,7 +377,7 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
           if (entry.kind === "option") return renderOption(entry.item);
           const labelId = `${baseId}-group-${position}`;
           return (
-            <div key={labelId} role="presentation">
+            <div {...entry.row} key={labelId} role="presentation">
               <Text as="div" id={labelId} variant="caption" ink="tertiary" className={styles.selectGroupLabel}>{entry.label}</Text>
               <div role="group" aria-labelledby={labelId}>{entry.items.map(renderOption)}</div>
             </div>

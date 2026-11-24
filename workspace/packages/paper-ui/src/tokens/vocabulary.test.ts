@@ -3,6 +3,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, expectTypeOf, it } from "vitest";
 
+import { dialogSize } from "../components/Dialog.css";
+import { tableDensity } from "../components/Table.css";
+import { emptyStateIcon } from "../molecules/EmptyState.css";
 import { accentProfile } from "./color-recipes";
 import { COLOR_SELECTION, COLOR_VALUES, COLOR_VALUES_DARK, STATUS_PALETTE } from "./colors";
 import { LAYOUT_SOURCE } from "./layout";
@@ -176,6 +179,25 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.EmptyStateSize>().toEqualTypeOf<(typeof vocabulary.EMPTY_STATE_SIZES)[number]>();
     expectTypeOf<vocabulary.HeaderLevel>().toEqualTypeOf<(typeof vocabulary.HEADER_LEVELS)[number]>();
     expectTypeOf<vocabulary.DescriptionLayout>().toEqualTypeOf<(typeof vocabulary.DESCRIPTION_LAYOUTS)[number]>();
+    expectTypeOf<vocabulary.SegmentVariant>().toEqualTypeOf<(typeof vocabulary.SEGMENT_VARIANTS)[number]>();
+    expectTypeOf<vocabulary.Density>().toEqualTypeOf<(typeof vocabulary.DENSITIES)[number]>();
+    expectTypeOf<vocabulary.DialogSize>().toEqualTypeOf<(typeof vocabulary.DIALOG_SIZES)[number]>();
+    expectTypeOf<vocabulary.ProgressVariant>().toEqualTypeOf<(typeof vocabulary.PROGRESS_VARIANTS)[number]>();
+    expectTypeOf<vocabulary.Weekday>().toEqualTypeOf<(typeof vocabulary.WEEKDAYS)[number]>();
+  });
+
+  it("[foundations.vocabulary.one-pair-per-axis] closes the 0.1.6 axes at the values their components take", () => {
+    expectTypeOf<vocabulary.SegmentVariant>().toEqualTypeOf<"track" | "outline" | "underline">();
+    expectTypeOf<vocabulary.Density>().toEqualTypeOf<"compact" | "regular" | "comfortable">();
+    expectTypeOf<vocabulary.DialogSize>().toEqualTypeOf<"sm" | "md" | "lg">();
+    expectTypeOf<vocabulary.ProgressVariant>().toEqualTypeOf<"track" | "line">();
+    expectTypeOf<vocabulary.Weekday>().toEqualTypeOf<"sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat">();
+  });
+
+  it("[foundations.vocabulary.one-pair-per-axis] equals each hand-written 0.1.6 list to the key set of the style map it indexes", () => {
+    expect(Object.keys(tableDensity).sort()).toEqual([...vocabulary.DENSITIES].sort());
+    expect(Object.keys(dialogSize).sort()).toEqual([...vocabulary.DIALOG_SIZES].sort());
+    expect(Object.keys(emptyStateIcon).sort()).toEqual([...vocabulary.EMPTY_STATE_SIZES].sort());
   });
 
   it("[foundations.vocabulary.one-pair-per-axis] closes the axes at the values the components rely on", () => {

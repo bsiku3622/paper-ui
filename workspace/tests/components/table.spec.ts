@@ -1,13 +1,11 @@
 import { expect, test, type Locator } from "@playwright/test";
 
-import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { TYPOGRAPHY_SOURCE } from "../../packages/paper-ui/src/tokens/typography";
 import { openHarness } from "../support/harness";
 import { reachByKeyboard } from "../support/keyboard";
+import { colors } from "../support/mode";
 import { resolved, style } from "../support/style";
-
-const LIGHT = COLOR_VALUES_BY_MODE.light;
 
 test.use({ viewport: { width: 1440, height: 1000 } });
 
@@ -18,13 +16,13 @@ test.beforeEach(async ({ page }) => {
 test("[components.table.look] draws a quiet header, one line under it and between the rows, none after the last, and no vertical line or zebra", async ({ page }) => {
   const head = page.getByTestId("history").getByRole("columnheader", { name: "File" });
   expect(await style(head, "color", "fontWeight", "whiteSpace", "verticalAlign", "borderBottomWidth", "borderBottomStyle", "borderBottomColor", "backgroundColor")).toEqual({
-    color: await resolved(page, LIGHT.ink.secondary),
+    color: await resolved(page, colors().ink.secondary),
     fontWeight: String(TYPOGRAPHY_SOURCE.weight.medium),
     whiteSpace: "nowrap",
     verticalAlign: "middle",
     borderBottomWidth: "1px",
     borderBottomStyle: "solid",
-    borderBottomColor: await resolved(page, LIGHT.border.base),
+    borderBottomColor: await resolved(page, colors().border.base),
     backgroundColor: "rgba(0, 0, 0, 0)",
   });
   const cells = page.getByTestId("history").locator("tbody tr").locator("td:first-child");
@@ -32,7 +30,7 @@ test("[components.table.look] draws a quiet header, one line under it and betwee
   expect(lines).toEqual(["1px", "1px", "1px", "0px"]);
   const cell = page.getByTestId("history-file-1");
   expect(await style(cell, "color", "fontWeight", "borderInlineStartWidth", "borderInlineEndWidth", "borderTopWidth")).toEqual({
-    color: await resolved(page, LIGHT.ink.primary),
+    color: await resolved(page, colors().ink.primary),
     fontWeight: String(TYPOGRAPHY_SOURCE.weight.regular),
     borderInlineStartWidth: "0px",
     borderInlineEndWidth: "0px",
@@ -41,7 +39,7 @@ test("[components.table.look] draws a quiet header, one line under it and betwee
   const faces = await page.getByTestId("history").locator("tbody tr").evaluateAll((all) => all.map((row) => getComputedStyle(row).backgroundColor));
   expect(new Set(faces)).toEqual(new Set(["rgba(0, 0, 0, 0)"]));
   const row = page.getByTestId("temps").locator("tbody th").first();
-  expect(await style(row, "color")).toEqual({ color: await resolved(page, LIGHT.ink.primary) });
+  expect(await style(row, "color")).toEqual({ color: await resolved(page, colors().ink.primary) });
 });
 
 test("[components.table.density] sets the block padding to xs, sm and md, so a line of body text makes rows of 28, 36 and 44", async ({ page }) => {
@@ -90,12 +88,12 @@ test("[components.table.row] tints the selected row, and a hoverable row under t
   const other = page.getByTestId("history-row-1");
   await expect(selected).toHaveAttribute("aria-selected", "true");
   await expect(other).toHaveAttribute("aria-selected", "false");
-  const tint = await resolved(page, LIGHT.interaction.selected);
+  const tint = await resolved(page, colors().interaction.selected);
   expect((await style(selected, "backgroundImage")).backgroundImage).toContain(tint);
   expect((await style(other, "backgroundImage")).backgroundImage).not.toContain(tint);
   expect((await style(other, "cursor")).cursor).toBe("pointer");
   expect((await style(page.getByTestId("temps").locator("tbody tr").first(), "cursor")).cursor).not.toBe("pointer");
-  const hover = await resolved(page, LIGHT.interaction.bgHover.onSurface);
+  const hover = await resolved(page, colors().interaction.bgHover.onSurface);
   await page.getByTestId("history-file-1").hover();
   await expect.poll(async () => (await style(other, "backgroundImage")).backgroundImage).toContain(hover);
   await other.click();
@@ -121,7 +119,7 @@ test("[components.table.row] draws a selected row's ring as one outline under pr
   const first = cells.first();
   const middle = cells.nth(2);
   const last = cells.last();
-  const ink = await resolved(page, LIGHT.ink.primary);
+  const ink = await resolved(page, colors().ink.primary);
   await page.emulateMedia({ contrast: "more" });
   await expect.poll(async () => (await style(first, "boxShadow")).boxShadow).not.toBe("none");
   const offsets = async (cell: Locator) => [...((await style(cell, "boxShadow")).boxShadow ?? "").matchAll(/(-?\d+px) (-?\d+px) 0px 0px/g)].map((match) => `${match.slice(1, 3).join(" ")} 0px 0px`).sort();
@@ -150,13 +148,13 @@ test("[components.table.sort] names the order with aria-sort, flips it from the 
   await expect(header).toHaveAttribute("aria-sort", "descending");
   await page.keyboard.press("Space");
   await expect(header).toHaveAttribute("aria-sort", "ascending");
-  expect((await style(button, "color")).color).toBe(await resolved(page, LIGHT.ink.primary));
+  expect((await style(button, "color")).color).toBe(await resolved(page, colors().ink.primary));
   expect(await page.getByTestId("history").getByRole("columnheader", { name: "File" }).getAttribute("aria-sort")).toBeNull();
   const sortOnly = page.getByTestId("sort-only");
   await expect(sortOnly).toHaveAttribute("aria-sort", "ascending");
   expect(await sortOnly.locator("button").count()).toBe(0);
-  expect((await style(sortOnly, "color")).color).toBe(await resolved(page, LIGHT.ink.primary));
-  expect((await style(page.getByTestId("unsorted-plain"), "color")).color).toBe(await resolved(page, LIGHT.ink.secondary));
+  expect((await style(sortOnly, "color")).color).toBe(await resolved(page, colors().ink.primary));
+  expect((await style(page.getByTestId("unsorted-plain"), "color")).color).toBe(await resolved(page, colors().ink.secondary));
 });
 
 test("[components.table.truncate] cuts a truncating cell to one line with an ellipsis, in the room the other columns leave or in the width its header gives", async ({ page }) => {
@@ -217,7 +215,7 @@ test("[components.table.overflow] draws Paper's focus ring on the scroll box for
     outlineStyle: "solid",
     outlineWidth: `${SHAPE_SOURCE.focus.width}px`,
     outlineOffset: `${SHAPE_SOURCE.focus.offset}px`,
-    outlineColor: await resolved(page, LIGHT.interaction.focus),
+    outlineColor: await resolved(page, colors().interaction.focus),
   });
 });
 
@@ -243,5 +241,5 @@ test("[components.table.sticky] keeps the header at the top of its scroll box ov
   await box.evaluate((element) => { element.scrollTop = 120; });
   const top = (await box.boundingBox())!.y;
   await expect.poll(async () => Math.round((await header.boundingBox())!.y)).toBe(Math.round(top));
-  expect((await style(header, "backgroundColor")).backgroundColor).toBe(await resolved(page, LIGHT.bg.raised));
+  expect((await style(header, "backgroundColor")).backgroundColor).toBe(await resolved(page, colors().bg.raised));
 });

@@ -139,6 +139,66 @@ describe("Select", () => {
     expect(group.current).toBe(nativeOf("refs").querySelector("optgroup"));
   });
 
+  it("[atoms.select.option-passthrough] delivers className, style and data-* of an Option and a Group to the visible row and group, and keeps them off the native option", () => {
+    render(
+      <Select aria-label="pass" defaultValue="a">
+        <Select.Group label="G" className="app-group" style={{ opacity: 0.5 }} data-testid="group">
+          <Select.Option value="a" className="app-row" style={{ color: "red" }} data-testid="row-a" data-kind="first">A</Select.Option>
+          <Select.Option value="b">B</Select.Option>
+        </Select.Group>
+      </Select>,
+    );
+    fireEvent.click(button("pass"));
+    const row = within(list()).getByRole("option", { name: "A" });
+    expect(row.classList.contains("app-row")).toBe(true);
+    expect(row.style.color).toBe("red");
+    expect(row.getAttribute("data-testid")).toBe("row-a");
+    expect(row.getAttribute("data-kind")).toBe("first");
+    expect(row.getAttribute("data-selected")).not.toBeNull();
+    expect(row.id).not.toBe("");
+    expect(within(list()).getByRole("option", { name: "B" }).className).not.toContain("app-row");
+    const group = screen.getByTestId("group");
+    expect(group).toBe(within(list()).getByRole("group").parentElement);
+    expect(group.classList.contains("app-group")).toBe(true);
+    expect(group.style.opacity).toBe("0.5");
+    const native = nativeOf("pass");
+    expect(native.querySelector("[data-testid], [data-kind], .app-row, .app-group")).toBeNull();
+    expect(native.querySelector("option")?.getAttribute("style")).toBeNull();
+    expect(screen.getAllByTestId("row-a")).toHaveLength(1);
+  });
+
+  it("[atoms.select.composition] ignores keys on the closed trigger and in the open list while an IME composes", () => {
+    render(<Select aria-label="ime" defaultValue="a"><Select.Option value="a">Apple</Select.Option><Select.Option value="b">Banana</Select.Option></Select>);
+    key("ime", "ArrowDown", { isComposing: true });
+    expect(isOpen("ime")).toBe(false);
+    key("ime", "b", { isComposing: true });
+    expect(isOpen("ime")).toBe(false);
+    key("ime", "Process");
+    expect(isOpen("ime")).toBe(false);
+    key("ime", "ArrowDown");
+    expect(isOpen("ime")).toBe(true);
+    key("ime", "ArrowDown", { isComposing: true });
+    key("ime", "Enter", { isComposing: true });
+    expect(isOpen("ime")).toBe(true);
+    expect(pointed("ime")).toBe("Apple");
+    key("ime", "Enter");
+    expect(isOpen("ime")).toBe(false);
+  });
+
+  it("[atoms.select.composition] opens the closed trigger ten options on with PageDown and PageUp from the chosen one", () => {
+    const many = Array.from({ length: 25 }, (_, index) => <Select.Option key={index} value={String(index)}>{`Item ${index}`}</Select.Option>);
+    render(<Select aria-label="paged" defaultValue="12">{many}</Select>);
+    key("paged", "PageDown");
+    expect(isOpen("paged")).toBe(true);
+    expect(pointed("paged")).toBe("Item 22");
+    key("paged", "Escape");
+    key("paged", "PageUp");
+    expect(pointed("paged")).toBe("Item 2");
+    key("paged", "Escape");
+    key("paged", "PageUp");
+    expect(pointed("paged")).toBe("Item 2");
+  });
+
   it("[atoms.select.natural-width] keeps every option's words in the value's one cell: the chosen one seen, the others drawn unseen from an attribute", () => {
     render(<Select aria-label="width" defaultValue="b"><Select.Option value="a">Short</Select.Option><Select.Option value="b">B</Select.Option><Select.Option value="c">The longest</Select.Option></Select>);
     expect(button("width").textContent).toBe("B");
@@ -417,7 +477,7 @@ describe("Select", () => {
     expect(button("stale").textContent).toBe("C");
   });
 
-  it("[atoms.select.native-form] says in development that an option inside another component is not drawn in the list", () => {
+  it("[atoms.select.direct-children] says in development that an option inside another component is not drawn in the list", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const Mine = () => <Select.Option value="b">B</Select.Option>;
     render(<Select aria-label="wrapped"><Select.Option value="a">A</Select.Option><Mine /></Select>);

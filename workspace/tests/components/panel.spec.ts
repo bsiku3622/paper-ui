@@ -1,12 +1,10 @@
 import { expect, test, type Locator } from "@playwright/test";
 
-import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { TYPOGRAPHY_SOURCE } from "../../packages/paper-ui/src/tokens/typography";
 import { openHarness } from "../support/harness";
+import { colors } from "../support/mode";
 import { resolved, style } from "../support/style";
-
-const LIGHT = COLOR_VALUES_BY_MODE.light;
 
 const header = (panel: Locator) => panel.locator(":scope > div").first();
 const body = (panel: Locator) => panel.locator(":scope > div").last();
@@ -29,7 +27,7 @@ test.beforeEach(async ({ page }) => {
 test("[components.panel.surface] is a raised face with md corners that clips what is inside, with no shadow and no border unless asked", async ({ page }) => {
   const plain = page.getByTestId("notes");
   expect(await style(plain, "backgroundColor", "borderTopLeftRadius", "overflow", "boxShadow", "borderTopWidth")).toEqual({
-    backgroundColor: await resolved(page, LIGHT.bg.raised),
+    backgroundColor: await resolved(page, colors().bg.raised),
     borderTopLeftRadius: `${SHAPE_SOURCE.radius.surface.md}px`,
     overflow: "hidden",
     boxShadow: "none",
@@ -56,7 +54,7 @@ test("[components.panel.header] is 52 high with a 16 inline inset, one border.ba
     paddingLeft: `${SHAPE_SOURCE.space.lg}px`,
     paddingRight: `${SHAPE_SOURCE.space.lg}px`,
     borderBottomWidth: "1px",
-    borderBottomColor: await resolved(page, LIGHT.border.base),
+    borderBottomColor: await resolved(page, colors().border.base),
   });
   expect((await head.boundingBox())!.height).toBe(SHAPE_SOURCE.control.height.sm + SHAPE_SOURCE.space.sm * 2);
   const title = panel.getByRole("heading", { name: "Temperatures", exact: true });

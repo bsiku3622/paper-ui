@@ -65,17 +65,16 @@ test("[primitives.filetrigger.target] the hidden input is never a Tab stop: Tab 
 });
 
 test("[primitives.filetrigger.disabled] a disabled one opens nothing, and goes back to opening when it is enabled", async ({ page }) => {
-  let opened = false;
-  page.on("filechooser", () => { opened = true; });
+  let opened = 0;
+  page.on("filechooser", () => { opened += 1; });
   await page.getByTestId("upload-disabled").click({ force: true });
   await page.getByTestId("toggle-idle").click();
   await page.getByTestId("upload").click({ force: true });
-  await page.waitForTimeout(300);
-  expect(opened).toBe(false);
   await expect(page.getByTestId("upload")).toBeDisabled();
   await page.getByTestId("toggle-idle").click();
   await chooseWith(page, () => page.getByTestId("upload").click(), [GCODE]);
   await expect(page.getByTestId("picked")).toHaveText("benchy.gcode");
+  expect(opened).toBe(1);
 });
 
 test("[primitives.filetrigger.bubbling] a press inside a card is one click for the card", async ({ page }) => {

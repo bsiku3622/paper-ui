@@ -5,7 +5,7 @@ import { joinClass } from "../../internal/joinClass";
 import { VALUE_ATTRIBUTE, stateAttributes, type Status } from "../../tokens";
 import { usePortalDepth } from "../a11y/Portal";
 import { Text } from "../Text";
-import { formField } from "./FormField.css";
+import { formField, formFieldRequired } from "./FormField.css";
 
 const useIsomorphicLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
@@ -22,6 +22,7 @@ type FormFieldContextValue = {
   invalid: boolean;
   claim: () => () => void;
   portalDepth: number;
+  labelId?: string;
 };
 const FormFieldContext = createContext<FormFieldContextValue | null>(null);
 
@@ -60,7 +61,7 @@ export function useFormField({ id, disabled = false, required = false, invalid =
   }), [controlId, disabled, required, invalid, ids]);
   return {
     controlProps,
-    labelProps: { htmlFor: controlId },
+    labelProps: { htmlFor: controlId, id: `${controlId}-label` },
     descriptionProps: { id: descriptionId },
     errorProps: { id: errorId },
   };
@@ -117,7 +118,27 @@ export function useFormFieldControl({ id, disabled, required, "aria-invalid": ex
   };
 }
 
-export function FormFieldScope({ controlProps, invalid = false, children }: { controlProps: FormFieldControlProps; invalid?: boolean; children: ReactNode }) {
+export type FormFieldGroupOptions = {
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: AriaAttributes["aria-invalid"];
+};
+
+// A group control (a radiogroup) has no native label or validity to point a field at, so the field's label, description and invalid state reach it as aria.
+export function useFormFieldGroup({ "aria-label": label, "aria-labelledby": labelledBy, "aria-describedby": describedBy, "aria-invalid": explicit }: FormFieldGroupOptions = {}): Omit<FormFieldGroupOptions, "aria-label"> {
+  const field = useFieldAround();
+  const labelled = labelledBy ?? (label === undefined ? field?.labelId : undefined);
+  const ids = joinIds(describedBy, field?.controlProps["aria-describedby"]);
+  const invalid = explicit ?? (field?.invalid ? true : undefined);
+  return {
+    ...(labelled !== undefined && { "aria-labelledby": labelled }),
+    ...(ids && { "aria-describedby": ids }),
+    ...(invalid !== undefined && { "aria-invalid": invalid }),
+  };
+}
+
+export function FormFieldScope({ controlProps, invalid = false, labelId, children }: { controlProps: FormFieldControlProps; invalid?: boolean; labelId?: string; children: ReactNode }) {
   const claimed = useRef(0);
   const claim = useCallback(() => {
     claimed.current += 1;
@@ -125,7 +146,7 @@ export function FormFieldScope({ controlProps, invalid = false, children }: { co
     return () => { claimed.current -= 1; };
   }, []);
   const portalDepth = usePortalDepth();
-  const context = useMemo<FormFieldContextValue>(() => ({ controlProps, invalid, claim, portalDepth }), [controlProps, invalid, claim, portalDepth]);
+  const context = useMemo<FormFieldContextValue>(() => ({ controlProps, invalid, claim, portalDepth, labelId }), [controlProps, invalid, claim, portalDepth, labelId]);
   return <FormFieldContext.Provider value={context}>{children}</FormFieldContext.Provider>;
 }
 
@@ -137,9 +158,9 @@ export type FormFieldProps = Omit<HTMLAttributes<HTMLDivElement>, "children" | "
 export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(function FormField({ label, children, id, disabled = false, required = false, invalid = false, description, error, "aria-describedby": describedBy, className, ...props }, ref) {
   const field = useFormField({ id, disabled, required, invalid, description, error, "aria-describedby": describedBy });
   const { controlProps } = field;
-  return <FormFieldScope controlProps={controlProps} invalid={invalid}>
+  return <FormFieldScope controlProps={controlProps} invalid={invalid} labelId={field.labelProps.id}>
     <div {...props} ref={ref} className={joinClass(formField, className)} {...stateAttributes({ disabled, invalid, required })}>
-      <Text as="label" variant="label" {...part("label")} {...field.labelProps}>{label}</Text>
+      <Text as="label" variant="label" {...part("label")} {...field.labelProps}>{label}{required && <Text as="span" ink="secondary" aria-hidden className={formFieldRequired} />}</Text>
       {typeof children === "function" ? children({ isDisabled: disabled, isInvalid: invalid, isRequired: required }) : children}
       {hasContent(description) && <Text variant="caption" {...part("description")} {...field.descriptionProps}>{description}</Text>}
       {invalid && hasContent(error) && <Text variant="caption" ink="error" {...part("error")} {...field.errorProps}>{error}</Text>}

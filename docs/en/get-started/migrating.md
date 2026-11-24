@@ -26,6 +26,7 @@ The types beside a name are the ones exported in the same place. Every name in t
 | `PROGRESS_VARIANTS` · `ProgressVariant` | Foundations | The vocabulary of the two looks of a progress bar (`track`, `line`) | [Progress](../atoms/README.md#progress) |
 | `FileTrigger` · `FileTriggerProps` | Primitive | A part that opens the file chooser when pressed. `onFiles` receives an array of `File` | [Press](../primitives/press.md#filetrigger) |
 | `Scroll` · `ScrollProps` · `useOverflowing` | Primitive | A scroll box that is a Tab stop and a named `region` only while it overflows, and the hook that measures it | [A11y](../primitives/a11y.md#scroll) |
+| `isTextEntryTarget` | Primitive | A function that tells whether an event target takes key presses as text, for a global shortcut to step aside inside an input | [A11y](../primitives/a11y.md#where-typing-goes) |
 | `FileDrop` · `FileDropProps` · `FileDropState` | Primitive | A part that receives dragged-in files, the twin of `FileTrigger` | [Drag](../primitives/drag.md#filedrop) |
 | `Notice` · `NoticeProps` | Molecule | One inline message that stays in its place. The tone decides the role | [Notice](../molecules/notice.md) |
 | `NOTICE_TONES` · `NoticeTone` | Foundations | The tone vocabulary of `neutral` and the four statuses. Toast uses it too | [Notice](../molecules/notice.md) |

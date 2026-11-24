@@ -21,7 +21,7 @@ Colour rules live only in the [Paint](paint.md) layer (`primitives/paint/`). Und
 | --- | --- | --- | --- | --- |
 | Element | First | Box | — | [Element](element.md) |
 | Content | First | Text · Icon | — | [Content](content.md) |
-| A11y | First | FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion | useFocusRing · useFocusWithin · useOverflowing (functions announce · clearAnnouncements) | [A11y](a11y.md) |
+| A11y | First | FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion | useFocusRing · useFocusWithin · useOverflowing (functions announce · clearAnnouncements · isTextEntryTarget) | [A11y](a11y.md) |
 | Paint | Second | Surface · Paint | — (class functions surfaceClass · paintClass, class maps elevation · reveal · revealAfter) | [Paint](paint.md) |
 | Control | Second | Control | — (class function controlClass) | [Control](control.md) |
 | Press | Second | Pressable · FileTrigger | usePressable | [Press](press.md) |
@@ -33,7 +33,7 @@ Colour rules live only in the [Paint](paint.md) layer (`primitives/paint/`). Und
 | Layout | Second | Stack · Inline · Grid | — | [Layout](layout.md) |
 | Composition tools (outside the categories) | — | — | mergeProps · mergeRefs · composeEventHandlers | [Composition tools](#composition-tools) |
 
-`Draggable.Handle` is part of Draggable's anatomy and is not counted separately. The composition tools and `announce` · `clearAnnouncements` are not components, so they sit outside the twelve categories above. The total is 23.
+`Draggable.Handle` is part of Draggable's anatomy and is not counted separately. The composition tools and `announce` · `clearAnnouncements` · `isTextEntryTarget` are not components, so they sit outside the twelve categories above. The total is 23.
 
 ## Shared contract
 

@@ -1,7 +1,7 @@
 import {
   Badge, Box, Button, Calendar, FileTrigger, DateRangePicker, RangeCalendar, Checkbox, Control, DatePicker, Divider, Draggable, Droppable, Field, FileDrop, Floating, FocusScope, FormField, Grid, Icon, IconButton, INVENTORY, PRIMITIVE_GROUPS, PRIMITIVE_ORDERS, Inline, Label, Link, Marker, LiveRegion, Paint, PaperProvider, Portal, Pressable,
   Progress, Radio, RovingFocus, Scroll, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Tabs, Toolbar, Toast, Menu, Tooltip, Text, Textarea, VisuallyHidden,
-  announce, clearAnnouncements, composeEventHandlers, controlClass, elevation, loop, mergeProps, mergeRefs, paintClass, presence, reveal, revealAfter, surfaceClass,
+  announce, clearAnnouncements, composeEventHandlers, controlClass, elevation, loop, mergeProps, mergeRefs, paintClass, presence, reveal, revealAfter, surfaceClass, isTextEntryTarget,
   useDraggable, useDroppable, useFloating, useFloatingContext, useFocusRing, useFocusWithin, useFormField, useFormFieldControl, useOverflowing, usePressable, useResolvedTheme, useRovingFocusItem, useSelectable, useSelectableGroup, useTheme, useToast,
 } from "@studio-baeks/paper-ui";
 import { THEME_ATTRIBUTE, THEME_STORAGE_KEY, themeBootScript, type ThemeBootOptions } from "@studio-baeks/paper-ui/theme-boot";
@@ -155,6 +155,7 @@ const FunctionProbes = () => {
     <>
       <Probe name="announce">{typeof announce}</Probe>
       <Probe name="clearAnnouncements">{typeof clearAnnouncements}</Probe>
+      <Probe name="isTextEntryTarget">{typeof isTextEntryTarget}</Probe>
       <Probe name="composeEventHandlers">{typeof composed}</Probe>
       <Probe name="mergeProps">{typeof mergeProps({ id: "a" }, { id: "b" })}</Probe>
       <Probe name="mergeRefs">{typeof mergeRefs(ref, null)}</Probe>

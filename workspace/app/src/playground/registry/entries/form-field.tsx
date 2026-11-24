@@ -12,10 +12,10 @@ const WORDS = {
 
 export default defineSpec({
   name: "FormField",
-  blurb: { ko: "Label·입력·설명·오류의 ID 관계를 연결하고, 그 사이 간격을 스스로 갖습니다. 입력 종류와 시각적 상태는 기존 Atom이 소유합니다.", en: "Connects the IDs of the label, input, description and error, and keeps the spacing between them. Input kinds and visual states belong to the existing Atoms." },
+  blurb: { ko: "Label·입력·설명·오류의 ID 관계를 연결하고, 그 사이 간격을 스스로 갖습니다. 입력 종류와 시각적 상태는 기존 Atom이 소유합니다. required이면 label 뒤에 작은 점(aria-hidden, ink.secondary)을 그리고, SegmentControl 같은 묶음 컨트롤은 id 대신 label · 설명 · 오류로 이어집니다.", en: "Connects the IDs of the label, input, description and error, and keeps the spacing between them. Input kinds and visual states belong to the existing Atoms. A required field draws a small dot after its label (aria-hidden, ink.secondary), and a group control such as SegmentControl is joined by label, description and error instead of an id." },
   controls: [
     boolControl<FormFieldProps, "disabled">("disabled"),
-    boolControl<FormFieldProps, "required">("required", true),
+    boolControl<FormFieldProps, "required">("required"),
   ],
   defaults: { disabled: false, required: false },
   omitted: {
