@@ -72,4 +72,4 @@ Primitive 가운데 화면에서 자주 닿는 것은 아래와 같습니다.
 | 늘어놓기 | `Stack` · `Inline` · `Grid` |
 | 눌림 · 선택 · 컨트롤의 크기 | `Pressable` · `Selectable` · `SelectableGroup` · `Control` |
 | 떠 있는 층 · 끌기 · 방향키 이동 | `Floating` · `Draggable` · `Droppable` · `RovingFocus` |
-| 접근성 | `FocusScope` · `VisuallyHidden` · `Portal` · `LiveRegion` |
+| 접근성 | `FocusScope` · `VisuallyHidden` · `Scroll` · `Portal` · `LiveRegion` |

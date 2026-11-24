@@ -17,7 +17,7 @@ The canonical source of the mode is one attribute, `<html data-pui-theme>`. The 
 | `defaultTheme` | `system` | The choice before the user picks one. If there is a stored value, that value wins |
 | `storageKey` | `pui-theme` | The localStorage key that holds the choice. If `null`, nothing is stored |
 | `controlShape` | none | The default corner of every control in the app: sharp · small · rounded · pill. The `shape` given to a control wins ([Shape](../foundations/shape.md#radius)) |
-| `locale` | none | The language of the wording Atoms say on their own (a BCP 47 tag). Written to `<html lang>` and `<html dir>` only when given ([Theme and language](../primitives/README.md#theme-and-language)) |
+| `locale` | none | The language of the wording Atoms say on their own (a BCP 47 tag). Written to `<html lang>` and `<html dir>` only when given, and only by the outermost Provider ([Theme and language](../primitives/README.md#theme-and-language)) |
 | `messages` | none | A `Partial<PaperMessages>` laid over the default wording key by key ([Theme and language](../primitives/README.md#theme-and-language)) |
 | `color` · `palette` · `shadow` · `opacity` · source variables | none | Override the colors, palette, shadow, opacity and the `shape` · `layout` · `typography` sources for the whole document. Changing only one region is in [Installation › Overriding sources](install.md#overriding-sources) |
 
@@ -34,6 +34,8 @@ The Provider writes the attribute only after the app has run, so by itself a use
 The boot script writes `<html data-pui-theme>` before the app's JavaScript runs. If there is a stored choice, that choice decides; if not, `defaultTheme` does; and for `system` it follows the OS setting. So a stored `light` beats a dark OS.
 
 The options must be the same as the Provider's. Pass the same `storageKey` and `defaultTheme` to both places.
+
+With SSR the boot script is a requirement, not an option. It is what puts `<html data-pui-theme>` on the page from the first paint, so the mode does not flash. The Provider's `color`, `palette` and `shadow` overrides are rules that apply only under a mode that carries that attribute, and the Provider writes them into `<head>` only after it mounts on the client. So even with the boot script, the first frame before hydration shows the stylesheet's values; if overridden colours are needed in the first frame, put the same values in the app's own CSS. The `shape`, `layout` and `typography` sources apply to `:root` whatever the mode, but they are written at the same moment.
 
 In Vite, insert it with `transformIndexHtml`.
 
@@ -69,6 +71,8 @@ export const Document = ({ children }: { children: React.ReactNode }) => (
 ## External theme managers
 
 Because the attribute is canonical, even if another theme manager only writes `<html data-pui-theme="dark">`, the stylesheet and `useResolvedTheme` follow. The Provider writes its own choice once when it attaches, and after that it reads, without reverting, an attribute written by another party. If the server knows the theme from a cookie, it is most accurate for the server to write that value directly to `<html data-pui-theme>`.
+
+The Provider, however, does not read an attribute the server wrote when it attaches; it writes its own choice over it. A stored choice decides if there is one, and `defaultTheme` otherwise, so for the server's value to win it must also be passed as `defaultTheme`. If the values differ, the attribute becomes `defaultTheme`'s mode the moment the Provider attaches, and a stored choice beats both the server's value and `defaultTheme`.
 
 ## Hooks
 
@@ -134,7 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-The boot script writes `<html data-pui-theme>` before the app's JavaScript runs, and server rendering cannot read `<html>`, so it draws with `defaultTheme` (`light` if that is `system`). `/theme-boot` imports no React, so a server loads it on its own, and the root entry starts with `"use client"`, so importing `PaperProvider` into `layout.tsx`, a server component, is fine ([Installation](install.md#verification)). If the server knows the user's theme from a cookie, writing `<html data-pui-theme>` directly on the server instead of using the script is the most accurate way ([External theme managers](#external-theme-managers)).
+The boot script writes `<html data-pui-theme>` before the app's JavaScript runs, and server rendering cannot read `<html>`, so it draws with `defaultTheme` (`light` if that is `system`). `/theme-boot` imports no React, so a server loads it on its own, and the root entry starts with `"use client"`, so importing `PaperProvider` into `layout.tsx`, a server component, is fine ([Installation](install.md#verification)). If the server knows the user's theme from a cookie, writing `<html data-pui-theme>` directly on the server instead of using the script is the most accurate way ([External theme managers](#external-theme-managers)). Even then, pass the same value as `defaultTheme`, and with SSR the boot script is a requirement ([Applying it before the first paint](#applying-it-before-the-first-paint)).
 
 ## Reading the mode in JavaScript
 

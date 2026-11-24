@@ -6,7 +6,7 @@ Dialog is a modal with a title. It stands on [Floating](../primitives/float.md) 
 | --- | --- | --- |
 | `Dialog` | The root, which holds the open state | open · defaultOpen · onOpenChange |
 | `Dialog.Trigger` | The button that opens it. The same part as `Floating.Trigger` | `as` |
-| `Dialog.Content` | The modal face with a title | title · description · actions · actionsLayout · closeButton · size · role · dismissable · keyboardDismissDisabled · initialFocusRef |
+| `Dialog.Content` | The modal face with a title | title · description · actions · actionsLayout · closeButton · closeLabel · size · role · dismissable · keyboardDismissDisabled · initialFocusRef |
 | `Dialog.Close` | The button that closes it. The same part as `Floating.Close` | `as` |
 
 ```tsx
@@ -65,7 +65,7 @@ export function Rename() {
 
 The children are the body under the title and description. `actions` is the row of actions under the body; by default (`actionsLayout="row"`) it is one line gathered at the end that wraps when it runs short. `actionsLayout="stack"` stacks the actions one to a line at full width, for a dialog whose buttons carry details. The order of the actions and which one is the main one is the app's to decide.
 
-`closeButton` puts a close icon button (ghost, sm) beside the title. Its name is the locale's message (`messages.close`, "Close" in English and "닫기" in Korean), and `PaperProvider`'s `messages` changes it. With a closing button in the actions row you need not add it.
+`closeButton` puts a close icon button (ghost, sm) beside the title. Its name is `closeLabel` when you give one. Otherwise it is the locale's message (`messages.close`, "Close" in English and "닫기" in Korean), which `PaperProvider`'s `messages` changes for the whole app. With a closing button in the actions row you need not add it.
 
 ## Size and overflow
 

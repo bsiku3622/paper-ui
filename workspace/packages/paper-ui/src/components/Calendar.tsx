@@ -1,4 +1,4 @@
-import { forwardRef, useRef, type ForwardedRef, type HTMLAttributes, type Ref } from "react";
+import { createContext, forwardRef, useContext, useRef, type ForwardedRef, type HTMLAttributes, type Ref } from "react";
 
 import { IconButton } from "../atoms/IconButton";
 import { useAriaCalendar, useAriaCalendarCell, type AriaCalendar, type DateRange } from "../internal/aria/calendar";
@@ -15,7 +15,7 @@ import { Icon } from "../primitives/Icon";
 import { paintClass } from "../primitives/paint/Paint";
 import { calendarDayPaint, calendarRangePaint, dotPaint } from "../primitives/paint/recipes.css";
 import { Text } from "../primitives/Text";
-import { VALUE_ATTRIBUTE, VARIANT_LINE, stateAttributes, type ControlShape, type ControlSize } from "../tokens";
+import { VALUE_ATTRIBUTE, VARIANT_LINE, stateAttributes, type ControlShape, type ControlSize, type Weekday } from "../tokens";
 import * as styles from "./Calendar.css";
 
 export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "defaultValue" | "onChange"> & Pick<ControlForm, "shape"> & {
@@ -25,6 +25,7 @@ export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "
   min?: string;
   max?: string;
   isDateUnavailable?: (date: string) => boolean;
+  firstDayOfWeek?: Weekday;
   marked?: readonly string[];
   size?: ControlSize;
   disabled?: boolean;
@@ -32,6 +33,9 @@ export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "
   className?: string;
   "data-testid"?: string;
 };
+
+// Internal: set by the pickers so a pick closes the popup; keep it out of index.ts.
+export const CalendarPick =createContext<(() => void) | null>(null);
 
 type RangeEdge = { inside: boolean; start: boolean; end: boolean };
 
@@ -144,9 +148,10 @@ export function CalendarView({ calendar, marked, size, shape, disabled, classNam
 
 type BodyProps = Omit<CalendarProps, "shape"> & { shape: ControlShape; forwardedRef: ForwardedRef<HTMLDivElement> };
 
-function CalendarBody({ forwardedRef, value, defaultValue, onValueChange, min, max, isDateUnavailable, marked, size = "xs", shape, disabled, focusOnMount, className, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby, ...rest }: BodyProps) {
+function CalendarBody({ forwardedRef, value, defaultValue, onValueChange, min, max, isDateUnavailable, firstDayOfWeek, marked, size = "xs", shape, disabled, focusOnMount, className, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby, ...rest }: BodyProps) {
   const locale = useLocale();
-  const calendar = useAriaCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus: focusOnMount, locale, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby });
+  const onPick = useContext(CalendarPick) ?? undefined;
+  const calendar = useAriaCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, firstDayOfWeek, onPick, disabled, autoFocus: focusOnMount, locale, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby });
   return <CalendarView calendar={calendar} marked={marked} size={size} shape={shape} disabled={disabled} className={className} forwardedRef={forwardedRef} rest={rest} />;
 }
 

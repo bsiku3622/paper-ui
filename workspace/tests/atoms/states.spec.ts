@@ -171,6 +171,37 @@ test("[atoms.button.loading] stays focusable and busy, and neither a key nor a c
   await expect(page.getByTestId("form")).toHaveAttribute("data-submits", "0");
 });
 
+test("[atoms.button.loading-width] keeps its width, its label's place and its name when it starts to load, with the spinner centred over the label", async ({ page }) => {
+  const button = page.getByTestId("swap");
+  const measure = () => button.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element.querySelector("[id]") ?? element);
+    const text = range.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    const spinner = element.querySelector("[aria-hidden]")?.getBoundingClientRect();
+    return { width: box.width, height: box.height, left: text.left, top: text.top, spinner: spinner ? { x: spinner.left + spinner.width / 2 - (box.left + box.width / 2), y: spinner.top + spinner.height / 2 - (box.top + box.height / 2) } : null };
+  });
+  await expect(button).toHaveAccessibleName("Save changes");
+  const idle = await measure();
+  await page.getByTestId("swap-toggle").click();
+  await expect(button).toHaveAttribute("aria-busy", "true");
+  await expect(button).toHaveAccessibleName("Save changes");
+  const busy = await measure();
+  expect({ width: busy.width, height: busy.height, left: busy.left, top: busy.top }).toEqual({ width: idle.width, height: idle.height, left: idle.left, top: idle.top });
+  expect(Math.abs(busy.spinner!.x)).toBeLessThan(1);
+  expect(Math.abs(busy.spinner!.y)).toBeLessThan(1);
+  await page.getByTestId("swap-toggle").click();
+  expect((await measure()).width).toBe(idle.width);
+});
+
+test("[atoms.icon-button.selected] an IconButton that is selected carries the same pressed state and chosen face as a selected Button of its variant", async ({ page }) => {
+  const icon = page.getByTestId("selected-icon-button");
+  await expect(icon).toHaveAttribute("aria-pressed", "true");
+  await expect(icon).toHaveAttribute("data-selected", "true");
+  const face = (id: string) => page.getByTestId(id).evaluate((element) => { const style = getComputedStyle(element); return { background: style.backgroundColor, border: style.borderTopColor }; });
+  expect(await face("selected-icon-button")).toEqual(await face("selected-ghost"));
+});
+
 test("[atoms.link.underline] [atoms.states.hover-table] [atoms.states.atom-table] a Link underlines at rest, or only under the pointer when asked, in the link ink", async ({ page }) => {
   const link = page.getByTestId("link");
   const hover = page.getByTestId("link-hover");

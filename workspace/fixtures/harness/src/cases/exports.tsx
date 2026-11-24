@@ -1,8 +1,8 @@
 import {
   Badge, Box, Button, Calendar, FileTrigger, DateRangePicker, RangeCalendar, Checkbox, Control, DatePicker, Divider, Draggable, Droppable, Field, FileDrop, Floating, FocusScope, FormField, Grid, Icon, IconButton, INVENTORY, PRIMITIVE_GROUPS, PRIMITIVE_ORDERS, Inline, Label, Link, Marker, LiveRegion, Paint, PaperProvider, Portal, Pressable,
-  Progress, Radio, RovingFocus, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Tabs, Toolbar, Toast, Text, Textarea, VisuallyHidden,
+  Progress, Radio, RovingFocus, Scroll, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Tabs, Toolbar, Toast, Text, Textarea, VisuallyHidden,
   announce, clearAnnouncements, composeEventHandlers, controlClass, elevation, loop, mergeProps, mergeRefs, paintClass, presence, reveal, revealAfter, surfaceClass,
-  useDraggable, useDroppable, useFloating, useFloatingContext, useFocusRing, useFocusWithin, useFormField, useFormFieldControl, usePressable, useResolvedTheme, useRovingFocusItem, useSelectable, useSelectableGroup, useTheme, useToast,
+  useDraggable, useDroppable, useFloating, useFloatingContext, useFocusRing, useFocusWithin, useFormField, useFormFieldControl, useOverflowing, usePressable, useResolvedTheme, useRovingFocusItem, useSelectable, useSelectableGroup, useTheme, useToast,
 } from "@studio-baeks/paper-ui";
 import { THEME_ATTRIBUTE, THEME_STORAGE_KEY, themeBootScript, type ThemeBootOptions } from "@studio-baeks/paper-ui/theme-boot";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -22,6 +22,7 @@ const COMPONENTS: Record<ComponentName, ReactNode> = {
   Icon: <Icon aria-label="Icon">{BOX_ICON}</Icon>,
   FocusScope: <FocusScope contain restoreFocus><button type="button">FocusScope</button></FocusScope>,
   VisuallyHidden: <VisuallyHidden>VisuallyHidden</VisuallyHidden>,
+  Scroll: <Scroll label="Scroll">Scroll</Scroll>,
   Portal: <Portal>Portal</Portal>,
   LiveRegion: <LiveRegion>LiveRegion</LiveRegion>,
   Surface: <Surface fill="raised" border radius="md" padding="sm">Surface</Surface>,
@@ -93,6 +94,7 @@ const Probe = ({ name, children }: { name: string; children?: ReactNode }) => <d
 const HOOKS: Record<HookName, () => unknown> = {
   useFocusRing: () => useFocusRing(),
   useFocusWithin: () => useFocusWithin(),
+  useOverflowing: () => useOverflowing({ current: null }),
   usePressable: () => usePressable(),
   useSelectable: () => useSelectable(),
   useSelectableGroup: () => useSelectableGroup(),

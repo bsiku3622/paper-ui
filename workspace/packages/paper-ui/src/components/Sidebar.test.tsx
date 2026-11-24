@@ -10,6 +10,15 @@ import { paintClass } from "../primitives/paint/Paint";
 import { Sidebar } from "./Sidebar";
 import { sidebarScrim, sidebarWidth } from "./Sidebar.css";
 
+// jsdom has no inert; React Aria decides between inert and aria-hidden when it is first imported.
+vi.hoisted(() => {
+  Object.defineProperty(HTMLElement.prototype, "inert", {
+    configurable: true,
+    get(this: HTMLElement) { return this.hasAttribute("inert"); },
+    set(this: HTMLElement, value: boolean) { this.toggleAttribute("inert", value); },
+  });
+});
+
 let drawer = false;
 const listeners = new Set<() => void>();
 const setDrawer = (next: boolean) => {
@@ -197,10 +206,12 @@ describe("Sidebar", () => {
 
   it("[components.sidebar.drawer] is a drawer at every width with collapseBelow always, whatever the media say", () => {
     drawer = false;
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const { rerender } = render(<Sidebar label="Main" collapseBelow="always"><Sidebar.Item>하나</Sidebar.Item></Sidebar>);
     expect(document.querySelector("nav")!.hasAttribute("inert")).toBe(true);
     rerender(<Sidebar label="Main" collapseBelow="always" open><Sidebar.Item>하나</Sidebar.Item></Sidebar>);
     expect(document.querySelector("nav")!.hasAttribute("inert")).toBe(false);
+    error.mockRestore();
   });
 
   it("[components.sidebar.offset] writes the bar height once, on the nav and the scrim", () => {
@@ -225,18 +236,6 @@ describe("Sidebar", () => {
     drawer = false;
     render(popover);
     expect(screen.getByTestId("pop").classList.contains(stack.overlay)).toBe(true);
-  });
-
-  it("[components.sidebar.drawer] hides the page behind the open drawer from reading tools and shows it again when it closes", () => {
-    drawer = true;
-    render(<><main data-testid="page">Page</main><Shell /></>);
-    const page = screen.getByTestId("page");
-    expect(page.hasAttribute("aria-hidden")).toBe(false);
-    fireEvent.click(screen.getByRole("button", { name: "메뉴" }));
-    expect(page.getAttribute("aria-hidden")).toBe("true");
-    expect(document.querySelector("nav")!.closest("[aria-hidden]")).toBeNull();
-    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
-    expect(page.hasAttribute("aria-hidden")).toBe(false);
   });
 
   it("[components.sidebar.drawer] keeps Tab inside the drawer, wrapping from the last stop to the first and back", () => {
@@ -368,5 +367,90 @@ describe("Sidebar", () => {
     rerender(<Sidebar label="Main" collapseBelow="never" width="xl"><Sidebar.Item>하나</Sidebar.Item></Sidebar>);
     expect(document.querySelector("nav")!.classList.contains(sidebarWidth.xl)).toBe(true);
     expect(document.querySelector("nav")!.classList.contains(sidebarWidth.lg)).toBe(false);
+  });
+
+  describe("the page behind the drawer", () => {
+    it("[components.sidebar.drawer-inert] makes the page behind an open drawer inert, but not the drawer or its scrim, and gives it back on closing", () => {
+      drawer = true;
+      render(<><main data-testid="page"><button type="button">Page</button></main><Shell /></>);
+      const page = screen.getByTestId("page");
+      expect(page.hasAttribute("inert")).toBe(false);
+      fireEvent.click(screen.getByRole("button", { name: "메뉴" }));
+      expect(page.hasAttribute("inert")).toBe(true);
+      expect(screen.getByRole("button", { name: "메뉴" }).hasAttribute("inert")).toBe(true);
+      const scrim = document.querySelector(`.${sidebarScrim}`)!;
+      expect(scrim.hasAttribute("inert")).toBe(false);
+      expect(document.querySelector("nav")!.closest("[inert]")).toBeNull();
+      expect(document.querySelector("nav")!.hasAttribute("aria-modal")).toBe(false);
+      fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+      expect(page.hasAttribute("inert")).toBe(false);
+      expect(screen.getByRole("button", { name: "메뉴" }).hasAttribute("inert")).toBe(false);
+    });
+
+    it("[components.sidebar.drawer-inert] leaves the page alone while the sidebar is a rail", () => {
+      render(<><main data-testid="page">Page</main><Shell /></>);
+      fireEvent.click(screen.getByRole("button", { name: "메뉴" }));
+      expect(screen.getByTestId("page").hasAttribute("inert")).toBe(false);
+    });
+  });
+
+  describe("the scrim's presence", () => {
+    const getAnimations = vi.fn((): unknown[] => []);
+    const hold = () => {
+      let finish!: () => void;
+      const finished = new Promise<void>((resolve) => { finish = resolve; });
+      getAnimations.mockImplementation(() => [{ playState: "running", finished }]);
+      return () => act(async () => { finish(); await finished; });
+    };
+    beforeEach(() => {
+      vi.stubGlobal("CSSTransition", class {});
+      getAnimations.mockImplementation(() => []);
+      Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: getAnimations });
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      Reflect.deleteProperty(Element.prototype, "getAnimations");
+    });
+
+    it("[components.sidebar.scrim] fades in on opening, and stays marked exiting until the exit has played when the drawer closes", async () => {
+      drawer = true;
+      const settleEnter = hold();
+      render(<Shell />);
+      const menu = screen.getByRole("button", { name: "메뉴" });
+      fireEvent.click(menu);
+      const scrim = document.querySelector<HTMLElement>(`.${sidebarScrim}`)!;
+      expect(scrim.getAttribute("data-presence")).toBe("entering");
+      await settleEnter();
+      expect(scrim.hasAttribute("data-presence")).toBe(false);
+      const settleExit = hold();
+      fireEvent.click(menu);
+      const leaving = document.querySelector<HTMLElement>(`.${sidebarScrim}`)!;
+      expect(leaving).toBe(scrim);
+      expect(leaving.getAttribute("data-presence")).toBe("exiting");
+      expect(leaving.getAttribute("aria-hidden")).toBe("true");
+      await settleExit();
+      expect(document.querySelector(`.${sidebarScrim}`)).toBeNull();
+    });
+
+    it("[components.sidebar.scrim] draws no scrim while the drawer is closed", () => {
+      drawer = true;
+      render(<Shell />);
+      expect(document.querySelector(`.${sidebarScrim}`)).toBeNull();
+    });
+  });
+
+  it("[components.sidebar.open-owned-by-app] keeps open when the window narrows and widens, and calls no onOpenChange for it", () => {
+    const onOpenChange = vi.fn();
+    render(<Shell onOpenChange={onOpenChange} />);
+    const menu = screen.getByRole("button", { name: "메뉴" });
+    fireEvent.click(menu);
+    setDrawer(true);
+    expect(menu.getAttribute("aria-expanded")).toBe("true");
+    expect(document.querySelector(`.${sidebarScrim}`)).not.toBeNull();
+    setDrawer(false);
+    expect(menu.getAttribute("aria-expanded")).toBe("true");
+    setDrawer(true);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(document.querySelector("nav")!.hasAttribute("inert")).toBe(false);
   });
 });

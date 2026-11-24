@@ -71,8 +71,9 @@ may write it, and `useResolvedTheme()` reads it with or without a provider.
 themselves. The locale is the one given, else `<html lang>`, else `en`; Paper never
 reads the browser's language. `messages` overrides the catalog key by key
 (`clear`, `showPassword`, `loading`, `close`, `noticeInfo`, `noticeSuccess`, `noticeWarning`, `noticeError`, `pagerLabel`, `pagerPrevious`, `pagerNext`, `pagerPage`, `avatarMore`, `confirmConfirm`, `confirmCancel`, `confirmFailed`, `toastRegion`, `toastDismiss`; English and Korean ship). `<html lang>` and
-`<html dir>` are written only when a `locale` is passed, and put back when the
-provider goes.
+`<html dir>` are written only when a `locale` is passed to the outermost
+provider, and put back when it goes; a provider inside another changes the words
+and formatting of its own subtree only.
 
 To apply the stored or OS theme before the first paint, put the boot script first
 in `<head>` with the same options the provider gets. With Vite:
@@ -146,7 +147,7 @@ Under `prefers-contrast: more` the `pui.theme` selectors redeclare the border ro
 <!-- 이 블록은 생성됩니다 — pnpm docs:sync -->
 |  | Exports |
 | --- | --- |
-| Primitives, first order | `Box · Text · Icon · FocusScope · VisuallyHidden · Portal · LiveRegion` (and `announce · clearAnnouncements`) |
+| Primitives, first order | `Box · Text · Icon · FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion` (and `announce · clearAnnouncements`) |
 | Primitives, second order | `Surface · Paint · Control · Pressable · FileTrigger · Selectable · SelectableGroup · Floating · Draggable · Droppable · FileDrop · RovingFocus · FormField · Stack · Inline · Grid` |
 | Atoms | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider · Progress` |
 | Molecules | `Notice · EmptyState · Stat · DescriptionList · PageHeader · SettingRow · Pager · Avatar · ConfirmDialog` |
@@ -188,7 +189,7 @@ export const Confirm = () => (
 
 <!-- generated:rules.en -->
 <!-- 이 블록은 생성됩니다 — pnpm docs:sync -->
-Eight rules hold the rest together, and eslint enforces them rather than the documentation: no raw colour outside the token sources, source modules isolated behind the token barrel (an app uses the package through its exports and overrides a source with `sourceVars()` instead of naming its variable), no token read through an inline style, no number outside the token sources, every package rule inside a `pui` cascade layer, no internal class name spelled as a string, no hand-named global class, and no `eslint-disable` comment that switches a `paper/*` rule off. The package build, prepublish and CI run those checks.
+Eight rules hold the rest together, and eslint enforces them rather than the documentation: no raw colour literal in the package, app and demo sources (tests excluded, and a named colour on a canvas is not read), source modules isolated behind the token barrel (an app uses the package through its exports and overrides a source with `sourceVars()` instead of naming its variable), no token read through an inline style, no number outside the token sources, every package rule inside a `pui` cascade layer, no internal class name spelled as a string, no hand-named global class, and no `eslint-disable` comment that switches a `paper/*` rule off. The package build, prepublish and CI run those checks.
 <!-- /generated:rules.en -->
 
 ## Versioning

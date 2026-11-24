@@ -1,4 +1,6 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { paperError } from "./errors";
 
 export type ControllableStateOptions<T> = {
   value?: T;
@@ -12,6 +14,15 @@ export function useControllableState<T>({ value, defaultValue, onChange, equals 
   const [internal, setInternal] = useState(defaultValue);
   const controlled = value !== undefined;
   const current = value !== undefined ? value : internal;
+  const wasControlled = useRef(controlled);
+  const told = useRef(false);
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" && wasControlled.current !== controlled && !told.current) {
+      told.current = true;
+      console.error(paperError("A component changed from uncontrolled to controlled (or back): choose `value` or `defaultValue` for its whole life.").message);
+    }
+    wasControlled.current = controlled;
+  }, [controlled]);
   const latest = useRef(current);
   latest.current = current;
   const rules = useRef({ controlled, onChange, equals });

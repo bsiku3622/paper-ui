@@ -42,8 +42,8 @@ Where a part's purpose would be unknown to assistive technology without a name, 
 
 | Part | Where the name goes | How it is enforced | Contract |
 |---|---|---|---|
-| IconButton | `aria-label` | Required prop (type) | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
-| Progress | `aria-label` | Required prop (type). Even with visible text beside it, give the same text | [Progress](../atoms/README.md#progress) |
+| IconButton | `aria-label` or `aria-labelledby` | One of the two is required (type). Mounting without a name logs an error in development | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
+| Progress | `aria-label` or `aria-labelledby` | One of the two is required (type). With visible text beside it, point at it or give the same text. Mounting without a name logs an error in development | [Progress](../atoms/README.md#progress) |
 | Sidebar | `label` | Required prop (type). It becomes the name of the `<nav>` | [Sidebar](../components/sidebar.md) |
 | Sidebar.Group | the title | A collapsible Group used without a title raises an error in development | [Sidebar](../components/sidebar.md) |
 | Dialog | `title` | Required prop (type). It becomes the modal's name (`aria-labelledby`) | [Dialog](../components/dialog.md#name) |

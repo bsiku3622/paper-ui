@@ -1,7 +1,8 @@
-import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type RefObject, type ReactNode, type TdHTMLAttributes, type ThHTMLAttributes, type TableHTMLAttributes } from "react";
+import { forwardRef, useRef, type HTMLAttributes, type ReactNode, type TdHTMLAttributes, type ThHTMLAttributes, type TableHTMLAttributes } from "react";
 
 import { joinClass } from "../internal/joinClass";
 import { useFocusRing } from "../primitives/a11y/focus";
+import { useOverflowing } from "../primitives/a11y/Scroll";
 import { Box, type BoxLayoutProps } from "../primitives/Box";
 import { tableCellPaint, tableHeaderPaint, tableRowItemPaint, tableRowPaint, tableSortPaint, tableStickyPaint } from "../primitives/paint/recipes.css";
 import { Icon } from "../primitives/Icon";
@@ -44,21 +45,6 @@ export type TableCellProps = Omit<TdHTMLAttributes<HTMLTableCellElement>, "class
     truncate?: boolean;
     className?: string;
   };
-
-function useOverflowing(box: RefObject<HTMLElement | null>): boolean {
-  const [overflowing, setOverflowing] = useState(false);
-  useEffect(() => {
-    const element = box.current;
-    if (element === null || typeof ResizeObserver === "undefined") return;
-    const measure = () => setOverflowing(element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight);
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    if (element.firstElementChild) observer.observe(element.firstElementChild);
-    measure();
-    return () => observer.disconnect();
-  }, [box]);
-  return overflowing;
-}
 
 const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table(
   { density = "regular", inset, stickyHeader = false, maxHeight, children, className, style, "data-testid": testid, ...rest },

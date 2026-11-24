@@ -1,14 +1,16 @@
 import { forwardRef, type ProgressHTMLAttributes } from "react";
 
 import { joinClass } from "../internal/joinClass";
+import { useNameWarning } from "../internal/useNameWarning";
 import { controlClass } from "../primitives/control/Control";
 import { progressPaint } from "../primitives/paint/recipes.css";
 import type { Accent, ControlSize, ProgressVariant } from "../tokens";
 import { loop } from "../styles/motion.css";
 import { progressLine, progressRoot } from "./Progress.css";
 
-export type ProgressProps = Omit<ProgressHTMLAttributes<HTMLProgressElement>, "className" | "children" | "value" | "max" | "aria-label"> & {
-  "aria-label": string;
+type ProgressName = { "aria-label": string; "aria-labelledby"?: undefined } | { "aria-labelledby": string; "aria-label"?: undefined };
+
+export type ProgressProps = Omit<ProgressHTMLAttributes<HTMLProgressElement>, "className" | "children" | "value" | "max" | "aria-label" | "aria-labelledby"> & ProgressName & {
   // Without a value the bar is indeterminate.
   value?: number;
   max?: number;
@@ -22,6 +24,7 @@ export const Progress = forwardRef<HTMLProgressElement, ProgressProps>(function 
   { accent = "primary", size = "md", variant = "track", value, className, ...rest },
   ref,
 ) {
+  useNameWarning("Progress", rest["aria-label"] !== undefined || rest["aria-labelledby"] !== undefined);
   return (
     <progress
       ref={ref}

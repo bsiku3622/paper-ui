@@ -114,6 +114,16 @@ describe("Box layout props", () => {
     expect(box.getAttribute("class") ?? "").toBe("");
   });
 
+  it("[primitives.element.size-is-css] writes width and height as CSS only, even on an element that has attributes of the same names", () => {
+    render(<><Box as="img" alt="" data-testid="img" width={64} height="3rem" /><Box as="canvas" data-testid="canvas" width="full" height={20} /></>);
+    for (const id of ["img", "canvas"]) {
+      const element = screen.getByTestId(id);
+      expect([element.hasAttribute("width"), element.hasAttribute("height")]).toEqual([false, false]);
+    }
+    expect([screen.getByTestId("img").style.width, screen.getByTestId("img").style.height]).toEqual(["64px", "3rem"]);
+    expect(screen.getByTestId("canvas").style.height).toBe("20px");
+  });
+
   it("[primitives.box.overflow-class] turns the overflow keywords into classes and leaves the style empty", () => {
     render(<Box data-testid="box" overflow="auto" overflowX="hidden" overflowY="clip" />);
     const box = screen.getByTestId("box");

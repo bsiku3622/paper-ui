@@ -4,7 +4,7 @@ Calendar는 한 달 격자에서 날짜 하나를 고르는 Component이고, Dat
 
 | Component | 주요 prop | 기본값 | 책임 |
 | --- | --- | --- | --- |
-| Calendar | value · defaultValue · onValueChange · min · max · isDateUnavailable · marked · size · shape · disabled · focusOnMount | size xs / shape rounded, 값 없음 | 달 격자 · 달 넘기기 · 날 고르기 · 키보드. 면은 입히지 않음 |
+| Calendar | value · defaultValue · onValueChange · min · max · isDateUnavailable · firstDayOfWeek · marked · size · shape · disabled · focusOnMount | size xs / shape rounded, 값 없음 | 달 격자 · 달 넘기기 · 날 고르기 · 키보드. 면은 입히지 않음 |
 | DatePicker | Calendar의 값 prop들 · placeholder · name · form · status · size · fontSize · shape · variant · fill · shadow · disabled · required | size md / shape rounded / hairline, 비어 있음 | 단추 · 팝업 · 닫을 때 포커스 복귀 · 폼 값 |
 | RangeCalendar | Calendar와 같으나 값이 `{ start, end }` | size xs / shape rounded, 값 없음 | 시작과 끝 두 번 누르기 · 이어진 띠 · 미리 보기. 면은 입히지 않음 |
 | DateRangePicker | RangeCalendar의 값 prop들 · placeholder · startName · endName · form · DatePicker의 축들 · required | DatePicker와 같음 | 단추 · 팝업 · 끝을 고르면 닫고 포커스 복귀 · 폼 값 둘 |
@@ -13,6 +13,15 @@ Calendar는 한 달 격자에서 날짜 하나를 고르는 Component이고, Dat
 
 [contract:components.calendar.selection]: #
 날짜는 `"YYYY-MM-DD"` 문자열입니다. `value`는 controlled, `defaultValue`는 uncontrolled이고(`null`은 비어 있는 값), 날을 고르면 `onValueChange(value)`가 같은 모양의 문자열로 불립니다. 읽을 수 없는 문자열은 값 없음으로 읽습니다 — `2026-02-31`처럼 달력에 없는 날과 `2026-11-20T10:00`처럼 시간이 붙은 문자열도 그렇습니다. 고른 날은 primary의 solid 면, 오늘은 면 없이 hairline 선 하나에 굵은 글자이고, 그 밖의 날은 면 없는 ghost입니다. 보이는 달 밖의 칸은 비워 둡니다. 달은 값이 있으면 그 달을, 없으면 오늘의 달을 먼저 보입니다.
+
+[contract:components.calendar.first-day]: #
+`firstDayOfWeek`(`"sun"` · `"mon"` · … · `"sat"`, 어휘 `WEEKDAYS`)는 한 주가 시작하는 요일입니다. 주지 않으면 locale의 시작 요일을 따르고(`ko-KR`은 일요일, `en-GB`는 월요일), 주면 locale과 상관없이 그 요일이 첫 열이 되어 요일 머리글과 격자가 함께 옮겨 갑니다. 열 순서는 `dir`을 따르는 글쓰기 방향이 정하므로 RTL에서도 첫 열이 시작 쪽에 놓입니다. DatePicker와 DateRangePicker는 이 값을 팝업의 달력에 그대로 전합니다.
+
+[contract:components.calendar.same-value]: #
+이미 고른 날을 다시 눌러도 `onValueChange`는 불리지 않습니다 — 다른 값 부품처럼 값이 바뀔 때만 알립니다. 기간은 시작과 끝이 둘 다 같을 때 같은 값으로 읽습니다. DatePicker와 DateRangePicker는 이때도 팝업을 닫고 포커스를 단추로 돌려주며, 값은 그대로입니다.
+
+[contract:components.calendar.weekday-ink]: #
+요일 머리글은 secondary 잉크입니다. 달력을 쓰려면 읽어야 하는 글자라서 물러나는 tertiary를 쓰지 않습니다.
 
 [contract:components.calendar.limits]: #
 `min` · `max`(같은 문자열)를 벗어난 날과 `isDateUnavailable(date)`가 참이라고 하는 날은 비활성 상태로 그려지고 눌리지 않습니다. 이전 · 다음 단추도 `min` · `max`로 가로막힌 달 쪽에서는 비활성이 됩니다. 비활성 모습은 다른 컨트롤과 같은 disabled 상태입니다. `min`과 `max`는 한계일 뿐이라 그 사이를 따로 칠하지 않습니다. 한계 밖의 값은 그대로 값이지만 그 날은 고른 날로 그려지지 않으니, 값은 한계 안에 두어야 합니다. 한계 밖에 놓인 기간은 RangeCalendar에서 비활성 날 위에도 띠를 그대로 그립니다. `min`이 `max`보다 늦으면 둘 다 없는 것으로 읽고 개발 중에는 오류를 한 번 냅니다.
@@ -46,6 +55,9 @@ forced colors에서는 고른 날이 Highlight 면에 HighlightText 글자이고
 
 [contract:components.date-picker.form]: #
 `name`을 주면 숨은 입력이 ISO 값을 폼에 실어 보내고(`form`으로 다른 폼에 붙일 수도 있습니다), 값이 없으면 빈 문자열입니다. 읽을 수 없는 값은 단추에 적히지 않고 폼으로도 가지 않습니다(빈 문자열). `required`인 빈 DatePicker는 폼 검사에서 값 없음이고, 브라우저가 가리키는 포커스는 단추로 옵니다. `required`는 숨은 입력에만 걸리고 단추에는 `aria-required`가 없습니다(button 역할에 허용되지 않는 속성입니다). 폼이 reset되면 `defaultValue`로 돌아갑니다. `disabled`면 열리지 않고 값도 보내지 않습니다. [FormField](../primitives/field.md) 안에서는 `id` · `disabled` · `required` · `aria-invalid` · `aria-describedby`와 상태 가장자리를 Field처럼 받습니다.
+
+[contract:components.date-picker.reset-notifies]: #
+reset으로 값이 `defaultValue`로 돌아갈 때 DatePicker는 `onValueChange(defaultValue)`를 한 번 부릅니다 — native 입력은 reset에 이벤트를 내지 않지만, DatePicker는 값을 앱에 알려야 하는 값 부품이라 알립니다. 고른 값이 이미 `defaultValue`라 달라지는 것이 없으면 부르지 않고, `value`를 주어 앱이 값을 쥐고 있으면 reset은 값에 손대지 않습니다. DateRangePicker도 같습니다.
 
 [contract:components.date-picker.layout]: #
 `status` · `size` · `fontSize` · `shape` · `variant` · `fill` · `shadow`는 Field · Select와 같은 축이고 같은 뜻입니다. `ref`는 단추로, `className` · `style` · `data-testid`는 입력 틀(바깥 요소)로 갑니다. 폭은 부모를 가득 채우므로 앱이 정합니다.

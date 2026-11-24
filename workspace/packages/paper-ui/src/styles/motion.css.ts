@@ -33,7 +33,7 @@ export const presence = utilities.styleVariants({
   scrim: {
     selectors: {
       [presenceOf("entering")]: { animation: `${appear} ${entering}` },
-      [presenceOf("exiting")]: { animation: `${vanish} ${exiting}` },
+      [presenceOf("exiting")]: { animation: `${vanish} ${exiting}`, pointerEvents: "none" },
     },
   },
 });

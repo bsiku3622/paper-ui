@@ -6,7 +6,7 @@ Dialog는 제목을 가진 모달입니다. [Floating](../primitives/float.md)�
 | --- | --- | --- |
 | `Dialog` | 열림 상태를 쥔 뿌리 | open · defaultOpen · onOpenChange |
 | `Dialog.Trigger` | 여는 버튼. `Floating.Trigger`와 같은 부품 | `as` |
-| `Dialog.Content` | 제목이 있는 모달 면 | title · description · actions · actionsLayout · closeButton · size · role · dismissable · keyboardDismissDisabled · initialFocusRef |
+| `Dialog.Content` | 제목이 있는 모달 면 | title · description · actions · actionsLayout · closeButton · closeLabel · size · role · dismissable · keyboardDismissDisabled · initialFocusRef |
 | `Dialog.Close` | 닫는 버튼. `Floating.Close`와 같은 부품 | `as` |
 
 ```tsx
@@ -69,7 +69,7 @@ export function Rename() {
 자식은 제목과 설명 아래의 본문입니다. `actions`는 본문 아래에 놓이는 행동 줄이고, 기본(`actionsLayout="row"`)은 끝에 모이는 한 줄이며 모자라면 감깁니다. `actionsLayout="stack"`은 행동마다 한 줄씩 너비를 꽉 채워 쌓습니다 — 단추가 설명을 달고 있는 대화상자에 씁니다. 행동의 순서와 어느 것이 주인지는 앱이 정합니다.
 
 [contract:components.dialog.close-button]: #
-`closeButton`은 제목 곁에 닫는 아이콘 버튼(ghost, sm)을 둡니다. 이름은 언어가 정한 문구(`messages.close`, 영어 "Close" · 한국어 "닫기")이고 `PaperProvider`의 `messages`로 바꿉니다. 행동 줄에 닫는 단추가 있으면 두지 않아도 됩니다.
+`closeButton`은 제목 곁에 닫는 아이콘 버튼(ghost, sm)을 둡니다. 이름은 `closeLabel`로 줍니다. 주지 않으면 언어가 정한 문구(`messages.close`, 영어 "Close" · 한국어 "닫기")이고, 앱 전체의 문구는 `PaperProvider`의 `messages`로 바꿉니다. 행동 줄에 닫는 단추가 있으면 두지 않아도 됩니다.
 
 ## 크기와 넘침
 

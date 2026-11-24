@@ -1755,12 +1755,14 @@ describe("what a selection promises", () => {
   });
 
   it("[primitives.selectable.hook-result] says aria-current only while it is selected, and no aria-current without `current`", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const view = render(<Selectable current="page">Item</Selectable>);
     expect(screen.getByText("Item").hasAttribute("aria-current")).toBe(false);
     view.rerender(<Selectable current="page" selected>Item</Selectable>);
     expect(screen.getByText("Item").getAttribute("aria-current")).toBe("page");
     view.rerender(<Selectable selected>Item</Selectable>);
     expect(screen.getByText("Item").hasAttribute("aria-current")).toBe(false);
+    error.mockRestore();
   });
 
   it("[primitives.selectable.native-widgets] changes no role by itself and brings no widget's keys: the caller names the role, and an arrow key does nothing here", () => {

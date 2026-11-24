@@ -7,7 +7,17 @@ const rim = stroke.emphasis;
 
 export const targetReach = (visual: string) => `calc((min(${visual}, ${SHAPE.target.min}) - ${SHAPE.target.min}) / 2)`;
 
-export const strokeRing = (color: string): string => `inset 0 0 0 ${stroke.border} ${color}`;
+export type StrokeSide = "top" | "bottom" | "left" | "right";
+
+const STROKE_SIDE_OFFSET = {
+  top: `0 ${stroke.border}`,
+  bottom: `0 calc(${stroke.border} * -1)`,
+  left: `${stroke.border} 0`,
+  right: `calc(${stroke.border} * -1) 0`,
+} as const satisfies Record<StrokeSide, string>;
+
+export const strokeRing = (color: string, sides?: readonly StrokeSide[]): string =>
+  sides === undefined ? `inset 0 0 0 ${stroke.border} ${color}` : sides.map((side) => `inset ${STROKE_SIDE_OFFSET[side]} 0 0 ${color}`).join(", ");
 
 export const CONTROL_LINE_PROPERTY = "--pui-control-line";
 export const CONTROL_LINE = `var(${CONTROL_LINE_PROPERTY})`;

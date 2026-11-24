@@ -36,7 +36,7 @@ The system stacks in three parts, and the docs and the playground are organised 
 | Foundations | 5 systems | `Color · Typography · Shape · Layout · Motion` — the first order; Line, Control, Elevation and State are built from them |
 | Primitives, first order | Element 1 | `Box` |
 |  | Content 2 | `Text · Icon` |
-|  | A11y 4 | `FocusScope · VisuallyHidden · Portal · LiveRegion` |
+|  | A11y 5 | `FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion` |
 | Primitives, second order | Paint 2 | `Surface · Paint` |
 |  | Control 1 | `Control` |
 |  | Press 2 | `Pressable · FileTrigger` |

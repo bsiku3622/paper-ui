@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ForwardedRef } from "react";
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ForwardedRef } from "react";
 
 import { parseRangeValue, toIso, utcDayOf } from "../internal/aria/calendar";
 import { joinClass } from "../internal/joinClass";
@@ -13,11 +13,12 @@ import { Floating, useFloatingContentId } from "../primitives/float/Floating";
 import { Icon } from "../primitives/Icon";
 import { datePickerEmptyPaint, datePickerIconPaint } from "../primitives/paint/recipes.css";
 import { surfaceClass } from "../primitives/paint/Surface";
+import { CalendarPick } from "./Calendar";
 import { RangeCalendar, type DateRangeValue, type RangeCalendarProps } from "./RangeCalendar";
 import * as styles from "./DatePicker.css";
 
 export type DateRangePickerProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children" | "style" | "value" | "defaultValue" | "onChange" | "type"> & InputFrameProps & Pick<ControlForm, "shape"> &
-  Pick<RangeCalendarProps, "value" | "defaultValue" | "onValueChange" | "min" | "max" | "isDateUnavailable" | "marked"> & {
+  Pick<RangeCalendarProps, "value" | "defaultValue" | "onValueChange" | "min" | "max" | "isDateUnavailable" | "firstDayOfWeek" | "marked"> & {
     startName?: string;
     endName?: string;
     form?: string;
@@ -33,7 +34,7 @@ const formatter = (locale: string) => new Intl.DateTimeFormat(locale, { dateStyl
 type BodyProps = DateRangePickerProps & { isOpen: boolean; setOpen: (open: boolean) => void; forwardedRef: ForwardedRef<HTMLButtonElement> };
 
 function DateRangePickerBody({
-  isOpen, setOpen, forwardedRef, value, defaultValue, onValueChange, min, max, isDateUnavailable, marked, startName, endName, form, placeholder,
+  isOpen, setOpen, forwardedRef, value, defaultValue, onValueChange, min, max, isDateUnavailable, firstDayOfWeek, marked, startName, endName, form, placeholder,
   status, size = "md", fill, variant, shadow, fontSize, shape, className, style, "data-testid": testid, ...rest
 }: BodyProps) {
   const { inputProps, frameProps, isDisabled } = useInputControl(rest, { status });
@@ -74,10 +75,7 @@ function DateRangePickerBody({
     wasOpen.current = isOpen;
   }, [isOpen, panelId]);
 
-  const choose = (next: DateRangeValue | null) => {
-    setCurrent(next);
-    setOpen(false);
-  };
+  const close = useCallback(() => setOpen(false), [setOpen]);
 
   return (
     <>
@@ -126,7 +124,9 @@ function DateRangePickerBody({
         aria-label={triggerProps["aria-labelledby"] ? undefined : panelLabel}
         className={joinClass(surfaceClass({ fill: "raised", radius: "md" }), styles.datePickerPanel)}
       >
-        <RangeCalendar focusOnMount shape={frameShape} value={current} min={min} max={max} isDateUnavailable={isDateUnavailable} marked={marked} onValueChange={choose} />
+        <CalendarPick.Provider value={close}>
+          <RangeCalendar focusOnMount shape={frameShape} value={current} min={min} max={max} isDateUnavailable={isDateUnavailable} firstDayOfWeek={firstDayOfWeek} marked={marked} onValueChange={setCurrent} />
+        </CalendarPick.Provider>
       </Floating.Content>
     </>
   );

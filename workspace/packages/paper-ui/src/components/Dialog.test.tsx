@@ -14,9 +14,11 @@ const open = (content: Parameters<typeof Dialog.Content>[0] = { title: "Delete b
 
 describe("Dialog", () => {
   it("[components.dialog.anatomy] is a modal dialog on Floating: aria-modal, a scrim, and no content while closed", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const { rerender } = render(<Dialog><Dialog.Content title="Title">Body</Dialog.Content></Dialog>);
     expect(screen.queryByRole("dialog")).toBeNull();
     rerender(<Dialog open><Dialog.Content title="Title">Body</Dialog.Content></Dialog>);
+    error.mockRestore();
     const dialog = screen.getByRole("dialog");
     expect(dialog.getAttribute("aria-modal")).toBe("true");
     expect(dialog.parentElement?.getAttribute("aria-hidden")).toBeNull();
@@ -126,6 +128,16 @@ describe("Dialog", () => {
     render(<Dialog open onOpenChange={onOpenChange}><Dialog.Content title="Title" closeButton /></Dialog>);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("[components.dialog.close-button] names the close button by closeLabel over the locale's message, in any locale", () => {
+    const { unmount } = open({ title: "Title", closeButton: true, closeLabel: "Dismiss" });
+    expect(screen.getByRole("button", { name: "Dismiss" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+    unmount();
+    render(<PaperProvider locale="ko"><Dialog defaultOpen><Dialog.Content title="제목" closeButton closeLabel="창 닫기" /></Dialog></PaperProvider>);
+    expect(screen.getByRole("button", { name: "창 닫기" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "닫기" })).toBeNull();
   });
 
   it("[components.dialog.size] puts one width class on the dialog, small by default", () => {

@@ -16,6 +16,16 @@ const Submits = () => {
   );
 };
 
+const Busy = () => {
+  const [busy, setBusy] = useState(false);
+  return (
+    <>
+      <Button loading={busy} data-testid="swap">Save changes</Button>
+      <button type="button" data-testid="swap-toggle" onClick={() => setBusy((on) => !on)}>Toggle busy</button>
+    </>
+  );
+};
+
 export const StatesCase = () => (
   <>
     <button type="button" data-testid="before">Before</button>
@@ -33,6 +43,7 @@ export const StatesCase = () => (
     <Button as="a" href="#target" disabled data-testid="disabled-link-button">Disabled link button</Button>
     <Button loading data-testid="loading">Loading</Button>
     <Button shape="pill" data-testid="pill">Pill</Button>
+    <IconButton aria-label="Selected icon" variant="ghost" selected data-testid="selected-icon-button">{glyph}</IconButton>
     <IconButton aria-label="Icon" data-testid="icon-button">{glyph}</IconButton>
     <IconButton aria-label="Disabled icon" disabled data-testid="disabled-icon-button">{glyph}</IconButton>
     <IconButton aria-label="Pill icon" shape="pill" data-testid="pill-icon-button">{glyph}</IconButton>
@@ -50,6 +61,7 @@ export const StatesCase = () => (
     <Link href="#target" underline="hover" data-testid="link-hover">Hover link</Link>
     <Link href="#target" underline="hover" aria-disabled data-testid="link-hover-disabled">Blocked hover link</Link>
     <Submits />
+    <Busy />
     <Field aria-label="Field" data-testid="field" />
     <Field aria-label="Field ghost" variant="ghost" data-testid="field-ghost" />
     <button type="button">After field</button>

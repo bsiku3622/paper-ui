@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRef } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, expectTypeOf, it } from "vitest";
+import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { contrast } from "../../../../tests/support/contrast";
 import { controlAnatomy, controlSize } from "../primitives/control/Control.css";
@@ -48,7 +48,7 @@ describe("Progress", () => {
   });
 
   it("[atoms.progress.axes] takes one paint per accent, the Slider's track for each control size, and one thin line that reads no size", () => {
-    const classes = (props: Partial<ProgressProps>) => {
+    const classes = (props: Partial<Pick<ProgressProps, "accent" | "size" | "variant">>) => {
       const view = render(<Progress aria-label="a" value={1} {...props} />);
       const found = view.container.firstElementChild!.className.split(" ");
       view.unmount();
@@ -68,11 +68,36 @@ describe("Progress", () => {
     expectTypeOf<NonNullable<ProgressProps["size"]>>().toEqualTypeOf<(typeof CONTROL_SIZES)[number]>();
   });
 
-  it("[atoms.progress.name] requires an accessible name the way IconButton does", () => {
-    expectTypeOf<ProgressProps["aria-label"]>().toEqualTypeOf<string>();
+  it("[atoms.progress.name] requires an accessible name, an aria-label or an aria-labelledby, the way IconButton does", () => {
+    expectTypeOf<ProgressProps["aria-label"]>().toEqualTypeOf<string | undefined>();
     // @ts-expect-error a progress bar needs a name
     const nameless = <Progress value={1} />;
-    expect(nameless).toBeTruthy();
+    const labelled = <Progress aria-label="Upload" value={1} />;
+    const byReference = <Progress aria-labelledby="upload-title" value={1} />;
+    // @ts-expect-error one name or the other, not both
+    const both = <Progress aria-label="Upload" aria-labelledby="upload-title" value={1} />;
+    expect([nameless, labelled, byReference, both]).toHaveLength(4);
+  });
+
+  it("[atoms.progress.name] is named by the element aria-labelledby points to", () => {
+    render(<><h2 id="upload-title">Upload</h2><Progress aria-labelledby="upload-title" value={1} /></>);
+    expect(screen.getByRole("progressbar", { name: "Upload" })).toBeTruthy();
+  });
+
+  it("[atoms.progress.name] [atoms.names.dev-warning] warns once per mount in development when it has no name, and not when it has one", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      const view = render(<Progress {...({ value: 1 } as unknown as ProgressProps)} />);
+      view.rerender(<Progress {...({ value: 2 } as unknown as ProgressProps)} />);
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(String(error.mock.calls[0]?.[0])).toContain("[paper-ui] Progress needs an accessible name");
+      view.unmount();
+      error.mockClear();
+      render(<Progress aria-labelledby="x" value={1} />);
+      expect(error).not.toHaveBeenCalled();
+    } finally {
+      error.mockRestore();
+    }
   });
 
   it("[atoms.progress.fill] keeps the primary fill at 3:1 against the track in both themes, and every status fill apart from it", () => {
@@ -97,5 +122,12 @@ describe("Progress", () => {
     expect(read("Progress.css.ts")).not.toMatch(/tokens\.color\b/);
     const paint = readFileSync(join(here, "../primitives/paint/recipes.css.ts"), "utf8");
     for (const part of ["::-webkit-progress-bar", "::-webkit-progress-value", "::-moz-progress-bar", ":indeterminate"]) expect(paint, part).toContain(part);
+  });
+
+  it("[atoms.progress.contrast-more] rings the groove with the strong border under increased contrast, because the track stands 1.1 to 1.4:1 off its ground", () => {
+    for (const mode of COLOR_MODES) {
+      const values = COLOR_VALUES_BY_MODE[mode];
+      for (const ground of [values.bg.raised, values.bg.canvas]) expect(contrast(values.control.track, ground), mode).toBeLessThan(3);
+    }
   });
 });

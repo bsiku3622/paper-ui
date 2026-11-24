@@ -174,4 +174,38 @@ describe("DateRangePicker", () => {
     expect(frame.style.width).toBe("10rem");
     expect(frame.getAttribute("data-status")).toBe("error");
   });
+
+  it("[components.calendar.first-day] hands firstDayOfWeek to the calendar in its popup", () => {
+    render(<DateRangePicker aria-label="Stay" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} firstDayOfWeek="mon" />);
+    open();
+    expect([...document.querySelectorAll("th")].map((header) => header.textContent)[0]).toBe("Mon");
+  });
+
+  it("[components.calendar.same-value] closes on the range that is already chosen without reporting it", async () => {
+    const onValueChange = vi.fn();
+    render(<DateRangePicker aria-label="Stay" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} onValueChange={onValueChange} />);
+    open();
+    fireEvent.click(day(5));
+    fireEvent.click(day(12));
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(trigger().getAttribute("aria-expanded")).toBe("false");
+    await settle();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("[components.date-picker.reset-notifies] reports the default range to onValueChange when its form resets after a change", async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <form>
+        <DateRangePicker aria-label="Stay" startName="from" endName="to" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} onValueChange={onValueChange} />
+      </form>,
+    );
+    open();
+    fireEvent.click(day(20));
+    fireEvent.click(day(22));
+    await settle();
+    act(() => container.querySelector("form")!.reset());
+    expect(onValueChange).toHaveBeenCalledTimes(2);
+    expect(onValueChange).toHaveBeenLastCalledWith({ start: "2026-11-05", end: "2026-11-12" });
+  });
 });

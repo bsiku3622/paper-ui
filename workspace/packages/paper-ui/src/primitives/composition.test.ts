@@ -115,6 +115,16 @@ describe("composeEventHandlers", () => {
     expect(internal).toHaveBeenCalledTimes(1);
   });
 
+  it("[primitives.composition.compose-handlers] skips the internal handler for an event that arrives already prevented, whatever the caller does", () => {
+    const internal = vi.fn();
+    const event = new MouseEvent("click", { cancelable: true });
+    event.preventDefault();
+    composeEventHandlers(() => {}, internal)(event);
+    expect(internal).not.toHaveBeenCalled();
+    composeEventHandlers(undefined, internal)(event);
+    expect(internal).not.toHaveBeenCalled();
+  });
+
   it("[primitives.composition.compose-handlers] always runs the internal handler for an event that cannot be prevented", () => {
     const internal = vi.fn();
     composeEventHandlers((e: { type: string }) => e.type, internal)({ type: "press" });

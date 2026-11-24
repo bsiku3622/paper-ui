@@ -25,3 +25,4 @@ export const sidebarMenu = styleVariants({
   ...(Object.fromEntries(BREAKPOINTS.map((breakpoint) => [breakpoint, { "@media": { [`(min-width: ${tokens.layout.breakpoint[breakpoint]})`]: { display: "none" } } }])) as Record<Breakpoint, StyleRule>),
 });
 export const sidebarPage = style({ padding: tokens.layout.gap.lg, overflow: "auto" });
+export const scrollSample = style({ inlineSize: "16rem", whiteSpace: "nowrap", padding: tokens.shape.inset.sm, ...lineRule(), borderRadius: tokens.shape.radius.surface.sm, background: tokens.color.bg.raised });

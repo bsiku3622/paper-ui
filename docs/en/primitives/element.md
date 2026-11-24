@@ -16,6 +16,8 @@ The Element Primitive is the single first-order base, Box. Box is not "a div tha
 | `overflow` · `overflowX` · `overflowY` | visible · hidden · clip · scroll · auto | Keywords only |
 | `hideBelow` | sm · md · lg · xl | Layout `breakpoint.*`: not drawn in a window narrower than that breakpoint |
 
+The `width` and `height` of Box are CSS sizes only. Even when Box is drawn with `as` as an element such as `canvas` or `img`, which has HTML attributes of the same names, it writes no attribute, so if you need an image's intrinsic size or a canvas's resolution, pass that attribute yourself.
+
 Named sizes (a dimension like `md`, `measure.md`, `container.content`, and keywords like `full` · `fit`) all become classes. So no named size is left in the inline style, and a consumer's className can override a named size. The `style` the caller passes wins over both named sizes and lengths.
 
 Only CSS lengths that are not names (a value like `42ch`) and numbers go to inline style. It is the passage for dimensions that exist only on that screen.

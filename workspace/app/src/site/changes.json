@@ -298,6 +298,13 @@
         "docs/primitives/drag.md"
       ]
     },
+    "/docs/primitives/element": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/element.md",
+        "docs/primitives/element.md"
+      ]
+    },
     "/docs/primitives/field": {
       "status": "mod",
       "files": [
@@ -372,6 +379,8 @@
     "/playground/box": {
       "status": "mod",
       "files": [
+        "docs/en/primitives/element.md",
+        "docs/primitives/element.md",
         "workspace/app/src/playground/registry/entries/box.tsx"
       ]
     },
@@ -380,7 +389,9 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
-        "workspace/app/src/playground/registry/entries/button.tsx"
+        "workspace/app/src/playground/registry/entries/button.tsx",
+        "workspace/packages/paper-ui/src/atoms/Button.css.ts",
+        "workspace/packages/paper-ui/src/atoms/Button.tsx"
       ]
     },
     "/playground/calendar": {
@@ -447,14 +458,16 @@
       "files": [
         "docs/components/dialog.md",
         "docs/en/components/dialog.md",
-        "workspace/app/src/playground/registry/entries/dialog.tsx"
+        "workspace/app/src/playground/registry/entries/dialog.tsx",
+        "workspace/packages/paper-ui/src/components/Dialog.tsx"
       ]
     },
     "/playground/divider": {
       "status": "mod",
       "files": [
         "docs/atoms/README.md",
-        "docs/en/atoms/README.md"
+        "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/divider.tsx"
       ]
     },
     "/playground/draggable": {
@@ -557,6 +570,7 @@
       "status": "mod",
       "files": [
         "workspace/app/src/playground/foundations/ShapePage.tsx",
+        "workspace/packages/paper-ui/src/tokens/shape-recipes.ts",
         "workspace/packages/paper-ui/src/tokens/shape.ts"
       ]
     },
@@ -583,7 +597,8 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
-        "workspace/app/src/playground/registry/entries/icon-button.tsx"
+        "workspace/app/src/playground/registry/entries/icon-button.tsx",
+        "workspace/packages/paper-ui/src/atoms/IconButton.tsx"
       ]
     },
     "/playground/inline": {
@@ -599,6 +614,13 @@
         "docs/en/atoms/README.md",
         "workspace/app/src/playground/registry/entries/link.tsx",
         "workspace/packages/paper-ui/src/atoms/Link.tsx"
+      ]
+    },
+    "/playground/live-region": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/a11y.md",
+        "docs/primitives/a11y.md"
       ]
     },
     "/playground/notice": {
@@ -662,7 +684,11 @@
     "/playground/progress": {
       "status": "mod",
       "files": [
-        "workspace/app/src/playground/registry/entries/progress.tsx"
+        "docs/atoms/README.md",
+        "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/progress.tsx",
+        "workspace/packages/paper-ui/src/atoms/Progress.tsx",
+        "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
       ]
     },
     "/playground/radio": {
@@ -687,6 +713,16 @@
         "docs/primitives/focus.md",
         "workspace/app/src/playground/registry/entries/roving-focus.tsx",
         "workspace/packages/paper-ui/src/primitives/focus/RovingFocus.tsx"
+      ]
+    },
+    "/playground/scroll": {
+      "status": "new",
+      "files": [
+        "docs/en/primitives/a11y.md",
+        "docs/primitives/a11y.md",
+        "workspace/app/src/playground/registry/entries/scroll.tsx",
+        "workspace/packages/paper-ui/src/primitives/a11y/Scroll.css.ts",
+        "workspace/packages/paper-ui/src/primitives/a11y/Scroll.tsx"
       ]
     },
     "/playground/segment-control": {
@@ -906,6 +942,7 @@
     "workspace/app/src/playground/a11y.test.tsx",
     "workspace/app/src/playground/a11y.ts",
     "workspace/app/src/playground/detail.css.ts",
+    "workspace/app/src/playground/foundations/foundations.css.ts",
     "workspace/app/src/playground/foundations/kit.css.ts",
     "workspace/app/src/playground/foundations/kit.test.tsx",
     "workspace/app/src/playground/foundations/kit.tsx",
@@ -925,6 +962,7 @@
     "workspace/app/src/playground/urlState.ts",
     "workspace/app/src/routes.tsx",
     "workspace/app/src/site/ChangeBadge.tsx",
+    "workspace/app/src/site/NotFound.tsx",
     "workspace/app/src/site/PageHeader.tsx",
     "workspace/app/src/site/RouteError.tsx",
     "workspace/app/src/site/ScrollRegion.test.tsx",
@@ -934,8 +972,11 @@
     "workspace/app/src/site/SidebarNav.tsx",
     "workspace/app/src/site/SiteHeader.tsx",
     "workspace/app/src/site/SiteLayout.tsx",
+    "workspace/app/src/site/SkipLink.tsx",
+    "workspace/app/src/site/activeNav.ts",
     "workspace/app/src/site/changes.test.ts",
     "workspace/app/src/site/changes.ts",
+    "workspace/app/src/site/home.css.ts",
     "workspace/app/src/site/search-index.test.ts",
     "workspace/app/src/site/search-index.ts",
     "workspace/app/src/site/search.css.ts",
@@ -950,6 +991,8 @@
     "workspace/demos/index.html",
     "workspace/demos/package.json",
     "workspace/demos/src/apps/admin/auth/LoginGate.tsx",
+    "workspace/demos/src/apps/admin/pages/files/FilesPage.tsx",
+    "workspace/demos/src/apps/admin/pages/wireguard/WireGuardPage.tsx",
     "workspace/demos/src/apps/admin/ui/Summary.tsx",
     "workspace/demos/src/apps/admin/ui/Table.tsx",
     "workspace/demos/src/apps/classes/pages/Admin.tsx",
@@ -962,6 +1005,9 @@
     "workspace/demos/src/apps/classes/pages/admin/parts.tsx",
     "workspace/demos/src/apps/classes/pages/exams/Summary.tsx",
     "workspace/demos/src/apps/classes/ui/parts.tsx",
+    "workspace/demos/src/apps/doodle/content/Stage.tsx",
+    "workspace/demos/src/apps/doodle/content/stage.css.ts",
+    "workspace/demos/src/apps/doodle/screens/Workspace.tsx",
     "workspace/demos/src/apps/gridphoto/screens/PageStrip.tsx",
     "workspace/demos/src/apps/gridphoto/screens/Panel.tsx",
     "workspace/demos/src/apps/gridphoto/screens/Stage.tsx",
@@ -997,6 +1043,7 @@
     "workspace/eslint-rules/paper.test.js",
     "workspace/eslint-rules/source-isolation.js",
     "workspace/eslint-rules/source-isolation.test.js",
+    "workspace/eslint-rules/source-numbers.js",
     "workspace/eslint.config.js",
     "workspace/fixtures/harness/src/case-names.ts",
     "workspace/fixtures/harness/src/cases/control.tsx",
@@ -1014,7 +1061,9 @@
     "workspace/fixtures/harness/src/cases/molecules/setting-row.tsx",
     "workspace/fixtures/harness/src/cases/molecules/stat.tsx",
     "workspace/fixtures/harness/src/cases/rtl.tsx",
+    "workspace/fixtures/harness/src/cases/scroll.tsx",
     "workspace/fixtures/harness/src/cases/sidebar.tsx",
+    "workspace/fixtures/harness/src/cases/states.tsx",
     "workspace/fixtures/harness/src/cases/table.tsx",
     "workspace/fixtures/harness/src/cases/tabs.tsx",
     "workspace/fixtures/harness/src/cases/toast.tsx",
@@ -1028,8 +1077,11 @@
     "workspace/packages/paper-ui/package.json",
     "workspace/packages/paper-ui/src/atoms/Button.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Checkbox.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/Divider.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Field.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/IconButton.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Link.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/Progress.test.tsx",
     "workspace/packages/paper-ui/src/atoms/SegmentControl.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Select.test.tsx",
     "workspace/packages/paper-ui/src/atoms/Slider.test.tsx",
@@ -1040,6 +1092,7 @@
     "workspace/packages/paper-ui/src/atoms/formReset.test.tsx",
     "workspace/packages/paper-ui/src/atoms/input-control.ts",
     "workspace/packages/paper-ui/src/atoms/input-parts.css.ts",
+    "workspace/packages/paper-ui/src/atoms/valueNames.test.tsx",
     "workspace/packages/paper-ui/src/components/Calendar.test.tsx",
     "workspace/packages/paper-ui/src/components/DatePicker.test.tsx",
     "workspace/packages/paper-ui/src/components/DateRangePicker.test.tsx",
@@ -1063,8 +1116,12 @@
     "workspace/packages/paper-ui/src/internal/render-target.ts",
     "workspace/packages/paper-ui/src/internal/useAriaDrop.test.tsx",
     "workspace/packages/paper-ui/src/internal/useAriaPress.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useControllableState.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useControllableState.ts",
     "workspace/packages/paper-ui/src/internal/useFormReset.ts",
     "workspace/packages/paper-ui/src/internal/useMediaQuery.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useNameWarning.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useNameWarning.ts",
     "workspace/packages/paper-ui/src/internal/useSlidingThumb.test.tsx",
     "workspace/packages/paper-ui/src/inventory.test.ts",
     "workspace/packages/paper-ui/src/inventory.ts",
@@ -1082,10 +1139,15 @@
     "workspace/packages/paper-ui/src/molecules/color-ownership.test.ts",
     "workspace/packages/paper-ui/src/molecules/orders.test.ts",
     "workspace/packages/paper-ui/src/primitives/a11y.test.tsx",
+    "workspace/packages/paper-ui/src/primitives/a11y/Scroll.test.tsx",
+    "workspace/packages/paper-ui/src/primitives/composition.test.ts",
     "workspace/packages/paper-ui/src/primitives/drag/FileDrop.test.tsx",
     "workspace/packages/paper-ui/src/primitives/float/nestElevation.ts",
     "workspace/packages/paper-ui/src/primitives/interaction.test.tsx",
+    "workspace/packages/paper-ui/src/primitives/layout.test.tsx",
+    "workspace/packages/paper-ui/src/primitives/naming.test.ts",
     "workspace/packages/paper-ui/src/primitives/paint.test.tsx",
+    "workspace/packages/paper-ui/src/styles/motion.css.ts",
     "workspace/packages/paper-ui/src/theme/PaperProvider.tsx",
     "workspace/packages/paper-ui/src/theme/provider.test.tsx",
     "workspace/packages/paper-ui/src/theme/scope.test.tsx",
@@ -1094,11 +1156,14 @@
     "workspace/packages/paper-ui/src/tokens/color.test.ts",
     "workspace/packages/paper-ui/src/tokens/control-recipes.test.ts",
     "workspace/packages/paper-ui/src/tokens/elevation-recipes.test.ts",
+    "workspace/packages/paper-ui/src/tokens/index.ts",
     "workspace/packages/paper-ui/src/tokens/layout.test.ts",
     "workspace/packages/paper-ui/src/tokens/motion.test.ts",
     "workspace/packages/paper-ui/src/tokens/overrides.test.ts",
     "workspace/packages/paper-ui/src/tokens/overrides.ts",
     "workspace/packages/paper-ui/src/tokens/public.ts",
+    "workspace/packages/paper-ui/src/tokens/shape.test.ts",
+    "workspace/packages/paper-ui/src/tokens/typography.test.ts",
     "workspace/packages/paper-ui/src/tokens/vocabulary.test.ts",
     "workspace/packages/paper-ui/src/tokens/vocabulary.ts",
     "workspace/packages/paper-ui/tsconfig.json",
@@ -1121,8 +1186,10 @@
     "workspace/tests/app/demo.spec.ts",
     "workspace/tests/app/demos-crawl.spec.ts",
     "workspace/tests/app/docs.spec.ts",
+    "workspace/tests/app/doodle-keyboard.spec.ts",
     "workspace/tests/app/foundations-boards.spec.ts",
     "workspace/tests/app/foundations-color.spec.ts",
+    "workspace/tests/app/home.spec.ts",
     "workspace/tests/app/overview.spec.ts",
     "workspace/tests/app/phone-overflow.spec.ts",
     "workspace/tests/app/playground-controls.spec.ts",
@@ -1130,11 +1197,13 @@
     "workspace/tests/app/playground-en.spec.ts",
     "workspace/tests/app/playground-states.spec.ts",
     "workspace/tests/app/playground.spec.ts",
+    "workspace/tests/app/routes.spec.ts",
     "workspace/tests/app/search.spec.ts",
     "workspace/tests/app/shell.spec.ts",
     "workspace/tests/app/sidebar-fold.spec.ts",
     "workspace/tests/atoms/focus.spec.ts",
     "workspace/tests/atoms/forced-colors.spec.ts",
+    "workspace/tests/atoms/progress.spec.ts",
     "workspace/tests/atoms/rtl.spec.ts",
     "workspace/tests/atoms/select.spec.ts",
     "workspace/tests/atoms/states.spec.ts",
@@ -1170,6 +1239,7 @@
     "workspace/tests/primitives/control.spec.ts",
     "workspace/tests/primitives/interaction.spec.ts",
     "workspace/tests/primitives/paint.spec.ts",
+    "workspace/tests/primitives/scroll.spec.ts",
     "workspace/tests/support/harness.ts",
     "workspace/tests/support/keyboard.ts",
     "workspace/tests/support/layers.ts",
@@ -1178,6 +1248,334 @@
     "workspace/tsconfig.base.json"
   ],
   "commits": [
+    {
+      "hash": "bfc2ea05",
+      "subject": "Merge branch 'wp/rec-table-scroll' into dev/overnight"
+    },
+    {
+      "hash": "546aba09",
+      "subject": "Merge branch 'wp/rec-sidebar-dialog' into dev/overnight"
+    },
+    {
+      "hash": "9f090c6d",
+      "subject": "Merge branch 'wp/rec-primitives-theme' into dev/overnight"
+    },
+    {
+      "hash": "233e759d",
+      "subject": "Merge branch 'wp/rec-docs-foundations' into dev/overnight"
+    },
+    {
+      "hash": "4064df52",
+      "subject": "Merge branch 'wp/rec-calendar-date' into dev/overnight"
+    },
+    {
+      "hash": "42321aed",
+      "subject": "Merge branch 'wp/rec-atoms-controls' into dev/overnight"
+    },
+    {
+      "hash": "cf07ec28",
+      "subject": "Merge branch 'wp/rec-demos-a11y' into dev/overnight"
+    },
+    {
+      "hash": "ad398620",
+      "subject": "Merge branch 'wp/rec-site-docs' into dev/overnight"
+    },
+    {
+      "hash": "3b317235",
+      "subject": "Merge branch 'wp/rec-site-shell' into dev/overnight"
+    },
+    {
+      "hash": "538d9791",
+      "subject": "Merge branch 'wp/rec-foundations-boards' into dev/overnight"
+    },
+    {
+      "hash": "6e0fad31",
+      "subject": "Merge branch 'wp/rec-playground-entries' into dev/overnight"
+    },
+    {
+      "hash": "0c7ac304",
+      "subject": "Merge branch 'wp/rec-playground-ui' into dev/overnight"
+    },
+    {
+      "hash": "541780ff",
+      "subject": "test: cover 767, drawer resize and English 404"
+    },
+    {
+      "hash": "9cfff602",
+      "subject": "refactor: drop explanatory skip target comment"
+    },
+    {
+      "hash": "0b932e2d",
+      "subject": "fix: close the drawer when the window passes md"
+    },
+    {
+      "hash": "d97b837d",
+      "subject": "docs: align composed handler text and warn on inner rtl locale"
+    },
+    {
+      "hash": "6fd71363",
+      "subject": "docs: split the boot script requirement into plain sentences"
+    },
+    {
+      "hash": "77e62b4e",
+      "subject": "test: keep scroll tab stop checks on webkit"
+    },
+    {
+      "hash": "1452df33",
+      "subject": "feat: make the phone header one sticky row"
+    },
+    {
+      "hash": "c5cfaae3",
+      "subject": "test: wait for the layout page before reading z faces"
+    },
+    {
+      "hash": "7d988ef7",
+      "subject": "test: pin sheet alignment, family nowrap and z faces"
+    },
+    {
+      "hash": "f4ad22cf",
+      "subject": "test: type the table ring offsets"
+    },
+    {
+      "hash": "900a916b",
+      "subject": "fix: leave dialog closeLabel control empty"
+    },
+    {
+      "hash": "9da0f7a5",
+      "subject": "test: drop source match for contrast ring"
+    },
+    {
+      "hash": "f873e3cf",
+      "subject": "test: skip webkit arrow scroll"
+    },
+    {
+      "hash": "48800971",
+      "subject": "docs: clarify onSelectedChange row"
+    },
+    {
+      "hash": "8236eb91",
+      "subject": "fix: warn once on mount only for missing names"
+    },
+    {
+      "hash": "6c184756",
+      "subject": "test: pin focus, family and calendar samples"
+    },
+    {
+      "hash": "8aa884db",
+      "subject": "fix: keep font family names whole in the stack"
+    },
+    {
+      "hash": "bcdebd21",
+      "subject": "fix: alternate faces in the z stack sample"
+    },
+    {
+      "hash": "44128f8d",
+      "subject": "fix: draw focus width and offset differently"
+    },
+    {
+      "hash": "638352b1",
+      "subject": "fix: top-align calendar strips of unequal height"
+    },
+    {
+      "hash": "432621b3",
+      "subject": "test: cover mark preview click and autoFocus print"
+    },
+    {
+      "hash": "24a4f70a",
+      "subject": "test: loosen the receding-captions source match"
+    },
+    {
+      "hash": "154ed1fd",
+      "subject": "docs: note the weak dark selected face"
+    },
+    {
+      "hash": "59e61572",
+      "subject": "docs: mark the calendar pick context as internal"
+    },
+    {
+      "hash": "58c74c99",
+      "subject": "test: assert a focused doodle block is selected"
+    },
+    {
+      "hash": "8d36aed9",
+      "subject": "test: cover scroll and the selected row ring"
+    },
+    {
+      "hash": "3f641fb1",
+      "subject": "test: pin the colour and typography statements"
+    },
+    {
+      "hash": "2e94e2cc",
+      "subject": "docs: state lineRule as the public line, scope raw-color"
+    },
+    {
+      "hash": "23c5ac9d",
+      "subject": "fix: scope docs table min width to phones and clear copy button"
+    },
+    {
+      "hash": "4a959d3d",
+      "subject": "feat: add heading anchors and code copy to docs"
+    },
+    {
+      "hash": "1a369223",
+      "subject": "fix: keep docs table cells readable on phones"
+    },
+    {
+      "hash": "d48415d7",
+      "subject": "docs: smooth the language remount wording"
+    },
+    {
+      "hash": "73d34d31",
+      "subject": "refactor: give the code sync note its own style"
+    },
+    {
+      "hash": "327ab058",
+      "subject": "docs: add atoms value names and name rules"
+    },
+    {
+      "hash": "4b7f87ea",
+      "subject": "fix: ring slider and progress track in more contrast"
+    },
+    {
+      "hash": "a4243a49",
+      "subject": "fix: keep button width while loading"
+    },
+    {
+      "hash": "29993f9d",
+      "subject": "feat: add slider onValueCommit"
+    },
+    {
+      "hash": "7a3b65d3",
+      "subject": "feat: add icon button selected and name union"
+    },
+    {
+      "hash": "eca0c908",
+      "subject": "docs: say only the outermost provider writes lang"
+    },
+    {
+      "hash": "ab61ce11",
+      "subject": "docs: describe scroll and the table region"
+    },
+    {
+      "hash": "ed08dd78",
+      "subject": "fix: ring a selected row as one outline"
+    },
+    {
+      "hash": "182ccb61",
+      "subject": "refactor: share the table overflow hook"
+    },
+    {
+      "hash": "a81fb5db",
+      "subject": "feat: add scroll primitive"
+    },
+    {
+      "hash": "8e1c8c10",
+      "subject": "docs: note nested locale in the theme entry"
+    },
+    {
+      "hash": "2c67c7c0",
+      "subject": "docs: explain server theme and boot script"
+    },
+    {
+      "hash": "a50146e8",
+      "subject": "test: pin the composed handler rule"
+    },
+    {
+      "hash": "87d79c18",
+      "subject": "docs: state that box width and height are css"
+    },
+    {
+      "hash": "1f70d7cd",
+      "subject": "docs: document the controlled switch and the date prop"
+    },
+    {
+      "hash": "d1a081a6",
+      "subject": "test: silence the controlled switch in tests"
+    },
+    {
+      "hash": "9e7b6e81",
+      "subject": "docs: note the calendar changes"
+    },
+    {
+      "hash": "dd290c31",
+      "subject": "feat: add firstDayOfWeek to the playground"
+    },
+    {
+      "hash": "46b980b6",
+      "subject": "docs: describe first day, same value, reset"
+    },
+    {
+      "hash": "23e10b8c",
+      "subject": "test: pin first day, same value and reset"
+    },
+    {
+      "hash": "f53a594e",
+      "subject": "feat: add firstDayOfWeek to the calendars"
+    },
+    {
+      "hash": "efbc5128",
+      "subject": "feat: add the weekday vocabulary"
+    },
+    {
+      "hash": "e8624af3",
+      "subject": "feat: move doodle blocks by keyboard"
+    },
+    {
+      "hash": "bbb35116",
+      "subject": "feat: inert page and fading scrim for drawer"
+    },
+    {
+      "hash": "f206021c",
+      "subject": "feat: add skip link past the home wall"
+    },
+    {
+      "hash": "8827c5a7",
+      "subject": "feat: add not-found page for unknown paths"
+    },
+    {
+      "hash": "21aaa35c",
+      "subject": "refactor: drop the autofocus lint disable"
+    },
+    {
+      "hash": "6adaaba8",
+      "subject": "fix: give the Text sample an English value"
+    },
+    {
+      "hash": "8598f1df",
+      "subject": "fix: let mark previews click and print defaultChecked"
+    },
+    {
+      "hash": "b383940f",
+      "subject": "fix: name the empty actions column header in admin"
+    },
+    {
+      "hash": "908422cf",
+      "subject": "docs: note the language remount on component pages"
+    },
+    {
+      "hash": "c7812a5c",
+      "subject": "feat: note that only props sync into the code"
+    },
+    {
+      "hash": "69619c84",
+      "subject": "fix: fold the detail screen at the large breakpoint"
+    },
+    {
+      "hash": "f17ab3a8",
+      "subject": "fix: write html lang and dir from outermost provider"
+    },
+    {
+      "hash": "3f8e78b4",
+      "subject": "feat: warn when state switches controlled mode"
+    },
+    {
+      "hash": "8881181f",
+      "subject": "feat: add closeLabel to Dialog"
+    },
+    {
+      "hash": "62b026c0",
+      "subject": "chore: refresh the change data"
+    },
     {
       "hash": "01a7fc2a",
       "subject": "test: reach the table scroll box with the helper"

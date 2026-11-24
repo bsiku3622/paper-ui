@@ -27,8 +27,8 @@ A component does not choose time and curve separately but only what situation th
 | `press` | fast | standard | down by `stroke.border` | The moment a button is pressed | Button · IconButton |
 | `hover` | fast | standard | — | Hover tint · border · text color that change as the pointer passes | Button · IconButton · Field · Select · Textarea · Surface · Table · Calendar |
 | `state` | base | standard | — | A state that stays, like on or selected, transitions of surfaces and backgrounds, the Switch knob | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress · Calendar · Panel · Sidebar |
-| `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | A floating overlay | Floating |
-| `exit` | fast | accelerate | — | A disappearing overlay | Floating |
+| `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | A floating overlay | Floating · Sidebar |
+| `exit` | fast | accelerate | — | A disappearing overlay | Floating · Sidebar |
 | `reveal` | scene | emphasized | `gap.lg` · blur `gap.sm` | A block that first enters the screen — titles · sections · cards | App screens — the `reveal` class |
 | `theme` | instant | linear | — | Theme change — every transition finishes instantly on the frame the mode changes | PaperProvider · Surface |
 
@@ -44,7 +44,7 @@ There are four compositions on top of roles.
 
 `transition(role, …properties)` is a transition string that joins the role's duration and easing to each property. `transition("hover", "color")` is `color 100ms cubic-bezier(0.4, 0, 0.2, 1)`, and with several properties they are joined with commas. When the properties of one element follow different roles, call `transition()` for each group of properties and join them with commas. It comes out of `/tokens` together with `MOTION_CONSUMERS`.
 
-`presence` is the entrance and exit of a surface. `presence.surface` floats up and appears with the `enter` role (opacity and displacement · scale) when `data-presence` is `entering`, and when it is `exiting`, it sinks by the same displacement with the `exit` role and stays, disappeared. `presence.scrim` changes only opacity with the same timing. Setting the attribute is Floating's job — when it opens it sets `entering` on the panel (on the scrim and panel for a modal), and when it closes it sets `exiting` and keeps it mounted until the animation ends ([Float](../primitives/float.md#opening-and-closing-motion)).
+`presence` is the entrance and exit of a surface. `presence.surface` floats up and appears with the `enter` role (opacity and displacement · scale) when `data-presence` is `entering`, and when it is `exiting`, it sinks by the same displacement with the `exit` role and stays, disappeared. `presence.scrim` changes only opacity with the same timing. Setting the attribute is Floating's job (and the Sidebar drawer's, for its scrim) — when it opens it sets `entering` on the panel (on the scrim and panel for a modal), and when it closes it sets `exiting` and keeps it mounted until the animation ends ([Float](../primitives/float.md#opening-and-closing-motion)).
 
 `loop` is repetition. `loop.spin` rotates at 900ms linear and `loop.pulse` pulses at 1400ms standard. The Spinner and the loading mark of a button (the same Spinner) compose `loop.spin` and an indeterminate Progress composes `loop.pulse`; none of them has keyframes of its own.
 

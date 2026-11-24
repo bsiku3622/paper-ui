@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 
@@ -34,5 +34,13 @@ describe("Divider", () => {
       expect(hr.classList.contains(linePaint[level]), level).toBe(true);
     }
     expect(new Set(DIVIDER_LEVELS.map((level) => linePaint[level])).size).toBe(DIVIDER_LEVELS.length);
+  });
+
+  it("[atoms.divider.decorative] reads as a separator, and a decorative one is role=none passed through", () => {
+    const view = render(<><Divider aria-label="구역" /><Divider role="none" /></>);
+    const [separator, decorative] = [...view.container.querySelectorAll("hr")];
+    expect(separator!.getAttribute("role")).toBeNull();
+    expect(decorative!.getAttribute("role")).toBe("none");
+    expect(screen.getAllByRole("separator")).toHaveLength(1);
   });
 });

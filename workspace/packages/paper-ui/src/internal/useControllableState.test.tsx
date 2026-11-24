@@ -37,6 +37,7 @@ describe("useControllableState", () => {
   });
 
   it("treats null as a controlled value, and undefined as none", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const onChange = vi.fn();
     const { result, rerender } = renderHook(({ value }: { value: string | null | undefined }) => useControllableState<string | null | undefined>({ value, defaultValue: "start", onChange }), { initialProps: { value: null as string | null | undefined } });
     expect(result.current[0]).toBeNull();
@@ -47,6 +48,7 @@ describe("useControllableState", () => {
     expect(result.current[0]).toBe("start");
     act(() => result.current[1]("next"));
     expect(result.current[0]).toBe("next");
+    error.mockRestore();
   });
 
   it("composes two sets in one handler through the latest value", () => {
@@ -75,5 +77,40 @@ describe("useControllableState", () => {
     const first = result.current[1];
     rerender();
     expect(result.current[1]).toBe(first);
+  });
+
+  it("[primitives.state.controlled-switch] says once, in development, that a component switched between controlled and uncontrolled", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { rerender } = renderHook(({ value }: { value: number | undefined }) => useControllableState({ value, defaultValue: 0 }), { initialProps: { value: undefined as number | undefined } });
+    rerender({ value: undefined });
+    expect(error).not.toHaveBeenCalled();
+    rerender({ value: 1 });
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(error.mock.calls[0]?.[0]).toMatch(/^\[paper-ui\] A component changed from uncontrolled to controlled \(or back\)/);
+    rerender({ value: undefined });
+    rerender({ value: 2 });
+    expect(error).toHaveBeenCalledTimes(1);
+    error.mockRestore();
+  });
+
+  it("[primitives.state.controlled-switch] says it for a switch from controlled to uncontrolled too, and nothing for a value that only changes", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const steady = renderHook(({ value }: { value: number }) => useControllableState({ value, defaultValue: 0 }), { initialProps: { value: 1 } });
+    steady.rerender({ value: 2 });
+    expect(error).not.toHaveBeenCalled();
+    const { rerender } = renderHook(({ value }: { value: number | undefined }) => useControllableState({ value, defaultValue: 0 }), { initialProps: { value: 1 as number | undefined } });
+    rerender({ value: undefined });
+    expect(error).toHaveBeenCalledTimes(1);
+    error.mockRestore();
+  });
+
+  it("[primitives.state.controlled-switch] stays silent in a production build", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { rerender } = renderHook(({ value }: { value: number | undefined }) => useControllableState({ value, defaultValue: 0 }), { initialProps: { value: undefined as number | undefined } });
+    rerender({ value: 1 });
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+    vi.unstubAllEnvs();
   });
 });

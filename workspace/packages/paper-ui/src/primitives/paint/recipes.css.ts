@@ -1,6 +1,6 @@
 import { createVar } from "@vanilla-extract/css";
 
-import { ACCENTS, CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, STATE_TINT_PROPERTY, SYSTEM_COLORS, VALUE_ATTRIBUTE, lineFrame, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel } from "../../tokens";
+import { ACCENTS, CONTROL_LINE_ROOM, ENABLED_SELECTOR, SELECTED_SELECTOR, SHAPE_RECIPES, STATE_TINT_PROPERTY, SYSTEM_COLORS, VALUE_ATTRIBUTE, lineFrame, markForcedProfile, markProfile, outlinedControlProfile, previewSelector, stateSelector, stateStyle, strokeRing, tokens, type DividerLevel, type StrokeSide } from "../../tokens";
 import { layered } from "../../tokens/layers.css";
 
 const pointedAt = `:is(:hover, ${previewSelector("hover")})`;
@@ -261,6 +261,7 @@ export const sliderPaint = style({
     [`&${errored}`]: { boxShadow: strokeRing(markProfile.invalid.ring) },
   },
   "@media": {
+    [CONTRAST]: { boxShadow: strokeRing(markProfile.rest.contrastRing) },
     [FORCED]: {
       forcedColorAdjust: "none",
       backgroundImage: sliderFill(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace, "right"),
@@ -311,7 +312,10 @@ const progressFace = (fill: string, track: string) => ({
 });
 export const progressPaint = styleVariants(Object.fromEntries(ACCENTS.map((accent) => [accent, {
   ...progressFace(tokens.color.accent[accent].solid, tokens.color.control.track),
-  "@media": { [FORCED]: { forcedColorAdjust: "none", ...progressFace(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace) } },
+  "@media": {
+    [CONTRAST]: { boxShadow: strokeRing(markProfile.rest.contrastRing) },
+    [FORCED]: { forcedColorAdjust: "none", ...progressFace(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace) },
+  },
 }])) as Record<(typeof ACCENTS)[number], object>);
 
 export const calendarRangePaint = style({
@@ -346,7 +350,20 @@ export const tableRowItemPaint = style([stateStyle.item, {
 }]);
 
 const inSelectedRow = `${tableRowPaint}${SELECTED_SELECTOR} > &`;
-const selectedCellRing = { [CONTRAST]: { selectors: { [inSelectedRow]: { boxShadow: strokeRing(tokens.color.ink.primary) } } } };
+const ringOf = (...sides: StrokeSide[]) => ({ boxShadow: strokeRing(tokens.color.ink.primary, ["top", "bottom", ...sides]) });
+// Later selectors win at equal specificity: the rtl and single-column rules must stay after the plain first/last ones.
+const selectedCellRing = {
+  [CONTRAST]: {
+    selectors: {
+      [inSelectedRow]: ringOf(),
+      [`${inSelectedRow}:first-child`]: ringOf("left"),
+      [`${inSelectedRow}:last-child`]: ringOf("right"),
+      [`${inSelectedRow}:dir(rtl):first-child`]: ringOf("right"),
+      [`${inSelectedRow}:dir(rtl):last-child`]: ringOf("left"),
+      [`${inSelectedRow}:first-child:last-child`]: ringOf("left", "right"),
+    },
+  },
+};
 export const tableCellPaint = style({ "@media": selectedCellRing });
 
 export const tableStickyPaint = style({});

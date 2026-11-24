@@ -58,8 +58,8 @@ export const MOTION_CONSUMERS = {
   press: ["Button", "IconButton"],
   hover: ["Button", "IconButton", "Field", "Select", "Textarea", "Surface", "Table", "Calendar"],
   state: ["Button", "IconButton", "Field", "Select", "Textarea", "Checkbox", "Radio", "Switch", "SegmentControl", "Progress", "Calendar", "Panel", "Sidebar"],
-  enter: ["Floating"],
-  exit: ["Floating"],
+  enter: ["Floating", "Sidebar"],
+  exit: ["Floating", "Sidebar"],
   reveal: [],
   theme: ["PaperProvider", "Surface"],
 } as const satisfies Record<MotionRole, readonly string[]>;

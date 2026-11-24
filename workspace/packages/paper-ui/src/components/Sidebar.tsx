@@ -5,7 +5,7 @@ import { paperError } from "../internal/errors";
 import { Button } from "../atoms/Button";
 import { IconButton } from "../atoms/IconButton";
 import { useScopeFocus } from "../internal/aria/focus";
-import { hideOutside, usePageScrollLock } from "../internal/aria/overlay";
+import { hideOutside, useAriaEnter, useAriaExit, usePageScrollLock } from "../internal/aria/overlay";
 import { hasTitle } from "../internal/hasTitle";
 import { joinClass } from "../internal/joinClass";
 import { useMergedRef } from "../internal/refs";
@@ -18,9 +18,10 @@ import { controlSize } from "../primitives/control/Control.css";
 import { scrimPaint, sidebarPaint } from "../primitives/paint/recipes.css";
 import type { PolymorphicProps } from "../primitives/polymorphic";
 import { usePressable } from "../primitives/press/usePressable";
+import { presence } from "../styles/motion.css";
 import { Icon } from "../primitives/Icon";
 import { Text } from "../primitives/Text";
-import { tokens, type Accent, type Breakpoint, type ControlSize, type Dimension, type Variant } from "../tokens";
+import { VALUE_ATTRIBUTE, tokens, type Accent, type Breakpoint, type ControlSize, type Dimension, type Variant } from "../tokens";
 import { sidebarBadge, sidebarDivider, sidebarDrawer, sidebarClosed, sidebarFooter, sidebarGroup, sidebarGroupChevron, sidebarGroupHead, sidebarGroupTitle, sidebarItem, sidebarOffsetProperty, sidebarRail, sidebarScrim, sidebarWidth } from "./Sidebar.css";
 
 export type SidebarProps = Omit<HTMLAttributes<HTMLElement>, "className" | "children" | "aria-label"> & {
@@ -71,12 +72,19 @@ const DRAWER_ELEVATION = { tier: "modal", rank: 0 } as const;
 
 const useIsomorphicLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
-function DrawerFocus({ active, isOpen }: { active: boolean; isOpen: boolean }) {
+function DrawerFocus({ active, isOpen, behind }: { active: boolean; isOpen: boolean; behind: () => Element[] }) {
   const open = useRef(isOpen);
   open.current = isOpen;
   const scope = useScopeFocus();
   const focusFirst = useRef(scope?.focusFirst);
   focusFirst.current = scope?.focusFirst;
+  const shield = useRef(behind);
+  shield.current = behind;
+  // Declared before the focus effect so the page is live again when focus goes back to its opener.
+  useEffect(() => {
+    if (!active) return;
+    return hideOutside(shield.current());
+  }, [active]);
   useEffect(() => {
     if (!active) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -86,10 +94,24 @@ function DrawerFocus({ active, isOpen }: { active: boolean; isOpen: boolean }) {
   return null;
 }
 
-function Scrim({ offset, onDismiss }: { offset?: string; onDismiss: () => void }) {
+const Scrim = forwardRef<HTMLDivElement, { open: boolean; offset?: string; onDismiss: () => void }>(function Scrim({ open, offset, onDismiss }, forwardedRef) {
+  const own = useRef<HTMLDivElement>(null);
+  const ref = useMergedRef(own, forwardedRef);
   const { pressProps } = usePressable({ onPress: onDismiss, preventFocusOnPress: true });
-  return <div {...pressProps} aria-hidden className={joinClass(sidebarScrim, scrimPaint)} style={offset === undefined ? undefined : { [sidebarOffsetProperty]: offset }} />;
-}
+  const isExiting = useAriaExit(own, open);
+  const isEntering = useAriaEnter(own, open);
+  if (!open && !isExiting) return null;
+  return (
+    <div
+      {...pressProps}
+      ref={ref}
+      aria-hidden
+      {...{ [VALUE_ATTRIBUTE.presence]: isExiting ? "exiting" : isEntering ? "entering" : undefined }}
+      className={joinClass(sidebarScrim, scrimPaint, presence.scrim)}
+      style={offset === undefined ? undefined : { [sidebarOffsetProperty]: offset }}
+    />
+  );
+});
 
 const SidebarRoot = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   { label, open, defaultOpen = false, onOpenChange, collapseBelow = "md", offset, width = "lg", size = "sm", children, className, style, ...rest },
@@ -101,6 +123,8 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   const active = drawer && isOpen;
   const nav = useRef<HTMLElement>(null);
   const ref = useMergedRef(forwardedRef, nav);
+  const scrim = useRef<HTMLDivElement>(null);
+  const behind = useCallback(() => [nav.current, scrim.current].filter((element): element is HTMLElement => element !== null), []);
   usePageScrollLock(active);
 
   useIsomorphicLayoutEffect(() => {
@@ -125,11 +149,6 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     return () => document.removeEventListener("keydown", close);
   }, [active, setOpen]);
 
-  useEffect(() => {
-    if (!active || nav.current === null) return;
-    return hideOutside([nav.current]);
-  }, [active]);
-
   return (
     <>
       <FocusScope contain={active}>
@@ -140,13 +159,13 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
           style={offset === undefined ? style : { [sidebarOffsetProperty]: offset, ...style }}
           {...rest}
         >
-          <DrawerFocus active={active} isOpen={isOpen} />
+          <DrawerFocus active={active} isOpen={isOpen} behind={behind} />
           <ElevationContext.Provider value={drawer ? DRAWER_ELEVATION : undefined}>
             <SidebarContext.Provider value={context}>{children}</SidebarContext.Provider>
           </ElevationContext.Provider>
         </nav>
       </FocusScope>
-      {active ? <Scrim offset={offset} onDismiss={dismiss} /> : null}
+      <Scrim ref={scrim} open={active} offset={offset} onDismiss={dismiss} />
     </>
   );
 });

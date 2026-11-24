@@ -18,6 +18,9 @@ Element Primitive는 1차 바탕인 Box 하나입니다. Box는 "무엇이든 �
 | `overflow` · `overflowX` · `overflowY` | visible · hidden · clip · scroll · auto | 키워드만 받습니다 |
 | `hideBelow` | sm · md · lg · xl | Layout `breakpoint.*` — 그 분기점보다 좁은 창에서 그리지 않습니다 |
 
+[contract:primitives.element.size-is-css]: #
+Box의 `width`와 `height`는 CSS 크기일 뿐입니다. `canvas`나 `img`처럼 같은 이름의 HTML attribute가 있는 요소에 `as`로 그려도 attribute는 쓰지 않으므로, 이미지의 고유 크기나 canvas의 해상도가 필요하면 그 attribute를 따로 줍니다.
+
 [contract:primitives.box.named-size-class]: #
 이름 있는 크기(`md` 같은 dimension, `measure.md`, `container.content`, `full` · `fit` 같은 키워드)는 모두 class가 됩니다. 그래서 inline style에는 이름 있는 크기가 남지 않고, 소비자의 className이 이름 있는 크기를 덮을 수 있습니다. 호출자가 넘긴 `style`은 이름 있는 크기도 길이도 이깁니다.
 

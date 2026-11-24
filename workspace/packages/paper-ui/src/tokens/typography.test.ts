@@ -148,6 +148,16 @@ describe("hero is the one fluid step", () => {
   });
 });
 
+describe("hero against headline", () => {
+  it("[foundations.typography.hero-inversion] floors hero under headline, so a phone width renders it smaller, between the widths the page names", () => {
+    const { min, vw } = TYPOGRAPHY_SOURCE.fluid.hero;
+    const headline = Number(TYPOGRAPHY_SOURCE.fontSize[ROLE_SPEC.headline.size as keyof typeof TYPOGRAPHY_SOURCE.fontSize]);
+    expect(min).toBeLessThan(headline);
+    expect(Math.floor(min / (vw / 100))).toBe(846);
+    expect(Math.floor(headline / (vw / 100))).toBe(923);
+  });
+});
+
 describe("typographyRule", () => {
   it("[foundations.typography.code-rule] spells a role from its palette variables and breaks sans between words", () => {
     expect(typographyRule("body")).toEqual({

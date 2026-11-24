@@ -23,6 +23,7 @@ export type DialogContentProps = Omit<HTMLAttributes<HTMLDivElement>, "className
   actions?: ReactNode;
   actionsLayout?: DialogActionsLayout;
   closeButton?: boolean;
+  closeLabel?: string;
   size?: DialogSize;
   role?: "dialog" | "alertdialog";
   dismissable?: boolean;
@@ -36,7 +37,7 @@ export type DialogContentProps = Omit<HTMLAttributes<HTMLDivElement>, "className
 const CLOSE_PATH = "M6 6l12 12M18 6 6 18";
 
 const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
-  { title, description, actions, actionsLayout = "row", closeButton = false, size = "sm", role = "dialog", dismissable, keyboardDismissDisabled, initialFocusRef, children, className, ...rest },
+  { title, description, actions, actionsLayout = "row", closeButton = false, closeLabel, size = "sm", role = "dialog", dismissable, keyboardDismissDisabled, initialFocusRef, children, className, ...rest },
   ref,
 ) {
   const titleId = useId();
@@ -65,7 +66,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function Di
           <Inline justify="between" align="center" gap="md">
             <Text id={titleId} as="h2" variant="title" className={dialogTitleRow}>{title}</Text>
             {closeButton ? (
-              <IconButton as={Floating.Close} aria-label={messages.close} variant="ghost" size="sm">
+              <IconButton as={Floating.Close} aria-label={closeLabel ?? messages.close} variant="ghost" size="sm">
                 <Icon><path d={CLOSE_PATH} /></Icon>
               </IconButton>
             ) : null}

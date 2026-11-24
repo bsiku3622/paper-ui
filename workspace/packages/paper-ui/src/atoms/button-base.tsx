@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 
 import { paperError } from "../internal/errors";
 import { joinClass } from "../internal/joinClass";
@@ -15,7 +15,7 @@ import { controlLineRoom } from "../primitives/control/Control.css";
 import { useControlShape } from "../primitives/control/shape";
 import { paintClass } from "../primitives/paint/Paint";
 import { VARIANT_LINE, type Accent, type ControlAnatomy, type SurfaceFill, type Variant } from "../tokens";
-import { buttonAnchored, buttonBadge, buttonFull, buttonRoot } from "./Button.css";
+import { buttonAnchored, buttonBadge, buttonFull, buttonLabelHeld, buttonLoading, buttonRoot, buttonSpinner } from "./Button.css";
 import { Spinner } from "./Spinner";
 
 export type ButtonBaseProps = Omit<ControlForm, "anatomy"> & {
@@ -56,6 +56,8 @@ export const ButtonBase = forwardRef<HTMLElement, ButtonBaseProps>(function Butt
   const hasBadge = badge != null && badge !== false && badge !== true && badge !== "";
 
   const busy = Boolean(loading);
+  const labelId = useId();
+  const nameBySelf = busy && anatomy === "label" && rest["aria-label"] === undefined && rest["aria-labelledby"] === undefined;
   const wasBusy = useRef(busy);
   useEffect(() => {
     if (busy && !wasBusy.current && element.current !== null && document.activeElement === element.current) announce(loadingLabel ?? messages.loading);
@@ -75,6 +77,7 @@ export const ButtonBase = forwardRef<HTMLElement, ButtonBaseProps>(function Butt
       disabled={disabled || busy}
       focusable={busy && !disabled}
       aria-busy={busy || undefined}
+      aria-labelledby={nameBySelf ? labelId : undefined}
       className={joinClass(
         buttonRoot,
         controlClass({ size, anatomy, shape, fontSize, strong, gap, align, justify, iconSize }),
@@ -82,13 +85,14 @@ export const ButtonBase = forwardRef<HTMLElement, ButtonBaseProps>(function Butt
         controlLineRoom[VARIANT_LINE[variant]],
         fullWidth && buttonFull,
         hasBadge && buttonAnchored,
+        busy && buttonLoading,
         className,
       )}
       {...(holdsSelection(as) ? { selected } : selected !== undefined ? selectProps : null)}
       {...rest}
     >
-      {busy ? <Spinner size="inline" ink="inherit" decorative /> : null}
-      {children}
+      {busy ? <span className={buttonSpinner}><Spinner size="inline" ink="inherit" decorative /></span> : null}
+      {busy ? <span id={labelId} className={buttonLabelHeld}>{children}</span> : children}
       {hasBadge ? <span className={buttonBadge}>{badge}</span> : null}
     </Pressable>
   );

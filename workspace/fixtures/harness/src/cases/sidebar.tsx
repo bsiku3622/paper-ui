@@ -1,4 +1,4 @@
-import { Icon, IconButton, Select, Sidebar } from "@studio-baeks/paper-ui";
+import { Button, Dialog, Icon, IconButton, Select, Sidebar } from "@studio-baeks/paper-ui";
 import { useState } from "react";
 
 const glyph = <Icon><path d="M4 11 12 4l8 7v9H4z" /></Icon>;
@@ -29,10 +29,16 @@ export const SidebarCase = () => {
           <Sidebar.Divider />
           <Sidebar.Footer>
             <Select aria-label="Printer" data-testid="sidebar-select"><Select.Option value="a">Ender</Select.Option><Select.Option value="b">Voron</Select.Option></Select>
+            <Dialog>
+              <Button as={Dialog.Trigger} data-testid="sidebar-dialog-open">Rename</Button>
+              <Dialog.Content title="Rename" data-testid="sidebar-dialog" actions={<Button as={Dialog.Close} data-testid="sidebar-dialog-done">Done</Button>} />
+            </Dialog>
             <Sidebar.Item data-testid="sidebar-last" icon={glyph}>Upload</Sidebar.Item>
           </Sidebar.Footer>
         </Sidebar>
-        <main style={{ height: "300vh", padding: 16 }}>Page</main>
+        <main style={{ height: "300vh", padding: 16 }}>
+          <button type="button" data-testid="sidebar-page-button">Page button</button>
+        </main>
       </div>
     </>
   );

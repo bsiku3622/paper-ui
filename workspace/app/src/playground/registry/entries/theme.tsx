@@ -27,7 +27,7 @@ export default defineSpec({
     ...because("a theme-wide value that the Playground's own page already depends on, so changing it here would restyle the site around the sample", "shape", "layout", "typography", "color", "palette", "shadow", "opacity"),
     defaultTheme: "read once when the store is created; the site's own Provider already set it, and a nested one with another value is a dev error",
     storageKey: "read once when the store is created; the site's own Provider already set it, and a nested one with another value is a dev error",
-    locale: "the site's language switch is the one place that sets it, and a nested value would change the document's lang and dir",
+    locale: "the site's language switch is the one place that sets the document's lang and dir; a nested value would change only the messages and formatting of its subtree, and this sample's words are not Paper's own messages",
     messages: "a dictionary of strings, which a select cannot hold",
     children: "the Provider's subtree is the sample itself",
   },

@@ -72,6 +72,7 @@ export const PaperProvider = ({ defaultTheme = "system", storageKey = THEME_STOR
   const control = useMemo<ThemeControl>(() => ({ theme, resolved, setTheme: store.setPreference }), [theme, resolved, store]);
 
   const outer = useContext(LocaleContext);
+  const nested = useContext(ThemeControlContext) !== null;
   const outerShape = useContext(ControlShapeContext);
   const language = useDocumentLanguage();
   const given = locale ?? outer?.locale;
@@ -79,7 +80,7 @@ export const PaperProvider = ({ defaultTheme = "system", storageKey = THEME_STOR
   const value = useMemo<LocaleValue>(() => ({ locale: given, messages: words }), [given, words]);
 
   useIsomorphicLayoutEffect(() => {
-    if (!locale) return;
+    if (!locale || nested) return;
     const root = document.documentElement;
     const before = { lang: root.getAttribute("lang"), dir: root.getAttribute("dir") };
     const tag = normalizeLocale(locale);
@@ -91,7 +92,7 @@ export const PaperProvider = ({ defaultTheme = "system", storageKey = THEME_STOR
         else root.setAttribute(name, previous);
       }
     };
-  }, [locale]);
+  }, [locale, nested]);
 
   return (
     <ThemeControlContext.Provider value={control}>

@@ -1,17 +1,19 @@
 import { createRef, forwardRef, type AnchorHTMLAttributes } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { controlIconSize, controlSize } from "../primitives/control/Control.css";
 import { Floating } from "../primitives/float/Floating";
 import { Icon } from "../primitives/Icon";
 import { CONTROL_ICON, tokens } from "../tokens";
-import { IconButton } from "./IconButton";
+import { IconButton, type IconButtonProps } from "./IconButton";
+
+afterEach(cleanup);
 
 const glyph = <Icon><path d="M4 12h16" /></Icon>;
 
 describe("IconButton", () => {
-  it("[atoms.icon-button.axes] [atoms.contract.axes] opens exactly the axes of a square: as, accent, variant, size, shape, disabled, iconSize", () => {
+  it("[atoms.icon-button.axes] [atoms.contract.axes] opens exactly the axes of a square: as, accent, variant, selected, size, shape, disabled, iconSize", () => {
     // @ts-expect-error a square has no room for a spinner
     const loading = <IconButton aria-label="저장" loading>{glyph}</IconButton>;
     // @ts-expect-error a square is as wide as it is tall
@@ -20,8 +22,10 @@ describe("IconButton", () => {
     const font = <IconButton aria-label="저장" fontSize="label">{glyph}</IconButton>;
     // @ts-expect-error the name is the one thing an icon cannot say
     const nameless = <IconButton>{glyph}</IconButton>;
+    // @ts-expect-error selected needs a variant that has a selected look
+    const solid = <IconButton aria-label="저장" selected>{glyph}</IconButton>;
     const ok = <IconButton aria-label="저장" accent="error" variant="hairline" size="sm" shape="pill" disabled iconSize="caption">{glyph}</IconButton>;
-    expect([loading, full, font, nameless, ok]).toHaveLength(5);
+    expect([loading, full, font, nameless, solid, ok]).toHaveLength(6);
   });
 
   it("[atoms.button.badge] holds its badge inside the one element, and the name stays the label's", () => {
@@ -96,5 +100,46 @@ describe("IconButton", () => {
   it("[atoms.icon-button.axes] sets iconSize on the button for the Icon inside to read, over the size its control would give", () => {
     render(<IconButton aria-label="Large glyph" size="sm" iconSize="subheading"><Icon><path d="M2 2h4" /></Icon></IconButton>);
     expect(screen.getByRole("button", { name: "Large glyph" }).classList.contains(controlIconSize.subheading)).toBe(true);
+  });
+
+  it("[atoms.icon-button.selected] announces a selection with aria-pressed and data-selected on hairline, ghost and muted, as a Button does", () => {
+    render(
+      <>
+        <IconButton aria-label="켜짐" variant="ghost" selected>{glyph}</IconButton>
+        <IconButton aria-label="꺼짐" variant="muted" selected={false}>{glyph}</IconButton>
+        <IconButton aria-label="없음" variant="hairline">{glyph}</IconButton>
+      </>,
+    );
+    const on = screen.getByRole("button", { name: "켜짐" });
+    expect(on.getAttribute("aria-pressed")).toBe("true");
+    expect(on.getAttribute("data-selected")).toBe("true");
+    const off = screen.getByRole("button", { name: "꺼짐" });
+    expect(off.getAttribute("aria-pressed")).toBe("false");
+    expect(off.hasAttribute("data-selected")).toBe(false);
+    expect(screen.getByRole("button", { name: "없음" }).hasAttribute("aria-pressed")).toBe(false);
+  });
+
+  it("[atoms.icon-button.name] takes its name from aria-label or from aria-labelledby, one or the other", () => {
+    // @ts-expect-error one name or the other, not both
+    const both = <IconButton aria-label="저장" aria-labelledby="title">{glyph}</IconButton>;
+    expect(both).toBeTruthy();
+    render(<><span id="title">알림 열기</span><IconButton aria-labelledby="title">{glyph}</IconButton></>);
+    expect(screen.getByRole("button", { name: "알림 열기" })).toBeTruthy();
+  });
+
+  it("[atoms.icon-button.name] [atoms.names.dev-warning] warns once per mount in development when it has no name, and not when it has one", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      const view = render(<IconButton {...({ children: glyph } as unknown as IconButtonProps)} />);
+      view.rerender(<IconButton {...({ children: glyph, title: "again" } as unknown as IconButtonProps)} />);
+      expect(error).toHaveBeenCalledTimes(1);
+      expect(String(error.mock.calls[0]?.[0])).toContain("[paper-ui] IconButton needs an accessible name");
+      view.unmount();
+      error.mockClear();
+      render(<IconButton aria-label="저장">{glyph}</IconButton>);
+      expect(error).not.toHaveBeenCalled();
+    } finally {
+      error.mockRestore();
+    }
   });
 });

@@ -4,7 +4,7 @@ Calendar is the Component that chooses one date on a month grid, and DatePicker 
 
 | Component | Main props | Default | Responsibility |
 | --- | --- | --- | --- |
-| Calendar | value · defaultValue · onValueChange · min · max · isDateUnavailable · marked · size · shape · disabled · focusOnMount | size xs / shape rounded, no value | The month grid, paging, choosing a day, the keyboard. It puts on no face |
+| Calendar | value · defaultValue · onValueChange · min · max · isDateUnavailable · firstDayOfWeek · marked · size · shape · disabled · focusOnMount | size xs / shape rounded, no value | The month grid, paging, choosing a day, the keyboard. It puts on no face |
 | DatePicker | the value props of Calendar · placeholder · name · form · status · size · fontSize · shape · variant · fill · shadow · disabled · required | size md / shape rounded / hairline, empty | The button, the popup, focus back on close, the form value |
 | RangeCalendar | as Calendar, but the value is `{ start, end }` | size xs / shape rounded, no value | Two presses for start and end, one joined band, the preview. It puts on no face |
 | DateRangePicker | the value props of RangeCalendar · placeholder · startName · endName · form · the axes of DatePicker · required | as DatePicker | The button, the popup, closing and focus back at the end, two form values |
@@ -12,6 +12,12 @@ Calendar is the Component that chooses one date on a month grid, and DatePicker 
 ## Value
 
 A date is a `"YYYY-MM-DD"` string. `value` is controlled and `defaultValue` uncontrolled (`null` is an empty value), and choosing a day calls `onValueChange(value)` with a string of the same form. A string that cannot be read is read as no value, which includes a day the calendar does not have, such as `2026-02-31`, and a string with a time on it, such as `2026-11-20T10:00`. The chosen day takes a primary solid face, today takes one hairline and bold text with no face, and every other day is a faceless ghost. Cells outside the shown month stay empty. The month shown first is the value's, or today's when there is none.
+
+`firstDayOfWeek` (`"sun"`, `"mon"`, … `"sat"`; the vocabulary `WEEKDAYS`) is the day a week starts on. Left out, it follows the locale's first day (Sunday for `ko-KR`, Monday for `en-GB`); given, that day is the first column whatever the locale says, and the weekday headers and the grid move together. The column order follows the writing direction `dir` gives, so under RTL the first column still sits at the start side. DatePicker and DateRangePicker hand the value on to the calendar in their popup.
+
+Choosing the day that is already chosen does not call `onValueChange`: like the other value parts, a calendar reports only when the value changes. A range counts as the same value when both its start and its end are the same. DatePicker and DateRangePicker still close the popup and return focus to the button then, and the value stays.
+
+The weekday headers are in secondary ink. They are text you have to read to use the calendar, so they do not take the receding tertiary.
 
 Days outside `min` and `max` (the same strings) and days that `isDateUnavailable(date)` calls unavailable are drawn disabled and cannot be pressed. The previous and next buttons are disabled too on the side of a month that `min` or `max` shuts. The disabled look is the same disabled state as the other controls. `min` and `max` are only limits, so nothing between them is painted. A value outside them stays the value, but its day is not drawn as chosen, so keep the value inside the limits. A range wholly outside them keeps its band in RangeCalendar, drawn over the disabled days. A `min` after `max` is read as neither being set, and development builds report an error once.
 
@@ -36,6 +42,8 @@ The button writes the chosen day in the locale's medium date (`Intl.DateTimeForm
 The popup is a popover of [Floating](../primitives/float.md) (role dialog) holding the Calendar on a raised face. Choosing a day sets the value, calls `onValueChange`, closes the popup and returns focus to the button. Escape and a press outside close it without changing the value. `min`, `max`, `isDateUnavailable` and `marked` go to the Calendar. With `value` the app holds the value and the chosen day is told only through `onValueChange`.
 
 With `name`, a hidden input sends the ISO value with the form (`form` can attach it to another form), and the value is an empty string when there is none. A value that cannot be read is not written on the button and is not sent either (an empty string). A required empty DatePicker is a missing value to the form check, and the focus a browser points at goes to the button. `required` sits on the hidden input only, and the button carries no `aria-required` (a button role does not allow it). When the form resets it returns to `defaultValue`. With `disabled` it does not open and sends no value. Inside a [FormField](../primitives/field.md) it takes `id`, `disabled`, `required`, `aria-invalid`, `aria-describedby` and the status edge as Field does.
+
+When a reset returns the value to `defaultValue`, DatePicker calls `onValueChange(defaultValue)` once. A native input raises no event on reset, but DatePicker is a value part that has to tell the app its value. It does not call when nothing changes because the chosen value already is `defaultValue`, and when `value` is given the app holds the value and a reset leaves it alone. DateRangePicker is the same.
 
 `status`, `size`, `fontSize`, `shape`, `variant`, `fill` and `shadow` are the same axes as in Field and Select and mean the same. `ref` goes to the button, and `className`, `style` and `data-testid` to the input frame (the outer element). The width fills the parent, so the app decides it.
 

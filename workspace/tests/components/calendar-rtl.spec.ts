@@ -32,3 +32,15 @@ test("[components.calendar.keyboard] turns the left and right arrows around insi
   await page.keyboard.press("ArrowLeft");
   await expect(grid.getByRole("button", { name: /12월 6일|December 6,/ })).toBeFocused();
 });
+
+test("[components.calendar.first-day] puts the chosen first weekday in the first column at the start side under ltr and rtl", async ({ page }) => {
+  await openPlayground(page, "calendar", "Calendar");
+  await chooseProp(page, "firstDayOfWeek", "mon");
+  const heads = page.getByRole("grid").locator("thead th");
+  await expect(heads.first()).toHaveText(/Mon|월/);
+  const edge = async (index: number) => (await heads.nth(index).boundingBox())!.x;
+  expect(await edge(0)).toBeLessThan(await edge(6));
+  await page.getByRole("radiogroup", { name: "미리보기 방향", exact: true }).getByRole("radio", { name: "RTL", exact: true }).click();
+  await expect(heads.first()).toHaveText(/Mon|월/);
+  expect(await edge(0)).toBeGreaterThan(await edge(6));
+});

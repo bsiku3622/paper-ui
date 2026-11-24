@@ -28,7 +28,7 @@ Atom과 호출자 말고는 아무도 Press에 닿지 않습니다. 부품에 pr
 | --- | --- | --- | --- | --- |
 | Element | 1차 | Box | — | [Element](element.md) |
 | Content | 1차 | Text · Icon | — | [Content](content.md) |
-| A11y | 1차 | FocusScope · VisuallyHidden · Portal · LiveRegion | useFocusRing · useFocusWithin (함수 announce · clearAnnouncements) | [A11y](a11y.md) |
+| A11y | 1차 | FocusScope · VisuallyHidden · Scroll · Portal · LiveRegion | useFocusRing · useFocusWithin · useOverflowing (함수 announce · clearAnnouncements) | [A11y](a11y.md) |
 | Paint | 2차 | Surface · Paint | — (class 함수 surfaceClass · paintClass, class 지도 elevation · reveal · revealAfter) | [Paint](paint.md) |
 | Control | 2차 | Control | — (class 함수 controlClass) | [Control](control.md) |
 | Press | 2차 | Pressable · FileTrigger | usePressable | [Press](press.md) |
@@ -40,13 +40,13 @@ Atom과 호출자 말고는 아무도 Press에 닿지 않습니다. 부품에 pr
 | Layout | 2차 | Stack · Inline · Grid | — | [Layout](layout.md) |
 | 합성 도구 (분류 밖) | — | — | mergeProps · mergeRefs · composeEventHandlers | [합성 도구](#합성-도구) |
 
-`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, 합성 도구와 `announce` · `clearAnnouncements`는 컴포넌트가 아니라서 위 열두 분류 밖에 따로 둡니다. 합계 23개입니다.
+`Draggable.Handle`은 Draggable의 anatomy라 따로 세지 않고, 합성 도구와 `announce` · `clearAnnouncements`는 컴포넌트가 아니라서 위 열두 분류 밖에 따로 둡니다. 합계 24개입니다.
 <!-- /generated:inventory.primitives -->
 
 ## 공통 계약
 
 [contract:primitives.polymorphic.default-tags]: #
-`as`로 렌더 대상을 고르는 것은 <!-- generated:polymorphic --><!-- 이 블록은 생성됩니다 — pnpm docs:sync -->Box · Surface · Paint · Control · Stack · Inline · Grid · Text · VisuallyHidden · Pressable · FileTrigger · Selectable · SelectableGroup · SelectableGroup.Item · Floating.Trigger · Floating.Content · Floating.Close · Draggable · Draggable.Handle · Droppable · FileDrop · RovingFocus · RovingFocus.Item · Button · IconButton · Link · Sidebar.Item · Dialog.Trigger · Dialog.Close입니다. native props와 ref는 같은 요소로 전달합니다.<!-- /generated:polymorphic --> Pressable의 `as`에는 부품도 올 수 있습니다(`<Pressable as={Selectable}>`). 부품(Pressable · Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · RovingFocus.Item · Draggable · Draggable.Handle · Droppable)과 VisuallyHidden도 `as`를 받고, 기본 태그는 Pressable · Selectable · Floating.Trigger · Floating.Close · Draggable.Handle · RovingFocus.Item이 button, Draggable과 Droppable이 div, VisuallyHidden이 span입니다. Icon도 SVG ref와 native SVG props를 전달합니다. 어느 것도 중첩 wrapper를 더하지 않습니다. 부품의 `as`는 모두 같은 규칙으로 `disabled`를 대상에 옮깁니다(`internal/render-target.ts`의 `targetProps`가 유일한 투영입니다).
+`as`로 렌더 대상을 고르는 것은 <!-- generated:polymorphic --><!-- 이 블록은 생성됩니다 — pnpm docs:sync -->Box · Surface · Paint · Control · Stack · Inline · Grid · Text · VisuallyHidden · Scroll · Pressable · FileTrigger · Selectable · SelectableGroup · SelectableGroup.Item · Floating.Trigger · Floating.Content · Floating.Close · Draggable · Draggable.Handle · Droppable · FileDrop · RovingFocus · RovingFocus.Item · Button · IconButton · Link · Sidebar.Item · Dialog.Trigger · Dialog.Close입니다. native props와 ref는 같은 요소로 전달합니다.<!-- /generated:polymorphic --> Pressable의 `as`에는 부품도 올 수 있습니다(`<Pressable as={Selectable}>`). 부품(Pressable · Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · RovingFocus.Item · Draggable · Draggable.Handle · Droppable)과 VisuallyHidden도 `as`를 받고, 기본 태그는 Pressable · Selectable · Floating.Trigger · Floating.Close · Draggable.Handle · RovingFocus.Item이 button, Draggable과 Droppable이 div, VisuallyHidden이 span입니다. Icon도 SVG ref와 native SVG props를 전달합니다. 어느 것도 중첩 wrapper를 더하지 않습니다. 부품의 `as`는 모두 같은 규칙으로 `disabled`를 대상에 옮깁니다(`internal/render-target.ts`의 `targetProps`가 유일한 투영입니다).
 
 [contract:primitives.target.projection]: #
 대상은 두 종류입니다. **control**은 입력을 받는 대상(Pressable · FileTrigger · Selectable · Floating.Trigger · Floating.Close · Draggable · Draggable.Handle · Droppable · RovingFocus.Item)이고, **region**은 자리만 차지하는 대상(VisuallyHidden · FileDrop)입니다. 비활성은 모든 경우 `data-disabled`를 달아 같은 selector로 스타일되고, 나머지는 대상이 무엇이냐에 따라 갈립니다.
@@ -127,6 +127,9 @@ DOM에 닿는 hook은 `{ <부분>Props, ...상태 }` 한 꼴로 돌려줍니다.
 [contract:primitives.hooks.naming]: #
 이름도 한 규칙을 따릅니다. 입력에는 `is` · `should`를 붙이지 않고(`disabled` · `selected` · `flip` · `focusable` · `textInput` · `cancelOnPointerExit` · `closeOnInteractOutside`), 출력은 `is*`입니다(`isActive` · `isSelected` · `isOpen` · `isFocusVisible` · `isDragging` · `isDropTarget`). 제어 상태는 `x` · `defaultX` · `onXChange` 셋이 한 벌입니다. 공개 hook마다 `XOptions`와 `XResult`가 있고(옵션을 받지 않는 `useFloatingContext`는 `useFloating`의 `FloatingResult`를 돌려줍니다), `XState`는 children 함수가 받는 읽기 전용 스냅샷의 이름입니다. press · drop · drag · 포커스 이벤트의 타입(`PressEvent` · `DropEvent` · `TransferDragEvent` · `Placement` …)도 Paper가 선언해 `@studio-baeks/paper-ui`에서 내보냅니다.
 
+[contract:primitives.naming.is-date-unavailable]: #
+이 규칙의 예외가 하나 있습니다. Calendar · RangeCalendar · DatePicker · DateRangePicker는 입력 prop을 `isDateUnavailable`이라는 이름으로 내보냅니다. React Aria가 정한 이름을 그대로 받은 것이고, 이미 발행된 이름이라 바꾸면 깨지므로 예외로 둡니다. 이 네 컴포넌트 밖에서 `is`로 시작하는 입력 prop은 없습니다.
+
 ## 상태 속성
 
 [contract:primitives.state.attributes]: #
@@ -150,6 +153,9 @@ DOM에 닿는 hook은 `{ <부분>Props, ...상태 }` 한 꼴로 돌려줍니다.
 [contract:primitives.state.active-not-pressed]: #
 눌리는 동안의 순간 상태는 `active`입니다. `pressed`는 선택을 알리는 `aria-pressed`만 뜻하므로 같은 요소에서 두 뜻이 겹치지 않습니다. hover는 CSS이고 attribute로 내보내지 않습니다.
 
+[contract:primitives.state.controlled-switch]: #
+제어 상태(`value` · `defaultValue`)는 컴포넌트가 사는 동안 한쪽으로 정해야 합니다. `value`가 `undefined`에서 값으로, 또는 값에서 `undefined`로 바뀌면 개발 중에 컴포넌트 인스턴스마다 한 번 오류가 남고(둘 중 어느 prop이 틀렸다고 가리키지 않습니다), 배포 빌드는 아무것도 하지 않습니다. `null`은 값이므로 제어입니다. 오류와 별개로 동작은 그대로입니다 — `value`가 다시 `undefined`가 되면 SegmentControl은 제어 중에 보이던 값이 아니라 자기 상태로 돌아가고, 그 상태는 `defaultValue`에서 시작해 제어되지 않던 동안의 선택만 쌓인 값입니다.
+
 ## 테마와 언어
 
 하위 트리 하나의 테마는 Surface의 `theme` 축이 정합니다. `light` · `dark`는 고정이고 `inverse`는 주변의 반대라, 밝은 화면 위의 어두운 판이나 어두운 화면 위의 밝은 판을 만듭니다. 별도 노드 없이 그 Surface 자신에 걸리고, 판(canvas)이 늘 깔리며, Portal로 그려지는 Floating도 열린 자리의 테마를 유지합니다([Paint](paint.md#surface--면)). 앱 전체의 테마는 `PaperProvider`가 `<html data-pui-theme>`에 걸어 저장하고, `useTheme` · `useResolvedTheme`이 그것을 읽습니다. 저장과 부팅 스크립트, hook의 규칙은 [Theming](../get-started/theming.md)에 있습니다.
@@ -163,7 +169,7 @@ locale은 Provider의 `locale`, 없으면 `<html lang>`, 그것도 없으면 `en
 문구 목록은 `PaperMessages`(`clear` · `showPassword` · `loading` · `close` · `noticeInfo` · `noticeSuccess` · `noticeWarning` · `noticeError` · `pagerLabel` · `pagerPrevious` · `pagerNext` · `pagerPage` · `avatarMore` · `confirmConfirm` · `confirmCancel` · `confirmFailed` · `toastRegion` · `toastDismiss`)이고 영어와 한국어 목록이 있습니다. locale의 언어 subtag(첫 대시나 밑줄 앞)로 목록을 고르고, 없는 언어는 영어입니다. Provider의 `messages`는 키마다 목록 위에 덮입니다. Atom이 스스로 말하는 문구는 모두 prop이고 이 목록이 그 기본값이며, 개발자 오류는 늘 영어입니다.
 
 [contract:primitives.locale.document]: #
-`<html lang>`과 `<html dir>`은 Provider에 `locale`을 줄 때만 씁니다. `dir`은 그 언어의 쓰는 방향(`ar` · `fa` · `he` · `ur` · `ps` · `sd` · `ckb` · `dv` · `yi`는 `rtl`, 나머지는 `ltr`)이고, Provider가 사라지면 쓰기 전의 값으로 돌아갑니다. `locale`을 주지 않으면 두 속성을 건드리지 않습니다.
+`<html lang>`과 `<html dir>`은 다른 Provider 안에 있지 않은 가장 바깥 Provider에 `locale`을 줄 때만 씁니다. `dir`은 그 언어의 쓰는 방향(`ar` · `fa` · `he` · `ur` · `ps` · `sd` · `ckb` · `dv` · `yi`는 `rtl`, 나머지는 `ltr`)이고, Provider가 사라지면 쓰기 전의 값으로 돌아갑니다. `locale`을 주지 않으면 두 속성을 건드리지 않습니다. 안쪽 Provider의 `locale`은 그 하위 트리의 문구와 서식(React Aria의 날짜·숫자·방향키 배치 포함)만 바꾸고 문서의 두 속성은 건드리지 않으며, 래퍼 요소도 만들지 않습니다. 바깥 Provider가 `locale`을 주지 않았으면 그 안쪽 Provider도 쓰지 않습니다. 쓰는 방향은 문서 하나에 하나라서 안쪽의 `locale="ar"`는 글을 아랍어로 말하게 할 뿐 하위 트리를 오른쪽에서 왼쪽으로 뒤집지 않습니다. 하위 트리 하나를 RTL로 그리려면 그 자리에 `dir="rtl"`을 직접 줍니다. 안쪽의 RTL `locale`만 주고 `dir="rtl"`을 주지 않으면 React Aria의 방향키 배치(Calendar · Tabs · Slider)만 뒤집혀 왼쪽에서 오른쪽으로 그려진 화면과 어긋날 수 있으니 둘을 함께 주세요.
 
 ## 합성 도구
 
@@ -189,7 +195,7 @@ const { focusProps } = useFocusRing();
 `mergeRefs(...refs)`는 callback ref와 object ref를 한 callback으로 모아 같은 DOM에 연결합니다. 부를 때마다 새 callback을 돌려주므로(ref가 둘 이상인 `mergeProps`도 같습니다), 결과를 `ref`에 넘길 때는 `useMemo`나 `useCallback`으로 감싸 렌더마다 ref가 떼어졌다 붙지 않게 합니다. 해제될 때 callback ref는 null로 호출되고, cleanup을 돌려준 callback ref는 null 대신 그 cleanup이 실행됩니다.
 
 [contract:primitives.composition.compose-handlers]: #
-`composeEventHandlers(caller, internal)`은 caller와 내부 동작을 잇는 유일한 규칙입니다. caller가 먼저 실행되고, `defaultPrevented`를 가진 취소할 수 있는 이벤트에서 caller가 preventDefault했을 때만 internal을 건너뜁니다. Selectable의 `onClick`은 `onSelectedChange`보다 먼저 실행되고 `preventDefault()`를 부르면 선택이 바뀌지 않으며, Floating.Trigger와 Close의 `onClick`도 열기·닫기보다 먼저 실행되어 같은 규칙으로 취소됩니다. RovingFocus.Item과 SelectableGroup.Item의 `onFocus` · `onKeyDown`도 이 규칙을 씁니다. PressEvent는 취소할 수 없는 알림이라 `onPress`에는 취소가 없고, 취소는 `onClick`에서 합니다. Focus 이벤트의 preventDefault는 브라우저의 실제 focus 이동을 취소하지 않습니다. 그래서 입력 Atom(Field · Textarea · Select · Checkbox · Radio · Switch)의 `onFocus` · `onBlur`도 caller가 먼저 실행되고, 그 뒤의 포커스 판정은 이미 일어난 이동을 적는 일이라 preventDefault로 건너뛰지 않습니다. Field의 `onChange`도 caller가 먼저 실행되고, 지우기 버튼을 정하는 값은 caller가 남긴 값입니다.
+`composeEventHandlers(caller, internal)`은 caller와 내부 동작을 잇는 유일한 규칙입니다. caller가 먼저 실행되고, caller가 돌아온 뒤 이벤트의 `defaultPrevented`가 참이면 internal을 건너뜁니다. caller가 preventDefault한 경우뿐 아니라 이벤트가 이미 취소된 채 도착한 경우(앞선 handler가 취소한 경우)도 같고, 취소할 수 없는 이벤트는 `defaultPrevented`가 늘 거짓이라 internal이 늘 실행됩니다. Selectable의 `onClick`은 `onSelectedChange`보다 먼저 실행되고 `preventDefault()`를 부르면 선택이 바뀌지 않으며, Floating.Trigger와 Close의 `onClick`도 열기·닫기보다 먼저 실행되어 같은 규칙으로 취소됩니다. RovingFocus.Item과 SelectableGroup.Item의 `onFocus` · `onKeyDown`도 이 규칙을 씁니다. PressEvent는 취소할 수 없는 알림이라 `onPress`에는 취소가 없고, 취소는 `onClick`에서 합니다. Focus 이벤트의 preventDefault는 브라우저의 실제 focus 이동을 취소하지 않습니다. 그래서 입력 Atom(Field · Textarea · Select · Checkbox · Radio · Switch)의 `onFocus` · `onBlur`도 caller가 먼저 실행되고, 그 뒤의 포커스 판정은 이미 일어난 이동을 적는 일이라 preventDefault로 건너뛰지 않습니다. Field의 `onChange`도 caller가 먼저 실행되고, 지우기 버튼을 정하는 값은 caller가 남긴 값입니다.
 
 ## 패키지가 멈추는 곳
 

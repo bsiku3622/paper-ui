@@ -42,8 +42,8 @@ Avatar · Stat · DescriptionList에는 키보드로 닿는 곳이 없어서 표
 
 | 부품 | 이름의 자리 | 막는 방식 | 계약 |
 |---|---|---|---|
-| IconButton | `aria-label` | 필수 prop(타입) | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
-| Progress | `aria-label` | 필수 prop(타입). 곁에 보이는 글이 있어도 같은 글을 줍니다 | [Progress](../atoms/README.md#progress) |
+| IconButton | `aria-label` 또는 `aria-labelledby` | 둘 중 하나가 필수(타입). 이름 없이 마운트되면 개발 중에 오류를 냅니다 | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
+| Progress | `aria-label` 또는 `aria-labelledby` | 둘 중 하나가 필수(타입). 곁에 보이는 글이 있으면 그 글을 가리키거나 같은 글을 줍니다. 이름 없이 마운트되면 개발 중에 오류를 냅니다 | [Progress](../atoms/README.md#progress) |
 | Sidebar | `label` | 필수 prop(타입). `<nav>`의 이름이 됩니다 | [Sidebar](../components/sidebar.md) |
 | Sidebar.Group | 제목 | 접을 수 있는 Group이 제목 없이 쓰이면 개발 중에 오류를 냅니다 | [Sidebar](../components/sidebar.md) |
 | Dialog | `title` | 필수 prop(타입). 모달의 이름(`aria-labelledby`)이 됩니다 | [Dialog](../components/dialog.md#이름) |

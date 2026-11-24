@@ -174,7 +174,7 @@ export const App = () => (
 ```
 
 [contract:install.provider.settings]: #
-`PaperProvider`가 고르는 설정은 테마, 언어(`locale`), 문구(`messages`), 컨트롤 모서리 단계(`controlShape`)입니다. `controlShape`는 [Shape](../foundations/shape.md)에 있습니다. `defaultTheme`으로 `light`·`dark`·`system`(기본) 중 하나를 주고, `system`이면 OS 설정(`prefers-color-scheme`)을 따라갑니다. 사용자가 고른 값은 localStorage의 `storageKey`(기본 `pui-theme`)에 남아 다음 방문에 이기고, `storageKey={null}`이면 저장하지 않습니다. 첫 화면 전에 적용하는 부팅 스크립트와 저장 규칙은 [Theming](theming.md)에 있습니다. `locale`은 Atom이 스스로 말하는 문구의 언어를 정하고, 줄 때만 `<html lang>`과 `<html dir>`에 씁니다. 주지 않으면 `<html lang>`을 읽을 뿐 `<html>`을 건드리지 않습니다([테마와 언어](../primitives/README.md#테마와-언어)).
+`PaperProvider`가 고르는 설정은 테마, 언어(`locale`), 문구(`messages`), 컨트롤 모서리 단계(`controlShape`)입니다. `controlShape`는 [Shape](../foundations/shape.md)에 있습니다. `defaultTheme`으로 `light`·`dark`·`system`(기본) 중 하나를 주고, `system`이면 OS 설정(`prefers-color-scheme`)을 따라갑니다. 사용자가 고른 값은 localStorage의 `storageKey`(기본 `pui-theme`)에 남아 다음 방문에 이기고, `storageKey={null}`이면 저장하지 않습니다. 첫 화면 전에 적용하는 부팅 스크립트와 저장 규칙은 [Theming](theming.md)에 있습니다. `locale`은 Atom이 스스로 말하는 문구의 언어를 정하고, 가장 바깥 Provider가 줄 때만 `<html lang>`과 `<html dir>`에 씁니다. 주지 않으면 `<html lang>`을 읽을 뿐 `<html>`을 건드리지 않습니다([테마와 언어](../primitives/README.md#테마와-언어)).
 
 [contract:install.provider.source-overrides]: #
 문서 전체의 값은 `PaperProvider`에서 바꿉니다. 그 위에 지은 역할이 모두 따라오고, 안쪽 Provider의 값이 바깥 값을 이깁니다. 페이지가 뜬 뒤에 쓰이므로, 서버에서 그리는 앱은 같은 값을 스타일시트에 둡니다.

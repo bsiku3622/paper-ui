@@ -181,6 +181,31 @@ describe("the root attribute", () => {
   });
 });
 
+describe("an attribute written before the Provider attaches", () => {
+  it("[foundations.theme.server-write] stays when it matches the Provider's defaultTheme, and is rewritten when it does not", () => {
+    mockMedia(false);
+    root.setAttribute(THEME_ATTRIBUTE, "dark");
+    const matching = render(<PaperProvider storageKey={null} defaultTheme="dark"><span /></PaperProvider>);
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("dark");
+    matching.unmount();
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("dark");
+    render(<PaperProvider storageKey={null} defaultTheme="light"><span /></PaperProvider>);
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("light");
+  });
+
+  it("[foundations.theme.server-write] lets the stored choice beat both the attribute and defaultTheme, and lets `system` follow the OS", () => {
+    mockMedia(false);
+    localStorage.setItem("pui-theme", "light");
+    root.setAttribute(THEME_ATTRIBUTE, "dark");
+    const stored = render(<PaperProvider defaultTheme="dark"><span /></PaperProvider>);
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("light");
+    stored.unmount();
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("dark");
+    render(<PaperProvider storageKey={null} defaultTheme="system"><span /></PaperProvider>);
+    expect(root.getAttribute(THEME_ATTRIBUTE)).toBe("light");
+  });
+});
+
 describe("useResolvedTheme", () => {
   it("[foundations.theme.one-store] outside a Provider reads <html>, and follows its changes", async () => {
     mockMedia(false);
@@ -369,6 +394,34 @@ describe("locale", () => {
     expect([root.getAttribute("lang"), root.hasAttribute("dir")]).toEqual(["ja", false]);
   });
 
+  it("[primitives.locale.document] lets only the outermost Provider write <html lang> and <html dir>, and an inner locale speaks for its subtree alone", () => {
+    mockMedia(false);
+    const view = render(
+      <PaperProvider storageKey={null} locale="ko">
+        <PaperProvider storageKey={null} locale="ar" messages={{ clear: "مسح" }}><Probe /></PaperProvider>
+      </PaperProvider>,
+    );
+    expect([root.getAttribute("lang"), root.getAttribute("dir")]).toEqual(["ko", "ltr"]);
+    expect(probe()).toContain("ar|مسح");
+    view.rerender(
+      <PaperProvider storageKey={null} locale="ko">
+        <PaperProvider storageKey={null} locale="he"><Probe /></PaperProvider>
+      </PaperProvider>,
+    );
+    expect([root.getAttribute("lang"), root.getAttribute("dir")]).toEqual(["ko", "ltr"]);
+    expect(probe()).toContain("he|");
+    view.unmount();
+    expect([root.hasAttribute("lang"), root.hasAttribute("dir")]).toEqual([false, false]);
+    root.setAttribute("lang", "ja");
+    render(
+      <PaperProvider storageKey={null}>
+        <PaperProvider storageKey={null} locale="ar"><Probe /></PaperProvider>
+      </PaperProvider>,
+    );
+    expect([root.getAttribute("lang"), root.hasAttribute("dir")]).toEqual(["ja", false]);
+    expect(probe()).toContain("ar|");
+  });
+
   it("[primitives.locale.document] survives StrictMode's second mount", () => {
     mockMedia(false);
     const view = render(<StrictMode><PaperProvider storageKey={null} locale="he"><Probe /></PaperProvider></StrictMode>);
@@ -418,6 +471,16 @@ describe("the sources a Provider is given", () => {
     mockMedia(false);
     render(<PaperProvider storageKey={null} shape={{ radius: { control: { md: "1px" } } }}><PaperProvider storageKey={null} shape={{ radius: { control: { md: "2px" } } }}><span /></PaperProvider></PaperProvider>);
     expect([...document.head.querySelectorAll("style[data-pui-overrides]")].map((style) => style.textContent)).toEqual([":root{--pui-shape-radius-control-md:1px}", ":root{--pui-shape-radius-control-md:2px}"]);
+  });
+
+  it("[foundations.theme.boot-required-for-overrides] writes colour overrides under the theme attribute, and the rule exists only after the Provider mounts", () => {
+    mockMedia(false);
+    const rules = () => [...document.head.querySelectorAll("style[data-pui-overrides]")].map((style) => style.textContent ?? "");
+    expect(rules()).toEqual([]);
+    render(<PaperProvider storageKey={null} color={{ dark: { bg: { canvas: "red" } } }}><span /></PaperProvider>);
+    const [rule] = rules();
+    expect(rule).toContain('[data-pui-theme="dark"]');
+    expect(rule).not.toMatch(/^:root\{/);
   });
 
   it("[install.provider.source-overrides] draws the same markup on the server and writes nothing there", () => {

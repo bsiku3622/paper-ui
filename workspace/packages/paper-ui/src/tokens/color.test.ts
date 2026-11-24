@@ -382,6 +382,19 @@ describe("what the Color page says", () => {
     expect(Object.keys(OPACITY_ROLES)).toEqual(["disabled", "subdued"]);
   });
 
+  it("[foundations.color.selected-equals-active-light] gives light selected and active the same alpha step, and dark two different ones", () => {
+    expect(COLOR_SELECTION.light.interaction.selected).toBe("alpha15.neutral.950");
+    expect(COLOR_SELECTION.light.interaction.active).toBe(COLOR_SELECTION.light.interaction.selected);
+    expect(COLOR_SELECTION.dark.interaction.selected).toBe("alpha10.neutral.0");
+    expect(COLOR_SELECTION.dark.interaction.active).toBe("alpha15.neutral.0");
+  });
+
+  it("[foundations.color.receding-captions] sets the Sidebar.Group title and the Select.Group label in tertiary ink on purpose", () => {
+    const source = (file: string) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), file), "utf8");
+    expect(source("../components/Sidebar.tsx")).toMatch(/ink="tertiary"[\s\S]{0,120}?sidebarGroupTitle/);
+    expect(source("../atoms/Select.tsx")).toMatch(/ink="tertiary"[\s\S]{0,120}?selectGroupLabel/);
+  });
+
   it("[foundations.color.control-track] keeps the track of a control apart from the page's surfaces", () => {
     expect(Object.keys(COLOR_VALUES.bg)).not.toContain("track");
     expect(SURFACE_FILLS).not.toContain("track");

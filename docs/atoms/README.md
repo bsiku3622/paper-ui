@@ -18,7 +18,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | `status` (입력) | info · success · warning · error, 생략하면 중립. Field · Textarea · Select가 같은 축을 씀 | Color accent `ink` 경계 |
 | `status` (선택 표식) | error만(`ChoiceStatus`), 생략하면 중립. Checkbox · Radio · Switch · Slider가 같은 축을 씀 | Color accent `error.ink` 테 |
 | `fill` | raised · canvas · sunken. Button · IconButton · Badge는 hairline · dashed · ghost · muted에서만 받고 안 주면 투명, Field · Textarea · Select는 안 주면 `control.field` 흰 면 | Color [Surface](../foundations/color.md) 면 — 다크에서 sunken은 canvas와 같은 단계 |
-| `shadow` | boolean. 면이 있을 때만 받음. Field · Textarea · Select는 생략하면 그림자가 없고 `true`면 제자리 그림자를 얹음 | Layout [resting 깊이](../foundations/layout.md#elevation--위치와-쌓임과-그림자는-한-단위다) |
+| `shadow` | boolean. 면이 있을 때만 받음. Field · Textarea · Select는 생략하면 그림자가 없고 `true`면 제자리 그림자를 얹음. 다크에서는 바탕 위 첫 면의 제자리 그림자가 아무것도 그리지 않으므로(Layout의 결정), Playground의 다크 미리보기에서 `shadow` 스위치는 변화를 보이지 않음 | Layout [resting 깊이](../foundations/layout.md#elevation--위치와-쌓임과-그림자는-한-단위다) |
 | `shape` | sharp · small · rounded · pill. 누르는 것(Button · IconButton)과 고르는 줄(SegmentControl), Badge는 기본 pill이고, 값을 받는 틀(Field · Select · Textarea)은 기본 rounded. 앱 전체의 기본은 `PaperProvider`의 `controlShape`. pill 틀은 값과 화살표를 Button과 같은 넓은 inset에 두고, Textarea에는 pill이 없음 | Shape `radius.small` · `radius.control` · `radius.pill`, [네 단계와 pill inset](../foundations/shape.md#radius) |
 | `fontSize` | `label` · `caption` · `body` (`CONTROL_FONT_SIZES`) | Typography — 글자 크기만 바꾸는 탈출구. 컨트롤 상자가 담을 수 있는 역할만 받음 |
 
@@ -35,7 +35,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | Atom | 고유 축 | 기본값·동작 |
 | --- | --- | --- |
 | Button | as · accent · variant · fill · shadow · size · fontSize · strong · shape · selected · disabled · loading · loadingLabel · fullWidth · gap · align · justify · badge | button / primary / solid / md / pill, type=button. 글자는 variant와 무관하게 `button` preset. selected는 hairline · ghost · muted에서 aria-pressed(앵커에서는 aria-current)와 선택된 면. loading은 spinner·aria-busy, 포커스는 유지하고 누름과 제출만 막음 |
-| IconButton | as · accent · variant · fill · shadow · size · shape · disabled · iconSize · badge · 필수 aria-label · 단일 children | 정사각형, 높이가 변. 안의 Icon은 iconSize를 주지 않으면 컨트롤 높이를 따름. loading · fullWidth · fontSize는 없음 |
+| IconButton | as · accent · variant · fill · shadow · size · shape · disabled · selected · iconSize · badge · `aria-label` 또는 `aria-labelledby` 중 하나 · 단일 children | 정사각형, 높이가 변. 안의 Icon은 iconSize를 주지 않으면 컨트롤 높이를 따름. loading · fullWidth · fontSize는 없음 |
 | Field | status · size · variant · fill · shadow · fontSize · shape · numeric · textAlign · gap · leading / trailing · clearable · clearLabel · showPasswordToggle · showPasswordLabel · onClear | 중립 / md / hairline / 흰 면(`control.field`) / rounded, type=text. wrapper가 면·높이·상태·포커스를 소유. 지우기와 보기 버튼의 이름은 locale 문구이고 label prop으로 바꿈. 브라우저의 search 취소 ×와 Edge 비밀번호 보기 장치는 Field가 소유해 숨기고, number 증감·date 선택 장치는 브라우저에 남음 |
 | Textarea | status · size · variant · fill · shadow · fontSize · shape · rows · native textarea props | 중립 / md / hairline / 흰 면(`control.field`), 기본 4줄. rows가 높이를 정하고(최소 높이 없음) 한 줄 = 같은 size Field, 세로 resize. pill 없음 |
 | Select | status · size · variant · fill · shadow · fontSize · shape · children · native select props | 중립 / md / hairline / 흰 면(`control.field`) / rounded. 버튼(combobox)이 값을 보이고 Paper가 그린 목록(listbox)이 열림. Option·Group, multiple 없음. 폼과 ref는 보이지 않는 native select. 화살표는 trailing Icon. className · style · data-testid는 wrapper |
@@ -49,14 +49,40 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | Link | as(`a` · `button` · 앵커를 그리는 컴포넌트) · underline(always · hover) · native anchor props | a, `interaction.link` 잉크, 늘 밑줄(`always`), 단독 링크는 hover 때만(`hover`). 라우터의 Link는 `as`로 받음 |
 | Marker | native 속성 · ref | mark. 칠은 `marker.fill`, 글자는 `marker.ink`이고 글자의 크기와 굵기는 둘러싼 글자를 따름 |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props, SegmentControl.Item은 value · disabled | track / md / pill. `role=radiogroup`이고 높이는 컨트롤 높이. track은 칸이 트랙 안쪽으로 inset xs에 앉고, outline은 칸이 틀 안을 채우며 칸 사이에 같은 선을 그음. underline은 면 없이 묶음 아래 선 위로 고른 칸의 막대가 미끄러짐. 고르지 않은 칸의 글자는 읽어야 할 선택지라 `ink.secondary`, 고른 칸은 `ink.primary`. 글자가 폭을 정하고, fullWidth면 칸이 폭을 같게 나눔 |
-| Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 ~ 100. input type=range. 막대는 Switch 트랙과 같은 높이, 손잡이는 지름이 막대 높이인 원(`control.thumb` 면에 primary solid 테). 끌기와 키보드는 native |
-| Progress | accent · variant(track · line) · size · value · max · 필수 aria-label · native progress props | primary / track / md. native `progress`, `max`는 native처럼 1. 막대는 같은 size의 Slider 트랙과 같은 높이이고, `line`은 size를 읽지 않는 얇은 줄. 값이 없으면 막대 전체가 맥동하는 미정 진행. 홈은 `control.track`, 채움은 accent의 solid 면 |
+| Slider | status · size · value · defaultValue · min · max · origin · onValueCommit · native input props | md, 0 ~ 100. input type=range. 막대는 Switch 트랙과 같은 높이, 손잡이는 지름이 막대 높이인 원(`control.thumb` 면에 primary solid 테). 끌기와 키보드는 native |
+| Progress | accent · variant(track · line) · size · value · max · `aria-label` 또는 `aria-labelledby` 중 하나 · native progress props | primary / track / md. native `progress`, `max`는 native처럼 1. 막대는 같은 size의 Slider 트랙과 같은 높이이고, `line`은 size를 읽지 않는 얇은 줄. 값이 없으면 막대 전체가 맥동하는 미정 진행. 홈은 `control.track`, 채움은 accent의 solid 면 |
 
 [contract:atoms.select.anatomy]: #
 Select.Option과 Select.Group은 Select의 anatomy라 따로 세지 않습니다. 이 둘은 `Select.Option` · `Select.Group` 하나의 경로로만 쓰고, 따로 export하지 않습니다. SegmentControl.Item도 같습니다. 각 Atom의 치수가 어디서 나오는지는 [Shape](../foundations/shape.md#recipe--컴포넌트-anatomy)의 recipe 표에 있습니다.
 
+[contract:atoms.divider.decorative]: #
+Divider는 늘 구분선(`separator`)으로 읽힙니다. 장식이라 읽히지 않아야 하는 선은 `role="none"`을 `...rest`로 넘겨 만듭니다.
+
 [contract:atoms.divider.orientation-level]: #
 Divider의 `orientation`은 선의 방향을 고르고 `aria-orientation`으로 그대로 전달됩니다. `level`은 선의 색을 고릅니다. 세로 선은 폭이 0인 hr이라 flex나 grid 부모(높이가 있는 줄) 안에서만 줄 높이로 늘어나고, 흐름 안에 그냥 두면 높이가 0이라 보이지 않습니다.
+
+## 값과 이름
+
+[contract:atoms.values.change-names]: #
+
+| 이름 | 쓰는 곳 | 받는 것 |
+| --- | --- | --- |
+| `onChange(event)` | native DOM 컨트롤 — Slider · Field · Textarea · Select · Checkbox · Radio · Switch | native 이벤트. 값은 `event.currentTarget.value`(Checkbox · Radio · Switch는 `checked`)에서 읽음 |
+| `onValueChange(value)` | 상태를 쥔 컨트롤 — SegmentControl · Tabs(`string`), Calendar · DatePicker(`string \| null`), RangeCalendar · DateRangePicker(범위 \| null) | 값 자체 |
+| `onSelectedChange(selected)` | Selectable · `as={Selectable}`로 그린 Button | `boolean` |
+| `onSort()` | Table 머리글 | 인자 없음 — 정렬 방향은 호출자가 `sort`로 돌려줌 |
+| `onOpenChange(open)` | Floating · Panel 같은 열고 닫는 것 | `boolean` |
+
+`onChange`는 native DOM 컨트롤에만 쓰는 이름입니다(2026-09-14 결정). 상태 컨트롤에는 `onChange`가 없어서 이벤트를 기대할 일이 없고, 값은 늘 인자로 옵니다. Slider는 끌기를 마친 값만 `onValueCommit(value)`로 따로 받습니다.
+
+[contract:atoms.segment-control.not-a-form-value]: #
+SegmentControl과 Selectable은 상태 컨트롤이지 폼의 값이 아닙니다. `name`이 없고 `FormData`에 아무 항목도 넣지 않습니다. 폼으로 보내야 하면 호출자가 값을 숨은 input이나 제출 함수에서 직접 옮깁니다.
+
+[contract:atoms.names.optional-with-formfield]: #
+Slider · SegmentControl · 선택 표식(Checkbox · Radio · Switch)은 접근성 이름을 타입에서 필수로 요구하지 않습니다. [FormField](../primitives/field.md#입력과-설명의-관계)의 라벨이 이름을 주는 자리가 있기 때문입니다. Slider와 선택 표식은 FormField 안에서 그 라벨로 이름을 얻고, 밖에서는 `aria-label`이나 `aria-labelledby`를 직접 줍니다.
+
+[contract:atoms.names.dev-warning]: #
+이름이 필수인 부품이 이름 없이 마운트되면(타입을 건너뛴 JavaScript) 개발 중에 마운트마다 한 번 `[paper-ui] <부품> needs an accessible name` 오류를 기록합니다. IconButton과 Progress가 그렇고, 운영 빌드에서는 기록하지 않습니다.
 
 ## Primitive 위의 Atom
 
@@ -118,7 +144,16 @@ Button의 loading은 포커스를 잃지 않습니다. native `disabled`를 달�
 `badge`는 버튼의 바깥 모서리에 걸치는 표식입니다. 알림 숫자처럼 버튼에 딸린 작은 표시를 버튼의 크기를 바꾸지 않고 얹고, 표식 위를 눌러도 버튼이 눌립니다. 값은 보통 `Badge` 하나이고 색과 크기는 그 Badge가 정합니다. RTL에서는 왼쪽 모서리로 갑니다. `null` · `undefined` · `false` · `true` · 빈 문자열은 표식도 자리도 만들지 않아(`badge={count > 0 && <Badge>}`가 안전합니다) 버튼은 그대로이고, `0`은 값이라 그려집니다. IconButton의 이름은 `aria-label`이 말하므로 숫자도 거기에 적습니다.
 
 [contract:atoms.icon-button.axes]: #
-IconButton은 정사각 anatomy와 부딪히지 않는 축만 엽니다 — `as` · accent · variant · size · shape · disabled · iconSize · badge와 필수 `aria-label`. loading · fullWidth · fontSize는 타입에서 막힙니다. 안의 Icon은 `size`를 주지 않으면 컨트롤 높이를 따릅니다(`control.icon`).
+IconButton은 정사각 anatomy와 부딪히지 않는 축만 엽니다 — `as` · accent · variant · selected · size · shape · disabled · iconSize · badge와 이름(`aria-label` 또는 `aria-labelledby` 중 하나). loading · fullWidth · fontSize는 타입에서 막힙니다. 안의 Icon은 `size`를 주지 않으면 컨트롤 높이를 따릅니다(`control.icon`).
+
+[contract:atoms.icon-button.selected]: #
+IconButton의 `selected`는 Button과 같은 규칙입니다. hairline · ghost · muted에서만 줄 수 있고(같은 타입), aria-pressed와 `data-selected`를 달아 Button과 같은 선택된 면을 입힙니다. 토글 아이콘 버튼은 `<IconButton variant="ghost" selected={on}>`으로 씁니다.
+
+[contract:atoms.icon-button.name]: #
+IconButton의 이름은 `aria-label` 또는 `aria-labelledby` 중 하나이고, 둘 다 없거나 둘 다 주면 타입이 막습니다. 타입을 건너뛰어 이름 없이 그려지면 개발 중에 마운트마다 한 번 오류를 기록합니다.
+
+[contract:atoms.button.loading-width]: #
+loading 중에도 Button의 폭과 라벨의 자리는 그대로입니다. 라벨은 `visibility: hidden`으로 자리만 지키고 스피너가 그 위 가운데에 놓입니다. 숨은 라벨이 접근성 트리에서 빠지므로, `aria-label`이나 `aria-labelledby`를 주지 않은 Button은 그 라벨 요소를 `aria-labelledby`로 가리켜 이름이 loading 전과 같게 남습니다.
 
 [contract:atoms.icon-button.keeps-square]: #
 IconButton은 줄이 꽉 차도 정사각형을 지킵니다. 폭이 모자라면 옆의 글자가 먼저 줄어듭니다.
@@ -244,6 +279,30 @@ forced colors에서 track SegmentControl은 ButtonFace 트랙을 ButtonText 테�
 [contract:atoms.slider.native]: #
 Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출은 브라우저가 맡고, `min` · `max` · `step`은 native 뜻 그대로입니다. FormField의 관계와 오류는 다른 입력과 같은 규칙으로 받습니다.
 
+[contract:atoms.slider.commit]: #
+`onValueCommit(value)`는 사용자가 값을 바꾸기를 마쳤을 때(포인터를 놓거나 키를 눌렀을 때, native `change`) 마지막 값을 숫자로 한 번 알립니다. `onChange(event)`는 움직이는 동안 계속 불립니다. 값을 보여 주는 prop은 없습니다. 화면에 값을 쓰려면 곁의 글로 놓고, 보조 기술에는 `aria-valuetext`로 읽힙니다.
+
+```tsx
+import { useState } from "react";
+import { Inline, Slider, Text } from "@studio-baeks/paper-ui";
+
+export function Brightness({ save }: { save: (value: number) => void }) {
+  const [value, setValue] = useState(60);
+  return (
+    <Inline gap="sm" align="center">
+      <Slider
+        aria-label="밝기"
+        value={value}
+        aria-valuetext={`${value}%`}
+        onChange={(event) => setValue(event.currentTarget.valueAsNumber)}
+        onValueCommit={save}
+      />
+      <Text variant="caption" ink="secondary" numeric>{`${value}%`}</Text>
+    </Inline>
+  );
+}
+```
+
 [contract:atoms.slider.fill]: #
 채워진 부분은 값이 선 자리까지입니다. 값이 없으면 native range와 같은 가운데에서 시작하고, 범위를 벗어난 값은 막대 안에 머뭅니다. `step`에 맞지 않는 값은 native 손잡이가 멈추는 칸으로 맞춰서, 채움과 손잡이가 같은 자리에 섭니다.
 
@@ -291,7 +350,7 @@ export function JobProgress({ file, done }: { file: string; done: number }) {
 ```
 
 [contract:atoms.progress.name]: #
-`aria-label`은 타입에서 필수입니다(IconButton처럼). 곁에 보이는 글이 있어도 같은 글을 `aria-label`로 주어, 막대가 혼자 읽혀도 무엇의 진행인지 말하게 합니다.
+이름은 타입에서 필수이고 `aria-label` 또는 `aria-labelledby` 중 하나입니다(IconButton처럼). 곁에 보이는 글이 있으면 그 글의 id를 `aria-labelledby`로 가리키거나 같은 글을 `aria-label`로 주어, 막대가 혼자 읽혀도 무엇의 진행인지 말하게 합니다. 이름 없이 그려지면 개발 중에 마운트마다 한 번 오류를 기록합니다.
 
 [contract:atoms.progress.fill]: #
 홈은 `control.track`, 채움은 accent의 `solid` 면이고 둘 다 `progressPaint`가 입힙니다. primary 채움은 두 테마에서 홈과 3:1을 넘습니다. 상태색의 solid는 팔레트의 값 그대로라 다크에서 홈과 2.2 ~ 2.7:1이고 라이트 warning은 2.6:1입니다 — 막대는 색을 더하지 않고, 상태의 뜻은 곁의 글이 함께 말합니다.
@@ -299,8 +358,11 @@ export function JobProgress({ file, done }: { file: string; done: number }) {
 [contract:atoms.progress.motion]: #
 채움의 너비는 `state` 역할로 움직입니다. Firefox는 `::-moz-progress-bar`의 너비를 전이하지 않아 채움이 즉시 서고, Chromium과 WebKit은 전이합니다.
 
+[contract:atoms.progress.contrast-more]: #
+홈(`control.track`)은 바탕과 1.1 ~ 1.4:1입니다(라이트 raised 1.19 · canvas 1.09, 다크 raised 1.24 · canvas 1.39). 낮은 홈은 Switch의 꺼진 트랙처럼 문서화된 예외이지만, `prefers-contrast: more`에서는 Progress와 Slider의 홈에 `border.strong`의 링을 둘러 가장자리가 3:1 이상으로 보이게 합니다.
+
 [contract:atoms.progress.forced-colors]: #
-forced colors에서는 채움이 `Highlight`, 홈이 `ButtonFace`로 Slider와 같이 그려집니다. `prefers-contrast: more`는 따로 고치는 것이 없습니다.
+forced colors에서는 채움이 `Highlight`, 홈이 `ButtonFace`로 Slider와 같이 그려집니다.
 
 [contract:atoms.checkbox.indeterminate]: #
 Checkbox의 `indeterminate`는 속성이 아니라 DOM 프로퍼티라 layout effect가 input에 직접 세웁니다. 넘어온 ref는 그대로 두므로 값이 바뀌어도 callback ref는 다시 불리지 않습니다. 클릭이 브라우저에서 프로퍼티를 지워도 prop이 true인 동안에는 이벤트 뒤에 다시 세웁니다.
@@ -309,6 +371,6 @@ Checkbox의 `indeterminate`는 속성이 아니라 DOM 프로퍼티라 layout ef
 선택 표식과 Field 액션은 보이는 크기와 별도로 24px hit area를 가집니다(WCAG 2.5.8). Checkbox · Radio는 상자 둘레로, Switch는 트랙 위아래로 넓어지는 보이지 않는 `::before`이고(가로는 트랙이 이미 충분합니다), 색을 칠하지 않습니다. 표식 중심에서 hit area의 절반인 12px 안쪽의 포인터는 그 표식에 닿고 14px 밖은 닿지 않습니다. 문장 안 Link는 inline 예외입니다.
 
 [contract:atoms.focus.input-modality]: #
-Field · Select · Textarea는 React Aria의 입력 modality 하나로 키보드 포커스를 판정하고, 링을 그리는 틀(Field · Select는 wrapper, Textarea는 자기 자신)에 `data-focus-visible`을 답니다. 포인터 포커스에는 링이 없고 Tab이나 Shift+Tab으로 오면 2px 링이 틀에 뜹니다. Checkbox · Radio · Switch도 같은 판정을 쓰되 링 주인이 input 자신이라 자기 곡률로 링을 그리고, 비활성은 native `disabled`와 `data-disabled`로 `opacity.disabled`와 `not-allowed` 커서를 얻습니다. IconButton의 aria-label은 타입에서 필수이고, Badge의 점과 Select 화살표는 장식으로 숨깁니다. hover·focus·selected의 우선순위는 [상태와 피드백](states.md)에 있습니다.
+Field · Select · Textarea는 React Aria의 입력 modality 하나로 키보드 포커스를 판정하고, 링을 그리는 틀(Field · Select는 wrapper, Textarea는 자기 자신)에 `data-focus-visible`을 답니다. 포인터 포커스에는 링이 없고 Tab이나 Shift+Tab으로 오면 2px 링이 틀에 뜹니다. Checkbox · Radio · Switch도 같은 판정을 쓰되 링 주인이 input 자신이라 자기 곡률로 링을 그리고, 비활성은 native `disabled`와 `data-disabled`로 `opacity.disabled`와 `not-allowed` 커서를 얻습니다. IconButton의 이름(`aria-label` 또는 `aria-labelledby`)은 타입에서 필수이고, Badge의 점과 Select 화살표는 장식으로 숨깁니다. hover·focus·selected의 우선순위는 [상태와 피드백](states.md)에 있습니다.
 
 동작 예제는 Playground의 [Atoms](/playground/button) 목록에서 확인합니다.

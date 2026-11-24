@@ -22,6 +22,7 @@ export default defineSpec({
     boolControl<DateRangePickerProps, "marked">("marked", false, { example: { ko: "2026-11-04 · 12 · 21", en: "2026-11-04 · 12 · 21" }, type: "readonly string[]", behaviorOnly: "it shows only once the popup is open" }),
     boolControl<DateRangePickerProps, "min">("min", false, { example: { ko: "2026-11-02", en: "2026-11-02" }, type: "string", behaviorOnly: "it shows only once the popup is open" }),
     boolControl<DateRangePickerProps, "max">("max", false, { example: { ko: "2026-11-26", en: "2026-11-26" }, type: "string", behaviorOnly: "it shows only once the popup is open" }),
+    enumControl<DateRangePickerProps, "firstDayOfWeek">("firstDayOfWeek", vocab("WEEKDAYS"), { behaviorOnly: "it shows only once the popup is open" }),
     enumControl<DateRangePickerProps, "status">("status", vocab("STATUSES")),
     enumControl<DateRangePickerProps, "size">("size", vocab("CONTROL_SIZES")),
     enumControl<DateRangePickerProps, "fontSize">("fontSize", vocab("CONTROL_FONT_SIZES")),
@@ -54,6 +55,7 @@ export default defineSpec({
         marked={flag(state, "marked") ? MARKED : undefined}
         min={flag(state, "min") ? "2026-11-02" : undefined}
         max={flag(state, "max") ? "2026-11-26" : undefined}
+        firstDayOfWeek={pick<NonNullable<DateRangePickerProps["firstDayOfWeek"]>>(state, "firstDayOfWeek")}
         status={pick<NonNullable<DateRangePickerProps["status"]>>(state, "status")}
         size={pick<NonNullable<DateRangePickerProps["size"]>>(state, "size")}
         fontSize={pick<NonNullable<DateRangePickerProps["fontSize"]>>(state, "fontSize")}

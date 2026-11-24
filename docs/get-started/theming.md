@@ -22,7 +22,7 @@ paper-ui의 테마는 두 가지를 구분합니다. **선택**은 사용자가 
 | `defaultTheme` | `system` | 사용자가 고르기 전의 선택. 저장된 값이 있으면 그 값이 이깁니다 |
 | `storageKey` | `pui-theme` | 선택을 담는 localStorage 키. `null`이면 저장하지 않습니다 |
 | `controlShape` | 없음 | 앱 전체 컨트롤의 기본 모서리. sharp · small · rounded · pill이고, 컨트롤에 준 `shape`가 이깁니다([Shape](../foundations/shape.md#radius)) |
-| `locale` | 없음 | Atom이 스스로 말하는 문구의 언어(BCP 47 태그). 줄 때만 `<html lang>`과 `<html dir>`에 씁니다([테마와 언어](../primitives/README.md#테마와-언어)) |
+| `locale` | 없음 | Atom이 스스로 말하는 문구의 언어(BCP 47 태그). 줄 때만, 그리고 가장 바깥 Provider만 `<html lang>`과 `<html dir>`에 씁니다([테마와 언어](../primitives/README.md#테마와-언어)) |
 | `messages` | 없음 | Atom의 기본 문구를 키 단위로 덮어쓰는 `Partial<PaperMessages>`([테마와 언어](../primitives/README.md#테마와-언어)) |
 | `color` · `palette` · `shadow` · `opacity` · 원본 변수 | 없음 | 문서 전체의 색·팔레트·그림자·불투명도와 `shape` · `layout` · `typography` 원본을 덮어씁니다. 한 영역만 바꾸는 길은 [설치 › 원본 덮어쓰기](install.md#원본-덮어쓰기)에 있습니다 |
 
@@ -42,6 +42,9 @@ Provider는 앱이 실행된 뒤에야 속성을 쓰므로, 그것만으로는 �
 부팅 스크립트는 앱의 JavaScript가 돌기 전에 `<html data-pui-theme>`를 씁니다. 저장된 선택이 있으면 그 선택이, 없으면 `defaultTheme`이 정하고, `system`이면 OS 설정을 따릅니다. 그래서 저장된 `light`는 어두운 OS보다 이깁니다.
 
 옵션은 Provider와 같아야 합니다. 같은 `storageKey`와 `defaultTheme`을 두 곳에 넘기세요.
+
+[contract:foundations.theme.boot-required-for-overrides]: #
+SSR에서는 부팅 스크립트가 선택이 아니라 요건입니다. 부팅 스크립트가 있어야 첫 화면부터 `<html data-pui-theme>`가 있어 모드가 어긋나는 깜빡임이 없습니다. Provider의 `color` · `palette` · `shadow` 덮어쓰기는 그 속성이 있는 모드에만 걸리는 규칙이고, 규칙은 Provider가 클라이언트에서 마운트된 뒤에야 `<head>`에 써지므로 부팅 스크립트가 있어도 하이드레이션 전의 첫 프레임은 스타일시트의 값입니다. 덮어쓴 색이 첫 프레임에 필요하면 같은 값을 앱의 CSS에도 둡니다. `shape` · `layout` · `typography` 원본은 모드와 상관없이 `:root`에 걸리지만 같은 시점에 쓰입니다.
 
 Vite는 `transformIndexHtml`로 넣습니다.
 
@@ -78,6 +81,9 @@ export const Document = ({ children }: { children: React.ReactNode }) => (
 
 [contract:foundations.theme.external-writer]: #
 속성이 정본이라 다른 테마 관리자가 `<html data-pui-theme="dark">`를 쓰기만 해도 스타일시트와 `useResolvedTheme`이 따라갑니다. Provider는 붙을 때 자기 선택을 한 번 쓰고, 그 뒤에 다른 쪽이 쓴 속성은 되돌리지 않고 읽습니다. 서버가 쿠키로 아는 테마가 있다면 그 값을 서버가 `<html data-pui-theme>`에 직접 쓰는 편이 가장 정확합니다.
+
+[contract:foundations.theme.server-write]: #
+다만 Provider는 붙을 때 서버가 써 둔 속성을 읽지 않고 자기 선택으로 다시 씁니다. 저장된 선택이 있으면 그 선택이, 없으면 `defaultTheme`이 정하므로, 서버가 쓴 값이 이기려면 같은 값을 `defaultTheme`으로도 넘겨야 합니다. 값이 다르면 속성은 Provider가 붙는 순간 `defaultTheme`의 모드로 바뀌고, 저장된 선택이 있으면 서버의 값과 `defaultTheme`을 모두 이깁니다.
 
 ## hook
 
@@ -147,7 +153,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-부팅 스크립트는 앱의 JavaScript보다 먼저 `<html data-pui-theme>`를 쓰고, 서버 렌더는 `<html>`을 읽지 못해 `defaultTheme`으로 그립니다(`system`이면 `light`). `/theme-boot`는 React를 import하지 않아 서버가 단독으로 불러올 수 있고, 루트 entry는 `"use client"`로 시작하므로 서버 컴포넌트인 `layout.tsx`에서 `PaperProvider`를 import해도 됩니다([Installation](install.md#검증)). 서버가 쿠키로 사용자의 테마를 알고 있다면 스크립트 대신 서버가 `<html data-pui-theme>`에 값을 직접 쓰는 길이 가장 정확합니다([외부 테마 관리자](#외부-테마-관리자)).
+부팅 스크립트는 앱의 JavaScript보다 먼저 `<html data-pui-theme>`를 쓰고, 서버 렌더는 `<html>`을 읽지 못해 `defaultTheme`으로 그립니다(`system`이면 `light`). `/theme-boot`는 React를 import하지 않아 서버가 단독으로 불러올 수 있고, 루트 entry는 `"use client"`로 시작하므로 서버 컴포넌트인 `layout.tsx`에서 `PaperProvider`를 import해도 됩니다([Installation](install.md#검증)). 서버가 쿠키로 사용자의 테마를 알고 있다면 스크립트 대신 서버가 `<html data-pui-theme>`에 값을 직접 쓰는 길이 가장 정확합니다([외부 테마 관리자](#외부-테마-관리자)). 그때도 같은 값을 `defaultTheme`으로 넘겨야 하고, SSR에서 부팅 스크립트는 요건입니다([첫 화면 전에 적용하기](#첫-화면-전에-적용하기)).
 
 ## JS에서 모드 읽기
 

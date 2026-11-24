@@ -20,6 +20,7 @@ export default defineSpec({
     boolControl<RangeCalendarProps, "marked">("marked", false, { example: { ko: "2026-11-04 · 12 · 21", en: "2026-11-04 · 12 · 21" }, type: "readonly string[]" }),
     boolControl<RangeCalendarProps, "min">("min", false, { example: { ko: "2026-11-02", en: "2026-11-02" }, type: "string" }),
     boolControl<RangeCalendarProps, "max">("max", false, { example: { ko: "2026-11-26", en: "2026-11-26" }, type: "string" }),
+    enumControl<RangeCalendarProps, "firstDayOfWeek">("firstDayOfWeek", vocab("WEEKDAYS")),
     enumControl<RangeCalendarProps, "size">("size", vocab("CONTROL_SIZES")),
     enumControl<RangeCalendarProps, "shape">("shape", vocab("CONTROL_SHAPES")),
     boolControl<RangeCalendarProps, "disabled">("disabled"),
@@ -42,6 +43,7 @@ export default defineSpec({
         marked={flag(state, "marked") ? MARKED : undefined}
         min={flag(state, "min") ? "2026-11-02" : undefined}
         max={flag(state, "max") ? "2026-11-26" : undefined}
+        firstDayOfWeek={pick<NonNullable<RangeCalendarProps["firstDayOfWeek"]>>(state, "firstDayOfWeek")}
         size={pick<NonNullable<RangeCalendarProps["size"]>>(state, "size")}
         shape={pick<NonNullable<RangeCalendarProps["shape"]>>(state, "shape")}
         disabled={flag(state, "disabled")}

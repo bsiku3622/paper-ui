@@ -25,6 +25,7 @@ import { ThemeCase } from "./cases/theme.js";
 import { TypographyCase } from "./cases/typography.js";
 import { ShapesCase } from "./cases/shapes.js";
 import { SidebarCase } from "./cases/sidebar.js";
+import { ScrollCase } from "./cases/scroll.js";
 import { TableCase } from "./cases/table.js";
 import { PanelCase } from "./cases/panel.js";
 import { DialogCase } from "./cases/dialog.js";
@@ -36,7 +37,7 @@ import { FileCase } from "./cases/file.js";
 import { FileDropCase } from "./cases/filedrop.js";
 import { MoleculesCase } from "./cases/molecules.js";
 
-const CASES: Record<CaseName, ComponentType> = { geometry: GeometryCase, control: ControlCase, carry: CarryCase, theme: ThemeCase, layers: LayersCase, layout: LayoutCase, elevation: ElevationCase, typography: TypographyCase, motion: MotionCase, press: PressCase, states: StatesCase, marks: MarksCase, ground: GroundCase, drag: DragCase, overrides: OverridesCase, "provider-overrides": ProviderOverridesCase, exports: ExportsCase, accents: AccentsCase, provider: ProviderCase, shapes: ShapesCase, sidebar: SidebarCase, table: TableCase, panel: PanelCase, dialog: DialogCase, progress: ProgressCase, file: FileCase, filedrop: FileDropCase, molecules: MoleculesCase, tabs: TabsCase, toolbar: ToolbarCase, rtl: RtlCase, toast: ToastCase, forced: ForcedCase };
+const CASES: Record<CaseName, ComponentType> = { geometry: GeometryCase, control: ControlCase, carry: CarryCase, theme: ThemeCase, layers: LayersCase, layout: LayoutCase, elevation: ElevationCase, typography: TypographyCase, motion: MotionCase, press: PressCase, states: StatesCase, marks: MarksCase, ground: GroundCase, drag: DragCase, overrides: OverridesCase, "provider-overrides": ProviderOverridesCase, exports: ExportsCase, accents: AccentsCase, provider: ProviderCase, shapes: ShapesCase, sidebar: SidebarCase, table: TableCase, scroll: ScrollCase, panel: PanelCase, dialog: DialogCase, progress: ProgressCase, file: FileCase, filedrop: FileDropCase, molecules: MoleculesCase, tabs: TabsCase, toolbar: ToolbarCase, rtl: RtlCase, toast: ToastCase, forced: ForcedCase };
 import { RtlCase } from "./cases/rtl.js";
 import { ForcedCase } from "./cases/forced.js";
 

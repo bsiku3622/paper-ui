@@ -255,7 +255,7 @@ export const sourceNumbersRule = {
       number: "스타일 자리의 숫자 `{{text}}`는 원본의 값이 아니면 역할에서 고릅니다. 구조 값(0 · 100% · 1fr · 45° 배수 …)만 직접 씁니다.",
       easing: "easing `{{text}}`는 Motion 원본의 값입니다. `transition()`으로 역할을 고르세요.",
       depth: "깊이(zIndex · boxShadow · filter)는 elevation의 소유 파일이나 strokeRing()에서만 나옵니다. `elevationStyle()` 같은 조각을 펼치세요.",
-      line: "선의 두께와 모양은 손으로 쓰지 않습니다. `lineRule()`이나 `lineFrame()`을 펼치세요. 지울 때만 0이나 none을 씁니다.",
+      line: "선의 두께와 모양은 손으로 쓰지 않습니다. 앱은 `lineRule()`을, 패키지 코드는 `lineRule()`이나 `lineFrame()`을 펼치세요. 지울 때만 0이나 none을 씁니다.",
       query: "미디어 쿼리에 길이 `{{text}}`를 쓰지 않습니다. `tokens.layout.breakpoint`를 넣으세요.",
       queryUnread: "미디어 쿼리 `{{text}}`를 읽을 수 없습니다. 같은 파일에서 `tokens.layout.breakpoint`로 적으세요.",
       keyframe: "keyframes 선택자는 0% · 50% · 100%(from · to)입니다. `{{text}}`는 원본의 recipe에서 만듭니다.",

@@ -66,7 +66,7 @@ export function History({ jobs }: { jobs: { id: string; file: string; started: s
 ## 행
 
 [contract:components.table.row]: #
-`Table.Row`의 `selected`는 `aria-selected`를 알리고 선택 면(`interaction.selected`의 옅은 겹)을 칠합니다. 값을 아예 주지 않으면 `aria-selected`도 없고, `selected={false}`면 `aria-selected="false"`입니다. `hoverable`은 포인터가 올라간 행에 hover 겹을 깔고 포인터 커서를 줍니다. 행을 눌러 무언가 하는 표에만 줍니다. 행 자체는 Tab 정지가 아니므로 키보드로도 같은 일을 하려면 칸 안에 링크나 버튼을 두어야 합니다. `prefers-contrast: more`에서는 선택한 행의 칸마다 `ink.primary` 선이 둘리고, 강제 색상에서는 선택한 행이 시스템 강조색으로 그려집니다.
+`Table.Row`의 `selected`는 `aria-selected`를 알리고 선택 면(`interaction.selected`의 옅은 겹)을 칠합니다. 값을 아예 주지 않으면 `aria-selected`도 없고, `selected={false}`면 `aria-selected="false"`입니다. `hoverable`은 포인터가 올라간 행에 hover 겹을 깔고 포인터 커서를 줍니다. 행을 눌러 무언가 하는 표에만 줍니다. 행 자체는 Tab 정지가 아니므로 키보드로도 같은 일을 하려면 칸 안에 링크나 버튼을 두어야 합니다. `prefers-contrast: more`에서는 선택한 행이 `ink.primary` 선 하나로 둘러싸입니다. `tr`은 그림자를 받지 못해 칸마다 그리는데, 모든 칸이 위와 아래 선을 긋고 첫 칸은 시작 쪽, 마지막 칸은 끝 쪽 선만 더하므로 칸 사이에 구분선이 생기지 않고 오른쪽에서 왼쪽으로 쓰는 문서에서는 양 끝이 뒤집힙니다. 강제 색상에서는 선택한 행이 시스템 강조색으로 그려집니다.
 
 ## 정렬
 
@@ -97,7 +97,10 @@ export function SortableHeader() {
 `Table.Cell`의 `truncate`는 칸의 글자를 한 줄로 자르고 줄임표를 붙입니다. 네이티브 표에서는 칸이 폭을 정해야 자를 수 있어서, 줄이는 칸의 열은 다른 열이 남긴 자리를 받습니다. 그 열의 하한이나 폭은 그 열의 머리에 `minWidth` · `width` · `maxWidth`(Box의 크기 이름이나 CSS 길이)로 줍니다. 열이 이 하한과 다른 열의 합보다 표가 좁아지면 표가 상자 안에서 옆으로 스크롤됩니다. 이런 제약 때문에 `layout` prop은 두지 않습니다. 잘린 글자의 전문은 앱이 `title` 등으로 알립니다.
 
 [contract:components.table.overflow]: #
-표가 상자보다 넓거나 `maxHeight`보다 길면 스크롤 상자가 옆으로 또는 위아래로 스크롤되고, 그럴 때만 키보드가 닿는 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다. 키보드로 닿았을 때만 상자에 Paper의 포커스 링(포커스 색의 outline, forced colors에서는 `Highlight`)이 그려지고, 마우스로 누른 포커스에는 그려지지 않습니다. 탭 정지가 된 상자는 표에 `aria-label`이나 `aria-labelledby`가 있을 때 같은 이름의 `region`이 되고(이름이 없으면 `role`도 붙지 않습니다), 표의 `aria-*` 이름은 `<table>`에도 그대로 남습니다. `Table.Header`와 `Table.Cell`은 `hideBelow`(breakpoint 이름)를 받아 그 창 폭보다 좁은 창에서 칸을 뺍니다. 한 열을 빼려면 머리와 칸 모두에 줍니다. 좁은 화면에 카드 목록을 보이는 일은 앱이 합니다.
+표가 상자보다 넓거나 `maxHeight`보다 길면 스크롤 상자가 옆으로 또는 위아래로 스크롤되고, 그럴 때만 키보드가 닿는 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다. 키보드로 닿았을 때만 상자에 Paper의 포커스 링(포커스 색의 outline, forced colors에서는 `Highlight`)이 그려지고, 마우스로 누른 포커스에는 그려지지 않습니다. `Table.Header`와 `Table.Cell`은 `hideBelow`(breakpoint 이름)를 받아 그 창 폭보다 좁은 창에서 칸을 뺍니다. 한 열을 빼려면 머리와 칸 모두에 줍니다. 좁은 화면에 카드 목록을 보이는 일은 앱이 합니다.
+
+[contract:components.table.scroll-region]: #
+탭 정지가 된 상자는 표에 `aria-label`이나 `aria-labelledby`가 있을 때 같은 이름의 `region`이 됩니다. `aria-label`은 값 그대로, `aria-labelledby`는 같은 id를 가리킵니다. 표의 `aria-*` 이름은 `<table>`에도 그대로 남습니다. 표에 이름이 없으면 상자는 이름 없는 탭 정지로 남고 `role`도 붙지 않으니, 넘칠 수 있는 표에는 이름을 줍니다. 넘침을 재는 일은 [Scroll](../primitives/a11y.md#scroll)의 `useOverflowing`과 같습니다.
 
 ## 머리 고정
 

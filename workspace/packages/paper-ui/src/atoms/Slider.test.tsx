@@ -83,4 +83,28 @@ describe("Slider", () => {
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(input.getAttribute("data-status")).toBe("error");
   });
+
+  it("[atoms.slider.commit] tells the final number once when a change is finished, while onChange keeps firing as it moves", () => {
+    const move = vi.fn();
+    const commit = vi.fn();
+    render(<Slider aria-label="a" defaultValue={10} onChange={move} onValueCommit={commit} />);
+    const input = screen.getByRole("slider") as HTMLInputElement;
+    fireEvent.input(input, { target: { value: "20" } });
+    fireEvent.input(input, { target: { value: "30" } });
+    expect(move).toHaveBeenCalledTimes(2);
+    expect(commit).not.toHaveBeenCalled();
+    fireEvent.change(input);
+    expect(commit).toHaveBeenCalledTimes(1);
+    expect(commit).toHaveBeenCalledWith(30);
+  });
+
+  it("[atoms.slider.commit] follows the latest callback and reads a controlled value's number", () => {
+    const first = vi.fn();
+    const second = vi.fn();
+    const view = render(<Slider aria-label="a" value={5} onChange={() => {}} onValueCommit={first} />);
+    view.rerender(<Slider aria-label="a" value={5} onChange={() => {}} onValueCommit={second} />);
+    fireEvent.change(screen.getByRole("slider"));
+    expect(first).not.toHaveBeenCalled();
+    expect(second).toHaveBeenCalledWith(5);
+  });
 });

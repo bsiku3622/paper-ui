@@ -72,4 +72,4 @@ These are the Primitives a screen reaches for most.
 | Laying out | `Stack` · `Inline` · `Grid` |
 | Press, selection, control size | `Pressable` · `Selectable` · `SelectableGroup` · `Control` |
 | A floating layer, dragging, arrow-key movement | `Floating` · `Draggable` · `Droppable` · `RovingFocus` |
-| Accessibility | `FocusScope` · `VisuallyHidden` · `Portal` · `LiveRegion` |
+| Accessibility | `FocusScope` · `VisuallyHidden` · `Scroll` · `Portal` · `LiveRegion` |

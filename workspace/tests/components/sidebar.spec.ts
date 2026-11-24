@@ -179,4 +179,77 @@ test.describe("a narrow screen", () => {
     await expect(nav).toHaveCSS("position", "sticky");
     await expect(page.getByTestId("sidebar-last")).toBeFocused();
   });
+
+  test("[components.sidebar.drawer-inert] makes the page behind the open drawer inert, so neither Tab nor a press reaches it, and gives it back on Escape", async ({ page }) => {
+    await openHarness(page, "sidebar");
+    const nav = page.getByTestId("sidebar");
+    const menu = page.getByTestId("sidebar-menu");
+    const pageButton = page.getByTestId("sidebar-page-button");
+    await menu.click();
+    await expect.poll(async () => (await nav.boundingBox())!.x).toBe(0);
+    const inertOf = (id: string) => page.getByTestId(id).evaluate((element) => element.closest("[inert]") !== null);
+    expect(await inertOf("sidebar-page-button")).toBe(true);
+    expect(await inertOf("sidebar-menu")).toBe(true);
+    expect(await inertOf("sidebar-first")).toBe(false);
+    await expect(nav).not.toHaveAttribute("aria-modal");
+    for (let press = 0; press < 12; press += 1) {
+      await page.keyboard.press("Tab");
+      expect(await nav.evaluate((element) => element.contains(document.activeElement))).toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await expect(nav).toHaveAttribute("inert", "");
+    expect(await inertOf("sidebar-page-button")).toBe(false);
+    await expect(menu).toBeFocused();
+    await pageButton.focus();
+    await expect(pageButton).toBeFocused();
+  });
+
+  test("[components.sidebar.drawer-inert] keeps a dialog opened inside the drawer reachable, and the page stays inert behind it", async ({ page }) => {
+    await openHarness(page, "sidebar");
+    await page.getByTestId("sidebar-menu").click();
+    await page.getByTestId("sidebar-dialog-open").click();
+    const done = page.getByTestId("sidebar-dialog-done");
+    await expect(done).toBeVisible();
+    expect(await done.evaluate((element) => element.closest("[inert]") !== null)).toBe(false);
+    await done.click();
+    await expect(page.getByTestId("sidebar-dialog")).toHaveCount(0);
+    await expect(page.getByTestId("sidebar")).not.toHaveAttribute("inert", "");
+    expect(await page.getByTestId("sidebar-page-button").evaluate((element) => element.closest("[inert]") !== null)).toBe(true);
+  });
+
+  test("[components.sidebar.scrim] fades in when the drawer opens and stays, pressing nothing, while it fades out", async ({ page }) => {
+    await openHarness(page, "sidebar");
+    const menu = page.getByTestId("sidebar-menu");
+    const scrim = page.locator("[data-presence]");
+    await expect(scrim).toHaveCount(0);
+    const opening = await page.evaluate(() => {
+      document.querySelector<HTMLElement>("[data-testid=sidebar-menu]")!.click();
+      return new Promise<{ presence: string | null; animated: boolean }>((resolve) => requestAnimationFrame(() => {
+        const element = document.querySelector<HTMLElement>("[aria-hidden][data-presence], [data-presence]")!;
+        resolve({ presence: element.getAttribute("data-presence"), animated: element.getAnimations().length > 0 });
+      }));
+    });
+    expect(opening).toEqual({ presence: "entering", animated: true });
+    await expect(scrim).toHaveCount(0);
+    await page.locator("[aria-hidden=true][data-react-aria-pressable]").waitFor();
+    const closing = await page.evaluate(() => {
+      document.querySelector<HTMLElement>("[data-testid=sidebar-menu]")!.click();
+      return new Promise<{ presence: string | null; events: string; here: boolean }>((resolve) => requestAnimationFrame(() => {
+        const element = document.querySelector<HTMLElement>("[data-react-aria-pressable][aria-hidden]");
+        resolve({ presence: element?.getAttribute("data-presence") ?? null, events: element === null ? "" : getComputedStyle(element).pointerEvents, here: element !== null });
+      }));
+    });
+    expect(closing).toEqual({ presence: "exiting", events: "none", here: true });
+    await expect(page.locator("[data-react-aria-pressable][aria-hidden]")).toHaveCount(0);
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("[components.sidebar.scrim] appears and disappears at once under reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openHarness(page, "sidebar");
+    await page.getByTestId("sidebar-menu").click();
+    await page.locator("[data-react-aria-pressable][aria-hidden]").waitFor();
+    await page.mouse.click(380, 400);
+    await expect(page.locator("[data-react-aria-pressable][aria-hidden]")).toHaveCount(0, { timeout: 500 });
+  });
 });

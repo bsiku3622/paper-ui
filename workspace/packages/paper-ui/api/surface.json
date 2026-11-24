@@ -48,6 +48,7 @@
         "Radio",
         "RangeCalendar",
         "RovingFocus",
+        "Scroll",
         "SegmentControl",
         "Select",
         "Selectable",
@@ -88,6 +89,7 @@
         "useFocusWithin",
         "useFormField",
         "useFormFieldControl",
+        "useOverflowing",
         "usePressable",
         "useResolvedTheme",
         "useRovingFocusItem",
@@ -206,6 +208,7 @@
         "RovingFocusItemResult",
         "RovingFocusProps",
         "RovingFocusState",
+        "ScrollProps",
         "SegmentControlItemProps",
         "SegmentControlProps",
         "SelectGroupProps",
@@ -325,6 +328,7 @@
         "TEXT_VARIANTS",
         "THEME_PREFERENCES",
         "VARIANTS",
+        "WEEKDAYS",
         "codeRule",
         "emphasisRule",
         "focusRing",
@@ -397,7 +401,8 @@
         "TextFamily",
         "TextVariant",
         "ThemePreference",
-        "Variant"
+        "Variant",
+        "Weekday"
       ],
       "tokens": [
         "color.accent.error.ink",

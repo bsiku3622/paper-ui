@@ -191,4 +191,41 @@ describe("DatePicker", () => {
     expect(frame.style.width).toBe("10rem");
     expect(frame.getAttribute("data-status")).toBe("error");
   });
+
+  it("[components.calendar.first-day] hands firstDayOfWeek to the calendar in its popup", () => {
+    render(<DatePicker aria-label="Due date" defaultValue="2026-11-20" firstDayOfWeek="mon" />);
+    open();
+    expect([...document.querySelectorAll("th")].map((header) => header.textContent)[0]).toBe("Mon");
+  });
+
+  it("[components.calendar.same-value] closes on the day that is already chosen without reporting it", async () => {
+    const onValueChange = vi.fn();
+    render(<DatePicker aria-label="Due date" defaultValue="2026-11-20" onValueChange={onValueChange} />);
+    open();
+    fireEvent.click(day(/November 20, 2026/));
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(trigger().getAttribute("aria-expanded")).toBe("false");
+    await settle();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(trigger().textContent).toBe("Nov 20, 2026");
+  });
+
+  it("[components.date-picker.reset-notifies] reports the default value to onValueChange when its form resets after a change, and reports nothing for a reset that changes nothing", async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <form>
+        <DatePicker aria-label="Due date" name="due" defaultValue="2026-11-20" onValueChange={onValueChange} />
+      </form>,
+    );
+    act(() => container.querySelector("form")!.reset());
+    expect(onValueChange).not.toHaveBeenCalled();
+    open();
+    fireEvent.click(day(/November 3, 2026/));
+    await settle();
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    act(() => container.querySelector("form")!.reset());
+    expect(onValueChange).toHaveBeenCalledTimes(2);
+    expect(onValueChange).toHaveBeenLastCalledWith("2026-11-20");
+    expect(trigger().textContent).toBe("Nov 20, 2026");
+  });
 });

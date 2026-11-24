@@ -5,6 +5,14 @@ moves only with a version that has one: `pnpm api:update` refuses otherwise.
 
 ## 0.1.6
 
+- A component whose state is controlled by `value` now says so in development when `value` goes from `undefined` to a value or back: one error per component instance, "A component changed from uncontrolled to controlled (or back): choose `value` or `defaultValue` for its whole life." Production builds say nothing.
+- The `locale` of a `PaperProvider` inside another no longer rewrites `<html lang>` and `<html dir>`; only the outermost Provider writes them, and an inner `locale` changes the wording and formatting of its own subtree alone.
+- `Dialog.Content` takes `closeLabel`, the accessible name of its close button; without it the name stays the locale's message (`messages.close`).
+- An open `Sidebar` drawer now makes the page behind it `inert`, so neither a press nor Tab reaches it, where it was only hidden from assistive technology (a browser without `inert` still gets `aria-hidden`). The drawer and its scrim stay live, and the page comes back as soon as the drawer closes.
+- The `Sidebar` drawer's scrim fades in and out with the same `enter` and `exit` motion as a dialog's scrim, where it appeared and vanished at once; while it fades out it takes no pointer. `presence.scrim` leaving now carries `pointer-events: none`.
+- `Scroll` is a new Primitive: a box that is `tabIndex={0}` and a `region` named by its required `label` only while its content overflows, sideways or vertically, and a plain box when it fits. The hook `useOverflowing(ref)` that measures it is exported too.
+- A `Table` whose scroll box overflows and that has an `aria-label` or `aria-labelledby` now exposes the box as a `region` with the same name; a table with no name keeps its unnamed Tab stop. The box measures overflow again after fonts load.
+- A selected `Table` row no longer draws dividers between its cells under `prefers-contrast: more`: each cell draws the top and bottom lines, and only the first and last cell add their outer side, so the ring reads as one outline around the row (flipped in right-to-left).
 - The frames of `Field`, `Select`, `Textarea`, `Slider`, `Checkbox`, `Radio`, `Switch`, `DatePicker` and `DateRangePicker` now carry `data-focused` while the input has focus, by click or typing as well as by keyboard, beside the `data-focus-visible` that still alone draws the ring.
 - The published tarball now carries `CHANGELOG.md`, so the version notes ship beside the sources.
 - A `DatePicker` and a `DateRangePicker` no longer put `aria-required` on their trigger button, where it is not an allowed attribute (an accessibility checker flagged it); the hidden input still makes an empty required picker invalid for its form.
@@ -75,6 +83,13 @@ moves only with a version that has one: `pnpm api:update` refuses otherwise.
 - The `Spinner` row of the states table in the Playground now says what the code draws under forced colours: the arc in CanvasText and the tail transparent.
 - Under `prefers-contrast: more` the chosen segment of an outline `SegmentControl` gains an `ink.primary` inner rim, as the thumb of a track one already had.
 - The Playground's "All combinations" sheet now scrolls sideways on a narrow screen: the scroll box is a labelled, focusable region while it overflows, and only the drawing inside stays inert. The Props table no longer reserves a 160px type column, so Prop, Type and Default fit a phone.
+- `IconButton` takes `selected`, with the same rule and the same variants as `Button`: it sets `aria-pressed` and `data-selected` and draws the selected face on hairline, ghost and muted.
+- `IconButton` and `Progress` take their accessible name from either `aria-label` or `aria-labelledby`; the types ask for one of the two and block both together. Mounting either one without a name now logs one error per mount in development.
+- `Slider` takes `onValueCommit(value)`, which fires once with the final number when the user finishes a change (pointer release or key press), while `onChange` keeps firing as the thumb moves.
+- A loading `Button` keeps its width and the place of its label: the label stays in the layout hidden, the spinner is centred over it, and the button keeps its accessible name while it loads.
+- Under `prefers-contrast: more`, the groove of `Progress` and `Slider` gets a ring of `border.strong`, because the track stands only 1.1 to 1.4:1 off its ground.
+- `Calendar`, `RangeCalendar`, `DatePicker` and `DateRangePicker` take `firstDayOfWeek` (`"sun"` to `"sat"`, the new axis `WEEKDAYS` and type `Weekday`): the day a week starts on, in the weekday headers and the grid together. Left out, the first day stays the locale's; the pickers hand it on to the calendar in their popup.
+- `Calendar` and `RangeCalendar` no longer call `onValueChange` when the day (or the range, both ends) that is already chosen is chosen again, as the other value parts report only a change. `DatePicker` and `DateRangePicker` still close their popup and return focus to the button then.
 
 ## 0.1.5
 

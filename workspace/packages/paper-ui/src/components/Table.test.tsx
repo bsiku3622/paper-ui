@@ -143,7 +143,7 @@ describe("Table", () => {
     expect(onSort).toHaveBeenCalledTimes(1);
   });
 
-  it("[components.table.overflow] is a named region and a tab stop only while the box overflows, sideways or vertically", () => {
+  it("[components.table.scroll-region] is a named region and a tab stop only while the box overflows, sideways or vertically", () => {
     const observers: Array<() => void> = [];
     vi.stubGlobal("ResizeObserver", class { constructor(callback: () => void) { observers.push(callback); } observe() {} disconnect() {} });
     const size = { scrollWidth: 100, clientWidth: 100, scrollHeight: 100, clientHeight: 100 };
@@ -171,7 +171,7 @@ describe("Table", () => {
     vi.unstubAllGlobals();
   });
 
-  it("[components.table.overflow] gives an unnamed overflowing box no region role, and names it by aria-labelledby when the table is", () => {
+  it("[components.table.scroll-region] gives an unnamed overflowing box no region role, and names it by aria-labelledby when the table is", () => {
     const observers: Array<() => void> = [];
     vi.stubGlobal("ResizeObserver", class { constructor(callback: () => void) { observers.push(callback); } observe() {} disconnect() {} });
     vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(() => 300);

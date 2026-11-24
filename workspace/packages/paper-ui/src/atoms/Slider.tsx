@@ -1,4 +1,4 @@
-import { forwardRef, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
+import { forwardRef, useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
 
 import { joinClass } from "../internal/joinClass";
 import { rangeShare } from "../internal/measure";
@@ -16,11 +16,13 @@ export type SliderProps = Omit<MarkProps, "value" | "defaultValue" | "min" | "ma
   max?: number;
   // The value the fill grows from; without it the fill starts at min.
   origin?: number;
+  // Fires once when the user finishes a change (pointer release, key press), with the final value; onChange keeps firing while it moves.
+  onValueCommit?: (value: number) => void;
   style?: CSSProperties;
 };
 
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
-  { status, size, value, defaultValue, min, max, step, origin, onChange, className, style, ...rest },
+  { status, size, value, defaultValue, min, max, step, origin, onChange, onValueCommit, className, style, ...rest },
   ref,
 ) {
   const { inputProps, frameProps } = useInputControl(rest, { status });
@@ -31,6 +33,17 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   useFormReset(input, () => {
     if (input.current) setInner(input.current.valueAsNumber);
   }, value === undefined);
+  const commit = useRef(onValueCommit);
+  useEffect(() => {
+    commit.current = onValueCommit;
+  });
+  useEffect(() => {
+    const node = input.current;
+    if (node === null) return undefined;
+    const done = () => commit.current?.(node.valueAsNumber);
+    node.addEventListener("change", done);
+    return () => node.removeEventListener("change", done);
+  }, []);
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange?.(event);
     if (value === undefined) setInner(Number(event.currentTarget.value));

@@ -38,8 +38,8 @@ Motion은 값이 시간에 따라 어떻게 바뀌는지를 정하는 시스템�
 | `press` | fast | standard | `stroke.border` 만큼 아래로 | 버튼을 누르는 순간 | Button · IconButton |
 | `hover` | fast | standard | — | 포인터가 지나갈 때 바뀌는 hover tint·테두리·글자색 | Button · IconButton · Field · Select · Textarea · Surface · Table · Calendar |
 | `state` | base | standard | — | 켜짐·선택처럼 머무는 상태, 면·배경의 전이, 스위치 손잡이 | Button · IconButton · Field · Select · Textarea · Checkbox · Radio · Switch · SegmentControl · Progress · Calendar · Panel · Sidebar |
-| `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | 떠오르는 overlay | Floating |
-| `exit` | fast | accelerate | — | 사라지는 overlay | Floating |
+| `enter` | moderate | overshoot | `gap.xs` · scale 0.99 | 떠오르는 overlay | Floating · Sidebar |
+| `exit` | fast | accelerate | — | 사라지는 overlay | Floating · Sidebar |
 | `reveal` | scene | emphasized | `gap.lg` · 흐림 `gap.sm` | 화면에 처음 들어오는 덩어리 — 제목·섹션·카드 | 앱 화면 — `reveal` class |
 | `theme` | instant | linear | — | 테마 전환 — 모드가 바뀌는 프레임에 모든 전이가 즉시 끝남 | PaperProvider · Surface |
 <!-- /generated:motion-roles -->
@@ -61,7 +61,7 @@ Motion은 값이 시간에 따라 어떻게 바뀌는지를 정하는 시스템�
 `transition(role, …속성)`은 속성마다 역할의 duration과 easing을 이어 붙인 transition 문자열입니다. `transition("hover", "color")`는 `color 100ms cubic-bezier(0.4, 0, 0.2, 1)`이고, 속성이 여럿이면 쉼표로 잇습니다. 한 요소의 속성이 서로 다른 역할을 따르면 `transition()`을 속성 묶음마다 불러 쉼표로 합칩니다. `/tokens`에서 `MOTION_CONSUMERS`와 함께 나옵니다.
 
 [contract:foundations.motion.compositions]: #
-`presence`는 면의 등장과 퇴장입니다. `presence.surface`는 `data-presence`가 `entering`이면 `enter` 역할로 떠오르며 나타나고(opacity와 변위·scale), `exiting`이면 `exit` 역할로 같은 변위만큼 가라앉으며 사라진 채 남습니다. `presence.scrim`은 같은 타이밍에 opacity만 바꿉니다. 속성을 다는 것은 Floating의 일입니다 — 열릴 때 panel(modal이면 scrim과 panel)에 `entering`을 달고, 닫히면 `exiting`을 달아 애니메이션이 끝날 때까지 mount해 둡니다([Float](../primitives/float.md#열고-닫는-움직임)).
+`presence`는 면의 등장과 퇴장입니다. `presence.surface`는 `data-presence`가 `entering`이면 `enter` 역할로 떠오르며 나타나고(opacity와 변위·scale), `exiting`이면 `exit` 역할로 같은 변위만큼 가라앉으며 사라진 채 남습니다. `presence.scrim`은 같은 타이밍에 opacity만 바꿉니다. 속성을 다는 것은 Floating(과 같은 방식으로 스크림을 다는 Sidebar)의 일입니다 — 열릴 때 panel(modal이면 scrim과 panel)에 `entering`을 달고, 닫히면 `exiting`을 달아 애니메이션이 끝날 때까지 mount해 둡니다([Float](../primitives/float.md#열고-닫는-움직임)).
 
 [contract:foundations.motion.loops]: #
 `loop`는 반복입니다. `loop.spin`은 900ms linear로 돌고, `loop.pulse`는 1400ms standard로 맥박칩니다. Spinner와 버튼의 로딩 표식(같은 Spinner입니다)은 `loop.spin`을 합성하고, 값을 모르는 Progress는 `loop.pulse`를 합성하며, 각자 keyframe을 갖지 않습니다.

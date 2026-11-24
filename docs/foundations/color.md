@@ -104,6 +104,9 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 [contract:foundations.color.interaction-states]: #
 `interaction`의 상태 역할은 뜻이 서로 다릅니다. `active`는 중립 항목이 눌리는 동안의 면, `selected`는 중립 항목이 선택된 면, `focus`는 입력이 향하는 자리 — 키보드 포커스 링과 drop 대상의 경계 — 입니다. 항목은 이 면을 `tokens/color-recipes.ts`의 `itemProfile`(hover는 `bgHover.onSurface`, 눌림은 `active`, 선택은 `selected`)에서 읽고, 눌림이 선택을, 선택이 hover를 이깁니다.
 
+[contract:foundations.color.selected-equals-active-light]: #
+라이트에서 `selected`와 `active`는 둘 다 `alpha15.neutral.950`으로 같은 값입니다(다크는 `alpha10`과 `alpha15`). 그래서 라이트에서 선택된 항목을 누르는 동안에는 면이 더 짙어지지 않습니다. 눌림을 가르는 새 단계는 만들지 않고, 같은 값이라는 사실을 문서로 남기기로 했습니다. 이 둘 중 하나만 바꾸면 단위 테스트가 실패합니다.
+
 [contract:foundations.color.link]: #
 링크의 색은 `interaction.link`입니다. 지금은 blue.700 · blue.300을 고르고, 다크에서는 `accent.info.ink`와 같은 단계지만 뜻이 다른 역할입니다. info는 상태를 알리고 link는 눌러서 이동할 수 있다는 표시라, 상태색을 바꿔도 링크가 따라 움직이지 않습니다. 링크는 모든 면 위에서 4.5:1 이상입니다.
 
@@ -139,6 +142,9 @@ Palette Token은 내부 이름입니다. 컴포넌트와 앱은 import하지 않
 
 [contract:foundations.color.contrast-contract]: #
 글자는 4.5:1입니다. 라이트의 `ink.tertiary`만 예외입니다 — 읽지 않고 지나가도 화면을 쓰는 데 지장이 없는 글자(placeholder, 비어 있는 Select, 목록의 그룹 이름, 캡션의 덧붙임)라 일부러 물러나 있고, 흰 면 3.1:1 · canvas 2.9:1 · sunken 2.6:1입니다. `prefers-contrast: more`에서는 neutral.700으로 올라가 모든 면에서 4.5:1을 넘고, 다크의 `ink.tertiary`는 모든 `bg` 면(raised · canvas · sunken) 위에서 4.5:1 이상입니다. 컨트롤 면 위에서는 다릅니다 — 다크 placeholder는 `control.field` · `mark` · `track`(neutral.875) 위에서 4.32:1, `control.chosen` · `thumb`(neutral.800) 위에서 3.29:1이라 4.5:1에 못 미치고 3:1은 넘습니다. 기본 Field의 placeholder가 이 경우이고, 단위 테스트가 이 비율을 고정합니다. 다크 tertiary의 단계를 올릴지는 정해지지 않았습니다. 그래서 그 글자가 없으면 무엇을 해야 할지 모르게 되는 자리에는 tertiary를 쓰지 않습니다. 컨트롤과 그 상태를 알리는 표식은 3:1입니다 — 스위치의 켜진 트랙, 체크 면과 그 위의 표식, 포커스 링, 오류 경계. 꺼진 선택 표식은 입력칸처럼 흰 면에 회색 선 한 줄(`border.base`)로 섭니다. 입력칸은 연한데 표식만 진하면 한 화면에서 어긋나기 때문입니다. Switch는 손잡이가 앉을 `control.track` 트랙이 면입니다. 켜진 Switch는 primary solid 트랙과 `accent.primary.wash` 손잡이이고, 켜짐은 면(최소 15:1)이 알립니다.
+
+[contract:foundations.color.receding-captions]: #
+Sidebar.Group의 제목과 Select.Group의 라벨은 일부러 `ink.tertiary`를 씁니다. 목록을 나누는 구역 이름이라 물러나 있는 글자이고, 읽지 않고 지나가도 항목을 고르는 데 지장이 없습니다. 달력의 요일 머리글은 이것과 다르게 `ink.secondary`입니다.
 
 [contract:foundations.color.non-text-contrast]: #
 단위 테스트(`tokens/color.test.ts`)가 두 테마의 모든 면(raised · canvas · sunken) 위에서 표식의 켜진 면(`accent.primary.solid`), 포커스 링, 오류 테(`accent.error.ink`)가 3:1 이상임을, 꺼진 트랙이 켜진 트랙과 3:1 이상 갈리고 켜진 트랙 위의 손잡이와 체크(모두 `accent.primary.wash`)가 3:1 이상임을 지킵니다. 다크 `accent.ink`는 모든 다크 면 위에서 4.5:1 이상으로 라이트와 같고, hover · selected · active의 tint를 면에 깐 자리 위의 `ink.primary`도 4.5:1 이상입니다.
@@ -206,7 +212,7 @@ Atom은 색을 직접 고르지 않고 `accent`와 `variant` 두 축을 말합�
 [contract:foundations.color.variant-fill]: #
 `solid` · `soft` · `framed`는 면을 스스로 칠합니다. 나머지 넷(`FILLABLE_VARIANTS`)은 선과 글자만 정하고, 면은 `fill`이 Surface와 같은 사다리(raised · canvas · sunken)에서 고르며, 안 주면 놓인 곳이 비칩니다. 입력의 틀은 `hairline`과 `ghost`(`INPUT_VARIANTS`)만 받고, 기본은 `hairline`입니다. `fill`을 주지 않으면 `control.field` 흰 면입니다([Atoms](../atoms/README.md)).
 
-선택된 상태를 알릴 수 있는 variant는 `SELECTABLE_VARIANTS`(`hairline` · `ghost` · `muted`)입니다. 선택되면 셋 다 `framed`와 같은 모습(그 accent의 `soft` 면을 지면의 선 한 줄이 두른 것)이 됩니다. 면만 깔면 포인터가 올라간 모습과 구별되지 않아서 선이 함께 섭니다. 선이 없던 컨트롤은 선택되는 동안 선의 자리를 얻고, 크기는 그대로입니다. 면이 없어서 선택된 모습이 따로 필요한 variant들이고, `solid` · `soft` · `framed`는 이미 면이 있어, `dashed`는 넣을 자리를 말하는 표시라 selected가 없습니다. 선택은 `data-selected`나 `aria-current`가 알리고 `Paint`의 `selected`가 `data-selected`를 답니다. 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다. tint는 면(`backgroundColor`)을 바꾸지 않고 면 위에 깔린 한 겹 `--pui-state-tint`를 옮기는 것이라, 전이가 면 위에서 합성됩니다([상태와 피드백](../atoms/states.md#tint와-색-profile)).
+선택된 상태를 알릴 수 있는 variant는 `SELECTABLE_VARIANTS`(`hairline` · `ghost` · `muted`)입니다. 선택되면 셋 다 `framed`와 같은 모습(그 accent의 `soft` 면을 지면의 선 한 줄이 두른 것)이 됩니다. 면만 깔면 포인터가 올라간 모습과 구별되지 않아서 선이 함께 섭니다. 다크에서는 그 선이 면과 같은 회색이라 면이 선택을 나타내는데, 그 면은 hover 면과 아주 조금만 갈리므로 선택은 면만으로는 약하게 알려집니다. `prefers-contrast: more`에서는 안쪽 고리가 더해집니다. 선이 없던 컨트롤은 선택되는 동안 선의 자리를 얻고, 크기는 그대로입니다. 면이 없어서 선택된 모습이 따로 필요한 variant들이고, `solid` · `soft` · `framed`는 이미 면이 있어, `dashed`는 넣을 자리를 말하는 표시라 selected가 없습니다. 선택은 `data-selected`나 `aria-current`가 알리고 `Paint`의 `selected`가 `data-selected`를 답니다. 선택된 면 위의 hover는 경계를 올리지 않고 tint만 얹습니다. tint는 면(`backgroundColor`)을 바꾸지 않고 면 위에 깔린 한 겹 `--pui-state-tint`를 옮기는 것이라, 전이가 면 위에서 합성됩니다([상태와 피드백](../atoms/states.md#tint와-색-profile)).
 
 각 variant의 글자는 자기 면 위에서(`fill`로 면을 고르는 variant는 세 지면 위에서) 두 테마 모두 4.5:1 이상이고, hover tint를 얹어도 같습니다. 예외는 [Accent](#accent)에 적은 둘뿐입니다.
 

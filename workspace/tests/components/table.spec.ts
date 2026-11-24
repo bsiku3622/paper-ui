@@ -116,6 +116,26 @@ test("[components.table.row] marks a selected row with a ring on its cells under
   await expect.poll(async () => (await style(row, "backgroundColor")).backgroundColor).not.toBe((await style(plain, "backgroundColor")).backgroundColor);
 });
 
+test("[components.table.row] draws a selected row's ring as one outline under prefers-contrast: more: top and bottom lines on every cell, the outer side only on the first and last", async ({ page }) => {
+  const cells = page.getByTestId("history-row-3").locator("td");
+  const first = cells.first();
+  const middle = cells.nth(2);
+  const last = cells.last();
+  const ink = await resolved(page, LIGHT.ink.primary);
+  await page.emulateMedia({ contrast: "more" });
+  await expect.poll(async () => (await style(first, "boxShadow")).boxShadow).not.toBe("none");
+  const offsets = async (cell: Locator) => [...((await style(cell, "boxShadow")).boxShadow ?? "").matchAll(/(-?\d+px) (-?\d+px) 0px 0px/g)].map((match) => `${match.slice(1, 3).join(" ")} 0px 0px`).sort();
+  expect(await offsets(middle)).toEqual(["0px -1px 0px 0px", "0px 1px 0px 0px"].sort());
+  expect(await offsets(first)).toEqual(["0px -1px 0px 0px", "0px 1px 0px 0px", "1px 0px 0px 0px"].sort());
+  expect(await offsets(last)).toEqual(["-1px 0px 0px 0px", "0px -1px 0px 0px", "0px 1px 0px 0px"].sort());
+  expect((await style(middle, "boxShadow")).boxShadow).toContain(ink);
+  expect((await style(page.getByTestId("history-row-1").locator("td").first(), "boxShadow")).boxShadow).toBe("none");
+  await page.getByTestId("history").screenshot({ path: test.info().outputPath("selected-row-contrast.png") });
+  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  await expect.poll(async () => (await offsets(first)).join("|")).toBe(["-1px 0px 0px 0px", "0px -1px 0px 0px", "0px 1px 0px 0px"].sort().join("|"));
+  expect(await offsets(last)).toEqual(["0px -1px 0px 0px", "0px 1px 0px 0px", "1px 0px 0px 0px"].sort());
+});
+
 test("[components.table.sort] names the order with aria-sort, flips it from the header's button, and works from the keyboard", async ({ page }) => {
   const header = page.getByTestId("history-started");
   const button = header.getByRole("button", { name: "Started" });
@@ -175,6 +195,13 @@ test("[components.table.overflow] scrolls sideways in its box, reachable by keyb
   await page.setViewportSize({ width: 600, height: 900 });
   await expect(page.getByTestId("hidden-header")).toBeHidden();
   expect(await box.locator("tbody td").evaluateAll((cells) => cells.filter((cell) => getComputedStyle(cell).display !== "none").length)).toBe(3);
+});
+
+test("[components.table.scroll-region] names the overflowing scroll box as a region with the table's name, and keeps that name on the table too", async ({ page }) => {
+  const box = page.getByTestId("overflow");
+  await expect(box).toHaveAttribute("role", "region");
+  await expect(page.getByRole("region", { name: "Overflow" })).toHaveCount(1);
+  await expect(page.getByRole("table", { name: "Overflow" })).toHaveCount(1);
 });
 
 test("[components.table.overflow] draws Paper's focus ring on the scroll box for a keyboard focus only, not for a mouse press", async ({ page }) => {

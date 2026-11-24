@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { ACCENTS, CONTROL_SIZES, SHAPE_RECIPES, tokens, type Accent } from "../../packages/paper-ui/src/tokens";
+import { ACCENTS, CONTROL_SIZES, SHAPE_RECIPES, strokeRing, tokens, type Accent } from "../../packages/paper-ui/src/tokens";
 import { MOTION } from "../../packages/paper-ui/src/tokens/motion-recipes";
 import { openHarness } from "../support/harness";
 import { paintedAt } from "../support/pixels";
@@ -94,4 +94,13 @@ test("[atoms.progress.motion] moves the fill with the state role: a changed valu
   cdp.on("Animation.animationStarted", ({ animation }) => started.push({ type: animation.type, duration: animation.source?.duration ?? Number.NaN }));
   await page.getByTestId("job-advance").click();
   await expect.poll(() => started.filter((animation) => animation.type === "CSSTransition").map((animation) => animation.duration)).toContain(parseFloat(MOTION.state.duration));
+});
+
+test("[atoms.progress.contrast-more] under increased contrast the groove of a Progress and a Slider gains the strong border as a ring, and has none otherwise", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "chromium emulates the preference");
+  const ids = ["progress-md", "progress-line", "slider-md"];
+  await page.emulateMedia({ forcedColors: "none", contrast: "no-preference" });
+  for (const id of ids) await expectStyle(page.getByTestId(id), { boxShadow: "none" });
+  await page.emulateMedia({ forcedColors: "none", contrast: "more" });
+  for (const id of ids) await expectStyle(page.getByTestId(id), { boxShadow: strokeRing(tokens.color.border.strong) });
 });

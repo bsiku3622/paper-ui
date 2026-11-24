@@ -47,6 +47,7 @@ describe("SegmentControl", () => {
   });
 
   it("[atoms.segment.radiogroup] does not choose on focus alone, with or without a value held", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const onValueChange = vi.fn();
     const view = render(<SegmentControl aria-label="기간" onValueChange={onValueChange}>{items}</SegmentControl>);
     act(() => screen.getByRole("radio", { name: "1일" }).focus());
@@ -56,6 +57,7 @@ describe("SegmentControl", () => {
     act(() => screen.getByRole("radio", { name: "7일" }).focus());
     expect(onValueChange).not.toHaveBeenCalled();
     expect(screen.getByRole("radio", { name: "1일" }).getAttribute("aria-checked")).toBe("true");
+    error.mockRestore();
   });
 
   it("[atoms.segment.radiogroup] does not choose the stop it falls on when the chosen item is disabled", () => {
@@ -110,5 +112,15 @@ describe("SegmentControl", () => {
     expect(first.disabled).toBe(true);
     fireEvent.click(first);
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("[primitives.state.controlled-switch] goes back to its own state, started from defaultValue, when value returns to undefined", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const chosen = () => screen.getAllByRole("radio").find((radio) => radio.getAttribute("aria-checked") === "true")?.textContent;
+    const { rerender } = render(<SegmentControl aria-label="기간" defaultValue="d" value="w">{items}</SegmentControl>);
+    expect(chosen()).toBe("7일");
+    rerender(<SegmentControl aria-label="기간" defaultValue="d">{items}</SegmentControl>);
+    expect(chosen()).toBe("1일");
+    error.mockRestore();
   });
 });

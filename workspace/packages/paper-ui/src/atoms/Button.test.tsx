@@ -280,10 +280,23 @@ describe("Button · loading", () => {
     expect(el.getAttribute("data-disabled")).toBe("true");
     act(() => el.focus());
     expect(document.activeElement).toBe(el);
-    const spinners = el.querySelectorAll("span");
+    const spinners = el.querySelectorAll("[aria-hidden]");
     expect(spinners).toHaveLength(1);
     expect(spinners[0]!.getAttribute("aria-hidden")).toBe("true");
     expect(spinners[0]!.hasAttribute("role")).toBe(false);
+  });
+
+  it("[atoms.button.loading-width] [atoms.button.loading] keeps its name while it loads: the held label still names the button, and a given name wins", () => {
+    const view = render(<Button>저장</Button>);
+    const before = screen.getByRole("button").textContent;
+    view.rerender(<Button loading>저장</Button>);
+    const loading = screen.getByRole("button", { name: "저장" });
+    expect(loading.textContent).toBe(before);
+    expect(loading.getAttribute("aria-labelledby")).not.toBeNull();
+    view.rerender(<Button loading aria-label="저장 요청">저장</Button>);
+    expect(screen.getByRole("button", { name: "저장 요청" }).hasAttribute("aria-labelledby")).toBe(false);
+    view.rerender(<Button>저장</Button>);
+    expect(screen.getByRole("button").hasAttribute("aria-labelledby")).toBe(false);
   });
 
   it("[atoms.button.loading] ignores a press and does not submit its form", () => {

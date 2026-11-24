@@ -1,8 +1,9 @@
 import { useCalendar, useCalendarCell, useCalendarGrid, useRangeCalendar } from "@react-aria/calendar";
 import { GregorianCalendar, createCalendar, getLocalTimeZone, parseDate, toCalendar, isSameMonth, today, type CalendarDate } from "@internationalized/date";
 import { useCalendarState, useRangeCalendarState, type CalendarState, type RangeCalendarState } from "@react-stately/calendar";
-import { useEffect, useMemo, type HTMLAttributes, type RefObject } from "react";
+import { useEffect, useMemo, useRef, type HTMLAttributes, type RefObject } from "react";
 import { paperError } from "../errors";
+import type { Weekday } from "../../tokens";
 
 export type CalendarOptions = {
   value?: string | null;
@@ -13,6 +14,8 @@ export type CalendarOptions = {
   isDateUnavailable?: (date: string) => boolean;
   disabled?: boolean;
   autoFocus?: boolean;
+  firstDayOfWeek?: Weekday;
+  onPick?: () => void;
   locale: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
@@ -47,6 +50,8 @@ export type AriaCalendar = {
 };
 
 const gregorian = new GregorianCalendar();
+
+const sameDate = (a: CalendarDate | null, b: CalendarDate | null): boolean => (a === null || b === null ? a === b : a.compare(b) === 0);
 
 export const toIso = (date: CalendarDate): string => toCalendar(date, gregorian).toString();
 
@@ -83,46 +88,60 @@ export function useCalendarLimits(min: string | undefined, max: string | undefin
   return inverted ? { minValue: null, maxValue: null } : { minValue, maxValue };
 }
 
-export function useAriaCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, locale, ...labels }: CalendarOptions): AriaCalendar {
+export function useAriaCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, firstDayOfWeek, onPick, locale, ...labels }: CalendarOptions): AriaCalendar {
   const limits = useCalendarLimits(min, max);
+  const chosen = useRef<CalendarDate | null>(null);
   const controlled = value === undefined ? undefined : parseIso(value);
   const state = useCalendarState({
     locale,
     createCalendar,
     ...(value === undefined ? {} : { value: controlled ?? null }),
     ...(defaultValue === undefined ? {} : { defaultValue: parseIso(defaultValue) }),
-    onChange: (next) => onValueChange?.(next ? toIso(next as CalendarDate) : null),
+    onChange: (next) => {
+      if (!sameDate(next as CalendarDate | null, chosen.current)) onValueChange?.(next ? toIso(next as CalendarDate) : null);
+      onPick?.();
+    },
     ...limits,
     isDateUnavailable: isDateUnavailable ? (date) => isDateUnavailable(toIso(date as CalendarDate)) : undefined,
     isDisabled: disabled,
     autoFocus,
+    firstDayOfWeek,
   });
+  chosen.current = state.value as CalendarDate | null;
   const { calendarProps, prevButtonProps, nextButtonProps, title } = useCalendar({ ...labels, isDisabled: disabled }, state);
-  return useAssembled(state, calendarProps, prevButtonProps, nextButtonProps, title, null);
+  return useAssembled(state, calendarProps, prevButtonProps, nextButtonProps, title, null, firstDayOfWeek);
 }
 
-export function useAriaRangeCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, locale, ...labels }: RangeCalendarOptions, ref: RefObject<HTMLElement | null>): AriaCalendar {
+export function useAriaRangeCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, firstDayOfWeek, onPick, locale, ...labels }: RangeCalendarOptions, ref: RefObject<HTMLElement | null>): AriaCalendar {
   const limits = useCalendarLimits(min, max);
+  const chosen = useRef<{ start: CalendarDate; end: CalendarDate } | null>(null);
   const state = useRangeCalendarState({
     locale,
     createCalendar,
     ...(value === undefined ? {} : { value: parseRangeValue(value) }),
     ...(defaultValue === undefined ? {} : { defaultValue: parseRangeValue(defaultValue) }),
-    onChange: (next) => onValueChange?.(next ? { start: toIso(next.start as CalendarDate), end: toIso(next.end as CalendarDate) } : null),
+    onChange: (next) => {
+      const range = next ? { start: next.start as CalendarDate, end: next.end as CalendarDate } : null;
+      const unchanged = range === null ? chosen.current === null : chosen.current !== null && sameDate(range.start, chosen.current.start) && sameDate(range.end, chosen.current.end);
+      if (!unchanged) onValueChange?.(range ? { start: toIso(range.start), end: toIso(range.end) } : null);
+      onPick?.();
+    },
     ...limits,
     isDateUnavailable: isDateUnavailable ? (date) => isDateUnavailable(toIso(date as CalendarDate)) : undefined,
     isDisabled: disabled,
     autoFocus,
+    firstDayOfWeek,
   });
+  chosen.current = state.value as { start: CalendarDate; end: CalendarDate } | null;
   const { calendarProps, prevButtonProps, nextButtonProps, title } = useRangeCalendar({ ...labels, isDisabled: disabled }, state, ref);
   const shown = state.highlightedRange;
-  return useAssembled(state, calendarProps, prevButtonProps, nextButtonProps, title, shown ? { start: toIso(shown.start as CalendarDate), end: toIso(shown.end as CalendarDate) } : null);
+  return useAssembled(state, calendarProps, prevButtonProps, nextButtonProps, title, shown ? { start: toIso(shown.start as CalendarDate), end: toIso(shown.end as CalendarDate) } : null, firstDayOfWeek);
 }
 
 type ButtonProps = ReturnType<typeof useCalendar>["prevButtonProps"];
 
-function useAssembled(state: CalendarState | RangeCalendarState, calendarProps: object, prevButtonProps: ButtonProps, nextButtonProps: ButtonProps, title: string, range: DateRange | null): AriaCalendar {
-  const { gridProps, headerProps, weekDays, weeksInMonth } = useCalendarGrid({ weekdayStyle: "short" }, state);
+function useAssembled(state: CalendarState | RangeCalendarState, calendarProps: object, prevButtonProps: ButtonProps, nextButtonProps: ButtonProps, title: string, range: DateRange | null, firstDayOfWeek: Weekday | undefined): AriaCalendar {
+  const { gridProps, headerProps, weekDays, weeksInMonth } = useCalendarGrid({ weekdayStyle: "short", firstDayOfWeek }, state);
   const month = state.visibleRange.start;
   const weeks = Array.from({ length: weeksInMonth }, (_, index) =>
     state.getDatesInWeek(index).map((date) => (date && isSameMonth(date, month) ? toIso(date as CalendarDate) : null)),

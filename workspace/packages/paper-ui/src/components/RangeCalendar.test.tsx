@@ -179,4 +179,26 @@ describe("RangeCalendar", () => {
     expect(day(/November 5, 2026/).classList.contains(controlSize.md)).toBe(true);
     expect(ref.current!.hasAttribute("data-disabled")).toBe(true);
   });
+
+  it("[components.calendar.first-day] starts the week on the day it is given", () => {
+    render(<RangeCalendar aria-label="Dates" defaultValue={{ start: "2026-11-05", end: "2026-11-11" }} firstDayOfWeek="wed" />);
+    expect([...document.querySelectorAll("th")].map((header) => header.textContent)).toEqual(["Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"]);
+  });
+
+  it("[components.calendar.same-value] does not report a range that is already chosen, whether it is picked again from the same two days or a one-day range is picked twice", () => {
+    const onValueChange = vi.fn();
+    render(<RangeCalendar aria-label="Dates" defaultValue={{ start: "2026-11-05", end: "2026-11-11" }} onValueChange={onValueChange} />);
+    fireEvent.click(day(/November 5, 2026/));
+    fireEvent.click(day(/November 11, 2026/));
+    expect(onValueChange).not.toHaveBeenCalled();
+    fireEvent.click(day(/November 11, 2026/));
+    fireEvent.click(day(/November 5, 2026/));
+    expect(onValueChange).not.toHaveBeenCalled();
+    fireEvent.click(day(/November 20, 2026/));
+    fireEvent.click(day(/November 20, 2026/));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    fireEvent.click(day(/November 20, 2026/));
+    fireEvent.click(day(/November 20, 2026/));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
 });

@@ -125,5 +125,5 @@ export function usePageScrollLock(locked: boolean): void {
 }
 
 export function hideOutside(targets: Element[]): () => void {
-  return ariaHideOutside(targets);
+  return ariaHideOutside(targets, { shouldUseInert: true });
 }

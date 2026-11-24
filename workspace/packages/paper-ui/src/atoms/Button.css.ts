@@ -19,3 +19,15 @@ export const buttonBadge = style({
   display: "inline-flex",
   pointerEvents: "none",
 });
+
+export const buttonLoading = style({ position: "relative" });
+// Hiding the label keeps its box, so the button does not change width; display: contents lets the children inherit the hidden state without a box of their own.
+export const buttonLabelHeld = style({ display: "contents", visibility: "hidden" });
+export const buttonSpinner = style({
+  position: "absolute",
+  inset: 0,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  pointerEvents: "none",
+});

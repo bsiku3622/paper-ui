@@ -295,6 +295,11 @@ describe("strokeRing draws an inset hairline inside a box", () => {
     expect(strokeRing("red")).toBe("inset 0 0 0 var(--pui-shape-stroke-border) red");
     expect(strokeRing(tokens.color.ink.tertiary)).toBe("inset 0 0 0 var(--pui-shape-stroke-border) var(--pui-color-ink-tertiary)");
   });
+
+  it("[foundations.shape.stroke-px] draws only the sides it is asked for, one inset line each", () => {
+    expect(strokeRing("red", ["top", "left"])).toBe("inset 0 var(--pui-shape-stroke-border) 0 0 red, inset var(--pui-shape-stroke-border) 0 0 0 red");
+    expect(strokeRing("red", ["bottom", "right"])).toBe("inset 0 calc(var(--pui-shape-stroke-border) * -1) 0 0 red, inset calc(var(--pui-shape-stroke-border) * -1) 0 0 0 red");
+  });
 });
 
 describe("Layout shadow is geometry per mode, assembled where it is cast", () => {

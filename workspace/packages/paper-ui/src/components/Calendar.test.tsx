@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { controlSize } from "../primitives/control/Control.css";
 import { dotPaint } from "../primitives/paint/recipes.css";
+import { Text } from "../primitives/Text";
 import { Calendar } from "./Calendar";
 
 beforeEach(() => {
@@ -228,5 +229,48 @@ describe("Calendar", () => {
     rerender(<Calendar ref={ref} aria-label="Date" defaultValue="2026-11-15" size="md" disabled />);
     expect(day(/November 15, 2026/).classList.contains(controlSize.md)).toBe(true);
     expect(within(ref.current!).getAllByRole("button").every((button) => button.hasAttribute("data-disabled"))).toBe(true);
+  });
+
+  it("[components.calendar.first-day] starts the week on the day it is given, whatever the locale says, and leaves the locale's choice when it is not given", () => {
+    const heads = () => [...document.querySelectorAll("th")].map((header) => header.textContent);
+    render(<Calendar aria-label="Date" defaultValue="2026-11-15" firstDayOfWeek="mon" />);
+    expect(heads()).toEqual(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
+    expect(document.querySelectorAll("tbody tr")[0]!.querySelectorAll("td")[6]!.textContent).toBe("1");
+    cleanup();
+    render(<Calendar aria-label="Date" defaultValue="2026-11-15" />);
+    expect(heads()[0]).toBe("Sun");
+    cleanup();
+    document.documentElement.lang = "ko-KR";
+    render(<Calendar aria-label="날짜" defaultValue="2026-11-15" firstDayOfWeek="sat" />);
+    expect(heads()).toEqual(["토", "일", "월", "화", "수", "목", "금"]);
+    cleanup();
+    render(<div dir="rtl"><Calendar aria-label="날짜" defaultValue="2026-11-15" firstDayOfWeek="sat" /></div>);
+    expect(heads()).toEqual(["토", "일", "월", "화", "수", "목", "금"]);
+  });
+
+  it("[components.calendar.same-value] does not report the day that is already chosen, for an uncontrolled and a controlled value", () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(<Calendar aria-label="Date" defaultValue="2026-11-20" onValueChange={onValueChange} />);
+    fireEvent.click(day(/November 20, 2026/));
+    expect(onValueChange).not.toHaveBeenCalled();
+    fireEvent.click(day(/November 3, 2026/));
+    fireEvent.click(day(/November 3, 2026/));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    rerender(<Calendar aria-label="Date" value="2026-11-12" onValueChange={onValueChange} />);
+    fireEvent.click(day(/November 12, 2026/));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("[components.calendar.weekday-ink] writes the weekday headers in secondary ink and not the receding tertiary", () => {
+    const { container } = render(<div><Text variant="label" ink="secondary">a</Text><Text variant="label" ink="tertiary">b</Text></div>);
+    const [secondary, tertiary] = [...container.querySelectorAll("span")].map((span) => span.className);
+    cleanup();
+    render(<Calendar aria-label="Date" defaultValue="2026-11-15" />);
+    const heads = [...document.querySelectorAll("th > *")];
+    expect(heads).toHaveLength(7);
+    for (const head of heads) {
+      expect(head.className).toBe(secondary);
+      expect(head.className).not.toBe(tertiary);
+    }
   });
 });

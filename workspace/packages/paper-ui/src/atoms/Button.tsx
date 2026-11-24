@@ -7,7 +7,7 @@ import type { PolymorphicProps } from "../primitives/polymorphic";
 import type { Accent, SelectableVariant, Variant } from "../tokens";
 import { ButtonBase, type ButtonBaseProps } from "./button-base";
 
-type ButtonSelection = { variant?: Variant; selected?: undefined } | { variant: SelectableVariant; selected: boolean };
+export type ButtonSelection = { variant?: Variant; selected?: undefined } | { variant: SelectableVariant; selected: boolean };
 
 type ButtonOwn = Pick<ControlForm, "size" | "fontSize" | "strong" | "shape" | "gap" | "align" | "justify"> & ButtonSelection & PaintFace & {
   accent?: Accent;

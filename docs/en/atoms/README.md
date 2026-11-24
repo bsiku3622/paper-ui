@@ -16,7 +16,7 @@ Atoms speak with the same few axes. Every value of an axis comes from Foundation
 | `status` (inputs) | info · success · warning · error, neutral if omitted. Field · Textarea · Select use the same axis | The Color accent `ink` boundary |
 | `status` (selection marks) | error only (`ChoiceStatus`), neutral if omitted. Checkbox · Radio · Switch · Slider use the same axis | The Color accent `error.ink` rim |
 | `fill` | raised · canvas · sunken. Button · IconButton · Badge accept it only in hairline · dashed · ghost · muted and are transparent if it is not given; Field · Textarea · Select get the white `control.field` surface if it is not given | The Color [Surface](../foundations/color.md) surfaces; in dark, sunken is the same step as canvas |
-| `shadow` | boolean. Accepted only when there is a surface. For Field · Textarea · Select there is no shadow if omitted, and `true` adds the resting shadow | Layout [resting depth](../foundations/layout.md#elevation--position-stacking-and-shadow-are-one-unit) |
+| `shadow` | boolean. Accepted only when there is a surface. For Field · Textarea · Select there is no shadow if omitted, and `true` adds the resting shadow. In dark the resting shadow of the first surface above the ground draws nothing (a Layout decision), so the `shadow` switch on a dark Playground preview shows no change | Layout [resting depth](../foundations/layout.md#elevation--position-stacking-and-shadow-are-one-unit) |
 | `shape` | sharp · small · rounded · pill. The pressables (Button · IconButton), the selecting row (SegmentControl) and Badge default to pill, and the value-taking frames (Field · Select · Textarea) default to rounded. The default for the whole app is `controlShape` on `PaperProvider`. A pill frame puts the value and the arrow in the same wide inset as Button, and Textarea has no pill | Shape `radius.small` · `radius.control` · `radius.pill`, [the four steps and the pill inset](../foundations/shape.md#radius) |
 | `fontSize` | `label` · `caption` · `body` (`CONTROL_FONT_SIZES`) | Typography: an escape hatch that changes only the type size. It accepts only roles that the control box can hold |
 
@@ -27,7 +27,7 @@ Atoms speak with the same few axes. Every value of an axis comes from Foundation
 | Atom | own axes | defaults and behavior |
 | --- | --- | --- |
 | Button | as · accent · variant · fill · shadow · size · fontSize · strong · shape · selected · disabled · loading · loadingLabel · fullWidth · gap · align · justify · badge | button / primary / solid / md / pill, type=button. The type is the `button` preset regardless of variant. selected gives aria-pressed (aria-current on an anchor) and the selected surface in hairline · ghost · muted. loading shows a spinner and aria-busy, keeps focus, and blocks only pressing and submitting |
-| IconButton | as · accent · variant · fill · shadow · size · shape · disabled · iconSize · badge · required aria-label · a single children | Square, with the height as the side. The Icon inside follows the control height unless iconSize is given. No loading · fullWidth · fontSize |
+| IconButton | as · accent · variant · fill · shadow · size · shape · disabled · selected · iconSize · badge · one of `aria-label` or `aria-labelledby` · a single children | Square, with the height as the side. The Icon inside follows the control height unless iconSize is given. No loading · fullWidth · fontSize |
 | Field | status · size · variant · fill · shadow · fontSize · shape · numeric · textAlign · gap · leading / trailing · clearable · clearLabel · showPasswordToggle · showPasswordLabel · onClear | neutral / md / hairline / white surface (`control.field`) / rounded, type=text. The wrapper owns the surface, height, state and focus. The names of the clear and show buttons are locale wording and are changed with the label props. The browser's search cancel × and Edge's password reveal widget are owned by Field and hidden, while the number stepper and the date picker widget stay with the browser |
 | Textarea | status · size · variant · fill · shadow · fontSize · shape · rows · native textarea props | neutral / md / hairline / white surface (`control.field`), 4 rows by default. rows decides the height (there is no minimum height), and one row = a Field of the same size, with vertical resize. No pill |
 | Select | status · size · variant · fill · shadow · fontSize · shape · children · native select props | neutral / md / hairline / white surface (`control.field`) / rounded. A button (combobox) shows the value and a list drawn by Paper (listbox) opens. Option and Group, no multiple. The form and ref belong to the invisible native select. The arrow is a trailing Icon. className · style · data-testid go to the wrapper |
@@ -41,12 +41,30 @@ Atoms speak with the same few axes. Every value of an axis comes from Foundation
 | Link | as (`a` · `button` · a component that renders an anchor) · underline (always · hover) · native anchor props | a, `interaction.link` ink, always underlined (`always`); a standalone link only on hover (`hover`). A router's Link is received through `as` |
 | Marker | native attributes · ref | mark. The fill is `marker.fill` and the text is `marker.ink`, and the size and weight of the text follow the surrounding text |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props; SegmentControl.Item takes value · disabled | track / md / pill. `role=radiogroup` and the height is the control height. In track, segments sit inside the track at inset xs; in outline, segments fill the frame and draw the same line between segments; in underline, a bar slides along a line under the group, with no surface. The text of an unchosen segment is `ink.secondary` because it is a choice to be read, and the chosen segment is `ink.primary`. The text decides the width, and with fullWidth the segments share the width equally |
-| Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 to 100. input type=range. The bar has the same height as the Switch track, and the knob is a circle whose diameter is the bar height (a `control.thumb` surface with a primary solid rim). Dragging and keyboard are native |
-| Progress | accent · variant (track · line) · size · value · max · required aria-label · native progress props | primary / track / md. A native `progress`, and `max` is 1 as natively. The bar is as tall as the track of a Slider of the same size, and `line` is a thin line that reads no size. Without a value the whole bar pulses as an open-ended progress. The groove is `control.track` and the fill is the accent's solid face |
+| Slider | status · size · value · defaultValue · min · max · origin · onValueCommit · native input props | md, 0 to 100. input type=range. The bar has the same height as the Switch track, and the knob is a circle whose diameter is the bar height (a `control.thumb` surface with a primary solid rim). Dragging and keyboard are native |
+| Progress | accent · variant (track · line) · size · value · max · one of `aria-label` or `aria-labelledby` · native progress props | primary / track / md. A native `progress`, and `max` is 1 as natively. The bar is as tall as the track of a Slider of the same size, and `line` is a thin line that reads no size. Without a value the whole bar pulses as an open-ended progress. The groove is `control.track` and the fill is the accent's solid face |
 
 Select.Option and Select.Group are the anatomy of Select, so they are not counted separately. They are used only through the single path `Select.Option` · `Select.Group` and are not exported separately. SegmentControl.Item is the same. Where each Atom's dimensions come from is in the recipe table of [Shape](../foundations/shape.md#recipe--component-anatomy).
 
-Divider's `orientation` picks the direction of the line and is passed on as `aria-orientation`. `level` picks the color of the line. A vertical line is an hr of zero width, so it stretches to the height of the row only inside a flex or grid parent that has a height; left alone in normal flow it has no height and does not show.
+A Divider always reads as a separator. A decorative line is made by passing `role="none"` through `...rest`. Divider's `orientation` picks the direction of the line and is passed on as `aria-orientation`. `level` picks the color of the line. A vertical line is an hr of zero width, so it stretches to the height of the row only inside a flex or grid parent that has a height; left alone in normal flow it has no height and does not show.
+
+## Values and names
+
+| name | used by | receives |
+| --- | --- | --- |
+| `onChange(event)` | native DOM controls: Slider · Field · Textarea · Select · Checkbox · Radio · Switch | the native event. Read the value from `event.currentTarget.value` (`checked` for Checkbox · Radio · Switch) |
+| `onValueChange(value)` | controls that hold state: SegmentControl · Tabs (`string`), Calendar · DatePicker (`string \| null`), RangeCalendar · DateRangePicker (range \| null) | the value itself |
+| `onSelectedChange(selected)` | Selectable and a Button drawn `as={Selectable}` | `boolean` |
+| `onSort()` | a Table header | no argument: the caller hands the direction back through `sort` |
+| `onOpenChange(open)` | things that open and close, such as Floating and Panel | `boolean` |
+
+`onChange` is the name for native DOM controls only (decided 2026-09-14). A state control has no `onChange`, so no one waits for an event, and the value always arrives as the argument. Slider alone has `onValueCommit(value)` for the value when a drag has finished.
+
+SegmentControl and Selectable are state controls and not form values. They have no `name` and add no entry to `FormData`. To send one with a form, the caller copies the value into a hidden input or into the submit function.
+
+Slider, SegmentControl and the selection marks (Checkbox · Radio · Switch) do not require an accessible name in their types, because the label of a [FormField](../primitives/field.md#input-and-description-relations) can give it. Slider and the marks take their name from that label inside a FormField; outside one, give `aria-label` or `aria-labelledby` yourself.
+
+A part whose name is required, mounted without one (JavaScript that skips the types), logs `[paper-ui] <part> needs an accessible name` once per mount in development. IconButton and Progress do; a production build logs nothing.
 
 ## Atoms on Primitives
 
@@ -105,13 +123,15 @@ export function JobProgress({ file, done }: { file: string; done: number }) {
 }
 ```
 
-`aria-label` is required in the types (as with IconButton). Even with visible text beside the bar, give the same text as `aria-label` so the bar says what it is the progress of when read alone.
+A name is required in the types, one of `aria-label` or `aria-labelledby` (as with IconButton). With visible text beside the bar, point `aria-labelledby` at its id or give the same text as `aria-label`, so the bar says what it is the progress of when read alone. A bar that mounts without a name logs one error per mount in development.
 
 The groove is `control.track` and the fill is the accent's `solid` face, both painted by `progressPaint`. The primary fill is above 3:1 against the groove in both themes. The solid of a status colour is the palette's value as it is, so in dark it is 2.2 to 2.7:1 against the groove and light warning is 2.6:1: the bar adds no colour, and the text beside it says the meaning of the status too.
 
 The fill's width moves with the `state` role. Firefox does not transition the width of `::-moz-progress-bar`, so the fill stands at once there, while Chromium and WebKit transition it.
 
-Under forced colors the fill is `Highlight` and the groove `ButtonFace`, drawn like Slider. `prefers-contrast: more` fixes nothing separately.
+Under forced colors the fill is `Highlight` and the groove `ButtonFace`, drawn like Slider.
+
+The groove (`control.track`) stands 1.1 to 1.4:1 off its ground (light raised 1.19 and canvas 1.09, dark raised 1.24 and canvas 1.39). A low groove is a documented exception, as with the Switch's off track, but under `prefers-contrast: more` the grooves of Progress and Slider get a ring of `border.strong` so their edge shows at 3:1 or more.
 
 ## Marker
 
@@ -125,6 +145,12 @@ Marker is decoration. It takes no focus and says nothing about state. Do not use
 
 Button's `selected` can be given only in hairline · ghost · muted (the types block it), and it announces the selection with the one aria attribute the role decides (aria-pressed by default, aria-selected for `tab`, aria-checked for `switch`, and `aria-current="page"` for an anchor with no role (`as="a"`, or an `href` even when `as` is a component; a router Link that takes only `to` and no `href` cannot be detected and gets aria-pressed), since a link takes no aria-pressed) and `data-selected`. The selected look is applied not by a prop but by CSS that reads that attribute: the `soft` surface of that accent inside one `border.base` line (the look of `framed`). A ghost or muted Button, which had no line, gets the room for one while selected, and its size stays the same. A Button without `selected` carries no aria-pressed, and for the current item `aria-current` gives the same selected surface, but only in hairline · ghost · muted, the variants that have a selected look. solid · soft · framed · dashed show nothing for `aria-current`, so the caller styles them or picks another variant. A toggle is handled by `<Button as={Selectable}>` and one-of-many by `<Button as={SelectableGroup.Item}>`. `selected` and `onSelectedChange` pass straight through to Selectable, making it controlled, and the selection of SelectableGroup.Item is decided by the group.
 
+IconButton's `selected` follows the same rule as Button's: it can be given only in hairline · ghost · muted, and it sets aria-pressed and `data-selected` with the same selected face. A toggle icon button is written `<IconButton variant="ghost" selected={on}>`.
+
+An IconButton is named by one of `aria-label` or `aria-labelledby`, and the types block both or neither. If it mounts without a name anyway (JavaScript that skips the types), it logs one error per mount in development.
+
+A loading Button keeps its width and the place of its label. The label is held with `visibility: hidden` and the spinner sits centred over it. Because a hidden label leaves the accessibility tree, a Button given no `aria-label` or `aria-labelledby` points `aria-labelledby` at its label element, so the name is the same as before loading.
+
 Button's loading does not lose focus. It carries no native `disabled` but `aria-busy`, `aria-disabled` and `data-disabled`, and pressing and implicit submission (Enter) are blocked. The spinner is decoration (`<Spinner size="inline" ink="inherit" decorative />`), and the announcement is left to the control's aria-busy. If focus is on that Button when loading starts, it announces `loadingLabel` (by default the locale's "Loading" in English, "불러오는 중" in Korean) once. disabled disables the native button. When the two overlap, disabled wins.
 
 `strong` is a single beat of emphasis for the label. The preset is already an emphasized weight, so only `false` has a meaning, and it makes the label regular. The height and padding of the box stay the same. Use it as `strong={here}` where several buttons stand side by side, like a sidebar.
@@ -133,7 +159,7 @@ Button's loading does not lose focus. It carries no native `disabled` but `aria-
 
 `badge` is a mark that straddles the outer corner of the button. It puts a small indicator that belongs to the button, like a notification count, on it without changing the button's size, and pressing on the mark still presses the button. The value is usually one `Badge`, and that Badge decides its color and size. In RTL it goes to the left corner. `null` · `undefined` · `false` · `true` and an empty string make neither the mark nor its room (`badge={count > 0 && <Badge>}` is safe), so the button stays as it was, while `0` is a value and is drawn. The name of an IconButton is spoken by `aria-label`, so write the number there too.
 
-IconButton opens only the axes that do not collide with the square anatomy: `as` · accent · variant · size · shape · disabled · iconSize · badge and the required `aria-label`. loading · fullWidth · fontSize are blocked by the types. The Icon inside follows the control height unless you give it a `size` (`control.icon`).
+IconButton opens only the axes that do not collide with the square anatomy: `as` · accent · variant · size · shape · disabled · selected · iconSize · badge and a name (one of `aria-label` or `aria-labelledby`). loading · fullWidth · fontSize are blocked by the types. The Icon inside follows the control height unless you give it a `size` (`control.icon`).
 
 IconButton keeps its square even when the row is full. When the width is short, the text next to it shrinks first.
 
@@ -234,12 +260,35 @@ An uncontrolled Slider draws its fill again from the reset value when its form r
 
 With `origin`, the fill runs from that value's place to the thumb and paints only what lies between, on whichever side the thumb stands. A value whose 0 means "unchanged", such as -100 to 100, fills from the middle with `origin={0}`. Without it the fill starts at `min`.
 
+`onValueCommit(value)` tells the final number once when the user finishes a change (pointer release or key press, the native `change`). `onChange(event)` keeps firing while it moves. There is no prop that shows the value: put it in nearby text, and assistive technology reads it through `aria-valuetext`.
+
+```tsx
+import { useState } from "react";
+import { Inline, Slider, Text } from "@studio-baeks/paper-ui";
+
+export function Brightness({ save }: { save: (value: number) => void }) {
+  const [value, setValue] = useState(60);
+  return (
+    <Inline gap="sm" align="center">
+      <Slider
+        aria-label="Brightness"
+        value={value}
+        aria-valuetext={`${value}%`}
+        onChange={(event) => setValue(event.currentTarget.valueAsNumber)}
+        onValueCommit={save}
+      />
+      <Text variant="caption" ink="secondary" numeric>{`${value}%`}</Text>
+    </Inline>
+  );
+}
+```
+
 Under forced colors the fill of a Slider is Highlight and the groove is ButtonFace. With `origin` only the part from the origin to the thumb is Highlight, and under `dir=rtl` the fill starts from the right. A disabled Slider has a GrayText fill and a GrayText knob rim.
 
 Checkbox's `indeterminate` is a DOM property, not an attribute, so a layout effect sets it on the input directly. The ref passed in is left as it is, so the callback ref is not called again when the value changes. When a click clears the property in the browser, it is set again after the event while the prop is true.
 
 Selection marks and Field actions have a 24px hit area separate from their visible size (WCAG 2.5.8). For Checkbox · Radio it is an invisible `::before` that widens around the box, and for Switch it widens above and below the track (horizontally the track is already enough), and it paints no color. A pointer within 12px of the mark's center, half of the hit area, reaches that mark, and one beyond 14px does not. A Link inside a sentence is the inline exception.
 
-Field · Select · Textarea judge keyboard focus with React Aria's single input modality, and put `data-focus-visible` on the frame that draws the ring (the wrapper for Field · Select, itself for Textarea). Pointer focus has no ring, and arriving by Tab or Shift+Tab shows a 2px ring on the frame. Checkbox · Radio · Switch use the same judgment, but because the ring owner is the input itself, they draw the ring with their own curvature, and inactivity gets `opacity.disabled` and the `not-allowed` cursor through the native `disabled` and `data-disabled`. IconButton's aria-label is required by the types, and Badge's dot and Select's arrow are hidden as decoration. The priority of hover · focus · selected is in [States and feedback](states.md).
+Field · Select · Textarea judge keyboard focus with React Aria's single input modality, and put `data-focus-visible` on the frame that draws the ring (the wrapper for Field · Select, itself for Textarea). Pointer focus has no ring, and arriving by Tab or Shift+Tab shows a 2px ring on the frame. Checkbox · Radio · Switch use the same judgment, but because the ring owner is the input itself, they draw the ring with their own curvature, and inactivity gets `opacity.disabled` and the `not-allowed` cursor through the native `disabled` and `data-disabled`. IconButton's name (`aria-label` or `aria-labelledby`) is required by the types, and Badge's dot and Select's arrow are hidden as decoration. The priority of hover · focus · selected is in [States and feedback](states.md).
 
 For working examples, look at the Playground's [Atoms](/playground/button) list.
