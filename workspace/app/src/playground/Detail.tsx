@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
-import { Button, IconButton, Inline, Pressable, SegmentControl, Stack, Surface, Text, SelectableGroup, useResolvedTheme } from "@studio-baeks/paper-ui";
+import { Button, EmptyState, IconButton, Inline, Pressable, SegmentControl, Stack, Surface, Text, SelectableGroup, useResolvedTheme } from "@studio-baeks/paper-ui";
 import type { SurfaceFill } from "@studio-baeks/paper-ui/tokens";
 
 import { CheckIcon, CloseIcon, EditIcon } from "../compositions/icons";
@@ -255,7 +255,7 @@ const DetailView = ({ entry }: { entry: Entry }) => {
               </Inline>
             </Inline>
             {entry.controls.length === 0 ? (
-              <Text variant="caption" ink="secondary">{w.none}</Text>
+              <EmptyState size="sm" title={w.none} />
             ) : (
               <Stack gap="md">
                 {entry.controls.map((c) => (

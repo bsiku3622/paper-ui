@@ -113,3 +113,9 @@ test("[app.playground.share-state] a saved background is not written to the addr
   await page.getByLabel("canvas background", { exact: true }).click();
   await expect.poll(() => new URL(page.url()).search).toContain("bg=canvas");
 });
+
+test("[app.playground.share-state] a component with no controls says so in a small empty state and offers no Reset", async ({ page }) => {
+  await page.goto("/playground/visually-hidden");
+  await expect(page.getByText("토글할 prop 이 없는 컴포넌트입니다.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "초기화", exact: true })).toHaveCount(0);
+});

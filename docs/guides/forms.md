@@ -128,6 +128,8 @@ FormField는 입력 하나를 위한 부품이라, 입력이 여럿인 묶음은
 
 `loading`은 버튼을 비활성이 아닌 바쁜 상태로 만듭니다. 포커스를 잃지 않고, 누름과 Enter에 의한 제출만 막히며, 포커스가 버튼에 있으면 `loadingLabel`(기본은 언어별 '불러오는 중')을 한 번 읽어 줍니다. 저장하는 동안 입력까지 잠그려면 입력에 `readOnly`나 `disabled`를 주는데, 둘은 native 뜻 그대로입니다. `readOnly` 입력은 포커스를 받고 값도 제출되며, `disabled` 입력은 포커스를 받지 않고 제출에서 빠집니다. 저장하는 동안 값이 제출에서 빠지면 안 되므로 `readOnly`를 권합니다. 위 코드에서 `submit` 첫 줄의 `busy` 확인은 그래도 남겨 둡니다.
 
+저장이 끝났다는 알림을 화면에 남기고 싶으면 위 코드의 `announce("Profile saved.")` 자리에 [Toast](../components/toast.md)의 `toast("Profile saved.", { tone: "success" })`를 둡니다. Toast는 뜨는 순간 스스로 `announce()`로 읽히므로 둘을 함께 부르지 않습니다. 틀린 입력의 오류는 알림으로 거두지 않고 위의 FormField `error`로 남깁니다.
+
 ## 폼 값
 
 `name`을 준 입력은 `FormData`로 읽힙니다. `Select`의 값과 ref는 보이지 않는 native `select`의 것이라 `name`을 주면 다른 입력처럼 제출됩니다. `DatePicker`는 `name`, `DateRangePicker`는 `startName` · `endName`을 주면 ISO 날짜를 숨은 입력으로 실어 보냅니다. `FileTrigger`는 `name`이 없습니다. 같은 파일을 연달아 고를 수 있도록 선택 뒤에 input을 비우므로 폼에 실을 파일이 없고, 파일은 `onFiles`로 받아 앱이 올립니다.

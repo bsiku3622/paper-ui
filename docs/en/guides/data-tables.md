@@ -167,13 +167,63 @@ Loading, an empty list and an error are different states, and each uses a differ
 
 A row's action is an `IconButton`, and `aria-label` is required. Put the row's name in it so you can tell which row it is. Deleting something that cannot be undone is confirmed by opening a [Dialog](../components/dialog.md) as `role="alertdialog"`. Give `dismissable={false}` and `keyboardDismissDisabled` together so it cannot close without a choice, and deleting one row and deleting in bulk use the same dialog.
 
+When the delete asks a server and so can fail, [ConfirmDialog](../molecules/confirm-dialog.md) takes the same work off your hands. What the `Dialog` arrangement above made the app hold, that is, the cancel and confirm buttons, the lock while it waits and the one line for a failure, the part already has. `tone="danger"` makes it an `alertdialog` whose initial focus is the cancel button, so one Enter does not delete. Until the promise that `onConfirm` returned settles, the confirm button is `loading` and neither an outside press nor Escape closes it, and if the promise rejects, the dialog stays open and an error line appears so you can try again. Hand the opening button in as `trigger`. The example below is the delete of a single row; bulk delete from the selection toolbar uses its own `ConfirmDialog` whose title carries the count.
+
+```tsx
+import { ConfirmDialog, Dialog, Icon, IconButton } from "@studio-baeks/paper-ui";
+
+export function DeleteJob({ file, remove }: { file: string; remove: () => Promise<void> }) {
+  return (
+    <ConfirmDialog
+      tone="danger"
+      title={`Delete ${file}?`}
+      description="This cannot be undone."
+      confirmLabel="Delete"
+      onConfirm={remove}
+      trigger={
+        <IconButton as={Dialog.Trigger} size="xs" variant="ghost" shape="rounded" aria-label={`Delete ${file}`}>
+          <Icon><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>
+        </IconButton>
+      }
+    />
+  );
+}
+```
+
+## Paging
+
+A list whose page count you know gets a [Pager](../molecules/pager.md) under the table. Inside a `flush` `Panel` the body has no inner padding, so wrap the Pager in a `Box` with `padding`. Table does not page, so cutting the rows of the current page is the app's work, and Pager only deals with the page number and `onPageChange`. The code below is the controlled form, where the app holds `page`. When a filter shrinks the rows and the page count changes, a `page` outside the range is read as pulled into it, but returning to the first page when a new filter starts is the app's choice.
+
+```tsx
+import { useState, type ReactNode } from "react";
+import { Box, Pager } from "@studio-baeks/paper-ui";
+
+const PAGE_SIZE = 10;
+
+export function Paged<T>({ rows, children }: { rows: T[]; children: (visible: T[]) => ReactNode }) {
+  const [page, setPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const current = Math.min(page, pages);
+  return (
+    <>
+      {children(rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE))}
+      <Box padding="md">
+        <Pager pages={pages} page={current} onPageChange={setPage} />
+      </Box>
+    </>
+  );
+}
+```
+
+The numbers are a window with a fixed number of slots, so the row's width does not change as you turn pages, and even with a great many pages you jump only to a neighbouring page. To jump straight to a far page, put the filter row above or a sort beside it. A Select that picks how many to see, and text such as "41–50 / 400", are placed beside it by the app. On a narrow screen give `siblings` 0 to shorten the row ([Pager](../molecules/pager.md#the-window)). Pager does not say what changed after a page turn, so call `announce` as above if you need it.
+
 ## Narrow screens
 
 When the table gets narrower than its box, it scrolls sideways inside the box and becomes a keyboard-reachable Tab stop only while it overflows. Take out a column that does not matter by giving both its header and its cells `hideBelow`, which drops it in windows narrower than that breakpoint. In the code above the state column does this. Give long text `truncate` on the cell so it is cut to one line, and give that column's header a floor or a width with `minWidth` or `maxWidth`. The app tells the full text of a cut string with `title` or the like ([Table](../components/table.md#truncating-and-narrow-screens)). Showing a list of cards on a narrow screen is the app's job.
 
 ## Limits
 
-Virtual scrolling for thousands of rows is outside the package. Table keeps every row in the DOM. To pin the header, give `stickyHeader` and `maxHeight` together.
+Virtual scrolling for thousands of rows and lists that read on without end are outside the package. Table keeps every row in the DOM. To pin the header, give `stickyHeader` and `maxHeight` together.
 
 ## Checklist
 
@@ -182,4 +232,5 @@ Virtual scrolling for thousands of rows is outside the package. Table keeps ever
 - Every selection Checkbox has a name, and the bulk action is the area's one solid button
 - Each of loading, empty and error uses the right part, and loading is also announced with `announce`
 - Row actions are an `IconButton` with an `aria-label`, and deleting is confirmed by an `alertdialog`
+- A paged list has a `Pager` under the table, and the app holds the row cutting and the `page` state
 - `hideBelow` given on both header and cells of the column to drop on a narrow screen

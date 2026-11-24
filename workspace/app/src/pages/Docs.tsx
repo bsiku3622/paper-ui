@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { DOCS } from "virtual:paper-docs";
 
-import { Button, Stack, Surface, Text } from "@studio-baeks/paper-ui";
+import { Button, Notice, Stack, Text } from "@studio-baeks/paper-ui";
 
 import { loadDocBody } from "../docs/content";
 import { safeDecode } from "../docs/links";
@@ -77,11 +77,7 @@ export const Docs = () => {
   return (
     <Stack gap="xl">
       <PageHeader group={groupLabel} name={title} />
-      {notice ? (
-        <Surface fill="sunken" radius="md" paddingX="lg" paddingY="md">
-          <Text variant="caption" ink="secondary">{notice}</Text>
-        </Surface>
-      ) : null}
+      {notice ? <Notice>{notice}</Notice> : null}
       <Prose file={activeDoc.file} lang={current.translated ? "en" : "ko"}>{current.text}</Prose>
     </Stack>
   );

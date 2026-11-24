@@ -130,6 +130,13 @@
         "docs/get-started/install.md"
       ]
     },
+    "/docs/get-started/migrating": {
+      "status": "new",
+      "files": [
+        "docs/en/get-started/migrating.md",
+        "docs/get-started/migrating.md"
+      ]
+    },
     "/docs/get-started/philosophy": {
       "status": "mod",
       "files": [
@@ -764,6 +771,7 @@
     "workspace/app/src/docs/generated/typography.ts",
     "workspace/app/src/docs/links.test.ts",
     "workspace/app/src/docs/links.ts",
+    "workspace/app/src/docs/migrating.test.ts",
     "workspace/app/src/docs/prose.css.ts",
     "workspace/app/src/pages/Changes.tsx",
     "workspace/app/src/pages/Docs.test.tsx",
@@ -999,6 +1007,74 @@
     "workspace/tests/primitives/interaction.spec.ts"
   ],
   "commits": [
+    {
+      "hash": "f40303c9",
+      "subject": "Merge branch 'wp/docs-followup' into dev/overnight"
+    },
+    {
+      "hash": "a7f5443b",
+      "subject": "Merge branch 'wp/site-dogfood-molecules' into dev/overnight"
+    },
+    {
+      "hash": "bf58e268",
+      "subject": "test: assert migrating additions are non-empty"
+    },
+    {
+      "hash": "533ef751",
+      "subject": "docs: separate row and bulk delete confirmations"
+    },
+    {
+      "hash": "3b118398",
+      "subject": "test: pin more search aliases and the no-props line"
+    },
+    {
+      "hash": "be7d25cf",
+      "subject": "refactor: remove the unused initial helper"
+    },
+    {
+      "hash": "5859d1ac",
+      "subject": "refactor: build the demo parts from Molecules"
+    },
+    {
+      "hash": "2a66cc78",
+      "subject": "test: pin new exports on the migrating page"
+    },
+    {
+      "hash": "0a255f0c",
+      "subject": "docs: add the migrating page"
+    },
+    {
+      "hash": "b2623ad8",
+      "subject": "docs: close the gaps in the 0.1.6 changelog list"
+    },
+    {
+      "hash": "cdca6380",
+      "subject": "refactor: draw the no-props line with EmptyState"
+    },
+    {
+      "hash": "f6d3cbfa",
+      "subject": "refactor: draw the translation note with Notice"
+    },
+    {
+      "hash": "922857d6",
+      "subject": "feat: add search aliases for the new parts"
+    },
+    {
+      "hash": "9909cfa4",
+      "subject": "chore: refresh the change data"
+    },
+    {
+      "hash": "59e69114",
+      "subject": "docs: add last parts to the guides"
+    },
+    {
+      "hash": "84872f78",
+      "subject": "docs: place the last parts in choosing"
+    },
+    {
+      "hash": "baa19046",
+      "subject": "docs: add last parts to accessibility page"
+    },
     {
       "hash": "64006e10",
       "subject": "Merge branch 'int/batch3' into dev/overnight"

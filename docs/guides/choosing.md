@@ -18,16 +18,20 @@
 | 파일 고르기 · 끌어 놓기 | `FileTrigger` · `FileDrop` | 같은 `onFiles`를 두 부품에 건네면 한 함수로 끝납니다 | [Press](../primitives/press.md#filetrigger) · [Drag](../primitives/drag.md#filedrop) |
 | 끝을 모르는 진행 | `Spinner` | 얼마나 걸릴지 모를 때 씁니다. 이름은 `label`이 말하고, 주지 않으면 언어별 기본 문구입니다 | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
 | 값이 있는 진행 | `Progress` | `value`가 있으면 채워지고, 주지 않으면 막대 전체가 맥동하는 미정 진행입니다. `aria-label`이 필수입니다 | [Atoms](../atoms/README.md#progress) |
-| 되돌릴 수 없는 일의 확인 | `Dialog` | `role="alertdialog"`에 `dismissable={false}`와 `keyboardDismissDisabled`를 함께 줍니다 | [Dialog](../components/dialog.md) |
-| 흐름을 멈추지 않는 안내 | `Notice` | 화면이나 패널 전체에 대한 한 문장입니다. 입력칸 하나의 오류는 `FormField`의 `error`입니다 | [Notice](../molecules/notice.md) |
+| 예·아니오로 끝나는 확인 | `ConfirmDialog` | 취소와 확인, 기다리는 동안의 잠금, 실패한 한 줄을 갖추고 있습니다. 되돌릴 수 없는 일은 `tone="danger"`로, 곧 `alertdialog`에 처음 포커스가 취소 버튼입니다 | [ConfirmDialog](../molecules/confirm-dialog.md) |
+| 입력칸이 있거나 단계가 여럿인 대화상자 | `Dialog` | 선택 없이 닫히면 안 되는 확인을 직접 짜려면 `role="alertdialog"`에 `dismissable={false}`와 `keyboardDismissDisabled`를 함께 줍니다 | [Dialog](../components/dialog.md) |
+| 방금 일어난 일을 알렸다 거두기 | `Toast` · `useToast` | 바닥에 쌓였다가 저절로 사라지고, 뜨는 순간 한 번 읽힙니다. 되돌리기 같은 행동 하나를 붙일 수 있습니다 | [Toast](../components/toast.md) |
+| 흐름을 멈추지 않는 안내 | `Notice` | 화면이나 패널 전체에 대한 한 문장으로 자리에 남습니다. 입력칸 하나의 오류는 `FormField`의 `error`이고, 저절로 사라지는 알림은 Toast입니다 | [Notice](../molecules/notice.md) |
 | 상태를 한 낱말로 | `Badge` | 문장이 필요하면 Notice입니다 | [Atoms](../atoms/README.md#목록) |
 | 비어 있는 목록 · 패널 · 화면 | `EmptyState` | 그림 · 제목 · 설명과 다음 행동 하나를 가운데에 모읍니다. 로딩과 오류는 비어 있는 것이 아닙니다 | [EmptyState](../molecules/empty-state.md) |
 | 이름표 붙은 숫자 | `Stat` | 사용자가 따로 읽는 숫자에만 씁니다. 숫자를 장식으로 나열하는 띠는 만들지 않습니다 | [Stat](../molecules/stat.md) |
 | 이름과 값의 기록 | `DescriptionList` | 읽기 전용입니다. 값을 고치게 하려면 입력입니다 | [DescriptionList](../molecules/description-list.md) |
+| 사람이나 대상의 표식 | `Avatar` · `Avatar.Group` | 그림이나 머리글자를 컨트롤 크기의 정사각형에 담고, 그룹은 넘치는 수를 칩 하나로 줄입니다. 상태를 한 낱말로 붙이려면 Badge입니다 | [Avatar](../molecules/avatar.md) |
 | 화면의 머리 | `PageHeader` | 되돌아가기 · 제목 · 설명 · 행동을 한 머리로 묶습니다 | [PageHeader](../molecules/page-header.md) |
 | 설정 한 줄 | `SettingRow` | 이름이 앞에, 결정하는 컨트롤이 끝에 섭니다. 오류 칸은 없습니다 | [SettingRow](../molecules/setting-row.md) |
 | 제목이 있는 내용 묶음 | `Panel` | 바탕 위의 첫 면입니다. 접을 수 있고, 표를 가장자리까지 채우는 `flush`가 있습니다 | [Panel](../components/panel.md) |
 | 기록의 목록 | `Table` | 네이티브 표 위에 밀도 · 숫자 열 · 선택 행 · 정렬 머리가 얹혀 있습니다 | [Table](../components/table.md) |
+| 쪽으로 나눈 목록의 쪽 이동 | `Pager` | 쪽 수를 아는 목록에 씁니다. 번호는 자리 수가 정해진 창으로 보이고, 무한 스크롤이나 "더 보기"는 이 부품의 일이 아닙니다 | [Pager](../molecules/pager.md) |
 | 탭 줄과 아래 패널 | `Tabs` | 진짜 `tablist`입니다. 보기를 바꾸는 값이면 SegmentControl이고, 아래 내용 한 덩어리를 바꾸면 Tabs입니다 | [Tabs](../components/tabs.md) |
 | 같은 모양의 버튼 줄 | `Toolbar` | 버튼이 스무 개여도 Tab 정지는 하나이고 방향키로 움직입니다 | [Toolbar](../components/toolbar.md) |
 | 화면 옆의 내비게이션 | `Sidebar` | 넓은 화면에서는 레일, 좁은 화면에서는 서랍입니다. 항목은 `Sidebar.Item as={Link}`로 라우터에 잇습니다 | [Components](../components/README.md#sidebar) |

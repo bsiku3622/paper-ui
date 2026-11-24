@@ -123,6 +123,52 @@ The menu button is the drawer's opening button and it belongs to the app. It con
 
 A link is taken through `as`. The code above uses `as="a"`, and an app with a router hands in the router's Link, as in `<Sidebar.Item as={RouterLink} to="/jobs">`. When the list grows long, give `Sidebar.Group` `collapsible` so it folds (it needs a title), and put items fixed to the bottom of the screen in `Sidebar.Footer`.
 
+## Account and notifications
+
+To show the account in the bar, put an [Avatar](../molecules/avatar.md) beside the name. When the name is written beside it, give `decorative` so the same name is not read twice. When there is no name beside it and the Avatar stands alone, the Avatar speaks its own name as `role="img"`. To lay out several, as in a member list, `Avatar.Group` shows only `max` of them and folds the rest into one "N more" chip, and `label` gives the group a name.
+
+A notification that tells what just happened and then goes away is [Toast](../components/toast.md). Put `<Toast>` once near the top of the app and call the function that `useToast()` returns from anywhere inside. The code below stands apart from the `AppShell` above and shows what Toast wraps at the root of an app.
+
+```tsx
+import { Avatar, Button, Inline, Text, Toast, useToast } from "@studio-baeks/paper-ui";
+
+function Account({ name }: { name: string }) {
+  return (
+    <Inline gap="sm">
+      <Avatar name={name} size="sm" decorative />
+      <Text as="span" variant="label">{name}</Text>
+    </Inline>
+  );
+}
+
+function Publish({ publish, undo }: { publish: () => void; undo: () => void }) {
+  const toast = useToast();
+  return (
+    <Button
+      variant="hairline"
+      shape="rounded"
+      onClick={() => {
+        publish();
+        toast("Published", { tone: "success", action: { label: "Undo", onSelect: undo } });
+      }}
+    >
+      Publish
+    </Button>
+  );
+}
+
+export function Root({ name, publish, undo }: { name: string; publish: () => void; undo: () => void }) {
+  return (
+    <Toast placement="bottom-end">
+      <Account name={name} />
+      <Publish publish={publish} undo={undo} />
+    </Toast>
+  );
+}
+```
+
+The stack stands at the very end of the document, so it is last in the Tab order, and a toast with an action does not leave on its own by default. For that reason, do not build anything that can be done only through a toast. The undo above has to exist on another path in the app as well. A toast is read once with `announce()` as it appears, so do not call `announce` for the same words again. The stack is attached to the window, so `bottom-end` does not overlap the start-side edge where the Sidebar rail stands, and on a narrow screen where a centered toast (`bottom`) would touch the rail, use `bottom-end` ([Toast's stacking order](../components/toast.md#stacking-order)).
+
 ## The content
 
 The content is a `Box as="main"`. The `id="main"` and `tabIndex={-1}` in the code above are where a "skip to content" link puts focus. The width is capped with `maxWidth="container.content"`, and the edge is matched to the bar with `padding="lg"`. Content beside a rail usually starts flush against the rail, so it is not centered. On a page with no rail (a reading screen, a landing page) the app's stylesheet centers the same `maxWidth`.
@@ -152,3 +198,4 @@ Below `md` the rail becomes a drawer, the Grid shrinks to one column, and PageHe
 - Grid's step (`md`) and Sidebar's `collapseBelow` at the same breakpoint
 - The table in a `flush` panel, with no face wrapped inside a face
 - One solid button on the screen
+- `Toast` placed once near the top of the app, with nothing that can be done only through a toast

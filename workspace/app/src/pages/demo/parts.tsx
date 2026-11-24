@@ -1,7 +1,7 @@
-import { Fragment, createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type Dispatch, type FormEvent, type ReactNode, type RefObject, type SetStateAction } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type Dispatch, type FormEvent, type ReactNode, type RefObject, type SetStateAction } from "react";
 import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
 
-import { Badge, Box, Button, Checkbox, Divider, Field, Floating, FormField, Grid, IconButton, Inline, Paint, Pressable, Progress, SegmentControl, Select, SelectableGroup, Spinner, Stack, Surface, Text, announce, useTheme, type BadgeProps } from "@studio-baeks/paper-ui";
+import { Avatar as PaperAvatar, Badge, Box, Button, DescriptionList, PageHeader, Stat, Checkbox, Divider, Field, Floating, FormField, Grid, IconButton, Inline, Paint, Pressable, Progress, SegmentControl, Select, SelectableGroup, Spinner, Stack, Surface, Text, announce, useTheme, type BadgeProps } from "@studio-baeks/paper-ui";
 import { tokens } from "@studio-baeks/paper-ui/tokens";
 
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CloseIcon, InfoIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon, UpDownIcon } from "../../compositions/icons";
@@ -174,8 +174,6 @@ export const PEOPLE: readonly Person[] = [
   { ...member("mina.jang", "장민아", "읽기 전용", "협력사", false, 0), pending: true },
   { ...member("junseo.bae", "배준서", "개발자", "드라이버 앱", false, 0), pending: true },
 ];
-
-export const initial = (name: string) => Array.from(name)[0] ?? "?";
 
 export type Env = "production" | "staging" | "dev";
 export type EnvOrNone = Env | "—";
@@ -726,16 +724,12 @@ export type Accent = NonNullable<BadgeProps["accent"]>;
 export const formatWonShort = (value: number) => (value >= 100_000_000 ? `₩${(value / 100_000_000).toFixed(1)}억` : `₩${Math.round(value / 10_000).toLocaleString("ko-KR")}만`);
 
 export const PageTitle = ({ title, description, aside, back }: { title: string; description?: ReactNode; aside?: ReactNode; back?: { to: string; label: string } }) => (
-  <Stack gap="md">
-    {back ? <Inline><Button as={RouterLink} to={back.to} size="sm" variant="ghost"><ArrowLeftIcon />{back.label}</Button></Inline> : null}
-    <Inline align="end" justify="between" gap="md" wrap>
-      <Stack gap="xs">
-        <Text as="h1" variant="title">{title}</Text>
-        {description ? <Text as="p" ink="tertiary">{description}</Text> : null}
-      </Stack>
-      {aside}
-    </Inline>
-  </Stack>
+  <PageHeader
+    title={title}
+    description={description}
+    actions={aside}
+    back={back ? <Button as={RouterLink} to={back.to} size="sm" variant="ghost"><ArrowLeftIcon />{back.label}</Button> : undefined}
+  />
 );
 
 export const Panel = ({ anchor, title, description, actions, children }: { anchor?: string; title?: ReactNode; description?: ReactNode; actions?: ReactNode; children?: ReactNode }) => {
@@ -765,11 +759,7 @@ export const StatStrip = ({ stats }: { stats: readonly StatItem[] }) => (
   <Grid columns={{ base: 2, md: 3, xl: stats.length }} gap="md">
     {stats.map((stat) => (
       <Surface key={stat.label} fill="raised" radius="lg" shadow padding="lg">
-        <Stack gap="sm">
-          <Text as="span" ink="secondary" truncate>{stat.label}</Text>
-          <Text as="span" variant="title" numeric ink={stat.tone ?? "primary"}>{stat.value}</Text>
-          {stat.note ? <Text as="span" variant="caption" ink="tertiary" truncate>{stat.note}</Text> : null}
-        </Stack>
+        <Stat label={stat.label} value={stat.value} note={stat.note} tone={stat.tone} />
       </Surface>
     ))}
   </Grid>
@@ -787,7 +777,7 @@ export const Two = ({ top, sub, title, mono, ink = "tertiary" }: { top: ReactNod
 );
 
 export const Avatar = ({ name }: { name: string | null }) => (
-  <Badge accent={name ? "info" : "primary"} variant={name ? "soft" : "dashed"} size="sm" aria-hidden>{name ? initial(name) : "?"}</Badge>
+  <PaperAvatar name={name ?? "?"} accent={name ? "info" : undefined} size="xs" decorative />
 );
 
 export const PersonCell = ({ name }: { name: string | null }) => (
@@ -798,14 +788,9 @@ export const PersonCell = ({ name }: { name: string | null }) => (
 );
 
 export const Facts = ({ items }: { items: readonly (readonly [label: string, value: ReactNode])[] }) => (
-  <Grid columns="minmax(5rem, 8rem) minmax(0, 1fr)" gap="md" align="baseline">
-    {items.map(([label, value]) => (
-      <Fragment key={label}>
-        <Text as="span" variant="label" strong={false} ink="tertiary">{label}</Text>
-        <Box minWidth={0}>{typeof value === "string" || typeof value === "number" ? <Text as="span">{value}</Text> : value}</Box>
-      </Fragment>
-    ))}
-  </Grid>
+  <DescriptionList dividers={false}>
+    {items.map(([label, value]) => <DescriptionList.Item key={label} label={label}>{value}</DescriptionList.Item>)}
+  </DescriptionList>
 );
 
 export const EmptyState = ({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) => (

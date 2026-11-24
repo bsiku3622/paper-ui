@@ -22,7 +22,7 @@ Components    Sidebar · Table · Panel · Dialog · DatePicker …
 
 <!-- generated:docs-map -->
 <!-- 이 블록은 생성됩니다 — pnpm docs:sync -->
-- **시작하기** — [원칙](get-started/philosophy.md) · [설치](get-started/install.md) · [Theming](get-started/theming.md) · [접근성](get-started/accessibility.md)
+- **시작하기** — [원칙](get-started/philosophy.md) · [설치](get-started/install.md) · [Theming](get-started/theming.md) · [접근성](get-started/accessibility.md) · [이전 안내](get-started/migrating.md)
 - **가이드** — [부품 고르기](guides/choosing.md) · [폼](guides/forms.md) · [앱 골격](guides/app-layout.md) · [데이터 표](guides/data-tables.md)
 - **Foundations** — [Overview](foundations/README.md) · [Color](foundations/color.md) · [Typography](foundations/typography.md) · [Shape](foundations/shape.md) · [Layout](foundations/layout.md) · [Motion](foundations/motion.md)
 - **Primitives** — [Overview](primitives/README.md) · 1차 [Element](primitives/element.md) · [Content](primitives/content.md) · [A11y](primitives/a11y.md) · 2차 [Paint](primitives/paint.md) · [Control](primitives/control.md) · [Press](primitives/press.md) · [Select](primitives/select.md) · [Float](primitives/float.md) · [Drag](primitives/drag.md) · [Focus](primitives/focus.md) · [Field](primitives/field.md) · [Layout](primitives/layout.md)

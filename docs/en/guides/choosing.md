@@ -18,16 +18,20 @@ A table to walk one line at a time. Every part is imported from `@studio-baeks/p
 | Choosing files · dropping files | `FileTrigger` · `FileDrop` | Give the same `onFiles` to both and one function handles both | [Press](../primitives/press.md#filetrigger) · [Drag](../primitives/drag.md#filedrop) |
 | Progress with no known end | `Spinner` | For when you cannot say how long it takes. Its name comes from `label`, which defaults to the language's phrase | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
 | Progress with a value | `Progress` | With `value` it fills; without one, the whole bar pulses as an open-ended progress. `aria-label` is required | [Atoms](../atoms/README.md#progress) |
-| Confirming something that cannot be undone | `Dialog` | Use `role="alertdialog"` with `dismissable={false}` and `keyboardDismissDisabled` together | [Dialog](../components/dialog.md) |
-| A message that does not stop the flow | `Notice` | One sentence about the whole screen or panel. An error on one input is `FormField`'s `error` | [Notice](../molecules/notice.md) |
+| A confirmation that ends in yes or no | `ConfirmDialog` | It brings cancel and confirm, a lock while it waits, and one line for a failure. For something that cannot be undone, `tone="danger"` makes it an `alertdialog` whose initial focus is the cancel button | [ConfirmDialog](../molecules/confirm-dialog.md) |
+| A dialog with input fields or several steps | `Dialog` | To build by hand a confirmation that must not close without a choice, give `role="alertdialog"` with `dismissable={false}` and `keyboardDismissDisabled` together | [Dialog](../components/dialog.md) |
+| Telling what just happened, then taking it away | `Toast` · `useToast` | It stacks at the bottom, leaves on its own, and is read once as it appears. It can carry one action such as undo | [Toast](../components/toast.md) |
+| A message that does not stop the flow | `Notice` | One sentence about the whole screen or panel, and it stays in its place. An error on one input is `FormField`'s `error`, and a message that leaves on its own is a Toast | [Notice](../molecules/notice.md) |
 | A status in one word | `Badge` | If it needs a sentence, use Notice | [Atoms](../atoms/README.md#list) |
 | An empty list, panel or screen | `EmptyState` | It gathers a picture, a title, a description and one next action in the middle. Loading and errors are not emptiness | [EmptyState](../molecules/empty-state.md) |
 | A number with a label | `Stat` | Only for a number the user reads on its own. It makes no decorative strip of numbers | [Stat](../molecules/stat.md) |
 | A record of names and values | `DescriptionList` | Read-only. If the value is to be edited, use an input | [DescriptionList](../molecules/description-list.md) |
+| A mark for a person or a thing | `Avatar` · `Avatar.Group` | It puts a picture or initials in a control-sized square, and a group folds the overflow into one chip. A status in one word is a Badge | [Avatar](../molecules/avatar.md) |
 | The head of a screen | `PageHeader` | It joins back link, title, description and actions into one head | [PageHeader](../molecules/page-header.md) |
 | One line of settings | `SettingRow` | The name stands in front and the control that decides stands at the end. It has no error slot | [SettingRow](../molecules/setting-row.md) |
 | A titled group of content | `Panel` | The first surface on the ground. It can fold, and `flush` fills the edges with a table | [Panel](../components/panel.md) |
 | A list of records | `Table` | Density, numeric columns, selected rows and sortable headers on a native table | [Table](../components/table.md) |
+| Moving between the pages of a paged list | `Pager` | For a list whose page count you know. The numbers show as a window with a fixed number of slots, and infinite scroll or a "load more" button is not this part's job | [Pager](../molecules/pager.md) |
 | A row of tabs with a panel below | `Tabs` | A real `tablist`. A value that changes the view is a SegmentControl; one block of content below is Tabs | [Tabs](../components/tabs.md) |
 | A row of buttons of one kind | `Toolbar` | Twenty buttons are still one Tab stop, moved with the arrow keys | [Toolbar](../components/toolbar.md) |
 | Navigation beside the screen | `Sidebar` | A rail on wide screens and a drawer on narrow ones. Join items to a router with `Sidebar.Item as={Link}` | [Components](../components/README.md#sidebar) |

@@ -26,6 +26,13 @@
 | Calendar | 방향키 · PageUp PageDown · Home End · Enter Space | 날 하나만 탭 정지입니다. 방향키가 하루 · 한 주씩, PageUp · PageDown이 한 달씩, Home · End가 그 달의 첫날과 끝날로 옮기고 Enter · Space가 고릅니다 | [Calendar](../components/date-picker.md#키보드와-locale) |
 | DatePicker · DateRangePicker | Escape | 값을 바꾸지 않고 팝업을 닫습니다. 날을 고르면 팝업이 닫히고 포커스가 단추로 돌아옵니다 | [DatePicker](../components/date-picker.md#datepicker) · [기간](../components/date-picker.md#기간) |
 | Table(옆으로 넘칠 때) | 방향키 | 표가 상자보다 넓을 때만 스크롤 상자가 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다 | [Table](../components/table.md#줄임과-좁은-화면) |
+| Pager | Tab · Enter Space | 컨트롤을 Tab으로 차례로 지나고 Enter(링크는 Enter, 버튼은 Enter · Space)로 누릅니다. 방향키로 움직이는 줄이 아니라 평범한 탭 순서이고, `disabled`인 끝은 순서에서 빠집니다 | [Pager](../molecules/pager.md#접근성) |
+| Toast | Escape · Tab | 포커스가 알림 안에 있을 때 Escape는 그 알림을 닫고 다른 키는 닫지 않습니다. 닫기 버튼과 `action` 버튼은 일반 Tab 순서에 들지만 줄이 문서 맨 끝에 있어 Tab을 여러 번 눌러야 닿습니다. 알림이 닫히면 포커스는 그 알림으로 오기 전의 요소가 돌려받습니다 | [Toast](../components/toast.md#멈춤과-닫기) |
+| ConfirmDialog | Enter Space · Escape | 처음 포커스는 `default`에서 확인 버튼에, `danger`에서 취소 버튼에 놓여 되돌릴 수 없는 일이 Enter 한 번으로 실행되지 않습니다. 두 버튼은 평범한 컨트롤이라 Enter · Space로 눌리고, 닫히면 포커스가 `trigger`로 돌아갑니다. 기다리는 중에는 Escape와 바깥 누르기로 닫히지 않습니다. 나머지 Escape와 포커스 가두기는 Dialog의 행이 말합니다 | [ConfirmDialog](../molecules/confirm-dialog.md#tone과-포커스) · [기다림](../molecules/confirm-dialog.md#기다림과-실패) |
+| SettingRow | Tab | 컨트롤마다 Tab 정지가 하나이고 줄 자체는 포커스를 받지 않습니다 | [SettingRow](../molecules/setting-row.md#접근성) |
+| PageHeader | Tab | 자기 키는 없습니다. 키보드 동작은 `back`과 `actions`에 든 컨트롤의 것입니다 | [PageHeader](../molecules/page-header.md#접근성) |
+
+Avatar · Stat · DescriptionList에는 키보드로 닿는 곳이 없어서 표에 행이 없습니다([Avatar](../molecules/avatar.md#접근성) · [Stat](../molecules/stat.md#접근성) · [DescriptionList](../molecules/description-list.md#접근성)). DescriptionList 값 안에 넣은 링크나 버튼은 평범한 컨트롤이라 탭 순서에 듭니다. EmptyState는 role도 live 영역도 갖지 않고, 안의 `action`은 평범한 `Button`입니다([EmptyState](../molecules/empty-state.md#접근성)).
 
 여러 키가 한 부품에서 같은 일을 하는 자리는 한 행으로 묶었습니다. RTL 문서에서는 가로 방향키가 거울처럼 바뀝니다([Focus](../primitives/focus.md#그룹-focus-탐색)).
 
@@ -44,6 +51,15 @@
 | Toolbar | `aria-label` | 필수 prop(타입). 글자 없는 `Toolbar.Button`도 `aria-label`이 필수입니다 | [Toolbar](../components/toolbar.md#탐색) |
 | Spinner | `aria-label` | 혼자 서면 `role="progressbar"`와 이름을 스스로 갖습니다. 장식이면 `decorative`로 숨깁니다 | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
 | FormField | 라벨 · 설명 · 오류 | 라벨의 `htmlFor`와 입력의 `id` · `aria-describedby` · `aria-invalid`를 FormField가 잇습니다 | [Field](../primitives/field.md#입력과-설명의-관계) |
+| ConfirmDialog | `title` | 필수 prop(타입). 모달의 이름이 되고 `description`이 설명이 됩니다. 두 버튼의 글은 언어 목록(`confirmConfirm` · `confirmCancel`)이 주고 `confirmLabel` · `cancelLabel`로 바꿉니다 | [ConfirmDialog](../molecules/confirm-dialog.md#글) · [Dialog](../components/dialog.md#이름) |
+| Pager | `label` · `previousLabel` · `nextLabel` · `pageLabel` | 모두 기본 문구가 있어 따로 주지 않아도 이름이 있습니다(`pagerLabel` · `pagerPrevious` · `pagerNext` · `pagerPage`). 쪽 번호 버튼은 "3쪽"처럼 쪽 이름이 붙고 줄임표는 `aria-hidden`입니다 | [Pager](../molecules/pager.md#접근성) |
+| Avatar | `name` | 필수 prop(타입). 혼자 서면 `role="img"`이고 이름이 `name`입니다. 이름이 곁에 적혀 있으면 `decorative`로 숨깁니다. 그룹의 넘침 칩은 `avatarMore`(또는 `moreLabel`)가 이름을 말합니다 | [Avatar](../molecules/avatar.md#접근성) |
+| Toast | `label` · `dismissLabel` | 기본 문구가 있습니다. 알림 줄은 알림이 있는 동안만 `role="region"`이고 이름은 `toastRegion`, 닫기 버튼의 이름은 `toastDismiss`입니다 | [Toast](../components/toast.md#줄) · [닫기](../components/toast.md#멈춤과-닫기) |
+| EmptyState | 제목 | role도 live 영역도 없습니다. 제목은 기본 `p`이고, 제목 단계가 필요하면 `titleAs`로 `h2`~`h6`을 고릅니다. 그림은 숨깁니다 | [EmptyState](../molecules/empty-state.md#접근성) |
+| Stat | 이름(`dt`) | 이름이 `dt`, 값이 `dd`인 한 쌍이라 "12.4 MB/s, +3% from last week"처럼 한 번에 읽힙니다 | [Stat](../molecules/stat.md#접근성) |
+| DescriptionList | 이름(`dt`) | `dl` 안의 `div`로 묶은 `dt`와 `dd`입니다. 줄 사이의 선은 접근성 트리에 나타나지 않습니다 | [DescriptionList](../molecules/description-list.md#접근성) |
+| PageHeader | 제목 | 제목 요소는 정확히 하나이고 `titleAs`가 정합니다. 시각 크기는 `level`이 따로 정합니다 | [PageHeader](../molecules/page-header.md#접근성) |
+| SettingRow | `label` | 이름은 native `label`(`htmlFor`)이라 컨트롤의 이름이 됩니다. `SegmentControl`은 이 연결을 읽지 않으므로 자기 `aria-label`을 줍니다 | [SettingRow](../molecules/setting-row.md#접근성) |
 
 Notice는 이름이 아니라 전달을 맡습니다. 중립이 아닌 Notice는 본문 앞에 tone 낱말을 보이지 않는 글로 두어 색만으로 뜻이 전해지지 않게 하고, `error`는 `alert`, `info` · `success` · `warning`은 `status` role을 가집니다([Notice](../molecules/notice.md#접근성)).
 
@@ -90,4 +106,4 @@ Notice는 이름이 아니라 전달을 맡습니다. 중립이 아닌 Notice는
 - 컨트롤은 coarse pointer에서 커지지 않습니다. 작은 컨트롤을 손가락용 화면에 쓰는 일은 제품이 판단합니다.
 - Sidebar 서랍의 이동은 줄인 모션에서도 남습니다.
 - 서버가 처음부터 그려 둔 `status` 영역은 대부분의 읽기 도구가 알리지 않습니다. 알림이 꼭 닿아야 하면 `announce()`를 함께 부릅니다([Notice](../molecules/notice.md#접근성)).
-- Notice에는 닫기 버튼과 자동으로 사라지는 동작이 없습니다. 자리에 남는 안내입니다.
+- Notice에는 닫기 버튼과 자동으로 사라지는 동작이 없습니다. 자리에 남는 안내입니다. 저절로 사라지는 알림은 [Toast](../components/toast.md)의 일입니다.

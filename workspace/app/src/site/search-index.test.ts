@@ -51,6 +51,22 @@ describe("[app.shell.search] the search index", () => {
     expect(search(INDEX, "tabs", "en").map((entry) => entry.title.en)).toContain("SegmentControl");
   });
 
+  it("puts the Molecules and Components first for their aliases", () => {
+    const first = (query: string, locale: "en" | "ko") => search(INDEX, query, locale)[0]?.title.en;
+    expect(first("tabs", "en")).toBe("Tabs");
+    expect(first("탭", "ko")).toBe("Tabs");
+    expect(first("snackbar", "en")).toBe("Toast");
+    expect(first("pagination", "en")).toBe("Pager");
+    expect(first("아바타", "ko")).toBe("Avatar");
+    expect(first("도구 막대", "ko")).toBe("Toolbar");
+    expect(first("dl", "en")).toBe("DescriptionList");
+    expect(first("toast", "en")).toBe("Toast");
+    expect(first("notice", "en")).toBe("Notice");
+    expect(first("empty", "en")).toBe("EmptyState");
+    expect(first("stat", "en")).toBe("Stat");
+    expect(first("setting", "en")).toBe("SettingRow");
+  });
+
   it("ranks an exact name over a prefix, a word start and a subsequence", () => {
     const found = search(INDEX, "select", "en").map((entry) => entry.title.en);
     expect(found[0]).toBe("Select");

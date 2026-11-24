@@ -128,6 +128,8 @@ A form has one solid button, and that is Save. Cancel or Clear steps back to `ha
 
 `loading` makes the button busy, not disabled. It keeps focus, only blocks the press and the submit by Enter, and, if focus is on the button, reads `loadingLabel` (by default the language's "Loading") once. To lock the inputs while saving as well, give them `readOnly` or `disabled`, and the two mean what they mean natively. A `readOnly` input takes focus and its value is submitted; a `disabled` input takes no focus and drops out of the submit. Because the values must not drop out of the submit while saving, `readOnly` is the one we recommend. The `busy` check on the first line of `submit` in the code above stays anyway.
 
+To leave a note on screen that the save finished, put [Toast](../components/toast.md)'s `toast("Profile saved.", { tone: "success" })` where the code above has `announce("Profile saved.")`. A toast is read with `announce()` by itself as it appears, so do not call both. The error of a wrong input is not taken away as a toast; it stays as the FormField `error` above.
+
 ## Form values
 
 An input given a `name` is read through `FormData`. A `Select`'s value and ref belong to the hidden native `select`, so with a `name` it is submitted like any other input. `DatePicker` takes `name`, and `DateRangePicker` takes `startName` and `endName`, and they send ISO dates through hidden inputs. `FileTrigger` has no `name`. It empties its input after each choice so the same file can be chosen twice in a row, so there is no file to put in the form; files arrive through `onFiles` and the app uploads them.

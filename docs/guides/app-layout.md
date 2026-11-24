@@ -123,6 +123,52 @@ export function AppShell({ pathname }: { pathname: string }) {
 
 링크는 `as`로 받습니다. 위 코드는 `as="a"`이고, 라우터를 쓰는 앱은 `<Sidebar.Item as={RouterLink} to="/jobs">`처럼 라우터의 Link를 건넵니다. 줄이 길어지면 `Sidebar.Group`에 `collapsible`을 주어 접히게 하고(제목이 필요합니다), 화면 아래에 고정할 항목은 `Sidebar.Footer`에 둡니다.
 
+## 계정과 알림
+
+바 안에 계정을 보일 때는 [Avatar](../molecules/avatar.md)를 이름 옆에 놓습니다. 이름이 곁에 적혀 있으면 `decorative`를 주어 같은 이름을 두 번 읽히지 않게 합니다. 이름이 곁에 없고 Avatar만 서면 Avatar가 `role="img"`로 자기 이름을 말합니다. 멤버 목록처럼 여럿을 늘어놓을 때는 `Avatar.Group`이 `max`개만 보이고 나머지를 "외 N명" 칩 하나로 줄이며, `label`을 주면 그룹에 이름이 생깁니다.
+
+방금 일어난 일을 알렸다 거두는 알림은 [Toast](../components/toast.md)입니다. `<Toast>`를 앱 위쪽에 한 번만 두고, 그 안 어디서든 `useToast()`가 돌려주는 함수를 부릅니다. 아래 코드는 위 `AppShell`과 별개로, 앱의 뿌리에서 Toast가 무엇을 감싸는지를 보입니다.
+
+```tsx
+import { Avatar, Button, Inline, Text, Toast, useToast } from "@studio-baeks/paper-ui";
+
+function Account({ name }: { name: string }) {
+  return (
+    <Inline gap="sm">
+      <Avatar name={name} size="sm" decorative />
+      <Text as="span" variant="label">{name}</Text>
+    </Inline>
+  );
+}
+
+function Publish({ publish, undo }: { publish: () => void; undo: () => void }) {
+  const toast = useToast();
+  return (
+    <Button
+      variant="hairline"
+      shape="rounded"
+      onClick={() => {
+        publish();
+        toast("Published", { tone: "success", action: { label: "Undo", onSelect: undo } });
+      }}
+    >
+      Publish
+    </Button>
+  );
+}
+
+export function Root({ name, publish, undo }: { name: string; publish: () => void; undo: () => void }) {
+  return (
+    <Toast placement="bottom-end">
+      <Account name={name} />
+      <Publish publish={publish} undo={undo} />
+    </Toast>
+  );
+}
+```
+
+알림 줄은 문서 맨 끝에 서므로 Tab 순서에서 마지막이고, 행동이 있는 알림은 기본으로 저절로 사라지지 않습니다. 그래서 알림으로만 할 수 있는 일을 만들지 않습니다. 위 코드의 되돌리기도 앱의 다른 길에 있어야 합니다. 알림은 뜨는 순간 `announce()`로 한 번 읽히므로 같은 말을 `announce`로 또 부르지 않습니다. 줄은 창에 붙어 있어서 `bottom-end`는 Sidebar 레일이 서는 시작쪽 가장자리와 겹치지 않고, 폭이 좁아 가운데 알림(`bottom`)이 레일에 닿는 화면에서는 `bottom-end`를 씁니다([Toast의 쌓이는 순서](../components/toast.md#쌓이는-순서)).
+
 ## 내용
 
 내용은 `Box as="main"`입니다. 위 코드의 `id="main"`과 `tabIndex={-1}`은 "본문으로 건너뛰기" 링크가 포커스를 줄 자리입니다. 폭은 `maxWidth="container.content"`로 막고, 가장자리는 `padding="lg"`로 바와 맞춥니다. 레일 옆에 놓인 내용은 레일에 붙어서 시작하는 것이 보통이라 가운데로 모으지 않습니다. 레일이 없는 페이지(글 읽기 화면, 랜딩)에서는 같은 `maxWidth`를 가운데로 모으는 일을 앱의 stylesheet가 합니다.
@@ -152,3 +198,4 @@ export function AppShell({ pathname }: { pathname: string }) {
 - `Grid`의 단계(`md`)와 Sidebar의 `collapseBelow`가 같은 breakpoint인가
 - 표는 `flush` 패널에 놓았고, 면 안에 면을 겹치지 않았는가
 - 화면의 solid 버튼은 하나인가
+- `Toast`를 앱 위쪽에 한 번만 두었고, 알림으로만 할 수 있는 일이 없는가

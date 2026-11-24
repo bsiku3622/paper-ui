@@ -167,13 +167,63 @@ export function JobsPanel({ jobs, status, retry, remove }: { jobs: Job[]; status
 
 행의 동작은 `IconButton`이고 `aria-label`이 필수입니다. 어느 행인지 알 수 있도록 이름에 행의 이름을 넣습니다. 되돌릴 수 없는 삭제는 [Dialog](../components/dialog.md)를 `role="alertdialog"`로 열어 확인합니다. `dismissable={false}`와 `keyboardDismissDisabled`를 함께 주어 선택 없이 닫히지 않게 하고, 한 행의 삭제와 일괄 삭제가 같은 대화상자를 씁니다.
 
+삭제가 서버에 요청하는 일이라 실패할 수 있으면 [ConfirmDialog](../molecules/confirm-dialog.md)가 같은 일을 덜어 줍니다. 위 `Dialog` 짜임에서 앱이 직접 쥐던 것, 곧 취소와 확인 두 버튼과 기다리는 동안의 잠금과 실패한 한 줄을 부품이 갖고 있습니다. `tone="danger"`는 `alertdialog`가 되어 처음 포커스가 취소 버튼에 놓이므로 Enter 한 번으로 지워지지 않습니다. `onConfirm`이 돌려준 promise가 끝날 때까지 확인 버튼은 `loading`이고 바깥 누르기와 Escape로는 닫히지 않으며, promise가 거부되면 대화상자가 열린 채 오류 줄이 나타나 다시 시도할 수 있습니다. 여는 단추는 `trigger`로 건네며, 아래 예는 한 행의 삭제입니다. 선택 도구 띠의 일괄 삭제는 제목에 개수를 담은 별도의 `ConfirmDialog`를 씁니다.
+
+```tsx
+import { ConfirmDialog, Dialog, Icon, IconButton } from "@studio-baeks/paper-ui";
+
+export function DeleteJob({ file, remove }: { file: string; remove: () => Promise<void> }) {
+  return (
+    <ConfirmDialog
+      tone="danger"
+      title={`Delete ${file}?`}
+      description="This cannot be undone."
+      confirmLabel="Delete"
+      onConfirm={remove}
+      trigger={
+        <IconButton as={Dialog.Trigger} size="xs" variant="ghost" shape="rounded" aria-label={`Delete ${file}`}>
+          <Icon><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>
+        </IconButton>
+      }
+    />
+  );
+}
+```
+
+## 쪽 나누기
+
+쪽 수를 아는 목록은 표 아래에 [Pager](../molecules/pager.md)를 둡니다. `flush`인 `Panel` 안에서는 몸통에 안쪽 여백이 없으므로 Pager를 `Box`의 `padding`으로 감쌉니다. Table은 쪽 나누기를 하지 않으니, 지금 쪽의 줄을 자르는 일은 앱이 하고 Pager는 쪽 번호와 `onPageChange`만 다룹니다. 아래 코드는 `page`를 앱이 쥐는 제어 방식입니다. 걸러내기로 줄이 줄어 쪽 수가 달라지면 쪽 수 밖의 `page`는 목록 안으로 당겨 읽히지만, 새 걸러내기를 시작할 때 첫 쪽으로 돌려 놓는 것은 앱의 선택입니다.
+
+```tsx
+import { useState, type ReactNode } from "react";
+import { Box, Pager } from "@studio-baeks/paper-ui";
+
+const PAGE_SIZE = 10;
+
+export function Paged<T>({ rows, children }: { rows: T[]; children: (visible: T[]) => ReactNode }) {
+  const [page, setPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const current = Math.min(page, pages);
+  return (
+    <>
+      {children(rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE))}
+      <Box padding="md">
+        <Pager pages={pages} page={current} onPageChange={setPage} />
+      </Box>
+    </>
+  );
+}
+```
+
+번호는 자리 수가 정해진 창이라 쪽을 넘겨도 줄 폭이 변하지 않고, 쪽 수가 아주 많아도 이웃 쪽으로만 건너뜁니다. 멀리 있는 쪽으로 바로 뛰려면 위의 걸러내기 줄이나 정렬을 함께 둡니다. "몇 개씩 볼지" 고르는 Select와 "41–50 / 400" 같은 글은 앱이 곁에 놓습니다. 좁은 화면에서는 `siblings`를 0으로 주어 줄을 줄입니다([Pager](../molecules/pager.md#번호-창)). 쪽을 넘긴 뒤 바뀐 내용을 읽어 주는 글은 Pager가 말하지 않으므로, 필요하면 위의 `announce`를 부릅니다.
+
 ## 좁은 화면
 
 표는 상자보다 좁아지면 상자 안에서 옆으로 스크롤하고, 넘칠 때만 키보드가 닿는 탭 정지가 됩니다. 중요하지 않은 열은 머리와 칸 모두에 `hideBelow`를 주어 그 breakpoint보다 좁은 창에서 뺍니다. 위 코드는 상태 열이 그렇습니다. 긴 글은 칸에 `truncate`를 주어 한 줄로 자르고, 그 열의 머리에 `minWidth`나 `maxWidth`로 하한이나 폭을 줍니다. 잘린 글의 전문은 앱이 `title` 등으로 알립니다([Table](../components/table.md#줄임과-좁은-화면)). 좁은 화면에 카드 목록을 보이는 일은 앱의 몫입니다.
 
 ## 한계
 
-수천 줄을 그리는 가상 스크롤은 패키지 밖입니다. Table은 줄을 모두 DOM에 둡니다. 머리를 고정하려면 `stickyHeader`와 `maxHeight`를 함께 줍니다.
+수천 줄을 그리는 가상 스크롤과 끝없이 이어 읽는 목록은 패키지 밖입니다. Table은 줄을 모두 DOM에 둡니다. 머리를 고정하려면 `stickyHeader`와 `maxHeight`를 함께 줍니다.
 
 ## 점검
 
@@ -182,4 +232,5 @@ export function JobsPanel({ jobs, status, retry, remove }: { jobs: Job[]; status
 - 선택 칸의 Checkbox마다 이름이 있고, 일괄 동작이 영역의 solid 버튼 하나인가
 - 로딩 · 빈 목록 · 오류에 각각 알맞은 부품을 썼고, 로딩은 `announce`로도 알렸는가
 - 행 동작은 `IconButton`에 `aria-label`을 주었고, 삭제는 `alertdialog`로 확인하는가
+- 쪽으로 나눈 목록이면 표 아래에 `Pager`를 두었고, 쪽을 자르는 일과 `page` 상태를 앱이 쥐는가
 - 좁은 화면에서 뺄 열에 `hideBelow`를 머리와 칸 모두에 주었는가
