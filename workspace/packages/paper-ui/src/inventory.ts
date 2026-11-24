@@ -33,8 +33,8 @@ export const INVENTORY = {
     "Avatar",
     "ConfirmDialog",
   ],
-  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog", "Tabs", "Toolbar", "Toast", "Menu"],
-  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"], Tabs: ["List", "Tab", "Panel"], Toolbar: ["Group", "Button", "Divider"], Menu: ["Trigger", "Content", "Item", "CheckItem", "Heading", "Divider"], Stat: ["Group"], DescriptionList: ["Item"], SettingRow: ["List"], Avatar: ["Group"] },
+  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog", "Tabs", "Toolbar", "Toast", "Menu", "Tooltip"],
+  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"], Tabs: ["List", "Tab", "Panel"], Toolbar: ["Group", "Button", "Divider"], Menu: ["Trigger", "Content", "Item", "CheckItem", "Heading", "Divider"], Tooltip: ["Trigger", "Content"], Stat: ["Group"], DescriptionList: ["Item"], SettingRow: ["List"], Avatar: ["Group"] },
   utilities: {
     Composition: ["mergeProps", "mergeRefs", "composeEventHandlers"],
     Theme: ["PaperProvider", "useTheme", "useResolvedTheme"],

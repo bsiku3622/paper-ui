@@ -17,3 +17,4 @@ Component는 Atom과 Primitive를 엮어 한 가지 일을 끝내는 완성 부�
 | Toolbar | 묶음으로 늘어놓은 버튼 줄. Tab 정지 하나, 방향키로 이동, 켜고 끄는 버튼 | [Toolbar](toolbar.md) |
 | Toast | 바닥에 쌓였다가 저절로 사라지는 알림 줄. `useToast()`로 띄움, 읽어 주기 · 멈춤 · 되돌리기 행동 | [Toast](toast.md) |
 | Menu | 버튼이 여는 행동 목록. 방향키 · Home · End · 글자 입력으로 이동, 켜고 끄는 항목, 묶음 제목, 나눔선 | [Menu](menu.md) |
+| Tooltip | 컨트롤을 가리키거나 키보드로 닿으면 뜨는 짧은 글. `role="tooltip"`, 포커스를 가져가지 않음, 가리킨 뒤 열리는 시간 · Escape · 막힌 컨트롤 | [Tooltip](tooltip.md) |

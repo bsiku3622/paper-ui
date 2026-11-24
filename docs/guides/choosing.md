@@ -36,6 +36,7 @@
 | 같은 모양의 버튼 줄 | `Toolbar` | 버튼이 스무 개여도 Tab 정지는 하나이고 방향키로 움직입니다 | [Toolbar](../components/toolbar.md) |
 | 버튼 하나가 여는 행동 목록 | `Menu` | 방향키 · Home · End와 글자 입력으로 움직이고, 항목을 고르면 닫히며, 켜고 끄는 항목도 둘 수 있습니다 | [Menu](../components/menu.md) |
 | 화면 옆의 내비게이션 | `Sidebar` | 넓은 화면에서는 레일, 좁은 화면에서는 서랍입니다. 항목은 `Sidebar.Item as={Link}`로 라우터에 잇습니다 | [Components](../components/sidebar.md) |
+| 컨트롤 곁에 뜨는 짧은 설명 | `Tooltip` | 가리키거나 키보드로 닿으면 열리고 포커스를 가져가지 않습니다. 눌러야 하는 것이 든 층은 Floating이고, 터치 사용자에게도 꼭 필요한 글은 Tooltip에만 두지 않습니다 | [Tooltip](../components/tooltip.md) |
 | 떠서 열리는 작은 패널 | `Floating` | 누르면 여는 popover와 modal입니다. 면 · 여백은 Content가 정합니다 | [Float](../primitives/float.md) |
 | 이동 | `Link` · `<Button as={Link}>` | 문장 안의 이동은 Link, 버튼 모양의 이동은 Button의 `as`로 태그 하나만 그립니다 | [Atoms](../atoms/README.md#as--같은-자리의-역할을-바꾸는-축) |
 | 글자 없는 행동 | `IconButton` | `aria-label`이 필수이고 정사각형을 지킵니다 | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
@@ -43,12 +44,11 @@
 
 ## 패키지에 없는 것
 
-아래 넷은 패키지가 내놓지 않는 부품입니다. 있다고 가정하고 prop을 쓰면 컴파일이 되지 않으므로, 지금 쓸 수 있는 길을 함께 적습니다.
+아래 셋은 패키지가 내놓지 않는 부품입니다. 있다고 가정하고 prop을 쓰면 컴파일이 되지 않으므로, 지금 쓸 수 있는 길을 함께 적습니다.
 
 | 없는 것 | 지금 쓸 수 있는 것 |
 | --- | --- |
 | Menu | 누르면 여는 층은 [Floating](../primitives/float.md), 항목 사이의 방향키 이동은 [RovingFocus](../primitives/focus.md)가 맡습니다. 두 부품을 앱이 엮고, 항목의 모습은 `Button`을 씁니다 |
-| Tooltip | Floating의 Trigger는 눌러서 여는 버튼이고 층의 모양은 popover와 modal 둘이라, 가리키면 열리는 힌트를 위한 부품은 없습니다. 글자가 꼭 필요한 컨트롤은 눈에 보이는 label이나 `aria-label`로 이름을 주고, 풀어 쓸 말은 `FormField`의 설명이나 `Text`로 화면에 둡니다 |
 | Combobox | `Select`는 목록에서 고르기만 하고 글자를 쳐서 걸러내지 않습니다. 걸러내는 입력이 필요하면 앱이 `Field`와 목록을 엮고, 걸러낸 결과가 바뀐 것은 [`announce`](../primitives/a11y.md#상태-변화-알리기)로 알립니다 |
 | Card | 바탕 위에 처음 놓이는 면은 `Panel`이고, 제목 줄이 없는 면은 `Surface`입니다. 숫자마다 면을 두르지 않습니다 |
 

@@ -17,3 +17,4 @@ A Component is a finished part that ties Atoms and Primitives together to do one
 | Toolbar | A row of buttons in groups: one Tab stop, arrow-key movement, toggle buttons | [Toolbar](toolbar.md) |
 | Toast | A stack of notices at the bottom that go away by themselves, raised with `useToast()`: read aloud, paused while read, with an undo action | [Toast](toast.md) |
 | Menu | The list of actions that a button opens. Arrow keys, Home, End and typing move; toggle items, group headings and dividers | [Menu](menu.md) |
+| Tooltip | Short text that appears when a control is pointed at or reached by the keyboard: `role="tooltip"`, never takes focus, open delay, Escape, a blocked control | [Tooltip](tooltip.md) |

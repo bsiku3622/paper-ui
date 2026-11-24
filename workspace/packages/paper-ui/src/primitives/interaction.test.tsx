@@ -1166,6 +1166,19 @@ describe("floating options", () => {
     error.mockRestore();
   });
 
+  it("[primitives.floating.role] a tooltip is its own text: no name needed, no focus taken or restored, not focusable, and it stays out of the dismiss stack", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<><button>Before</button><Floating defaultOpen><Floating.Trigger>Anchor</Floating.Trigger><Floating.Content role="tooltip">Saves the file</Floating.Content></Floating></>);
+    const tip = screen.getByRole("tooltip");
+    expect(tip.textContent).toBe("Saves the file");
+    expect(tip.hasAttribute("tabindex")).toBe(false);
+    expect(document.activeElement).toBe(document.body);
+    expect(error).not.toHaveBeenCalled();
+    fireEvent.keyDown(tip, { key: "Escape" });
+    expect(screen.getByRole("tooltip")).toBeTruthy();
+    error.mockRestore();
+  });
+
   it("[primitives.floating.trigger-aria] lets the caller's aria-haspopup, aria-expanded and aria-controls win over the Trigger's own", () => {
     const { rerender } = render(<Floating defaultOpen><Floating.Trigger>Anchor</Floating.Trigger><Floating.Content aria-label="Panel">Body</Floating.Content></Floating>);
     const anchor = () => screen.getByText("Anchor");

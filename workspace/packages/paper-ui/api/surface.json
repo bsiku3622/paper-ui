@@ -68,6 +68,7 @@
         "Textarea",
         "Toast",
         "Toolbar",
+        "Tooltip",
         "VisuallyHidden",
         "announce",
         "clearAnnouncements",
@@ -271,6 +272,9 @@
         "ToolbarDividerProps",
         "ToolbarGroupProps",
         "ToolbarProps",
+        "TooltipContentProps",
+        "TooltipProps",
+        "TooltipTriggerProps",
         "TransferDragEvent",
         "TransferDragOptions",
         "VisuallyHiddenProps"

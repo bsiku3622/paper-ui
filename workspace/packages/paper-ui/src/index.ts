@@ -83,6 +83,7 @@ export { DateRangePicker, type DateRangePickerProps } from "./components/DateRan
 export { Panel, type PanelProps, type PanelTitleElement } from "./components/Panel";
 export { Tabs, type TabsProps, type TabsListProps, type TabsTabProps, type TabsPanelProps, type TabsVariant, type TabsActivation } from "./components/Tabs";
 export { Menu, type MenuProps, type MenuTriggerProps, type MenuContentProps, type MenuItemProps, type MenuCheckItemProps, type MenuHeadingProps, type MenuDividerProps } from "./components/Menu";
+export { Tooltip, type TooltipProps, type TooltipTriggerProps, type TooltipContentProps } from "./components/Tooltip";
 export { Toolbar, type ToolbarProps, type ToolbarGroupProps, type ToolbarButtonProps, type ToolbarDividerProps } from "./components/Toolbar";
 export { Toast, useToast, type ToastProps, type ToastPlacement, type ToastOptions, type ToastAction, type ToastFunction } from "./components/Toast";
 export { Dialog, type DialogProps, type DialogContentProps, type DialogActionsLayout } from "./components/Dialog";

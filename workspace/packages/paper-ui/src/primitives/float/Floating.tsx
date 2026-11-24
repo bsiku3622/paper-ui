@@ -91,7 +91,7 @@ const Trigger = registerPart(TriggerImpl) as PolymorphicComponent<FloatingButton
 
 type FloatingCommonProps = {
   children: ReactNode | ((state: FloatingContentState) => ReactNode);
-  role?: "dialog" | "alertdialog" | "listbox" | "menu";
+  role?: "dialog" | "alertdialog" | "listbox" | "menu" | "tooltip";
   id?: never;
   dismissable?: boolean;
   keyboardDismissDisabled?: boolean;
@@ -148,6 +148,7 @@ type PanelProps = {
   behavior: BehaviorProps;
   initialFocusRef?: RefObject<HTMLElement | null>;
   takeFocus: boolean;
+  passive: boolean;
   underlayClassName?: string;
   isExiting: boolean;
   data: { [VALUE_ATTRIBUTE.presence]: "entering" | "exiting" | undefined };
@@ -175,8 +176,9 @@ function ModalPanel({ as: Tag, state, elevation, rootRef, panelRef: ref, forward
     <Tag {...mergeProps(domProps, panelProps)} {...data} ref={mergedRef} aria-modal="true" />
   </div>;
 }
-function PopoverPanel({ as: Tag, state, rootRef, panelRef: ref, forwardedRef, behavior, initialFocusRef, takeFocus, isExiting, data, domProps }: PanelProps) {
-  const { panelProps } = useAriaDismiss({ ...behavior, isOpen: state.isOpen, onClose: state.close }, ref);
+function PopoverPanel({ as: Tag, state, rootRef, panelRef: ref, forwardedRef, behavior, initialFocusRef, takeFocus, passive, isExiting, data, domProps }: PanelProps) {
+  // A passive panel stays out of React Aria's overlay stack, so it never takes the top place from a dialog it floats over.
+  const { panelProps } = useAriaDismiss({ ...behavior, isOpen: state.isOpen && !passive, onClose: state.close }, ref);
   const mergedRef = useMergedRef(ref, forwardedRef, rootRef);
   useInitialFocus(ref, initialFocusRef, takeFocus);
   return <Tag {...mergeProps(domProps, panelProps)} {...leaving(isExiting)} {...data} ref={mergedRef} />;
@@ -188,7 +190,8 @@ function Shown({ rootRef, isExiting, forwardedRef, ...props }: ShownProps) {
   const { as = "div", presentation = "popover", role = "dialog", dismissable = true, keyboardDismissDisabled = false, closeOnBlur = false, autoFocus: autoFocusProp, restoreFocus: restoreFocusProp,
     initialFocusRef, closeOnInteractOutside, portalContainer, anchorRef, placement = "bottom start", offset = "sm", crossOffset = "none", flip = true,
     fitAnchor = false, underlayClassName, className, style, children, ...attributes } = props;
-  const takesFocus = role !== "listbox";
+  const leavesFocus = role === "listbox" || role === "tooltip";
+  const takesFocus = !leavesFocus;
   const autoFocus = autoFocusProp ?? takesFocus;
   const restoreFocus = restoreFocusProp ?? takesFocus;
   const modal = presentation === "modal";
@@ -200,7 +203,7 @@ function Shown({ rootRef, isExiting, forwardedRef, ...props }: ShownProps) {
   const [, place] = useReducer((count: number) => count + 1, 0);
   const reported = useRef(false);
   const unnamed = useRef<string | null>(null);
-  unnamed.current = role !== "listbox" && !attributes["aria-label"] && !attributes["aria-labelledby"] ? (role === "menu" ? "menu" : "dialog") : null;
+  unnamed.current = !leavesFocus && !attributes["aria-label"] && !attributes["aria-labelledby"] ? (role === "menu" ? "menu" : "dialog") : null;
   useEffect(() => {
     if (unnamed.current !== null && process.env.NODE_ENV !== "production") {
       console.error(paperError(`A Floating ${unnamed.current} needs a name: give Floating.Content aria-label or aria-labelledby.`).message);
@@ -245,7 +248,7 @@ function Shown({ rootRef, isExiting, forwardedRef, ...props }: ShownProps) {
     ...attributes,
     id: contentId,
     role,
-    tabIndex: -1,
+    tabIndex: role === "tooltip" ? undefined : -1,
     className: joinClass(styles.surface, presence.surface, !modal && styles.stack[elevation.tier], styles.cast[elevation.tier], className),
     style: { [styles.rankProperty]: String(elevation.rank), ...(modal ? undefined : position.style), ...style },
     ...values,
@@ -257,7 +260,7 @@ function Shown({ rootRef, isExiting, forwardedRef, ...props }: ShownProps) {
     <Portal container={portalContainer} opener={opener} topLayer={!modal}>
       <FocusScope contain={modal && state.isOpen} restoreFocus={restoreFocus}>
         <Panel as={as} state={state} elevation={elevation} rootRef={rootRef} panelRef={panelRef} forwardedRef={forwardedRef} behavior={behavior} initialFocusRef={initialFocusRef}
-          takeFocus={autoFocus} underlayClassName={underlayClassName} isExiting={isExiting}
+          takeFocus={autoFocus} passive={role === "tooltip"} underlayClassName={underlayClassName} isExiting={isExiting}
           data={{ [VALUE_ATTRIBUTE.presence]: isExiting ? "exiting" : isEntering ? "entering" : undefined }} domProps={domProps} />
       </FocusScope>
     </Portal>

@@ -3,6 +3,7 @@ import { expect, test, type Locator } from "@playwright/test";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { px } from "../support/geometry";
 import { openHarness } from "../support/harness";
+import { reachByKeyboard } from "../support/keyboard";
 import { system, systems } from "../support/system-colors";
 
 test.skip(({ contextOptions }) => contextOptions.forcedColors !== "active", "forced colours are emulated only by chromium-forced-colors");
@@ -41,6 +42,14 @@ test("[components.dialog.forced-colors] [primitives.floating.forced-colors] a Di
   const canvasText = await openThen(page, "dialog");
   await page.getByTestId("delete-open").click();
   const edge = await borders(page.getByTestId("delete-dialog"));
+  for (const side of [edge.top, edge.bottom, edge.left, edge.right]) expect(side).toEqual([stroke, "solid", canvasText]);
+});
+
+test("[components.tooltip.forced-colors] an open Tooltip keeps a solid CanvasText border, one stroke wide, since its face and shadow drop", async ({ page }) => {
+  await openHarness(page, "tooltip");
+  const canvasText = await system(page, "CanvasText");
+  await reachByKeyboard(page, page.getByTestId("trigger"));
+  const edge = await borders(page.getByTestId("tip"));
   for (const side of [edge.top, edge.bottom, edge.left, edge.right]) expect(side).toEqual([stroke, "solid", canvasText]);
 });
 

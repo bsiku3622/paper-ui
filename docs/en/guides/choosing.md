@@ -36,6 +36,7 @@ A table to walk one line at a time. Every part is imported from `@studio-baeks/p
 | A row of buttons of one kind | `Toolbar` | Twenty buttons are still one Tab stop, moved with the arrow keys | [Toolbar](../components/toolbar.md) |
 | A list of actions that one button opens | `Menu` | It moves by the arrow keys, Home, End and typing, closes when an item is chosen, and can hold toggle items | [Menu](../components/menu.md) |
 | Navigation beside the screen | `Sidebar` | A rail on wide screens and a drawer on narrow ones. Join items to a router with `Sidebar.Item as={Link}` | [Components](../components/sidebar.md) |
+| A short explanation beside a control | `Tooltip` | It opens when the control is pointed at or reached by the keyboard, and takes no focus. A layer with something to press in it is Floating, and text that touch users need too is not kept only in a Tooltip | [Tooltip](../components/tooltip.md) |
 | A small panel that floats open | `Floating` | A popover and a modal opened by pressing. The Content decides face and padding | [Float](../primitives/float.md) |
 | Going somewhere | `Link` · `<Button as={Link}>` | A link in a sentence is Link; a link that looks like a button draws a single tag through Button's `as` | [Atoms](../atoms/README.md#as--the-axis-that-changes-the-role-in-the-same-place) |
 | An action with no text | `IconButton` | `aria-label` is required and it keeps its square | [Atoms](../atoms/README.md#button--iconbutton--spinner--link) |
@@ -43,12 +44,11 @@ A table to walk one line at a time. Every part is imported from `@studio-baeks/p
 
 ## What the package does not have
 
-The four below are not parts the package ships. Writing their props as if they existed does not compile, so each row names what you can use now.
+The three below are not parts the package ships. Writing their props as if they existed does not compile, so each row names what you can use now.
 
 | Missing | What you can use now |
 | --- | --- |
 | Menu | The layer that opens on press is [Floating](../primitives/float.md), and arrow-key movement between items is [RovingFocus](../primitives/focus.md). The app joins the two and uses `Button` for the items' look |
-| Tooltip | Floating's Trigger is a button you press, and a layer has two forms, popover and modal, so there is no part for a hint that opens on pointing. Give a control that needs words a visible label or an `aria-label`, and put longer explanations on screen as a `FormField` description or `Text` |
 | Combobox | `Select` only picks from a list; it does not filter by typing. If you need a filtering input, the app joins a `Field` and a list, and announces that the filtered results changed with [`announce`](../primitives/a11y.md#announcing-state-changes) |
 | Card | The first surface on the ground is `Panel`, and a surface without a title bar is `Surface`. Do not wrap each number in a surface |
 
