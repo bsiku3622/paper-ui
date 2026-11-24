@@ -74,7 +74,7 @@ pui.reset < pui.theme < pui.base < pui.utilities < pui.components
 ```
 
 [contract:install.layers.contents]: #
-`reset`에는 box-sizing과 body 여백, 부품 button의 reset(`bareButton`), `theme`에는 CSS 변수, `base`에는 문서 바탕(body의 면과 body 역할의 글자, 포커스 링)이 있습니다. `utilities`에는 면·잉크·간격·높이·글자 역할과 preset·등장과 반복(`presence` · `loop`)처럼 공유 축의 이름이 고르는 class가, `components`에는 Primitive와 Atom의 스타일과 reduced motion 정책이 있습니다. 그래서 타입 preset과 크기 · 색이 button reset을 이깁니다. `@keyframes`와 `@property`만 레이어 밖에 섭니다.
+`reset`에는 box-sizing과 body 여백, 부품 button의 reset(`bareButton`), `theme`에는 CSS 변수, `base`에는 문서 바탕(body의 면과 body 역할의 글자, 포커스 링)이 있습니다. `utilities`에는 면·잉크·간격·높이·글자 역할과 preset·등장과 반복(`presence` · `loop`)처럼 공유 축의 이름이 고르는 class가, `components`에는 Primitive · Atom · Molecule · Component의 스타일과 reduced motion 정책이 있습니다. 그래서 타입 preset과 크기 · 색이 button reset을 이깁니다. `@keyframes`와 `@property`만 레이어 밖에 섭니다.
 
 [contract:install.layers.app-css-wins]: #
 앱의 CSS는 레이어 밖에 두는 것이 기본입니다. 레이어 밖의 CSS는 로드 순서와 특정도에 상관없이 패키지 CSS를 이깁니다. 그래서 앱이 컴포넌트에 넘긴 className은 스타일시트가 어떤 순서로 실리든 hover·disabled 같은 상태 규칙까지 덮습니다. `!important`는 반대로 레이어 안의 것이 이깁니다. 사용자가 움직임을 줄였을 때(reduced motion) 패키지가 거는 `!important`는 앱의 `!important`보다 강합니다.
@@ -122,7 +122,7 @@ import { style } from "@vanilla-extract/css";
 import { sourceVars } from "@studio-baeks/paper-ui/tokens";
 
 export const dense = style({
-  vars: sourceVars({ shape: { control: { height: { md: "40px" } } } }),
+  vars: sourceVars({ shape: { control: { height: { md: "36px" } } } }),
 });
 ```
 
@@ -148,7 +148,7 @@ paper-ui는 브라우저에서 렌더하는 앱(CSR)과 서버에서 HTML을 먼
 [contract:install.runtime.environments]: #
 - **CSR** — 네 entry를 위 표대로 씁니다.
 - **SSR** — 서버가 컴포넌트를 HTML로 그리고 브라우저가 그 위에 이어 붙습니다. 스타일시트는 서버가 내려 주는 문서의 `<head>`에 들어 있어야 첫 화면부터 스타일이 섭니다.
-- **RSC** — 루트 entry는 `"use client"` 경계입니다. 서버 컴포넌트는 `tokens`와 어휘를 `@studio-baeks/paper-ui/tokens`에서 import합니다. 루트 entry의 컴포넌트는 클라이언트 컴포넌트로 렌더되므로, 서버 컴포넌트가 넘기는 prop은 직렬화할 수 있는 값이어야 하고 hook은 클라이언트 컴포넌트 안에서만 부릅니다. class 지도(`elevation` · `presence` · `loop`)와 class 함수(`surfaceClass` · `paintClass`)도 루트 entry의 export라서 클라이언트 entry에 속합니다. 서버 컴포넌트가 이것을 import하면 값이 아니라 client reference를 받으므로, class가 필요한 자리는 클라이언트 컴포넌트 안에 둡니다.
+- **RSC** — 루트 entry는 `"use client"` 경계입니다. 서버 컴포넌트는 `tokens`와 어휘를 `@studio-baeks/paper-ui/tokens`에서 import합니다. 루트 entry의 컴포넌트는 클라이언트 컴포넌트로 렌더되므로, 서버 컴포넌트가 넘기는 prop은 직렬화할 수 있는 값이어야 하고 hook은 클라이언트 컴포넌트 안에서만 부릅니다. class 지도(`elevation` · `presence` · `loop` · `reveal` · `revealAfter`)와 class 함수(`surfaceClass` · `paintClass` · `controlClass`)도 루트 entry의 export라서 클라이언트 entry에 속합니다. 서버 컴포넌트가 이것을 import하면 값이 아니라 client reference를 받으므로, class가 필요한 자리는 클라이언트 컴포넌트 안에 둡니다.
 
 ## 지원 브라우저
 
@@ -174,7 +174,7 @@ export const App = () => (
 ```
 
 [contract:install.provider.settings]: #
-`PaperProvider`가 고르는 설정은 테마, 언어(`locale`), 문구(`messages`)입니다. `defaultTheme`으로 `light`·`dark`·`system`(기본) 중 하나를 주고, `system`이면 OS 설정(`prefers-color-scheme`)을 따라갑니다. 사용자가 고른 값은 localStorage의 `storageKey`(기본 `pui-theme`)에 남아 다음 방문에 이깁니다. 첫 화면 전에 적용하는 부팅 스크립트와 저장 규칙은 [Theming](theming.md)에 있습니다. `locale`은 Atom이 스스로 말하는 문구의 언어를 정하고, 줄 때만 `<html lang>`과 `<html dir>`에 씁니다. 주지 않으면 `<html lang>`을 읽을 뿐 `<html>`을 건드리지 않습니다([테마와 언어](../primitives/README.md#테마와-언어)).
+`PaperProvider`가 고르는 설정은 테마, 언어(`locale`), 문구(`messages`), 컨트롤 모서리 단계(`controlShape`)입니다. `controlShape`는 [Shape](../foundations/shape.md)에 있습니다. `defaultTheme`으로 `light`·`dark`·`system`(기본) 중 하나를 주고, `system`이면 OS 설정(`prefers-color-scheme`)을 따라갑니다. 사용자가 고른 값은 localStorage의 `storageKey`(기본 `pui-theme`)에 남아 다음 방문에 이기고, `storageKey={null}`이면 저장하지 않습니다. 첫 화면 전에 적용하는 부팅 스크립트와 저장 규칙은 [Theming](theming.md)에 있습니다. `locale`은 Atom이 스스로 말하는 문구의 언어를 정하고, 줄 때만 `<html lang>`과 `<html dir>`에 씁니다. 주지 않으면 `<html lang>`을 읽을 뿐 `<html>`을 건드리지 않습니다([테마와 언어](../primitives/README.md#테마와-언어)).
 
 [contract:install.provider.source-overrides]: #
 문서 전체의 값은 `PaperProvider`에서 바꿉니다. 그 위에 지은 역할이 모두 따라오고, 안쪽 Provider의 값이 바깥 값을 이깁니다. 페이지가 뜬 뒤에 쓰이므로, 서버에서 그리는 앱은 같은 값을 스타일시트에 둡니다.
@@ -194,7 +194,7 @@ import { PaperProvider } from "@studio-baeks/paper-ui";
 
 export const App = () => (
   <PaperProvider
-    shape={{ radius: { control: { md: "10px" } }, control: { height: { md: "40px" } } }}
+    shape={{ radius: { control: { md: "10px" } }, control: { height: { md: "36px" } } }}
     color={{ light: { bg: { canvas: "#f3f3f5" } }, dark: { bg: { canvas: "#0c0c0e" } } }}
     palette={{ blue: { "600": "#2f6bff" } }}
     shadow={{ light: { resting: { "0": "0px 2px 8px 0px" } } }}
@@ -278,4 +278,4 @@ const ThemeToggle = () => {
 패키지가 내보내는 이름은 `packages/paper-ui/api/surface.json`에 기록됩니다. 네 entry의 값과 타입 이름, `tokens`의 leaf 경로, 스타일시트가 내는 CSS 변수와 레이어의 이름, 버전이 들어 있고, `api.test.ts`가 소스에서 계산한 값과 같은지 확인합니다. 이름이 생기거나 사라지거나 옮겨 가면 같은 변경에서 `pnpm api:update`로 기록을 고치고, 그 diff가 리뷰에서 API 변경으로 읽힙니다.
 
 [contract:install.api.bump-required]: #
-이미 낸 버전의 기록(`api/released/<버전>.json`)은 바꿀 수 없고, `pnpm api:update`는 그 버전의 이름을 바꾸려는 시도를 거부합니다. 새 버전은 변경에 맞게 올라야 합니다 — 0.x에서는 이름이 사라지거나 바뀌면 minor, 더하기만 하면 patch이고, 1.0 이후에는 각각 major와 minor입니다. 새 버전은 `CHANGELOG.md`에 `## <버전>` 제목도 가져야 합니다. 발행 직전(`prepublishOnly`)에 그 버전의 기록이 `api/released/`에 남습니다. pre-release(`x.y.z-alpha` · `x.y.z-beta` · `x.y.z-rc.n`)의 기록도 똑같이 고정되지만 다음 버전에 이름을 약속하지 않으므로, bump는 마지막 정식 버전에서 잽니다. 이 검사는 첫 발행부터 잽니다. `api/released/`가 비어 있는 동안에는 잴 기준이 없어 `pnpm api:update`가 기록을 그대로 고칩니다. 지금 버전 0.1.0이 그 첫 발행입니다.
+이미 낸 버전의 기록(`api/released/<버전>.json`)은 바꿀 수 없고, `pnpm api:update`는 그 버전의 이름을 바꾸려는 시도를 거부합니다. 새 버전은 변경에 맞게 올라야 합니다 — 0.x에서는 이름이 사라지거나 바뀌면 minor, 더하기만 하면 patch이고, 1.0 이후에는 각각 major와 minor입니다. 새 버전은 `CHANGELOG.md`에 `## <버전>` 제목도 가져야 합니다. 발행 직전(`prepublishOnly`)에 그 버전의 기록이 `api/released/`에 남습니다. pre-release(`x.y.z-alpha` · `x.y.z-beta` · `x.y.z-rc.n`)의 기록도 똑같이 고정되지만 다음 버전에 이름을 약속하지 않으므로, bump는 마지막 정식 버전에서 잽니다. 이 검사는 첫 발행부터 잽니다. 첫 발행(0.1.0)에는 잴 기준이 없어 `pnpm api:update`가 기록을 그대로 고쳤고, 그 뒤의 bump는 `api/released/`의 마지막 기록에서 잽니다.

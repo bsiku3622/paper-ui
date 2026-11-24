@@ -97,8 +97,8 @@ export const MotionPage = () => {
   return (
   <>
     <FoundationSection title="Motion Source" description={t({ ko: `시간의 원본입니다. 조용한 밀도의 시스템이라 컴포넌트의 전이는 짧고 차분하고(${roleRange(COMPONENT_ROLES.map((name) => role[name].duration))}), 화면에 처음 들어오는 덩어리만 reveal로 ${role.reveal.duration}에 걸쳐 들어옵니다. 다른 시스템과 달리 CSS 변수로 굽지 않고, stylesheet가 빌드 때 transition 문자열로 조립합니다.`, en: `The source of time. In a system of quiet density, component transitions are short and calm (${roleRange(COMPONENT_ROLES.map((name) => role[name].duration))}), and only a block that first enters the screen comes in over ${role.reveal.duration} as a reveal. Unlike other systems, it is not baked into CSS variables: the stylesheet assembles the transition strings at build time.` })}>
-      <Board columns={[{ label: "Token", track: "minmax(0, 1fr)" }, { label: "Specimen", track: "minmax(0, 1.5fr)" }, { label: "Value", align: "end", track: "minmax(0, 1fr)" }]} minWidth="36rem">
-        <BoardGroup label={t({ ko: "Duration — 막대에 포인터를 올리면 그 시간으로 움직입니다", en: "Duration — hover a bar to see it move for that long" })}>
+      <Board label={{ ko: "모션 원본", en: "Motion source" }} columns={[{ label: "Token", track: "minmax(0, 1fr)" }, { label: "Specimen", track: "minmax(0, 1.5fr)" }, { label: "Value", align: "end", track: "minmax(0, 1fr)" }]} minWidth="36rem">
+        <BoardGroup label={t({ ko: "Duration — 막대에 포인터를 올리거나 초점을 두거나 누르면 그 시간으로 움직입니다", en: "Duration — hover, focus or tap a bar to see it move for that long" })}>
           {Object.entries(DURATION).map(([name, value]) => (
             <BoardRow key={name}>
               <TokenCell name={`motion.duration.${name}`} note={name === "reduced" ? t({ ko: "prefers-reduced-motion에서 쓰는 최소 양수", en: "The smallest positive value, used under prefers-reduced-motion" }) : undefined} />
@@ -107,7 +107,7 @@ export const MotionPage = () => {
             </BoardRow>
           ))}
         </BoardGroup>
-        <BoardGroup label={t({ ko: `Easing — 곡선과 slow(${DURATION.slow}) 이동`, en: `Easing — the curve and a slow (${DURATION.slow}) move` })}>
+        <BoardGroup label={t({ ko: `Easing — 곡선과 slow(${DURATION.slow}) 이동, 막대를 올리거나 초점을 두거나 누르면 움직입니다`, en: `Easing — the curve and a slow (${DURATION.slow}) move; hover, focus or tap the bar` })}>
           {Object.entries(EASING).map(([name, value]) => (
             <BoardRow key={name}>
               <TokenCell name={`motion.easing.${name}`} />
@@ -132,7 +132,7 @@ export const MotionPage = () => {
     </FoundationSection>
 
     <FoundationSection title="Motion roles" description={t({ ko: "컴포넌트는 시간과 곡선을 따로 고르지 않고, 지금이 어떤 상황의 움직임인지(role)만 고릅니다. reduced-motion에서 전이는 즉시 끝나고, 반복은 회전 대신 맥박으로 바뀌며, reveal은 재생되지 않고 처음부터 제자리에 섭니다.", en: "A component does not pick a duration and a curve separately; it picks only which situation the motion belongs to (the role). Under reduced-motion, transitions end at once, loops become a pulse instead of a rotation, and a reveal does not play but stands in place from the start." })}>
-      <Board columns={[{ label: "Role", track: "minmax(0, 1.2fr)" }, { label: "Specimen", track: "minmax(0, 1.3fr)" }, { label: "Duration", align: "end", track: "minmax(4rem, auto)" }, { label: "Easing", align: "end", track: "minmax(5rem, auto)" }, { label: "Offset", align: "end", track: "minmax(5rem, auto)" }]} minWidth="40rem">
+      <Board label={{ ko: "모션 역할", en: "Motion roles" }} columns={[{ label: "Role", track: "minmax(0, 1.2fr)" }, { label: "Specimen", track: "minmax(0, 1.3fr)" }, { label: "Duration", align: "end", track: "minmax(4rem, auto)" }, { label: "Easing", align: "end", track: "minmax(5rem, auto)" }, { label: "Offset", align: "end", track: "minmax(5rem, auto)" }]} minWidth="40rem">
         {MOTION_ROLES.map((name) => {
           const spec: { duration: string; easing: string; offset?: string; scale?: string; blur?: string } = role[name];
           return (
@@ -149,7 +149,7 @@ export const MotionPage = () => {
     </FoundationSection>
 
     <FoundationSection title="Motion composition" description={t({ ko: "역할 위에 얹은 조합입니다. 전이는 transition()이 속성마다 역할의 시간과 곡선을 이어 붙이고, 면의 등장·퇴장은 presence, 반복은 loop, 화면에 처음 들어오는 덩어리는 reveal class가 겁니다. 쓰는 곳은 MOTION_CONSUMERS가 정합니다.", en: "Combinations laid over the roles. transition() joins the role's duration and curve for each property; presence applies to a surface's entrance and exit, loop to repetition, and the reveal class to a block that first enters the screen. MOTION_CONSUMERS decides where each is used." })}>
-      <Board columns={[{ label: "Composition", track: "minmax(0, 1.2fr)" }, { label: "Result", track: "minmax(0, 1.8fr)" }, { label: "Used by", align: "end", track: "minmax(0, 1.2fr)" }]} minWidth="40rem">
+      <Board label={{ ko: "모션 조합", en: "Motion composition" }} columns={[{ label: "Composition", track: "minmax(0, 1.2fr)" }, { label: "Result", track: "minmax(0, 1.8fr)" }, { label: "Used by", align: "end", track: "minmax(0, 1.2fr)" }]} minWidth="40rem">
         <BoardGroup label={t({ ko: "transition(role, …속성) — 역할의 시간과 곡선을 속성마다 붙입니다", en: "transition(role, …properties) — joins the role's duration and curve for each property" })}>
           {(Object.keys(TRANSITION_PROPERTIES) as (keyof typeof TRANSITION_PROPERTIES)[]).map((name) => (
             <BoardRow key={name}>

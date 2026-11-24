@@ -12,6 +12,7 @@ export const ControlCase = () => (
     )))}
     <Control shape="pill" data-testid="control-pill">Pill</Control>
     <Control data-testid="control-bare">Bare</Control>
+    <Control paddingX="xl" height="xl" data-testid="control-box-props">Bare</Control>
     <Control justify="start" width="20rem" data-testid="control-justified"><span data-testid="control-justified-content">Start</span></Control>
     <Control gap="xl" align="end" justify="between" width="20rem" data-testid="control-arranged"><span>One</span><span>Two</span></Control>
     <Button gap="xl" align="end" justify="between" fullWidth data-testid="button-arranged"><span>One</span><span>Two</span></Button>

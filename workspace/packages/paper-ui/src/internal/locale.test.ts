@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { describe, expect, it } from "vitest";
 
 import { directionOf, localeDirection } from "./direction";
@@ -25,6 +29,15 @@ describe("resolveMessages", () => {
     expect(Object.keys(MESSAGES.ko).sort()).toEqual(Object.keys(MESSAGES.en).sort());
     expect(MESSAGES.en).toMatchObject({ clear: "Clear", showPassword: "Show password", loading: "Loading", close: "Close" });
     expect(MESSAGES.ko).toMatchObject({ clear: "지우기", showPassword: "비밀번호 보기", loading: "불러오는 중", close: "닫기" });
+  });
+
+  it("[primitives.locale.messages] is documented with exactly the keys the catalogs have, in Korean and English", () => {
+    const docs = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..", "docs");
+    for (const path of ["primitives/README.md", "en/primitives/README.md"]) {
+      const list = /`PaperMessages`\(([^)]*)\)|`PaperMessages` \(([^)]*)\)/.exec(readFileSync(join(docs, path), "utf8"));
+      const keys = [...(list?.[1] ?? list?.[2] ?? "").matchAll(/`(\w+)`/g)].map(([, key]) => key);
+      expect(keys.sort(), path).toEqual(Object.keys(MESSAGES.en).sort());
+    }
   });
 
   it("[primitives.locale.messages] says every key in both catalogs, with the same {tokens} in both", () => {

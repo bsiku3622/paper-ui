@@ -1,8 +1,12 @@
+import { createContext } from "react";
+
 import { ELEVATIONS, ELEVATION_NEST_LIMIT } from "../../tokens";
 
 export type FloatingPresentation = "popover" | "modal";
 
 export type FloatingElevation = { tier: "overlay" | "modal"; rank: number };
+
+export const ElevationContext = createContext<FloatingElevation | undefined>(undefined);
 
 const TIER = { popover: "overlay", modal: "modal" } as const satisfies Record<FloatingPresentation, FloatingElevation["tier"]>;
 

@@ -1,4 +1,4 @@
-import { useModalOverlay, useOverlay, useOverlayPosition, usePreventScroll, type AriaOverlayProps } from "@react-aria/overlays";
+import { ariaHideOutside, useModalOverlay, useOverlay, useOverlayPosition, usePreventScroll, type AriaOverlayProps } from "@react-aria/overlays";
 import { useEnterAnimation, useExitAnimation } from "@react-aria/utils";
 import { useEffect, useLayoutEffect, useState, type CSSProperties, type HTMLAttributes, type RefObject } from "react";
 
@@ -122,4 +122,8 @@ export function useAriaExit(ref: RefObject<HTMLElement | null>, open: boolean): 
 
 export function usePageScrollLock(locked: boolean): void {
   usePreventScroll({ isDisabled: !locked });
+}
+
+export function hideOutside(targets: Element[]): () => void {
+  return ariaHideOutside(targets);
 }

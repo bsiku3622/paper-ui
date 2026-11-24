@@ -3,10 +3,12 @@ import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SKIP = new Set(["node_modules", "dist", "test-results", "playwright-report", ".doc-snippets"]);
-const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+// A directory named dist is build output, except tests/dist: the specs that run against the build are sources.
+const SPECS_DIST = join("tests", "dist");
+const walk = (dir, base = dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
   const path = join(dir, entry.name);
-  if (SKIP.has(entry.name)) return [];
-  return entry.isDirectory() ? walk(path) : [path];
+  if (SKIP.has(entry.name) || (entry.name === "dist" && relative(base, path) !== SPECS_DIST)) return [];
+  return entry.isDirectory() ? walk(path, base) : [path];
 });
 
 const SOURCE = /\.(?:tsx?|jsx?)$/;
@@ -72,11 +74,11 @@ export const orphans = ({ definitions, references }) => definitions.filter((defi
 
 export const readRepository = (workspace = fileURLToPath(new URL("..", import.meta.url))) => {
   const read = (path) => ({ path: relative(workspace, path).split(sep).join("/"), code: readFileSync(path, "utf8") });
-  const definitionFiles = [...walk(join(workspace, "app/src")), ...walk(join(workspace, "fixtures/harness/src"))].filter((path) => SOURCE.test(path) && !isTest(path));
+  const definitionFiles = [...walk(join(workspace, "app/src"), workspace), ...walk(join(workspace, "fixtures/harness/src"), workspace)].filter((path) => SOURCE.test(path) && !isTest(path));
   const testFiles = [
-    ...walk(join(workspace, "tests")),
-    ...walk(join(workspace, "app/src")),
-    ...walk(join(workspace, "packages/paper-ui/src")),
+    ...walk(join(workspace, "tests"), workspace),
+    ...walk(join(workspace, "app/src"), workspace),
+    ...walk(join(workspace, "packages/paper-ui/src"), workspace),
   ].filter((path) => SOURCE.test(path) && isTest(path));
   const definitions = definitionFiles.map(read).flatMap(({ path, code }) => definitionsIn(path, code));
   const references = testFiles.map(read).flatMap(({ code }) => referencesIn(code));

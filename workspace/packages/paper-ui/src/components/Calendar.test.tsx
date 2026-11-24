@@ -65,6 +65,18 @@ describe("Calendar", () => {
     expect(cells.filter((cell) => cell.textContent === "")).toHaveLength(cells.length - 30);
   });
 
+  it("[components.calendar.limits] ignores both limits and reports once when min is after max, with or without a value", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    for (const props of [{}, { defaultValue: "2026-05-05" }, { value: "2026-06-20" }]) {
+      const { unmount } = render(<Calendar aria-label="Date" min="2026-05-10" max="2026-05-01" {...props} />);
+      expect(days().every((button) => !button.hasAttribute("disabled"))).toBe(true);
+      unmount();
+    }
+    expect(error).toHaveBeenCalledTimes(3);
+    expect(String(error.mock.calls[0]![0])).toContain("min is after its max");
+    error.mockRestore();
+  });
+
   it("[components.calendar.limits] disables the days outside min and max and the ones the app calls unavailable", () => {
     const onValueChange = vi.fn();
     render(<Calendar aria-label="Date" defaultValue="2026-11-15" min="2026-11-10" max="2026-11-25" isDateUnavailable={(date) => date === "2026-11-18"} onValueChange={onValueChange} />);

@@ -25,12 +25,12 @@ Toolbar의 비활성 항목을 건너뛰고 양 끝에서 순환하는 예시입
 
 | Root 옵션 | 기본값 | 계약 |
 | --- | --- | --- |
-| orientation | horizontal | horizontal / vertical / both |
-| dir | 상속 | ltr / rtl; 줄 때만 DOM에 쓰고, 생략하면 페이지에서 물려받은 방향으로 가로 방향 결정 |
-| loop | false | 끝에서 반대쪽으로 순환 |
-| disabled | false | 그룹 탐색과 기본 Item 비활성화 |
-| currentValue / defaultCurrentValue | 첫 활성 항목 | controlled / uncontrolled Tab 진입점. `currentValue`는 `null`도 받습니다 |
-| onCurrentValueChange | 없음 | focus된 항목의 value 전달. 빈 문자열 value도 전달합니다 |
+| `orientation` | `horizontal` | `horizontal` / `vertical` / `both` |
+| `dir` | 상속 | `ltr` / `rtl`; 줄 때만 DOM에 쓰고, 생략하면 페이지에서 물려받은 방향으로 가로 방향 결정 |
+| `loop` | `false` | 끝에서 반대쪽으로 순환 |
+| `disabled` | `false` | 그룹 탐색과 기본 Item 비활성화 |
+| `currentValue` / `defaultCurrentValue` | 첫 활성 항목 | controlled / uncontrolled Tab 진입점. `currentValue`는 `null`도 받습니다 |
+| `onCurrentValueChange` | 없음 | focus된 항목의 value 전달. 빈 문자열 value도 전달합니다 |
 
 [contract:primitives.roving-focus.current-fallback]: #
 `currentValue`가 `null`이거나 활성 항목에 없는 value이면 Tab 진입점은 첫 활성 항목으로 돌아갑니다.

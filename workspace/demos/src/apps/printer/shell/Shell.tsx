@@ -43,7 +43,7 @@ const Side = () => {
               <Badge accent={STATE_ACCENT[print.state]} variant="soft" dot>{STATE_LABEL[print.state]}</Badge>
               <Text as="span" variant="caption" ink="tertiary" numeric>{active || print.state === "complete" ? `${Math.floor(print.progress * 100)}%` : "—"}</Text>
             </Inline>
-            {print.file ? <Meter value={print.progress} tone={print.state === "complete" ? "success" : "primary"} weight="thin" label={print.file} /> : <Text as="span" variant="caption" ink="tertiary">선택한 파일 없음</Text>}
+            {print.file ? <Meter progress value={print.progress} tone={print.state === "complete" ? "success" : "primary"} weight="thin" label={print.file} /> : <Text as="span" variant="caption" ink="tertiary">선택한 파일 없음</Text>}
             <Inline justify="between" gap="sm">
               <Text as="span" variant="caption" ink="secondary" numeric>노즐 {degrees(sim.extruder.temp)}</Text>
               <Text as="span" variant="caption" ink="secondary" numeric>베드 {degrees(sim.bed.temp)}</Text>

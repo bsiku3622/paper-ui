@@ -6,7 +6,7 @@ Control is the second-order Primitive that adds size to Box. A single `size` dec
 | --- | --- | --- |
 | Control | the whole of Box + `size` · `anatomy` · `shape` · `fontSize` · `strong` · `gap` · `align` · `justify` · `iconSize` | md · label · rounded. No colour or line |
 
-Atoms reach the control size through one class function, `controlClass({ size, anatomy, shape, fontSize, strong, gap, align, justify, iconSize })`. `Control` is a single Box that wears that class, and it accepts `as`, the ref and the props of Box as they are.
+Atoms reach the control size through one class function, `controlClass({ size, anatomy, shape, fontSize, strong, gap, align, justify, iconSize })`. `Control` is a single Box that wears that class, and it accepts `as`, the ref and the props of Box. What an anatomy decides by itself, however, the props of Box do not win: the height (`label` · `icon` · `input` · `frame` · `badge` · `segment` · `mark` · `track` · `spinner` · `slider`), the width (`icon` · `mark` · `track` · `spinner` · `slider`), the inline padding (`label` · `icon` · `input` · `area` · `badge`), the padding of `segment` and the block padding of `area` come from `size`, so a `height` · `width` · `padding` · `paddingX` · `paddingY` given in those places has no effect. If another size or padding is needed, wrap it in a Box. The type does not stop it.
 
 ## Size and shape
 
@@ -25,6 +25,8 @@ Size only decides values, and shape only reads those values. So fixing one size 
 | `spinner` | A diameter the size of the control's icon | Spinner |
 | `segment` | A track of the control height. The row of cells inset by `inset.xs` decides the width | SegmentControl |
 | `slider` | A bar that fills the whole width. Its height is the same as the Switch track | Slider |
+
+`strong` has a meaning only as `false`: it uses the regular weight instead of the weight of the text preset. `true` changes nothing.
 
 `shape` picks the corner from four steps (sharp · small · rounded · pill); without it, Control takes the `controlShape` of `PaperProvider`, and rounded without that. The text preset is chosen by the anatomy: `label` · `icon` · `segment` use button, `input` and `frame` use field, `area` uses textarea, `badge` uses badge, and `mark` · `track` · `spinner` · `slider` have no text. Corners follow the anatomy too. A box has the control curve that fits its size, and the corners of `mark` · `track` · `spinner` are decided by each Atom.
 

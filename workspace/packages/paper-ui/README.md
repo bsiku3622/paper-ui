@@ -21,7 +21,7 @@ The package has four entries, and every name comes from exactly one of them:
 | Entry | Holds |
 |---|---|
 | `@studio-baeks/paper-ui` | Components, hooks, `PaperProvider` and their prop types. A client entry (`"use client"`). |
-| `@studio-baeks/paper-ui/tokens` | `tokens` and the vocabulary constants and types. No React and no CSS, so server components and `.css.ts` stylesheets can import it. |
+| `@studio-baeks/paper-ui/tokens` | `tokens`, the vocabulary constants and types, `sourceVars`, `FONT_STYLESHEETS` and the style recipes (`focusRing`, `stateStyle`, `linkStyle`, `typographyRule`, `monoRule`, `lineRule`, `nestedRadius`, `transition`, `previewAttributes`, `stateSelector`). No React and no CSS, so server components and `.css.ts` stylesheets can import it. |
 | `@studio-baeks/paper-ui/theme-boot` | `themeBootScript`, `THEME_STORAGE_KEY` and `THEME_ATTRIBUTE`: the script that applies the theme before first paint. No React and no CSS. |
 | `@studio-baeks/paper-ui/styles.css` | The one stylesheet. |
 
@@ -94,7 +94,7 @@ white, black, and whitespace.
 
 ## Fonts
 
-The weight ladder (400 · 450 · 500 · 600 · 650 · 700) assumes Pretendard Variable, so the
+The weight ladder (400 · 450 · 500 · 600 · 700) assumes Pretendard Variable, so the
 font is part of the Typography contract rather than an option. The package bundles no font
 files. Load the two stylesheets whose URLs it exports as `FONT_STYLESHEETS` from
 `@studio-baeks/paper-ui/tokens`:
@@ -105,8 +105,8 @@ files. Load the two stylesheets whose URLs it exports as `FONT_STYLESHEETS` from
 ```
 
 Without the font the ladder folds onto the weights the system font has: on Windows
-(Segoe UI, Malgun Gothic) 450 and 500 become 400 and 600 and 650 become 700; on Android
-(Roboto) 450 becomes 500 and 600 and 650 become 700; macOS keeps most steps. Line heights are
+(Segoe UI, Malgun Gothic) 450 and 500 become 400 and 600 becomes 700; on Android
+(Roboto) 450 becomes 500 and 600 becomes 700; macOS keeps most steps. Line heights are
 fixed, so geometry stays identical. D2Coding supplies Korean monospace glyphs.
 
 ## Browser support
@@ -149,12 +149,12 @@ Under `prefers-contrast: more` the `pui.theme` selectors redeclare the border ro
 | Primitives, first order | `Box · Text · Icon · FocusScope · VisuallyHidden · Portal · LiveRegion` (and `announce · clearAnnouncements`) |
 | Primitives, second order | `Surface · Paint · Control · Pressable · FileTrigger · Selectable · SelectableGroup · Floating · Draggable · Droppable · FileDrop · RovingFocus · FormField · Stack · Inline · Grid` |
 | Atoms | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider · Progress` |
-| Molecules | `Notice · EmptyState · Stat · DescriptionList · PageHeader · SettingRow` |
-| Components | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog · Tabs · Toolbar` |
+| Molecules | `Notice · EmptyState · Stat · DescriptionList · PageHeader · SettingRow · Pager · Avatar · ConfirmDialog` |
+| Components | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog · Tabs · Toolbar · Toast` |
 | `/tokens` | `tokens`, and the vocabulary: one constant and one type for each axis (`ACCENTS` · `Accent`, `VARIANTS` · `Variant`, `SPACES` · `Space` …) |
 <!-- /generated:inventory.package -->
 
-The package stops at primitives and atoms. Product-specific compositions belong
+The package ends at Components. Compositions above them, specific to one product, belong
 to the consuming app, where their structure and lifecycle can follow the product.
 Atoms are built on the Primitives and on shared recipes, and take their colour from the Paint primitives.
 `Box` also exposes typed dimension and overflow props; a named size (`md`, `measure.md`,

@@ -75,7 +75,7 @@ Selectable · SelectableGroup.Item · Floating.Trigger · Floating.Close · File
 이 표는 컴포넌트의 `disabled`입니다. Hook의 `disabled`는 그 행동만 끕니다. `usePressable({ disabled })`은 press를 멈추고 `data-disabled`를 달 뿐 native `disabled`도 `aria-disabled`도 쓰지 않으므로, 요소를 막는 일은 hook을 쓰는 쪽이 합니다. `useDraggable` · `useDroppable`도 끌기·놓기만 멈춥니다. dragProps · dropProps에는 hook으로 직접 만든 요소를 위한 `aria-disabled`가, handleProps에는 native `disabled`가 들어 있고, 컴포넌트는 그 `aria-disabled` 대신 위 표를 따릅니다.
 
 [contract:primitives.snapshots.children]: #
-children 함수는 읽기 전용 스냅샷을 받습니다 — Pressable `{ isActive, isFocused, isFocusVisible, isDisabled }`, Selectable `{ isSelected, isDisabled }`, SelectableGroup `{ selectedValues, isDisabled }`, RovingFocus `{ currentValue, isDisabled }`, Draggable `{ position, isDragging, isDisabled }`, Droppable `{ isDropTarget, isDisabled }`, Floating.Content `{ isOpen, presentation, placement, elevation }`, FormField `{ isDisabled, isInvalid, isRequired }`. 스냅샷은 상태를 읽을 뿐 바꾸지 못합니다. Floating.Content 안의 부품이 열고 닫으려면 `useFloatingContext()`를 씁니다. Floating.Content와 FormField는 구조가 고정된 부품이라 `as`를 받지 않습니다.
+children 함수는 읽기 전용 스냅샷을 받습니다 — Pressable `{ isActive, isFocused, isFocusVisible, isDisabled }`, Selectable `{ isSelected, isDisabled }`, SelectableGroup `{ selectedValues, isDisabled }`, RovingFocus `{ currentValue, isDisabled }`, Draggable `{ position, isDragging, isDisabled }`, Droppable `{ isDropTarget, isDisabled }`, Floating.Content `{ isOpen, presentation, placement, elevation }`, FormField `{ isDisabled, isInvalid, isRequired }`. 스냅샷은 상태를 읽을 뿐 바꾸지 못합니다. Floating.Content 안의 부품이 열고 닫으려면 `useFloatingContext()`를 씁니다. FormField는 구조가 고정된 부품이라 `as`를 받지 않습니다. Floating.Content는 `as`를 받지만(기본은 div, 면이 필요하면 `as={Surface}`) role과 id는 늘 스스로 답니다.
 
 [contract:primitives.polymorphic.target-and-ref]: #
 `as`는 대상과 ref를 바꿀 뿐 의미론을 만들지 않습니다. 아래 예시는 Stack을 면으로 만듭니다 — 요소는 하나이고, Stack의 prop(`gap`)과 Surface의 prop(`fill` · `border`)이 함께 타입으로 검사됩니다.
@@ -118,6 +118,7 @@ DOM에 닿는 hook은 `{ <부분>Props, ...상태 }` 한 꼴로 돌려줍니다.
 | useSelectable | selectProps | role이 정하는 aria 속성 하나 · data-selected |
 | useDraggable | dragProps · handleProps | data-dragging · data-disabled, dragProps에 aria-disabled |
 | useDroppable | dropProps | data-drop-target · data-disabled · aria-disabled |
+| RovingFocus | (root) | data-orientation(`horizontal` · `vertical` · `both`) |
 | useRovingFocusItem | itemProps | data-roving-item(값은 항목의 value) |
 | useFormFieldControl | controlProps | id · disabled · required · aria-invalid · aria-describedby, 값이 있는 키만 |
 | FormField | (wrapper) | data-disabled · data-invalid · data-required, 부분은 data-part |
@@ -185,7 +186,7 @@ const { focusProps } = useFocusRing();
 ```
 
 [contract:primitives.composition.merge-refs]: #
-`mergeRefs(...refs)`는 callback ref와 object ref를 한 callback으로 모아 같은 DOM에 연결합니다. 해제될 때 callback ref는 null로 호출되고, cleanup을 돌려준 callback ref는 null 대신 그 cleanup이 실행됩니다.
+`mergeRefs(...refs)`는 callback ref와 object ref를 한 callback으로 모아 같은 DOM에 연결합니다. 부를 때마다 새 callback을 돌려주므로(ref가 둘 이상인 `mergeProps`도 같습니다), 결과를 `ref`에 넘길 때는 `useMemo`나 `useCallback`으로 감싸 렌더마다 ref가 떼어졌다 붙지 않게 합니다. 해제될 때 callback ref는 null로 호출되고, cleanup을 돌려준 callback ref는 null 대신 그 cleanup이 실행됩니다.
 
 [contract:primitives.composition.compose-handlers]: #
 `composeEventHandlers(caller, internal)`은 caller와 내부 동작을 잇는 유일한 규칙입니다. caller가 먼저 실행되고, `defaultPrevented`를 가진 취소할 수 있는 이벤트에서 caller가 preventDefault했을 때만 internal을 건너뜁니다. Selectable의 `onClick`은 `onSelectedChange`보다 먼저 실행되고 `preventDefault()`를 부르면 선택이 바뀌지 않으며, Floating.Trigger와 Close의 `onClick`도 열기·닫기보다 먼저 실행되어 같은 규칙으로 취소됩니다. RovingFocus.Item과 SelectableGroup.Item의 `onFocus` · `onKeyDown`도 이 규칙을 씁니다. PressEvent는 취소할 수 없는 알림이라 `onPress`에는 취소가 없고, 취소는 `onClick`에서 합니다. Focus 이벤트의 preventDefault는 브라우저의 실제 focus 이동을 취소하지 않습니다. 그래서 입력 Atom(Field · Textarea · Select · Checkbox · Radio · Switch)의 `onFocus` · `onBlur`도 caller가 먼저 실행되고, 그 뒤의 포커스 판정은 이미 일어난 이동을 적는 일이라 preventDefault로 건너뛰지 않습니다. Field의 `onChange`도 caller가 먼저 실행되고, 지우기 버튼을 정하는 값은 caller가 남긴 값입니다.

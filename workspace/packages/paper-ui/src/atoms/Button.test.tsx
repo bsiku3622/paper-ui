@@ -12,6 +12,8 @@ import type { ControlFontSize } from "../tokens";
 import { Icon } from "../primitives/Icon";
 import { Button, type ButtonProps } from "./Button";
 import { IconButton } from "./IconButton";
+import { Link } from "./Link";
+import { buttonAnchored } from "./Button.css";
 import { controlSize } from "../primitives/control/Control.css";
 
 const announcer = vi.hoisted(() => ({ announce: vi.fn(), clearAnnouncer: vi.fn() }));
@@ -171,6 +173,20 @@ describe("Button · as", () => {
   });
 });
 
+describe("Button · badge", () => {
+  it("[atoms.button.badge] draws no badge, and does not anchor the button, for a value that shows nothing", () => {
+    render(<><Button badge={false}>가</Button><Button badge={null}>나</Button><Button badge="">다</Button><Button badge={0}>라</Button></>);
+    for (const name of ["가", "나", "다"]) {
+      const el = screen.getByRole("button", { name });
+      expect(el.querySelector("span")).toBeNull();
+      expect(el.className.split(" ")).not.toContain(buttonAnchored);
+    }
+    const zero = screen.getByRole("button", { name: /라/ });
+    expect(zero.textContent).toBe("라0");
+    expect(zero.className.split(" ")).toContain(buttonAnchored);
+  });
+});
+
 describe("Button · selected", () => {
   it("[atoms.button.selected] announces a selection with aria-pressed and marks it with data-selected, only on a Button that was given one", () => {
     render(
@@ -212,6 +228,30 @@ describe("Button · selected", () => {
     const el = screen.getByRole("button", { name: "현재" });
     expect(el.getAttribute("aria-current")).toBe("page");
     expect(el.hasAttribute("aria-pressed")).toBe(false);
+  });
+
+  it("[atoms.button.selected] says a selected link-styled Button with aria-current, never aria-pressed, which a link does not take", () => {
+    render(<><Button as="a" href="/a" variant="ghost" selected>켜짐</Button><Button as="a" href="/b" variant="ghost" selected={false}>꺼짐</Button></>);
+    const on = screen.getByRole("link", { name: "켜짐" });
+    expect(on.getAttribute("aria-current")).toBe("page");
+    expect(on.getAttribute("data-selected")).toBe("true");
+    expect(on.hasAttribute("aria-pressed")).toBe(false);
+    const off = screen.getByRole("link", { name: "꺼짐" });
+    expect(off.hasAttribute("aria-current")).toBe(false);
+    expect(off.hasAttribute("aria-pressed")).toBe(false);
+  });
+
+  it("[atoms.button.selected] reads an href as an anchor even when as is a component, and keeps aria-pressed without one", () => {
+    const Router = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & { to?: string }>(function Router({ to, ...rest }, ref) {
+      return <a ref={ref} href={to} {...rest} />;
+    });
+    render(<><Button as="a" href="/a" variant="ghost" selected>가</Button><Button as={Link} href="/b" variant="ghost" selected>나</Button><Button as={Router} to="/c" variant="ghost" selected>다</Button></>);
+    for (const name of ["가", "나"]) {
+      const el = screen.getByRole("link", { name });
+      expect(el.getAttribute("aria-current")).toBe("page");
+      expect(el.hasAttribute("aria-pressed")).toBe(false);
+    }
+    expect(screen.getByRole("link", { name: "다" }).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("[atoms.button.selected] takes a selection only with a variant that can show one", () => {

@@ -46,6 +46,9 @@ Every Molecule in the inventory is exported from the `.` entry, is in `INVENTORY
 | DescriptionList | Read-only label and value pairs of a record | [DescriptionList](description-list.md) |
 | PageHeader | The head of a screen or a section: back, eyebrow, title, description, meta and actions | [PageHeader](page-header.md) |
 | SettingRow | A row with the name (and description) at the start and the control that decides at the end, and `SettingRow.List`, which stacks rows with lines | [SettingRow](setting-row.md) |
+| Pager | Previous, page numbers and next in a window of a fixed width, to page a list | [Pager](pager.md) |
+| Avatar | The initials of a name or a picture in a control-sized square, with an `Avatar.Group` that folds the overflow into one chip | [Avatar](avatar.md) |
+| ConfirmDialog | A yes/no confirmation on `Dialog` with a pending state, a failure line and a danger tone | [ConfirmDialog](confirm-dialog.md) |
 
 ## Molecule or Component?
 

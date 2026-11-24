@@ -10,7 +10,9 @@ import { SiteLocaleProvider } from "../../site/locale";
 import { PLAYGROUND_NAV, slugOf } from "../../site/site-map";
 import { REGISTRY, codeOf, initialState, normalized, stateFromCode, type Control, type Entry, type State } from ".";
 import { parseOpeningTag } from "./jsx";
+import { BOARDS } from "../Boards";
 import { VariantSheet } from "../Reference";
+import { StateStrip } from "../StateStrip";
 
 const FILES = import.meta.glob("./entries/*.tsx", { eager: true });
 const SOURCES = import.meta.glob<string>("./entries/*.tsx", { query: "?raw", import: "default", eager: true });
@@ -416,5 +418,27 @@ describe("Foundations pages", () => {
     }
     spy.mockRestore();
     expect(errors).toEqual([]);
+  });
+});
+
+describe("the state strip under an Atom", () => {
+  const stripOf = (entry: Entry) => markup(createElement(SiteLocaleProvider, null, createElement(StateStrip, { entry, state: base(entry), harness: harnessOf(entry), ground: "raised" })));
+
+  it("[app.playground.states-strip] draws one inert cell per state of the Overview board, in the same order, for every sized Atom", () => {
+    for (const board of BOARDS) {
+      const entry = REGISTRY.find((candidate) => candidate.slug === board.slug)!;
+      const html = stripOf(entry);
+      if (board.states.length === 0) {
+        expect(html, entry.name).toBe("");
+        continue;
+      }
+      expect(Array.from(html.matchAll(/data-state="([a-z]+)"/g), (match) => match[1]), entry.name).toEqual([...board.states]);
+      expect(html, entry.name).toContain('inert=""');
+      expect(html, entry.name).toContain('aria-hidden="true"');
+    }
+  });
+
+  it("[app.playground.states-strip] draws nothing for a page that is not a sized Atom", () => {
+    for (const entry of REGISTRY.filter((candidate) => !BOARDS.some((board) => board.slug === candidate.slug))) expect(stripOf(entry), entry.name).toBe("");
   });
 });

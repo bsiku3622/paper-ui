@@ -51,7 +51,9 @@ export const ButtonBase = forwardRef<HTMLElement, ButtonBaseProps>(function Butt
   const shape = useControlShape(givenShape, "pill");
   const element = useRef<HTMLElement>(null);
   const ref = useMergedRef(forwardedRef, element);
-  const { selectProps } = useSelectable({ selected, disabled, role: rest.role });
+  const onAnchor = rest.role === undefined && (as === "a" || (as !== undefined && as !== "button" && rest.href !== undefined));
+  const { selectProps } = useSelectable({ selected, disabled, role: rest.role, current: onAnchor ? "page" : undefined });
+  const hasBadge = badge != null && badge !== false && badge !== true && badge !== "";
 
   const busy = Boolean(loading);
   const wasBusy = useRef(busy);
@@ -79,7 +81,7 @@ export const ButtonBase = forwardRef<HTMLElement, ButtonBaseProps>(function Butt
         paintClass({ accent, variant, fill, shadow, hoverable: true }),
         controlLineRoom[VARIANT_LINE[variant]],
         fullWidth && buttonFull,
-        badge != null && buttonAnchored,
+        hasBadge && buttonAnchored,
         className,
       )}
       {...(holdsSelection(as) ? { selected } : selected !== undefined ? selectProps : null)}
@@ -87,7 +89,7 @@ export const ButtonBase = forwardRef<HTMLElement, ButtonBaseProps>(function Butt
     >
       {busy ? <Spinner size="inline" ink="inherit" decorative /> : null}
       {children}
-      {badge != null ? <span className={buttonBadge}>{badge}</span> : null}
+      {hasBadge ? <span className={buttonBadge}>{badge}</span> : null}
     </Pressable>
   );
 });

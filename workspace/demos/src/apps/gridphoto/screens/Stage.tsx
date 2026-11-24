@@ -20,7 +20,7 @@ const Steps = ({ page, value }: { page: Page; value: number }) => {
   return (
     <Surface fill="raised" border radius="md" padding="lg" width="full" maxWidth="xl" role="status" aria-label={`${page.name} 처리 중`}>
       <Stack gap="md">
-        <Meter value={value} label={page.name} valueText={`${Math.round(value * 100)}%`} />
+        <Meter progress value={value} label={page.name} valueText={`${Math.round(value * 100)}%`} />
         <Stack gap="xs">
           {steps.map((id, index) => (
             <Inline key={id} gap="sm" align="center">

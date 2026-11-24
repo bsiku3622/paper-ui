@@ -70,6 +70,9 @@ export { Stat, type StatProps, type StatGroupProps } from "./molecules/Stat";
 export { DescriptionList, type DescriptionListProps, type DescriptionListItemProps } from "./molecules/DescriptionList";
 export { PageHeader, type PageHeaderProps, type PageHeaderTitleElement } from "./molecules/PageHeader";
 export { SettingRow, type SettingRowProps, type SettingRowListProps } from "./molecules/SettingRow";
+export { Pager, type PagerProps } from "./molecules/Pager";
+export { Avatar, type AvatarProps, type AvatarGroupProps } from "./molecules/Avatar";
+export { ConfirmDialog, type ConfirmDialogProps } from "./molecules/ConfirmDialog";
 
 export { Sidebar, type SidebarProps, type SidebarItemProps, type SidebarGroupProps, type SidebarDividerProps, type SidebarFooterProps } from "./components/Sidebar";
 export { Calendar, type CalendarProps } from "./components/Calendar";
@@ -79,6 +82,7 @@ export { DateRangePicker, type DateRangePickerProps } from "./components/DateRan
 export { Panel, type PanelProps, type PanelTitleElement } from "./components/Panel";
 export { Tabs, type TabsProps, type TabsListProps, type TabsTabProps, type TabsPanelProps, type TabsVariant, type TabsActivation } from "./components/Tabs";
 export { Toolbar, type ToolbarProps, type ToolbarGroupProps, type ToolbarButtonProps, type ToolbarDividerProps } from "./components/Toolbar";
+export { Toast, useToast, type ToastProps, type ToastPlacement, type ToastOptions, type ToastAction, type ToastFunction } from "./components/Toast";
 export { Dialog, type DialogProps, type DialogContentProps, type DialogActionsLayout } from "./components/Dialog";
 export { Table, type TableProps, type TableSectionProps, type TableRowProps, type TableHeaderProps, type TableCellProps, type TableSort } from "./components/Table";
 

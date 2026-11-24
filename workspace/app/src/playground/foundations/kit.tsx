@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
 import { Stack, Surface, Text } from "@studio-baeks/paper-ui";
 
 import { pick as inLocale, useSiteLocale, useWords, type Bilingual } from "../../site/locale";
+import { ScrollRegion, useScrollLabel } from "../../site/ScrollRegion";
 import { SectionHeading } from "../../site/SectionHeading";
 
 export const useT = () => {
@@ -21,14 +22,17 @@ export const FoundationSection = ({ title, description, children }: { title: str
   </Stack>
 );
 
-export const Board = ({ columns, minWidth, children }: { columns: Column[]; minWidth?: string; children: ReactNode }) => (
+export const Board = ({ columns, minWidth, label, children }: { columns: Column[]; minWidth?: string; label: Bilingual; children: ReactNode }) => (
   <Surface className={s.board} fill="raised" border radius="lg" padding="md">
-    <div className={s.grid} style={{ gridTemplateColumns: `0 ${columns.map((column) => column.track).join(" ")} 0`, minWidth }}>
-      <div className={s.header}>
-        {columns.map((column) => <Text key={column.label} className={s.align[column.align ?? "start"]} variant="label" ink="primary">{column.label}</Text>)}
+    <ScrollRegion className={s.boardScroll} label={useScrollLabel(label)}>
+      {/* The first track keeps its token names whole: minmax(0, becomes minmax(min-content, */}
+      <div className={s.grid} style={{ gridTemplateColumns: `0 ${columns.map((column, index) => (index === 0 ? column.track.replace("minmax(0,", "minmax(min-content,") : column.track)).join(" ")} 0`, minWidth }}>
+        <div className={s.header}>
+          {columns.map((column) => <Text key={column.label} className={s.align[column.align ?? "start"]} variant="label" ink="primary">{column.label}</Text>)}
+        </div>
+        {children}
       </div>
-      {children}
-    </div>
+    </ScrollRegion>
   </Surface>
 );
 
@@ -45,7 +49,7 @@ export const BoardRow = ({ size = "sm", children }: { size?: keyof typeof s.row;
 
 export const TokenCell = ({ name, note }: { name: string; note?: ReactNode }) => (
   <Stack className={s.cell} gap="xs">
-    <Text as="code" variant="caption" family="mono" ink="primary">{name}</Text>
+    <Text as="code" className={s.tokenName} variant="caption" family="mono" ink="primary">{name}</Text>
     {note ? <Text variant="caption" ink="secondary">{note}</Text> : null}
   </Stack>
 );
@@ -116,12 +120,32 @@ export const Meter = ({ value, max }: { value: number; max: number }) => (
   <div className={s.bar} style={{ width: `${Math.round((value / max) * 1000) / 10}%` }} />
 );
 
-const TRAVEL_TITLE: Bilingual = { ko: "포인터를 올리면 움직입니다", en: "Moves when the pointer is over it" };
-export const Travel = ({ duration, easing }: { duration: string; easing: string }) => (
-  <div className={s.travelTrack} title={useWords(TRAVEL_TITLE)}>
-    <span className={s.travelDot} style={{ transitionDuration: duration, transitionTimingFunction: easing }} />
-  </div>
-);
+const TRAVEL_TITLE: Bilingual = { ko: "올리거나 초점을 두거나 누르면 움직입니다", en: "Moves on hover, focus or tap" };
+const TRAVEL_NAME: Bilingual = { ko: "이동 시연", en: "travel demo" };
+export const Travel = ({ duration, easing }: { duration: string; easing: string }) => {
+  const [moved, setMoved] = useState(false);
+  const hint = useWords(TRAVEL_TITLE);
+  const name = useWords(TRAVEL_NAME);
+  const toggle = () => setMoved((value) => !value);
+  return (
+    <div
+      className={s.travelTrack}
+      role="button"
+      tabIndex={0}
+      aria-label={`${duration} ${name}`}
+      title={hint}
+      data-moved={moved ? "" : undefined}
+      onClick={toggle}
+      onKeyDown={(event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        toggle();
+      }}
+    >
+      <span className={s.travelDot} style={{ transitionDuration: duration, transitionTimingFunction: easing }} />
+    </div>
+  );
+};
 
 export const Curve = ({ easing }: { easing: string }) => {
   const points = /cubic-bezier\(([^)]+)\)/.exec(easing)?.[1]?.split(",").map(Number) ?? [0, 0, 1, 1];

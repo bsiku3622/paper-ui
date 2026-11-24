@@ -96,6 +96,11 @@ describe("Panel", () => {
     // @ts-expect-error a collapsible Panel has a title
     render(<Panel collapsible aria-label="No title">Body</Panel>);
     expect(error.mock.calls.some(([message]) => String(message).startsWith("[paper-ui] A collapsible Panel needs a title"))).toBe(true);
+    expect(error.mock.calls.length).toBe(1);
+    cleanup();
+    render(<Panel collapsible title="  " aria-label="Blank">Body</Panel>);
+    expect(error.mock.calls.length).toBe(2);
+    expect(screen.queryByRole("button")).toBeNull();
     error.mockRestore();
   });
 

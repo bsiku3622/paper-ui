@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { COLOR_MODES } from "./color-modes";
-import { ELEVATION, ELEVATION_NEST_LIMIT, elevationCast, restingCast, elevationStack, elevationStyle, tokens } from "./index";
+import { ELEVATION, ELEVATION_NEST_LIMIT, elevationCast, insetCast, restingCast, elevationStack, elevationStyle, tokens } from "./index";
 import { castShadow } from "./elevation-recipes";
 import { BREAKPOINTS, ELEVATIONS, LAYOUT_MODE_VALUES, LAYOUT_SOURCE } from "./layout";
 import { themeVariables } from "./variables";
@@ -66,8 +66,10 @@ describe("An elevation is applied as one unit", () => {
     expect(ELEVATION.shadow.sticky).toBe("none");
   });
 
-  it("[foundations.layout.resting-shadow] gives the resting depth to no tier, brings no position and no z with it, and draws nothing in dark", () => {
+  it("[foundations.layout.resting-shadow] gives the resting and inset depths to no tier, brings no position and no z with it, and draws nothing in dark", () => {
     for (const { tier, depth } of tiers) expect(depth, tier).not.toBe("resting");
+    for (const { tier, depth } of tiers) expect(depth, tier).not.toBe("inset");
+    expect(insetCast).toEqual({ boxShadow: castShadow("inset") });
     expect(restingCast).toEqual({ boxShadow: castShadow("resting") });
     expect(LAYOUT_SOURCE.shadow.dark.resting).toEqual([[0, 0, 0, 0]]);
     expect(LAYOUT_SOURCE.shadow.light.resting).not.toEqual(LAYOUT_SOURCE.shadow.dark.resting);

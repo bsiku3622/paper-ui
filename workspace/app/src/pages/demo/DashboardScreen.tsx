@@ -287,10 +287,10 @@ const Toolbar = ({ onMenu, onSupport }: { onMenu: () => void; onSupport: () => v
           ) : null}
         </Inline>
       ) : null}
-      <Inline gap="sm">
-        <Box as="form" role="search" onSubmit={submit} width="lg" minWidth={0}>
+      <Inline gap="sm" wrap>
+        <Box as="form" role="search" onSubmit={submit} width={wide ? "lg" : "full"} minWidth={0}>
           <Field ref={input} shape="pill" variant="ghost" fill="sunken" aria-label="자원과 배포 찾기" placeholder="자원, 배포 찾기" leading={<SearchIcon />} value={query}
-            trailing={<Badge size="xs" variant="hairline" shape="rounded"><Text as="kbd" variant="caption" ink="inherit">/</Text></Badge>}
+            trailing={wide ? <Badge size="xs" variant="hairline" shape="rounded"><Text as="kbd" variant="caption" ink="inherit">/</Text></Badge> : undefined}
             onChange={(event) => { setQuery(event.target.value); if (onSearchPage) go(event.target.value, true); }} />
         </Box>
         <Help onSupport={onSupport} />

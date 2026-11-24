@@ -1,8 +1,8 @@
 import {
   Badge, Box, Button, Calendar, FileTrigger, DateRangePicker, RangeCalendar, Checkbox, Control, DatePicker, Divider, Draggable, Droppable, Field, FileDrop, Floating, FocusScope, FormField, Grid, Icon, IconButton, INVENTORY, PRIMITIVE_GROUPS, PRIMITIVE_ORDERS, Inline, Label, Link, Marker, LiveRegion, Paint, PaperProvider, Portal, Pressable,
-  Progress, Radio, RovingFocus, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Tabs, Toolbar, Text, Textarea, VisuallyHidden,
+  Progress, Radio, RovingFocus, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Tabs, Toolbar, Toast, Text, Textarea, VisuallyHidden,
   announce, clearAnnouncements, composeEventHandlers, controlClass, elevation, loop, mergeProps, mergeRefs, paintClass, presence, reveal, revealAfter, surfaceClass,
-  useDraggable, useDroppable, useFloating, useFloatingContext, useFocusRing, useFocusWithin, useFormField, useFormFieldControl, usePressable, useResolvedTheme, useRovingFocusItem, useSelectable, useSelectableGroup, useTheme,
+  useDraggable, useDroppable, useFloating, useFloatingContext, useFocusRing, useFocusWithin, useFormField, useFormFieldControl, usePressable, useResolvedTheme, useRovingFocusItem, useSelectable, useSelectableGroup, useTheme, useToast,
 } from "@studio-baeks/paper-ui";
 import { THEME_ATTRIBUTE, THEME_STORAGE_KEY, themeBootScript, type ThemeBootOptions } from "@studio-baeks/paper-ui/theme-boot";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -79,6 +79,7 @@ const COMPONENTS: Record<ComponentName, ReactNode> = {
   Dialog: <Dialog><Dialog.Trigger>Dialog</Dialog.Trigger><Dialog.Content title="Dialog">Dialog</Dialog.Content></Dialog>,
   Tabs: <Tabs defaultValue="a"><Tabs.List aria-label="Tabs"><Tabs.Tab value="a">Tabs</Tabs.Tab></Tabs.List><Tabs.Panel value="a">Tabs</Tabs.Panel></Tabs>,
   Toolbar: <Toolbar aria-label="Toolbar"><Toolbar.Button>Toolbar</Toolbar.Button></Toolbar>,
+  Toast: <Toast>Toast</Toast>,
   RangeCalendar: <RangeCalendar aria-label="RangeCalendar" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} />,
   DateRangePicker: <DateRangePicker aria-label="DateRangePicker" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} />,
   Sidebar: <Sidebar label="Sidebar" collapseBelow="never"><Sidebar.Item as="button">Item</Sidebar.Item></Sidebar>,
@@ -125,6 +126,8 @@ const HookProbes = () => (
     </RovingFocus>
   </>
 );
+
+const ToastProbe = () => <Probe name="useToast">{typeof useToast()}</Probe>;
 
 const ThemeProbes = () => {
   const control = useTheme();
@@ -183,6 +186,7 @@ export const ExportsCase = () => (
     ))}
     <HookProbes />
     <ThemeProbes />
+    <Toast><ToastProbe /></Toast>
     <FunctionProbes />
     <ClassProbes />
     <Probe name="PaperProvider">{typeof PaperProvider}</Probe>

@@ -24,6 +24,7 @@ import {
 
 import { paperError } from "../internal/errors";
 import { joinClass } from "../internal/joinClass";
+import { useLocale } from "../internal/locale";
 import { useMergedRef } from "../internal/refs";
 import { useFormReset } from "../internal/useFormReset";
 import { bareButton } from "../primitives/bare-button.css";
@@ -104,6 +105,7 @@ type SelectBodyProps = SelectProps & { isOpen: boolean; setOpen: (open: boolean)
 function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "md", fill, variant, shadow, fontSize, shape, className, style, "data-testid": testid, ...rest }: SelectBodyProps) {
   const { inputProps, frameProps, isDisabled } = useInputControl(rest, { status });
   const frameShape = useControlShape(shape, "rounded");
+  const locale = useLocale();
   const listShape = frameShape === "pill" ? "rounded" : frameShape;
   const { name, form, value, defaultValue, onChange, onInput, onInvalid, autoComplete, required, ...buttonProps } = inputProps;
   const triggerProps = buttonProps as ButtonHTMLAttributes<HTMLButtonElement>;
@@ -180,7 +182,7 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
   const typeahead = (key: string, from: number) => {
     const state = typed.current;
     clearTimeout(state.timer);
-    state.text += key.toLocaleLowerCase();
+    state.text += key.toLocaleLowerCase(locale);
     state.timer = setTimeout(() => {
       state.text = "";
     }, TYPEAHEAD_PAUSE);
@@ -190,7 +192,7 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
     const start = repeated ? from + 1 : Math.max(from, 0);
     for (let offset = 0; offset < items.length; offset += 1) {
       const index = (start + offset) % items.length;
-      if (usable(index) && items[index]!.label.toLocaleLowerCase().startsWith(query)) return index;
+      if (usable(index) && items[index]!.label.toLocaleLowerCase(locale).startsWith(query)) return index;
     }
     return -1;
   };

@@ -34,7 +34,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 
 | Atom | 고유 축 | 기본값·동작 |
 | --- | --- | --- |
-| Button | as · accent · variant · fill · shadow · size · fontSize · strong · shape · selected · loading · loadingLabel · fullWidth · gap · align · justify · badge | button / primary / solid / md / pill, type=button. 글자는 variant와 무관하게 `button` preset. selected는 hairline · ghost · muted에서 aria-pressed와 선택된 면. loading은 spinner·aria-busy, 포커스는 유지하고 누름과 제출만 막음 |
+| Button | as · accent · variant · fill · shadow · size · fontSize · strong · shape · selected · disabled · loading · loadingLabel · fullWidth · gap · align · justify · badge | button / primary / solid / md / pill, type=button. 글자는 variant와 무관하게 `button` preset. selected는 hairline · ghost · muted에서 aria-pressed(앵커에서는 aria-current)와 선택된 면. loading은 spinner·aria-busy, 포커스는 유지하고 누름과 제출만 막음 |
 | IconButton | as · accent · variant · fill · shadow · size · shape · disabled · iconSize · badge · 필수 aria-label · 단일 children | 정사각형, 높이가 변. 안의 Icon은 iconSize를 주지 않으면 컨트롤 높이를 따름. loading · fullWidth · fontSize는 없음 |
 | Field | status · size · variant · fill · shadow · fontSize · shape · numeric · textAlign · gap · leading / trailing · clearable · clearLabel · showPasswordToggle · showPasswordLabel · onClear | 중립 / md / hairline / 흰 면(`control.field`) / rounded, type=text. wrapper가 면·높이·상태·포커스를 소유. 지우기와 보기 버튼의 이름은 locale 문구이고 label prop으로 바꿈. 브라우저의 search 취소 ×와 Edge 비밀번호 보기 장치는 Field가 소유해 숨기고, number 증감·date 선택 장치는 브라우저에 남음 |
 | Textarea | status · size · variant · fill · shadow · fontSize · shape · rows · native textarea props | 중립 / md / hairline / 흰 면(`control.field`), 기본 4줄. rows가 높이를 정하고(최소 높이 없음) 한 줄 = 같은 size Field, 세로 resize. pill 없음 |
@@ -43,10 +43,10 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | Switch | status · size · native input props | md. input type=checkbox + role=switch. 트랙 폭 = 높이의 1.5배(`anatomy.switch.length`). 꺼진 트랙은 `control.track` 면이고 선이 없음. 손잡이는 사방 테만큼 안쪽에 앉는 원이고, `inset-inline-start`로 움직여 RTL에서 저절로 뒤집힘. 누르는 동안 바깥에 눌림 고리 |
 | Radio | status · size · native input props | md. Checkbox와 같은 상자. 켜지면 primary solid 면에 wash 점이 앉고 점은 상자의 0.4. name·선택은 호출자가 조립. 한 묶음의 Radio는 모두 같은 `status`를 줌 |
 | Label | children · ref · native label props | Text의 label 역할 그대로. htmlFor 또는 내부 control로 연결 |
-| Badge | accent · variant · size · fontSize · dot · shape · gap · align · justify · ref | primary / soft / md / pill. `Paint as="span"`이고 표시용이라 hover 없음. 높이는 Shape의 배지 사다리, 글자는 크기와 무관하게 고정 |
+| Badge | accent · variant · fill · shadow · size · fontSize · dot · shape · gap · align · justify · ref | primary / soft / md / pill. `Paint as="span"`이고 표시용이라 hover 없음. 높이는 Shape의 배지 사다리, 글자는 크기와 무관하게 고정 |
 | Spinner | size(xs · sm · md · lg · xl · inline) · ink(inherit) · label · decorative | md, label은 locale 문구('불러오는 중' · 'Loading'), role=progressbar. 지름은 컨트롤 아이콘 사다리, inline은 글자만큼. decorative는 aria-hidden |
 | Divider | orientation=horizontal/vertical · level=base/strong · ref · native hr props | horizontal / base. `Box as="hr"` + aria-orientation. 선은 border로 긋고 level은 선의 색(`border.base` · `border.strong`), 두께는 border stroke |
-| Link | as · underline(always · hover) · native anchor props | a, `interaction.link` 잉크, 늘 밑줄(`always`), 단독 링크는 hover 때만(`hover`). 라우터의 Link는 `as`로 받음 |
+| Link | as(`a` · `button` · 앵커를 그리는 컴포넌트) · underline(always · hover) · native anchor props | a, `interaction.link` 잉크, 늘 밑줄(`always`), 단독 링크는 hover 때만(`hover`). 라우터의 Link는 `as`로 받음 |
 | Marker | native 속성 · ref | mark. 칠은 `marker.fill`, 글자는 `marker.ink`이고 글자의 크기와 굵기는 둘러싼 글자를 따름 |
 | SegmentControl | value · defaultValue · onValueChange · variant · size · shape · fullWidth · disabled · native div props, SegmentControl.Item은 value · disabled | track / md / pill. `role=radiogroup`이고 높이는 컨트롤 높이. track은 칸이 트랙 안쪽으로 inset xs에 앉고, outline은 칸이 틀 안을 채우며 칸 사이에 같은 선을 그음. underline은 면 없이 묶음 아래 선 위로 고른 칸의 막대가 미끄러짐. 고르지 않은 칸의 글자는 읽어야 할 선택지라 `ink.secondary`, 고른 칸은 `ink.primary`. 글자가 폭을 정하고, fullWidth면 칸이 폭을 같게 나눔 |
 | Slider | status · size · value · defaultValue · min · max · origin · native input props | md, 0 ~ 100. input type=range. 막대는 Switch 트랙과 같은 높이, 손잡이는 지름이 막대 높이인 원(흰 면에 emphasis 테). 끌기와 키보드는 native |
@@ -56,7 +56,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 Select.Option과 Select.Group은 Select의 anatomy라 따로 세지 않습니다. 이 둘은 `Select.Option` · `Select.Group` 하나의 경로로만 쓰고, 따로 export하지 않습니다. SegmentControl.Item도 같습니다. 각 Atom의 치수가 어디서 나오는지는 [Shape](../foundations/shape.md#recipe--컴포넌트-anatomy)의 recipe 표에 있습니다.
 
 [contract:atoms.divider.orientation-level]: #
-Divider의 `orientation`은 선의 방향을 고르고 `aria-orientation`으로 그대로 전달됩니다. `level`은 선의 색을 고릅니다.
+Divider의 `orientation`은 선의 방향을 고르고 `aria-orientation`으로 그대로 전달됩니다. `level`은 선의 색을 고릅니다. 세로 선은 폭이 0인 hr이라 flex나 grid 부모(높이가 있는 줄) 안에서만 줄 높이로 늘어나고, 흐름 안에 그냥 두면 높이가 0이라 보이지 않습니다.
 
 ## Primitive 위의 Atom
 
@@ -76,6 +76,8 @@ Atom은 Primitive와 hook, 공용 recipe 위에 서고, native control이 있는
 | Divider | `Box as="hr"` | `linePaint` |
 | Spinner | `Box as="span"` · `loop.spin` · `controlClass` | `spinnerPaint` |
 | Progress | native `progress` · `loop.pulse` · `controlClass` | `progressPaint` |
+| SegmentControl | `SelectableGroup` · `Pressable` · `controlClass` | `segmentPaint` |
+| Slider | native `input type=range` · `useInputControl`(`atoms/input-control.ts`) · `controlClass` | `sliderPaint` |
 
 Spinner는 숨은 라벨 요소를 두지 않고 `aria-label`로 스스로 이름을 붙입니다. progressbar의 이름은 만든 사람의 글에서 받고, 값이 없는 진행이라 따로 가리킬 본문이 없기 때문입니다.
 
@@ -101,7 +103,7 @@ Marker는 장식입니다. 포커스를 받지 않고 상태를 말하지 않습
 ## Button · IconButton · Spinner · Link
 
 [contract:atoms.button.selected]: #
-Button의 `selected`는 hairline · ghost · muted에서만 줄 수 있고(타입이 막습니다), role이 정하는 aria 속성 하나(기본 aria-pressed, `tab`은 aria-selected, `switch`는 aria-checked)와 `data-selected`로 선택을 알립니다. 선택된 모습은 prop이 아니라 그 속성을 읽는 CSS가 입히며, 그 accent의 `soft` 면을 `border.base` 선 한 줄이 두른 것입니다(`framed`와 같은 모습). 선이 없던 ghost · muted는 선택되는 동안 선의 자리를 얻고 크기는 그대로입니다. `selected`를 주지 않은 Button은 aria-pressed를 달지 않고, 현재 항목은 `aria-current`가 같은 선택된 모습을 입힙니다. 토글은 `<Button as={Selectable}>`이, 여럿 중 하나는 `<Button as={SelectableGroup.Item}>`이 맡습니다. Selectable에는 `selected`와 `onSelectedChange`가 그대로 건너가 제어되고, SelectableGroup.Item의 선택은 그룹이 정합니다.
+Button의 `selected`는 hairline · ghost · muted에서만 줄 수 있고(타입이 막습니다), role이 정하는 aria 속성 하나(기본 aria-pressed, `tab`은 aria-selected, `switch`는 aria-checked, role이 없는 앵커(`as="a"`, 또는 `as`가 컴포넌트여도 `href`가 있으면 앵커로 봅니다. `href` 없이 `to`만 받는 라우터 Link는 알아볼 수 없어 aria-pressed를 답니다)는 링크가 aria-pressed를 받지 못하므로 `aria-current="page"`)와 `data-selected`로 선택을 알립니다. 선택된 모습은 prop이 아니라 그 속성을 읽는 CSS가 입히며, 그 accent의 `soft` 면을 `border.base` 선 한 줄이 두른 것입니다(`framed`와 같은 모습). 선이 없던 ghost · muted는 선택되는 동안 선의 자리를 얻고 크기는 그대로입니다. `selected`를 주지 않은 Button은 aria-pressed를 달지 않고, 현재 항목은 `aria-current`가 같은 선택된 모습을 입히는데, 선택된 모습이 있는 hairline · ghost · muted에서만입니다. solid · soft · framed · dashed는 `aria-current`를 줘도 모습이 바뀌지 않으니 호출자가 직접 꾸미거나 다른 variant를 고릅니다. 토글은 `<Button as={Selectable}>`이, 여럿 중 하나는 `<Button as={SelectableGroup.Item}>`이 맡습니다. Selectable에는 `selected`와 `onSelectedChange`가 그대로 건너가 제어되고, SelectableGroup.Item의 선택은 그룹이 정합니다.
 
 [contract:atoms.button.loading]: #
 Button의 loading은 포커스를 잃지 않습니다. native `disabled`를 달지 않고 `aria-busy` · `aria-disabled` · `data-disabled`를 달며, 누름과 암묵적 제출(Enter)은 막힙니다. 스피너는 장식(`<Spinner size="inline" ink="inherit" decorative />`)이고 알림은 컨트롤이 aria-busy로 맡습니다. loading이 시작될 때 포커스가 그 Button에 있으면 `loadingLabel`(기본은 locale의 '불러오는 중' · 'Loading')을 한 번 알립니다. disabled는 native button을 비활성화합니다. 둘이 겹치면 disabled가 이깁니다.
@@ -113,7 +115,7 @@ Button의 loading은 포커스를 잃지 않습니다. native `disabled`를 달�
 `justify`는 내용의 가로 배치입니다(`JUSTIFIES`, 기본은 가운데). 버튼이 내용보다 넓을 때 뜻이 생깁니다 — 사이드바의 항목은 `fullWidth justify="start"`, 끝에 숫자가 붙는 항목은 `justify="between"`입니다. `gap`과 `align`도 크기와 따로 고르는 [내용 배치](../primitives/control.md#내용-배치)입니다. 아이콘 전용 IconButton에는 없습니다.
 
 [contract:atoms.button.badge]: #
-`badge`는 버튼의 바깥 모서리에 걸치는 표식입니다. 알림 숫자처럼 버튼에 딸린 작은 표시를 버튼의 크기를 바꾸지 않고 얹고, 표식 위를 눌러도 버튼이 눌립니다. 값은 보통 `Badge` 하나이고 색과 크기는 그 Badge가 정합니다. RTL에서는 왼쪽 모서리로 갑니다. IconButton의 이름은 `aria-label`이 말하므로 숫자도 거기에 적습니다.
+`badge`는 버튼의 바깥 모서리에 걸치는 표식입니다. 알림 숫자처럼 버튼에 딸린 작은 표시를 버튼의 크기를 바꾸지 않고 얹고, 표식 위를 눌러도 버튼이 눌립니다. 값은 보통 `Badge` 하나이고 색과 크기는 그 Badge가 정합니다. RTL에서는 왼쪽 모서리로 갑니다. `null` · `undefined` · `false` · `true` · 빈 문자열은 표식도 자리도 만들지 않아(`badge={count > 0 && <Badge>}`가 안전합니다) 버튼은 그대로이고, `0`은 값이라 그려집니다. IconButton의 이름은 `aria-label`이 말하므로 숫자도 거기에 적습니다.
 
 [contract:atoms.icon-button.axes]: #
 IconButton은 정사각 anatomy와 부딪히지 않는 축만 엽니다 — `as` · accent · variant · size · shape · disabled · iconSize · badge와 필수 `aria-label`. loading · fullWidth · fontSize는 타입에서 막힙니다. 안의 Icon은 `size`를 주지 않으면 컨트롤 높이를 따릅니다(`control.icon`).
@@ -128,7 +130,7 @@ Spinner는 혼자 서면 `role="progressbar"`와 `aria-label`을 갖습니다. �
 Link는 늘 밑줄을 긋습니다(`underline="always"`). 문장 안 링크는 색만으로 본문과 3:1이 되지 않아 밑줄이 링크임을 알리는 단서입니다. 메뉴처럼 위치가 링크임을 말해 주는 단독 링크만 `underline="hover"`로 가리킬 때 긋습니다. 터치에는 hover가 없습니다. 문서 페이지의 본문 링크도 Link Atom으로 그려져 같은 규칙을 따릅니다.
 
 [contract:atoms.link.target]: #
-Link는 `as`로 라우터의 Link 같은 컴포넌트를 받아 태그 하나만 그립니다. `as="button"`이면 `type="button"`과 Pressable이 쓰는 button reset을 받아, 브라우저의 버튼 모습 없이 링크와 같은 글자 · 잉크 · 밑줄로 그려집니다. 키보드 포커스는 `useFocusRing`이 판정해 링크 자신에 `data-focus-visible`을 달고, 링은 링크 자신의 곡률(`radius.control`)을 따릅니다.
+Link는 `as`로 라우터의 Link 같은 컴포넌트를 받아 태그 하나만 그립니다. `as="button"`이면 `type="button"`과 Pressable이 쓰는 button reset을 받아, 브라우저의 버튼 모습 없이 링크와 같은 글자 · 잉크 · 밑줄로 그려집니다. 키보드 포커스는 `useFocusRing`이 판정해 링크 자신에 `data-focus-visible`을 달고, 링은 링크 자신의 곡률(`radius.text`)을 따릅니다. `as`는 `a` · `button` · 앵커를 그리는 컴포넌트만 받습니다. 다른 태그(`span` 같은 것)는 키보드로 닿지 않는 가짜 링크가 되어, 개발 중에 한 번 오류를 기록합니다.
 
 ## ref와 스타일 대상
 
@@ -159,7 +161,7 @@ Label은 `<Text as="label" variant="label">`입니다. ref와 native label 속�
 Badge는 `Paint as="span"` 위에 서서 accent × variant 면을 Paint에서 받고, `hoverable`을 주지 않으므로 hover 색도 tint 층도 없습니다. ref와 native 속성은 span으로 갑니다.
 
 [contract:atoms.divider.border]: #
-Divider는 `Box as="hr"`이고 선을 background가 아니라 border로 긋습니다. ref와 native 속성은 hr로 가고, 가로는 높이가 0인 hr의 위쪽 border 한 줄, 세로는 폭이 0인 hr의 시작 쪽 border 한 줄이라 `stroke.border`만큼만 자리를 차지합니다. 색은 `linePaint`(`border.base` · `border.strong`)이고, 선이 border라 색을 OS가 정하는 모드에서도 CanvasText로 남습니다.
+Divider는 `Box as="hr"`이고 선을 background가 아니라 border로 긋습니다. ref와 native 속성은 hr로 가고, 가로는 높이가 0인 hr의 위쪽 border 한 줄, 세로는 폭이 0인 hr의 시작 쪽 border 한 줄이라 `stroke.border`만큼만 자리를 차지합니다(높이는 `align-self: stretch`라 flex나 grid 부모가 줍니다). 색은 `linePaint`(`border.base` · `border.strong`)이고, 선이 border라 색을 OS가 정하는 모드에서도 CanvasText로 남습니다.
 
 [contract:atoms.select.native-form]: #
 className으로 넘긴 앱 class는 패키지 CSS가 든 레이어 밖에 있어, 로드 순서와 무관하게 Atom의 상태 규칙까지 이깁니다([우선순위](../get-started/install.md#우선순위)). Field와 Select는 wrapper가 면·테두리·포커스 링을 갖습니다. Select의 폼은 보이지 않는 native select가 맡습니다 — Option · Group이 그 안에 그대로 그려지고, 목록에서 고르면 그 select의 값이 바뀌며 native `input` · `change` 이벤트가 납니다. 그래서 `name` · `required` · `form` · reset · FormData, `onChange`의 `e.currentTarget.value`, `ref`가 native select와 같습니다. 같은 항목을 다시 고르면 아무 이벤트도 나지 않습니다. 그 select는 접근성 트리와 Tab 순서에 없고, 무엇이 그리로 포커스를 보내면(빈 필수값을 가리키는 폼) 버튼이 받습니다. Select 화살표는 포커스를 받거나 클릭을 가로채지 않습니다. Option · Group은 Select의 직접 자식(Fragment로 묶은 것 포함)이어야 합니다 — 다른 컴포넌트가 `Select.Option`을 그려 내면 native select에는 들어가도 Paper의 목록과 폭 계산에는 빠지므로 개발 중에 컴포넌트마다 한 번 오류를 기록합니다. 값이 `""`인 선택지는 비어 있는 선택(placeholder)이라 값 없음의 글자색(`ink.tertiary`)으로 그려지니, 실제로 고를 수 있는 선택지에는 비어 있지 않은 값을 줍니다. 비제어 Select는 고른 선택지가 사라지면 native select가 넘어간 선택지를 보입니다.
@@ -191,13 +193,13 @@ Field · Textarea · Select의 틀은 `variant`(hairline · ghost)로 선을, `f
 [contract:atoms.input.ground]: #
 면을 고르지 않은 입력 틀과 꺼진 Checkbox · Radio는 어디에 놓이든 같은 모습입니다. 입력 틀은 `control.field`, 꺼진 표식은 `control.mark` 흰 면에 회색 선 한 줄(`border.base`)로 서고, 그림자는 없습니다. 흰 카드 안에서도 선이 경계를 세웁니다. 다크에서는 두 면이 카드보다 한 단계 밝은 neutral.875입니다. 회색은 화면이 고릅니다 — `variant="ghost"`에 `fill="sunken"`을 준 입력 틀은 선 없는 회색 면입니다. 면이 놓인 바닥을 읽어 모습을 바꾸지 않습니다. Switch와 SegmentControl의 트랙은 어디에 놓이든 inset 그림자를 갖는 홈입니다(Slider는 hit area 여백 때문에 아직 없습니다).
 
-Textarea의 높이는 `rows`(기본 4)가 정하고 최소 높이는 없습니다. 한 줄(`rows={1}`)은 같은 size의 Field와 같은 높이이고, 기본 4줄은 xs 88 · sm 92 · md 96 · lg 100 · xl 104입니다. 면은 Field와 같은 `fill`이 고르고 안 주면 `control.field` 흰 면이며, 틀은 Field · Select와 같은 `inputFrame`이라 Field의 stylesheet에는 기대지 않습니다.
+Textarea의 높이는 `rows`(기본 4)가 정하고 최소 높이는 없습니다. 한 줄(`rows={1}`)은 같은 size의 Field와 같은 높이이고, 기본 4줄은 xs 92 · sm 96 · md 100 · lg 104 · xl 108입니다(컨트롤 높이 + 60: 글자 줄 20 × 4줄에 위아래 여백과 테두리). 면은 Field와 같은 `fill`이 고르고 안 주면 `control.field` 흰 면이며, 틀은 Field · Select와 같은 `inputFrame`이라 Field의 stylesheet에는 기대지 않습니다.
 
 [contract:atoms.mark.roles]: #
 Checkbox · Radio · Switch는 native input입니다. Checkbox는 `type=checkbox`, Radio는 `type=radio`이고, Switch는 `type=checkbox`에 `role=switch`를 붙여 켬/끔으로 읽힙니다. 선택 상태는 input 자신의 `checked`가 말하고 `aria-checked`로 한 번 더 쓰지 않으며, 같은 `name`의 Radio는 하나만 서고 폼은 그 값을 읽습니다. 비활성은 native `disabled`입니다.
 
 [contract:atoms.mark.invalid]: #
-Checkbox · Radio · Switch의 `status`는 `error`뿐입니다(`ChoiceStatus`). 오류는 입력과 같은 규칙으로 말합니다 — `aria-invalid`는 직접 준 값이 이기고, 없으면 `status="error"`이거나 FormField가 invalid일 때 `true`이며, 선택 표식 자신이 `data-invalid`와 `data-status`를 답니다. 직접 준 `aria-invalid={false}`는 속성을 `false`로 두면서 `status="error"`의 테는 그대로 둡니다. 꺼진 표식의 테만 error 잉크가 되고 켜진 표식은 그대로이며, 오류는 색만으로 알리지 않고 `aria-invalid`와 FormField의 오류 문구가 함께 알립니다. 한 묶음의 Radio는 모두 같은 `status`를 주거나 radiogroup에 `aria-invalid`를 줍니다.
+Checkbox · Radio · Switch · Slider의 `status`는 `error`뿐입니다(`ChoiceStatus`). 오류는 입력과 같은 규칙으로 말합니다 — `aria-invalid`는 직접 준 값이 이기고, 없으면 `status="error"`이거나 FormField가 invalid일 때 `true`이며, 선택 표식 자신이 `data-invalid`와 `data-status`를 답니다. 직접 준 `aria-invalid={false}`는 속성을 `false`로 두면서 `status="error"`의 테는 그대로 둡니다. 꺼진 표식의 테만 error 잉크가 되고 켜진 표식은 그대로이며, 오류는 색만으로 알리지 않고 `aria-invalid`와 FormField의 오류 문구가 함께 알립니다. 한 묶음의 Radio는 모두 같은 `status`를 주거나 radiogroup에 `aria-invalid`를 줍니다.
 
 [contract:atoms.mark.paint]: #
 선택 표식의 stylesheet는 geometry만 갖습니다 — 색은 `markPaint`(`primitives/paint/recipes.css.ts`)가 입히고, 키보드 링과 비활성은 상태 recipe(`stateStyle.focusVisible` · `stateStyle.disabled`)가 입히며, hover는 없습니다(포인터가 올라가는 자리는 표식이 아니라 라벨과 행입니다). 표식을 누르는 동안에는 바깥에 눌림 고리(`markPressPaint`)가 섭니다([눌림, 비활성, 선택 표식](states.md#눌림-비활성-선택-표식)). 꺼진 표식은 `control.mark` 흰 면에 `border.base` 선 한 줄을 두르고, 그 선은 3:1 아래인 문서화된 예외입니다([비텍스트 대비](../foundations/color.md#대비-계약)). Switch의 꺼진 트랙은 `control.track` 면이고, 켜진 표식은 primary solid 면입니다.

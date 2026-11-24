@@ -11,6 +11,7 @@ export type DocGroup = { id: string; label: string; ko: string; docs: readonly s
 export const DOC_GROUPS: readonly DocGroup[] = [
   { id: "", label: "", ko: "", docs: ["README"] },
   { id: "get-started", label: "Getting Started", ko: "시작하기", docs: ["philosophy", "install", "theming", "accessibility"] },
+  { id: "guides", label: "Guides", ko: "가이드", docs: ["choosing", "forms", "app-layout", "data-tables"] },
   { id: "foundations", label: "Foundations", ko: "Foundations", docs: ["README", ...FOUNDATIONS.map(({ id }) => id)] },
   { id: "primitives", label: "Primitives", ko: "Primitives", docs: ["README", "element", "content", "a11y", "paint", "control", "press", "select", "float", "drag", "focus", "field", "layout"] },
   { id: "atoms", label: "Atoms", ko: "Atoms", docs: ["README", "states"] },
@@ -22,8 +23,11 @@ export const DOC_GROUPS: readonly DocGroup[] = [
     "description-list",
     "page-header",
     "setting-row",
+    "pager",
+    "avatar",
+    "confirm-dialog",
   ] },
-  { id: "components", label: "Components", ko: "Components", docs: ["README", "date-picker", "table", "panel", "dialog", "tabs", "toolbar"] },
+  { id: "components", label: "Components", ko: "Components", docs: ["README", "date-picker", "table", "panel", "dialog", "tabs", "toolbar", "toast"] },
 ];
 
 export type DocEntry = { slug: string; group: string; title: string; file: string; titleEn?: string };

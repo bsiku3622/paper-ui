@@ -7,7 +7,7 @@ Control은 Box에 크기를 더하는 2차 Primitive입니다. `size` 하나가 
 | Control | Box 전체 + `size` · `anatomy` · `shape` · `fontSize` · `strong` · `gap` · `align` · `justify` · `iconSize` | md · label · rounded. 색과 선은 없음 |
 
 [contract:primitives.control.class]: #
-Atom이 컨트롤 크기에 닿는 길은 class 함수 `controlClass({ size, anatomy, shape, fontSize, strong, gap, align, justify, iconSize })` 하나입니다. `Control`은 그 class를 입힌 Box 하나이고 `as`와 ref와 Box의 prop을 그대로 받습니다.
+Atom이 컨트롤 크기에 닿는 길은 class 함수 `controlClass({ size, anatomy, shape, fontSize, strong, gap, align, justify, iconSize })` 하나입니다. `Control`은 그 class를 입힌 Box 하나이고 `as`와 ref와 Box의 prop을 받습니다. 다만 anatomy가 스스로 정하는 값은 Box의 prop이 이기지 못합니다. 높이(`label` · `icon` · `input` · `frame` · `badge` · `segment` · `mark` · `track` · `spinner` · `slider`)와 폭(`icon` · `mark` · `track` · `spinner` · `slider`), 안쪽 가로 여백(`label` · `icon` · `input` · `area` · `badge`), `segment`의 여백, `area`의 세로 여백은 `size`에서 오므로, 그 자리에 준 `height` · `width` · `padding` · `paddingX` · `paddingY`는 아무 효과가 없습니다. 다른 크기나 여백이 필요하면 Box로 한 겹 감쌉니다. 타입은 막지 않습니다.
 
 ## 크기와 모양
 
@@ -29,6 +29,8 @@ Atom이 컨트롤 크기에 닿는 길은 class 함수 `controlClass({ size, ana
 | `spinner` | 컨트롤의 아이콘만 한 지름입니다 | Spinner |
 | `segment` | 컨트롤 높이의 트랙입니다. 안쪽으로 `inset.xs` 들어간 칸의 줄이 폭을 정합니다 | SegmentControl |
 | `slider` | 폭을 다 채우는 막대입니다. 높이는 Switch 트랙과 같습니다 | Slider |
+
+`strong`은 `false`일 때만 뜻이 있습니다 — 글자 preset의 굵기 대신 보통 굵기를 씁니다. `true`는 아무 것도 바꾸지 않습니다.
 
 `shape`는 모서리를 네 단계(sharp · small · rounded · pill)에서 고르고, 안 주면 `PaperProvider`의 `controlShape`를, 그것도 없으면 rounded를 씁니다. 글자 preset은 anatomy가 고릅니다. `label` · `icon` · `segment`는 button, `input`과 `frame`은 field, `area`는 textarea, `badge`는 badge이고, `mark` · `track` · `spinner` · `slider`는 글자가 없습니다. 모서리도 anatomy를 따릅니다. 상자는 크기에 맞는 컨트롤 곡선이고, `mark` · `track` · `spinner`의 모서리는 각 Atom이 정합니다.
 

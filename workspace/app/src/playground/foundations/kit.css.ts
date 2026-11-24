@@ -1,6 +1,6 @@
 import { createVar, globalStyle, style, styleVariants } from "@vanilla-extract/css";
 
-import { SYSTEM_COLORS, lineRule, tokens } from "@studio-baeks/paper-ui/tokens";
+import { SYSTEM_COLORS, lineRule, stateStyle, tokens } from "@studio-baeks/paper-ui/tokens";
 
 import { leafPaths, valueAt, type LeafPaths } from "./paths";
 
@@ -8,7 +8,9 @@ const spanAll = { gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "s
 
 export const page = style({ minWidth: 0 });
 export const section = style({ minWidth: 0 });
-export const board = style({ minWidth: 0, maxWidth: "100%", overflowX: "auto" });
+export const board = style({ minWidth: 0, maxWidth: "100%" });
+export const boardScroll = style([stateStyle.focusVisible, { overflowX: "auto" }]);
+export const tokenName = style({ whiteSpace: "nowrap", overflowWrap: "normal" });
 export const grid = style({ display: "grid", columnGap: tokens.layout.gap.md, alignItems: "center" });
 export const header = style({ ...spanAll, paddingBlock: tokens.shape.inset.sm, ...lineRule({ side: "bottom" }) });
 export const group = style({
@@ -62,7 +64,7 @@ export const stepGrid = style({
 export const bar = style({ height: tokens.shape.inset.sm, maxWidth: "100%", borderRadius: tokens.shape.radius.full, background: tokens.color.accent.primary.solid });
 
 const dot = tokens.shape.inset.md;
-export const travelTrack = style({ position: "relative", width: "100%", height: dot, borderRadius: tokens.shape.radius.full, background: tokens.color.control.track });
+export const travelTrack = style([stateStyle.focusVisible, { position: "relative", width: "100%", height: dot, borderRadius: tokens.shape.radius.full, background: tokens.color.control.track, cursor: "pointer" }]);
 export const travelDot = style({
   position: "absolute",
   insetBlockStart: 0,
@@ -72,6 +74,10 @@ export const travelDot = style({
   borderRadius: tokens.shape.radius.full,
   background: tokens.color.accent.primary.solid,
   transitionProperty: "inset-inline-start",
+  selectors: {
+    [`${travelTrack}:focus-visible &`]: { insetInlineStart: `calc(100% - ${dot})` },
+    [`${travelTrack}[data-moved] &`]: { insetInlineStart: `calc(100% - ${dot})` },
+  },
   "@media": {
     "(hover: hover)": { selectors: { [`${travelTrack}:hover &`]: { insetInlineStart: `calc(100% - ${dot})` } } },
     "(forced-colors: active)": { forcedColorAdjust: "none", background: SYSTEM_COLORS.canvasText },

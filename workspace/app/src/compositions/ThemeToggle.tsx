@@ -6,7 +6,7 @@ import { MoonIcon, SunIcon } from "./icons";
 
 const LABEL = {
   ko: { name: { light: "라이트 테마로 전환", dark: "다크 테마로 전환" }, title: { light: "라이트로 전환", dark: "다크로 전환" } },
-  en: { name: { light: "Switch to the light theme", dark: "Switch to the dark theme" }, title: { light: "Light theme", dark: "Dark theme" } },
+  en: { name: { light: "Switch to the light theme", dark: "Switch to the dark theme" }, title: { light: "Switch to light", dark: "Switch to dark" } },
 } as const;
 
 export const ThemeToggle = () => {

@@ -337,6 +337,7 @@ const MARKS: Mark[] = [
   { name: "Checkbox", control: (props) => <Checkbox aria-label="control" {...props} /> },
   { name: "Radio", control: (props) => <Radio aria-label="control" {...props} /> },
   { name: "Switch", control: (props) => <Switch aria-label="control" {...props} /> },
+  { name: "Slider", control: (props) => <Slider aria-label="control" {...props} /> },
 ];
 
 describe("the selection marks", () => {

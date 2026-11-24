@@ -138,7 +138,7 @@ describe("DateRangePicker", () => {
       </form>,
     );
     expect(hidden().every((input) => input.required && input.validity.valueMissing)).toBe(true);
-    expect(trigger().getAttribute("aria-required")).toBe("true");
+    expect(trigger().hasAttribute("aria-required")).toBe(false);
     act(() => hidden()[1]!.focus());
     expect(document.activeElement).toBe(trigger());
     rerender(
@@ -158,7 +158,8 @@ describe("DateRangePicker", () => {
       </FormField>,
     );
     const button = screen.getByRole("button", { name: /Stay/ });
-    expect(button.getAttribute("aria-required")).toBe("true");
+    expect(button.hasAttribute("aria-required")).toBe(false);
+    expect(button.parentElement!.querySelector("input")!.required).toBe(true);
     expect(button.getAttribute("aria-invalid")).toBe("true");
     expect(button.getAttribute("aria-describedby")).toBeTruthy();
   });

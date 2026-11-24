@@ -1,7 +1,7 @@
 import { Fragment, createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type Dispatch, type FormEvent, type ReactNode, type RefObject, type SetStateAction } from "react";
 import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
 
-import { Badge, Box, Button, Checkbox, Divider, Field, Floating, FormField, Grid, IconButton, Inline, Paint, Pressable, SegmentControl, Select, SelectableGroup, Spinner, Stack, Surface, Text, announce, useTheme, type BadgeProps } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Checkbox, Divider, Field, Floating, FormField, Grid, IconButton, Inline, Paint, Pressable, Progress, SegmentControl, Select, SelectableGroup, Spinner, Stack, Surface, Text, announce, useTheme, type BadgeProps } from "@studio-baeks/paper-ui";
 import { tokens } from "@studio-baeks/paper-ui/tokens";
 
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CloseIcon, InfoIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon, UpDownIcon } from "../../compositions/icons";
@@ -885,8 +885,12 @@ export const Bars = ({ label, values, ends, accent = "primary", marks }: { label
 
 export const Meter = ({ value, label, accent = "primary" }: { value: number; label: string; accent?: Accent }) => (
   <Surface fill="sunken" radius="full" overflow="hidden" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)}>
-    <Paint accent={accent} variant="solid" paddingY="xs" width={`${Math.min(100, Math.max(1, value))}%`} />
+    <Paint accent={accent} variant="solid" paddingY="xs" width={`${Math.min(100, Math.max(0, value))}%`} />
   </Surface>
+);
+
+export const JobProgress = ({ value, label, accent = "primary" }: { value: number; label: string; accent?: Accent }) => (
+  <Progress variant="line" accent={accent} value={Math.min(100, Math.max(0, value))} max={100} aria-label={label} aria-valuetext={`${Math.round(value)}%`} />
 );
 
 export const strengthOf = (value: string) => {

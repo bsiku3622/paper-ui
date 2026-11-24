@@ -4,10 +4,10 @@ The Paint Primitive is the way to put colour on a Box. Colour comes from two pla
 
 | Component | Public axes | Default |
 | --- | --- | --- |
-| Surface | the whole of Box + `fill` canvas / raised / sunken · `border` · `radius` · `shadow` · `elevation` · `theme` · `hoverable` · `selected` | div. Surface, border, corners and elevation are all opt-in; with a theme, the canvas of that mode is laid even without a fill |
-| Paint | the whole of Box + `accent` · `variant` · `fill` · `shadow` · `hoverable` · `selected` | div. Without an accent, nothing is painted |
+| Surface | the whole of Box + `fill` canvas / raised / sunken · `border` · `radius` · `shadow` · `elevation` · `top` · `theme` · `hoverable` · `selected` | div. Surface, border, corners and elevation are all opt-in; with a theme, the canvas of that mode is laid even without a fill |
+| Paint | the whole of Box + `accent` · `variant` · `fill` · `shadow` · `hoverable` · `selected` | div. accent chooses the line and the ink; the face (`fill`) and `shadow` are drawn without one |
 
-Atoms reach this layer through two class functions only. `surfaceClass({ fill, border, radius, elevation, shadow, hoverable })` returns the class of a Surface without the theme, and `paintClass({ accent, variant, fill, shadow, hoverable })` returns the class of Paint. The theme needs context, so it cannot be made from a class alone. An element that needs only elevation skips Surface and takes the tier's class directly from the public class map `elevation` (`@studio-baeks/paper-ui`). The `elevation` prop of Surface uses the same map.
+Atoms reach this layer through two class functions only. `surfaceClass({ fill, border, radius, elevation, top, shadow, hoverable })` returns the class of a Surface without the theme, and `paintClass({ accent, variant, fill, shadow, hoverable })` returns the class of Paint. The theme needs context, so it cannot be made from a class alone. `top` is read only when `elevation` is sticky. An element that needs only elevation skips Surface and takes the tier's class directly from the public class map `elevation` (`@studio-baeks/paper-ui`). The `elevation` prop of Surface uses the same map.
 
 ## Surface — the plane
 
@@ -49,7 +49,7 @@ A `hoverable` Surface is an item. When the pointer is over it, the `interaction.
 
 Paint puts the colour of an accent (meaning) and variant (visual weight) combination on a Box. The combinations come from one map, and Button and Badge use the same map through `paintClass`. Not filling large surfaces with colour is part of the identity, so use it only where there is meaning.
 
-`accent` is primary (neutral) and info · success · warning · error, and `variant` is solid · soft · framed · hairline · dashed · ghost · muted. Omitting the variant gives solid, and without an accent nothing is painted. `paintClass` is the only way an Atom reaches the accent classes, and it attaches the hover gate only when `hoverable`.
+`accent` is primary (neutral) and info · success · warning · error, and `variant` is solid · soft · framed · hairline · dashed · ghost · muted. Omitting the variant gives solid. accent chooses the line and the ink, so without one neither is put on; the face of `fill` and `shadow` are still drawn, with or without an accent. `paintClass` is the only way an Atom reaches the accent classes, and it attaches the hover gate only when `hoverable`.
 
 `solid` and `soft` paint their own surface and do not take `fill`. The other four decide only the line and the text; the surface is chosen by `fill` with the same classes as Surface, and without it whatever lies underneath shows through.
 

@@ -109,7 +109,7 @@ export const SyncDialog = ({ open, onClose, onFinish, start }: { open: boolean; 
         </Stack>
       ) : phase.kind === "run" ? (
         <Stack gap="lg">
-          <Meter value={(phase.step + 1) / SYNC_STEPS.length} label={SYNC_STEPS[phase.step]} valueText={`${phase.step + 1} / ${SYNC_STEPS.length}`} />
+          <Meter progress value={(phase.step + 1) / SYNC_STEPS.length} label={SYNC_STEPS[phase.step]} valueText={`${phase.step + 1} / ${SYNC_STEPS.length}`} />
           <Stack as="ul" gap="xs" aria-label="진행 단계">
             {SYNC_STEPS.map((text, index) => (
               <Inline as="li" key={text} gap="sm" align="center">

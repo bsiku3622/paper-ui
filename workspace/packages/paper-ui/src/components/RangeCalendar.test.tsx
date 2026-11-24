@@ -128,6 +128,17 @@ describe("RangeCalendar", () => {
     expect(onValueChange).toHaveBeenCalledWith({ start: "2026-11-12", end: "2026-11-14" });
   });
 
+  it("[components.range-calendar.limits] ignores both limits and reports when min is after max, with or without a value", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    for (const props of [{}, { defaultValue: { start: "2026-05-05", end: "2026-05-08" } }, { value: { start: "2026-06-02", end: "2026-06-04" } }]) {
+      const { unmount } = render(<RangeCalendar aria-label="Stay" min="2026-05-10" max="2026-05-01" {...props} />);
+      expect(screen.getAllByRole("button").filter((button) => button.closest("td")).every((button) => !button.hasAttribute("disabled"))).toBe(true);
+      unmount();
+    }
+    expect(error).toHaveBeenCalledTimes(3);
+    error.mockRestore();
+  });
+
   it("[components.range-calendar.limits] disables days outside min and max and the unavailable ones, and cannot end a range on them", () => {
     const onValueChange = vi.fn();
     render(<RangeCalendar aria-label="Dates" defaultValue={null} min="2026-11-10" max="2026-11-25" isDateUnavailable={(date) => date === "2026-11-18"} onValueChange={onValueChange} />);

@@ -91,7 +91,6 @@ function DatePickerBody({
           {...triggerProps}
           ref={setTriggerRef}
           disabled={isDisabled}
-          aria-required={required ? true : undefined}
           className={styles.datePickerTrigger}
           onClick={composeEventHandlers(triggerProps.onClick, () => setPanelLabel(triggerProps["aria-label"] ?? triggerRef.current?.labels?.[0]?.textContent ?? undefined))}
         >

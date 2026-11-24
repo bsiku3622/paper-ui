@@ -28,3 +28,7 @@ export const word = style({ whiteSpace: "nowrap" });
 
 export const drawing = style({ display: "flex", justifyContent: "center" });
 globalStyle(`${drawing} > *`, { minWidth: "max-content" });
+
+export const panelBody = style({ paddingBlock: tokens.shape.inset.lg });
+export const note = style({ paddingInline: tokens.shape.inset.lg });
+export const scroll = style({ minWidth: 0, overflowX: "auto" });

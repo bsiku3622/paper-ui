@@ -6,13 +6,16 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
+import { ARIA_BOUNDARY } from "../eslint-rules/manifest.js";
+
 const CLIENT_DIRECTIVE = /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*["']use client["']/;
 const SPECIFIER = /\b(?:import|export)\b[^"'`;]*?\bfrom\s*["']([^"']+)["']|\bimport\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/g;
 
 export const hasClientDirective = (code) => CLIENT_DIRECTIVE.test(code);
 export const specifiersOf = (code) => [...code.matchAll(SPECIFIER)].map((match) => match[1] ?? match[2] ?? match[3]);
 
-const isReactBound = (specifier) => /^(?:react|react-dom)(?:\/|$)/.test(specifier) || specifier.startsWith("@react-aria/") || /\.css$/.test(specifier);
+const ariaBound = ARIA_BOUNDARY.group.map((pattern) => new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`));
+const isReactBound = (specifier) => /^(?:react|react-dom)(?:\/|$)/.test(specifier) || ariaBound.some((pattern) => pattern.test(specifier)) || /\.css$/.test(specifier);
 
 export const loadedFiles = (entry, read) => {
   const seen = new Map();

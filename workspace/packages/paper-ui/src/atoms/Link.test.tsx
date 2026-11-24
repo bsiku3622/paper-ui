@@ -1,10 +1,12 @@
 import { createRef, forwardRef, type AnchorHTMLAttributes } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { bareButton } from "../primitives/bare-button.css";
 import { LINK_UNDERLINES } from "../tokens";
+import { Button } from "./Button";
 import { Link, type LinkProps } from "./Link";
+import { Text } from "../primitives/Text";
 import { linkUnderline } from "./Link.css";
 
 const Router = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }>(function Router({ to, ...rest }, ref) {
@@ -44,6 +46,23 @@ describe("Link", () => {
     expect(screen.getByTestId("submit").getAttribute("type")).toBe("submit");
     expect(screen.getByTestId("anchor").hasAttribute("type")).toBe(false);
     expect(screen.getByTestId("anchor").className.split(" ")).not.toContain(bareButton);
+  });
+
+  it("[atoms.link.target] is a polymorphic target: <Button as={Link}> and <Text as={Link}> keep the anchor's href and Link's own props", () => {
+    render(<><Button as={Link} href="/x" underline="hover">버튼</Button><Text as={Link} href="/y" underline="hover">글자</Text></>);
+    expect(screen.getByRole("link", { name: "버튼" }).getAttribute("href")).toBe("/x");
+    expect(screen.getByRole("link", { name: "글자" }).getAttribute("href")).toBe("/y");
+    // @ts-expect-error an anchor-based target has no `to`
+    const stray = <Button as={Link} to="/x">길</Button>;
+    expect(stray).toBeTruthy();
+  });
+
+  it("[atoms.link.target] tells once in development that a tag other than a or button cannot be reached by keyboard", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    render(<><Link as="span">가</Link><Link as="span">나</Link></>);
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(String(error.mock.calls[0]?.[0])).toContain("<span>");
+    error.mockRestore();
   });
 
   it("[atoms.link.target] marks the keyboard focus on its own element, and not a pointer focus", () => {

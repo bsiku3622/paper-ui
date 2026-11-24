@@ -2,7 +2,7 @@
 
 paper-ui는 복잡한 웹앱을 위한 디자인 시스템입니다. 순백과 검정이 골격이고, 색은 의미가 있을 때만 작게 얹습니다. Atlassian의 밀도, shadcn의 절제된 뉴트럴, ChatGPT의 조용함, SwiftUI의 단정한 마감을 한 결로 묶었습니다.
 
-시스템은 세 계층으로 쌓입니다. **Foundations**가 화면의 모든 값을 정하고, **Primitives**가 그 값으로 바탕(1차)과 Box에 능력 하나를 더한 조각(2차)을 만들고, **Atoms**가 그 위에서 한 가지 역할을 하는 컨트롤이 됩니다. 문서와 Playground가 같은 순서로 나뉩니다.
+시스템은 다섯 계층으로 쌓입니다. **Foundations**가 화면의 모든 값을 정하고, **Primitives**가 그 값으로 바탕(1차)과 Box에 능력 하나를 더한 조각(2차)을 만들고, **Atoms**가 그 위에서 한 가지 역할을 하는 컨트롤이 되고, **Molecules**가 Atom 몇 개를 엮은 작은 조합이 되고, **Components**가 여럿이 함께 서야 뜻이 있는 완성 부품이 됩니다. 문서와 Playground가 같은 순서로 나뉩니다.
 
 ```text
 Foundations   Color → Typography → Shape → Layout → Motion
@@ -12,6 +12,10 @@ Primitives    1차 Element · Content · A11y
                   Drag · Focus · Field · Layout
      ↓
 Atoms         Button · Field · Select · Checkbox · Badge …
+     ↓
+Molecules     Notice · EmptyState · Stat · DescriptionList …
+     ↓
+Components    Sidebar · Table · Panel · Dialog · DatePicker …
 ```
 
 ## 지도
@@ -19,11 +23,12 @@ Atoms         Button · Field · Select · Checkbox · Badge …
 <!-- generated:docs-map -->
 <!-- 이 블록은 생성됩니다 — pnpm docs:sync -->
 - **시작하기** — [원칙](get-started/philosophy.md) · [설치](get-started/install.md) · [Theming](get-started/theming.md) · [접근성](get-started/accessibility.md)
+- **가이드** — [부품 고르기](guides/choosing.md) · [폼](guides/forms.md) · [앱 골격](guides/app-layout.md) · [데이터 표](guides/data-tables.md)
 - **Foundations** — [Overview](foundations/README.md) · [Color](foundations/color.md) · [Typography](foundations/typography.md) · [Shape](foundations/shape.md) · [Layout](foundations/layout.md) · [Motion](foundations/motion.md)
 - **Primitives** — [Overview](primitives/README.md) · 1차 [Element](primitives/element.md) · [Content](primitives/content.md) · [A11y](primitives/a11y.md) · 2차 [Paint](primitives/paint.md) · [Control](primitives/control.md) · [Press](primitives/press.md) · [Select](primitives/select.md) · [Float](primitives/float.md) · [Drag](primitives/drag.md) · [Focus](primitives/focus.md) · [Field](primitives/field.md) · [Layout](primitives/layout.md)
 - **Atoms** — [Overview](atoms/README.md) · [States](atoms/states.md)
-- **Molecules** — [Overview](molecules/README.md) · [Notice](molecules/notice.md) · [EmptyState](molecules/empty-state.md) · [Stat](molecules/stat.md) · [DescriptionList](molecules/description-list.md) · [PageHeader](molecules/page-header.md) · [SettingRow](molecules/setting-row.md)
-- **Components** — [Overview](components/README.md) · [Calendar · DatePicker](components/date-picker.md) · [Table](components/table.md) · [Panel](components/panel.md) · [Dialog](components/dialog.md) · [Tabs](components/tabs.md) · [Toolbar](components/toolbar.md)
+- **Molecules** — [Overview](molecules/README.md) · [Notice](molecules/notice.md) · [EmptyState](molecules/empty-state.md) · [Stat](molecules/stat.md) · [DescriptionList](molecules/description-list.md) · [PageHeader](molecules/page-header.md) · [SettingRow](molecules/setting-row.md) · [Pager](molecules/pager.md) · [Avatar](molecules/avatar.md) · [ConfirmDialog](molecules/confirm-dialog.md)
+- **Components** — [Overview](components/README.md) · [Calendar · DatePicker](components/date-picker.md) · [Table](components/table.md) · [Panel](components/panel.md) · [Dialog](components/dialog.md) · [Tabs](components/tabs.md) · [Toolbar](components/toolbar.md) · [Toast](components/toast.md)
 - **Playground** — [Overview](/playground) · [Foundations](/playground/foundations/color) · [Primitives](/playground/box) · [Atoms](/playground/button) · [Molecules](/playground/notice) · [Components](/playground/sidebar)
 <!-- /generated:docs-map -->
 
@@ -33,7 +38,7 @@ Playground의 [Overview](/playground)는 표본의 파생 색인입니다. 목�
 
 ## 한눈에
 
-- **조합은 제품이 소유한다.** 패키지는 Primitive와 Atom까지만 제공합니다. 화면 단위 조합은 실제 제품에서 같은 요구가 반복될 때만 공통 API로 올라옵니다.
+- **조합은 제품이 소유한다.** 패키지는 Primitive · Atom · Molecule · Component까지 제공합니다. 그 위의 화면 단위 조합은 제품 앱이 소유하고, 여러 제품에서 같은 요구가 반복되고 공통 책임이 분명해졌을 때만 공통 API로 올라옵니다.
 - **검정이 일꾼.** 1차 행동도 파랑이 아니라 검정입니다. 이 시스템에는 `primaryColor`가 없습니다.
 - **원본은 한 곳.** 모든 색·크기·시간은 각 시스템의 원본에 한 번만 적히고, 컴포넌트와 앱은 역할을 고릅니다.
 - **직교하는 축.** 컨트롤은 의미(accent)와 시각적 무게(variant), 밀도(size)와 글자(fontSize)를 각각 다른 축으로 고릅니다.
@@ -94,3 +99,11 @@ Cmd/Ctrl+K나 헤더의 검색 버튼은 Playground · Foundations 역할 · 문
 
 [contract:app.playground.compare]: #
 고정은 지금의 구성을 현재 미리보기 옆에 둡니다. 고정한 것이 왼쪽, 현재가 오른쪽이고(휴대폰 폭에서는 위아래), 각 칸 아래에 달라진 prop이 `variant: soft → outline`처럼 이름으로 적히며, 테마도 다르면 함께 적습니다. 고정은 하나뿐이고, 맞바꾸기는 고정한 구성과 현재 구성을 서로 바꾸며, 고정 해제는 미리보기를 하나로 되돌립니다. 고정한 칸은 그림일 뿐이라 포인터와 키보드가 닿지 않습니다. 코드 블록은 늘 현재의 것이고 고정은 주소에 담기지 않으며, 언어를 바꾸면 페이지가 다시 열려 고정이 풀립니다.
+
+### Playground 쪽의 상태와 접근성
+
+[contract:app.playground.states-strip]: #
+크기가 있는 Atom의 쪽은 모든 조합 아래에 지금의 구성을 그 Atom이 가진 상태마다 그려 보입니다. 상태 목록은 Overview 판과 같고(표식에는 hover가 없고, Badge · Progress · Spinner에는 줄 자체가 없습니다), 칸마다 기본 · hover · 눌림 · 포커스 · 꺼짐 가운데 하나의 이름이 붙으며, 그림이라 아무것도 닿지 않습니다(`inert`, 보조기기에도 읽히지 않음). 상태는 Overview와 같은 [상태 미리보기](atoms/states.md#상태-어휘)로 그리고 컨트롤을 바꾸면 따라옵니다.
+
+[contract:app.playground.a11y-panel]: #
+컴포넌트 쪽의 아래에는 접혀 있는 "키보드와 역할" 패널이 있어, 열면 지금 그려진 미리보기의 역할 · 이름 · aria 속성 · Tab 멈춤을 표로, 그 역할들이 받는 키를 둘째 표로 적습니다. 이름은 `aria-labelledby` · `aria-label` · label · 글자 순으로 읽은 근사치이고, `inert` · `aria-hidden` · `hidden`인 것과 미리보기 밖 층은 적지 않으며, 미리보기가 바뀌면 표도 따라옵니다. 키는 역할에서 오되 항목이 `keys`로 자기 키를 적으면 그쪽이 이깁니다. 패널은 그려진 것을 설명할 뿐 아무것도 바꾸지 않습니다.

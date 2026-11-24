@@ -184,7 +184,7 @@ coarse pointer에서 더 키우지 않습니다 — 촘촘한 목록에서 hit a
 | Checkbox | 모서리 `radius.selection`. 체크는 상자의 절반 너비·4분의 1 높이인 L자를 대각선으로 돌린 것이고, 돌리면 시각 무게가 아래 왼쪽으로 쏠려 자기 획(`stroke.emphasis`)의 배수만큼 옮깁니다. 그 배수는 원본 `anatomy.checkbox.markShift`(x ¼ · y −½)입니다. indeterminate 대시는 체크의 긴 변 길이로 그은 둥근 끝 emphasis 선입니다. |
 | Radio | 점은 원본 `anatomy.radio.dot`이 정한 상자의 비율입니다. 검은 면 위의 흰 점은 크게 읽혀 절반보다 작게 둡니다. |
 | Switch | 트랙 높이 = 선택 상자 + 테, 트랙 폭 = 높이 × 원본 `anatomy.switch.length`(1.5)라 짧고 뚱뚱합니다. 손잡이는 지름이 선택 상자 − 테인 원입니다. 테는 `stroke.emphasis`라, 손잡이는 사방 2px 안쪽에 앉고 트랙에서 손잡이와 양쪽 테를 뺀 만큼 이동합니다. 손잡이는 `inset-inline-start`로 놓이고 켜지면 그 값에 이동 거리가 더해지는 논리 속성이라 RTL에서는 저절로 뒤집힙니다. 오류의 안쪽 테(`stroke.border`)는 박스 안에 그려져 크기를 늘리지 않습니다. |
-| Textarea | 한 줄은 같은 size의 Field와 정확히 같은 높이입니다: block 여백 = (컨트롤 높이 − textarea 글자 줄) / 2 − 테두리. 최소 높이는 없고 높이는 `rows`(기본 4)가 정합니다 — 4줄은 xs 88 · sm 92 · md 96 · lg 100 · xl 104입니다. |
+| Textarea | 한 줄은 같은 size의 Field와 정확히 같은 높이입니다: block 여백 = (컨트롤 높이 − textarea 글자 줄) / 2 − 테두리. 최소 높이는 없고 높이는 `rows`(기본 4)가 정합니다 — 4줄은 xs 92 · sm 96 · md 100 · lg 104 · xl 108입니다(컨트롤 높이 + 60). |
 | Select | 화살표는 trailing icon입니다. `control.icon` 크기의 Icon(레시피에 따로 둔 값이 없습니다)이 입력 inset 자리에 앉고, 값은 그보다 `control.gap`만큼 앞에서 멈춥니다 — Field의 leading icon을 거울로 비춘 구조입니다. |
 | Spinner | 지름은 `control.icon`, 고리의 두께는 `stroke.emphasis`이고 mask가 가운데를 도려냅니다. 꼬리는 원본 `anatomy.spinner.tail`만큼 비운 자리에서 시작합니다. 글줄 안에 놓는 스피너(`spinner.inline`)는 라벨 글자(1em)를 따르고, Button의 loading 표식이 그 크기입니다. |
 | SegmentControl | 트랙은 컨트롤 높이와 모서리를 따르고, 칸은 안쪽으로 `inset.xs` 들어가 앉으며 모서리는 `nestedRadius`입니다. 칸의 안쪽 여백은 글자가 폭을 정하면 `inset.lg`, 폭을 나누면 `inset.md`입니다. |

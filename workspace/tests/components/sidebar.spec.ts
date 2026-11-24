@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
-import { openHarness } from "../support/harness";
+import { harness, openHarness } from "../support/harness";
 
 const BAR = 56;
 
@@ -32,6 +32,15 @@ test.describe("a wide screen", () => {
     const last = (await page.getByTestId("sidebar-last").boundingBox())!;
     expect(nav.y + nav.height - (last.y + last.height)).toBeLessThan(24);
     await expect(page.getByTestId("sidebar-menu")).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+test.describe("a wide screen with an xl rail", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("[components.sidebar.rail] takes the width the width prop names", async ({ page }) => {
+    await page.goto(harness("sidebar", { width: "xl" }));
+    await expect.poll(async () => (await page.getByTestId("sidebar").boundingBox())?.width).toBe(SHAPE_SOURCE.dimension.width.xl);
   });
 });
 
@@ -93,5 +102,34 @@ test.describe("a narrow screen", () => {
     expect(await nav.evaluate((element) => element.contains(document.activeElement))).toBe(true);
     await page.keyboard.press("Escape");
     await expect(menu).toBeFocused();
+  });
+
+  test("[components.sidebar.drawer] draws a Select list opened in the drawer above the drawer, and keeps it reachable", async ({ page }) => {
+    await openHarness(page, "sidebar");
+    await page.getByTestId("sidebar-menu").click();
+    await page.getByTestId("sidebar-select").click();
+    const list = page.getByRole("listbox");
+    await expect(list).toBeVisible();
+    const box = (await list.boundingBox())!;
+    const top = await page.evaluate(({ x, y }) => {
+      const element = document.elementFromPoint(x, y);
+      return element !== null && element.closest("[role=listbox]") !== null;
+    }, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+    expect(top).toBe(true);
+    await page.getByRole("option", { name: "Voron" }).click();
+    await expect(page.getByTestId("sidebar")).not.toHaveAttribute("inert", "");
+  });
+
+  test("[components.sidebar.drawer] keeps Tab inside the open drawer and widens into the rail without moving focus", async ({ page }) => {
+    await openHarness(page, "sidebar");
+    const nav = page.getByTestId("sidebar");
+    await page.getByTestId("sidebar-menu").click();
+    await page.getByTestId("sidebar-last").focus();
+    await page.keyboard.press("Tab");
+    expect(await nav.evaluate((element) => element.contains(document.activeElement))).toBe(true);
+    await page.getByTestId("sidebar-last").focus();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(nav).toHaveCSS("position", "sticky");
+    await expect(page.getByTestId("sidebar-last")).toBeFocused();
   });
 });

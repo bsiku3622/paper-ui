@@ -49,6 +49,7 @@ test("[foundations.shape.control-geometry] [foundations.shape.recipe-geometry] a
     expect((await metrics(page, `textarea[aria-label=textarea-row-${size}]`)).height).toBe(height);
     const line = TYPOGRAPHY_SOURCE.leading[PRESET_SPEC.textarea[size].leading];
     expect((await metrics(page, `textarea[aria-label=textarea-${size}]`)).height).toBe(4 * line + 2 * textareaPadding);
+    expect((await metrics(page, `textarea[aria-label=textarea-${size}]`)).height, `${size} four rows`).toBe(height + 3 * line);
     expect((await metrics(page, `[data-testid=select-${size}] > svg`)).width).toBe(icon);
     const box = roleDp(selection.size[size]);
     expect((await metrics(page, `[aria-label=checkbox-${size}]`)).width).toBe(box);

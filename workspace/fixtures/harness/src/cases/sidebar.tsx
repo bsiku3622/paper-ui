@@ -1,10 +1,11 @@
-import { Icon, IconButton, Sidebar } from "@studio-baeks/paper-ui";
+import { Icon, IconButton, Select, Sidebar } from "@studio-baeks/paper-ui";
 import { useState } from "react";
 
 const glyph = <Icon><path d="M4 11 12 4l8 7v9H4z" /></Icon>;
 
 export const SidebarCase = () => {
   const [open, setOpen] = useState(false);
+  const width = new URLSearchParams(window.location.search).get("width") === "xl" ? "xl" : "lg";
   return (
     <>
       <div style={{ position: "sticky", top: 0, zIndex: 20, display: "flex", alignItems: "center", boxSizing: "border-box", height: "3.5rem", padding: "0 16px", background: "Canvas", borderBottom: "1px solid #ccc" }}>
@@ -13,13 +14,14 @@ export const SidebarCase = () => {
         </IconButton>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)" }}>
-        <Sidebar id="sidebar-nav" data-testid="sidebar" label="Main" offset="3.5rem" open={open} onOpenChange={setOpen}>
+        <Sidebar id="sidebar-nav" data-testid="sidebar" label="Main" width={width} offset="3.5rem" open={open} onOpenChange={setOpen}>
           <Sidebar.Group title="Printer">
             <Sidebar.Item data-testid="sidebar-first" icon={glyph} current>Dashboard</Sidebar.Item>
             <Sidebar.Item icon={glyph}>Files</Sidebar.Item>
           </Sidebar.Group>
           <Sidebar.Divider />
           <Sidebar.Footer>
+            <Select aria-label="Printer" data-testid="sidebar-select"><Select.Option value="a">Ender</Select.Option><Select.Option value="b">Voron</Select.Option></Select>
             <Sidebar.Item data-testid="sidebar-last" icon={glyph}>Upload</Sidebar.Item>
           </Sidebar.Footer>
         </Sidebar>

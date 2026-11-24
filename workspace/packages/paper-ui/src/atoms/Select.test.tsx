@@ -8,6 +8,7 @@ import { FormField } from "../primitives/field/FormField";
 import { Floating } from "../primitives/float/Floating";
 import { iconSize } from "../primitives/Icon.css";
 import { CONTROL_SIZES, STATUSES } from "../tokens";
+import { PaperProvider } from "../theme/PaperProvider";
 import { Select } from "./Select";
 import { controlSize } from "../primitives/control/Control.css";
 
@@ -275,6 +276,25 @@ describe("Select", () => {
     key("type", " ");
     expect(isOpen("type")).toBe(false);
     expect(button("type").textContent).toBe("Cherry");
+  });
+
+  const turkish = (label: string) => (
+    <PaperProvider locale="tr"><Select aria-label={label}>
+      <Select.Option value="izmir">İzmir</Select.Option>
+      <Select.Option value="irmak">Irmak</Select.Option>
+    </Select></PaperProvider>
+  );
+
+  it("[atoms.select.keyboard] folds a typed capital I with the resolved locale, so Turkish I reaches a dotless label", () => {
+    render(turkish("tr-upper"));
+    key("tr-upper", "I");
+    expect(pointed("tr-upper")).toBe("Irmak");
+  });
+
+  it("[atoms.select.keyboard] folds a typed lowercase i with the resolved locale, so Turkish i reaches a dotted label", () => {
+    render(turkish("tr-lower"));
+    key("tr-lower", "i");
+    expect(pointed("tr-lower")).toBe("İzmir");
   });
 
   it("[atoms.select.pointer] opens and closes on a press of the button, chooses the option it presses, and keeps the focus on the button", () => {

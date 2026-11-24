@@ -29,6 +29,13 @@ test("[primitives.control.size] one size sets the height, the corner and the ins
   }
 });
 
+test("[primitives.control.class] Box padding and height do not win over what the anatomy sets", async ({ page }) => {
+  const plain = page.getByTestId("control-bare");
+  const given = page.getByTestId("control-box-props");
+  await expect(given).toHaveCSS("padding-inline-start", await plain.evaluate((element) => getComputedStyle(element).paddingInlineStart));
+  await expect(given).toHaveCSS("height", await plain.evaluate((element) => getComputedStyle(element).height));
+});
+
 test("[primitives.control.anatomy] an icon is a square the height of its size, and a label centres its content until told otherwise", async ({ page }) => {
   for (const name of SIZES) {
     const box = page.getByTestId(`control-${name}-icon`);

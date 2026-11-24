@@ -52,5 +52,6 @@ globalStyle(`${prose} td`, {
   padding: `${tokens.shape.inset.sm} ${tokens.shape.inset.md}`,
   ...lineRule({ side: "bottom" }),
 });
+globalStyle(`${prose} th:last-child, ${prose} td:last-child`, { minWidth: "10rem" });
 globalStyle(`${prose} td code`, codeRule("compact"));
 globalStyle(`${prose} hr`, { border: "none", ...lineRule({ side: "top" }), margin: `${tokens.layout.gap.xl} 0` });

@@ -126,7 +126,7 @@ export const TypographyPage = () => {
   return (
   <>
     <FoundationSection title="Typography Palette" description={t(PALETTE_NOTE)}>
-      <Board columns={[{ label: "Token", track: "minmax(22rem, 1fr)" }, { label: "Specimen", track: "minmax(13.25rem, 1.5fr)" }, { label: "Value", align: "end", track: "minmax(13rem, 1fr)" }]} minWidth="52.25rem">
+      <Board label={{ ko: "타이포그래피 원본", en: "Typography source" }} columns={[{ label: "Token", track: "minmax(22rem, 1fr)" }, { label: "Specimen", track: "minmax(13.25rem, 1.5fr)" }, { label: "Value", align: "end", track: "minmax(13rem, 1fr)" }]} minWidth="52.25rem">
         {PALETTE_GROUPS.map((group) => (
           <BoardGroup key={group.key} label={group.label}>
             {group.rows.map((row) => (
@@ -163,7 +163,7 @@ export const TypographyPage = () => {
     </FoundationSection>
 
     <FoundationSection title="Type scale" description={t(SCALE_NOTE)}>
-      <Board columns={[{ label: "Role", track: "minmax(6.75rem, auto)" }, { label: "Specimen", track: "minmax(0, 1fr)" }, { label: "Weight", align: "end", track: "minmax(4.5rem, auto)" }, { label: "Size / leading", align: "end", track: "minmax(6.75rem, auto)" }]} minWidth="36rem">
+      <Board label={{ ko: "타이포그래피 역할", en: "Typography roles" }} columns={[{ label: "Role", track: "minmax(6.75rem, auto)" }, { label: "Specimen", track: "minmax(0, 1fr)" }, { label: "Weight", align: "end", track: "minmax(4.5rem, auto)" }, { label: "Size / leading", align: "end", track: "minmax(6.75rem, auto)" }]} minWidth="36rem">
         {TEXT_VARIANTS.map((variant) => (
           <BoardRow key={variant} size="md">
             <TokenCell name={`typography.role.${variant}`} note={TEXT_ROLES[locale][variant]} />
@@ -176,7 +176,7 @@ export const TypographyPage = () => {
     </FoundationSection>
 
     <FoundationSection title="Control presets" description={t(PRESET_NOTE)}>
-      <Board columns={[{ label: "Preset", track: "minmax(11.5rem, 1.1fr)" }, ...CONTROL_SIZES.map((size) => ({ label: size, align: "center" as const, track: "minmax(min-content, 1fr)" }))]} minWidth="50rem">
+      <Board label={{ ko: "컨트롤 글자 프리셋", en: "Control text presets" }} columns={[{ label: "Preset", track: "minmax(11.5rem, 1.1fr)" }, ...CONTROL_SIZES.map((size) => ({ label: size, align: "center" as const, track: "minmax(min-content, 1fr)" }))]} minWidth="50rem">
         {PRESET_PATHS.map((path) => (
           <BoardRow key={path} size="lg">
             <TokenCell name={`typography.preset.${path}`} note={t(PRESET_NOTES[path].role)} />

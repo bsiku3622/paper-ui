@@ -29,7 +29,7 @@ const STROKE_SPECIMEN: Record<keyof typeof SHAPE_SOURCE.stroke, React.ReactNode>
 const ShapeSource = () => {
   const t = useT();
   return (
-  <Board columns={SOURCE_COLUMNS} minWidth="36rem">
+  <Board label={{ ko: "Shape 원본", en: "Shape source" }} columns={SOURCE_COLUMNS} minWidth="36rem">
     <BoardGroup label={t({ ko: "Space — inset과 gap이 함께 고르는 길이", en: "Space — the lengths that inset and gap both pick from" })}>
       {SPACES.map((step) => (
         <BoardRow key={step}>
@@ -180,7 +180,7 @@ const FORMULA_VALUES: Record<keyof typeof ROLE_FORMULAS, readonly string[]> = {
 const ShapeRoles = () => {
   const t = useT();
   return (
-  <Board columns={ROLE_COLUMNS} minWidth="36rem">
+  <Board label={{ ko: "Shape 역할", en: "Shape roles" }} columns={ROLE_COLUMNS} minWidth="36rem">
     <BoardGroup label={t({ ko: "Alias — 원본 변수를 그대로 가리킵니다", en: "Alias — points straight at the source variable" })}>
       {(Object.keys(ROLE_ALIASES) as (keyof typeof ROLE_ALIASES)[]).map((role) => (
         <BoardRow key={role}>
@@ -256,7 +256,7 @@ const sizeRow = (size: ControlSize) => [
 const ControlSizes = () => {
   const t = useT();
   return (
-  <Board columns={sizeColumns(t(SIZE_HEADS))} minWidth="36rem">
+  <Board label={{ ko: "Shape 크기", en: "Shape sizes" }} columns={sizeColumns(t(SIZE_HEADS))} minWidth="36rem">
     {CONTROL_SIZES.map((size) => (
       <BoardRow key={size} size="md">
         <TokenCell name={size} note={size === "md" ? t({ ko: "기본", en: "Default" }) : undefined} />
@@ -281,7 +281,7 @@ export const ShapePage = () => {
       <ControlSizes />
     </FoundationSection>
     <FoundationSection title="Recipes" description={t({ ko: "역할이 컴포넌트 anatomy가 되는 자리입니다. recipe에는 구조 값(절반 /2, 45° 회전)만 쓰고, 광학 보정 비율은 원본 anatomy에 둡니다. 아래 값은 브라우저가 식을 계산한 결과입니다.", en: "Where roles become a component's anatomy. A recipe uses only structural values (half, /2; a 45° rotation); optical correction ratios live in the source anatomy. The values below are what the browser computed from the formulas." })}>
-      <Board columns={[{ label: "Recipe", track: "minmax(9rem, 1fr)" }, ...CONTROL_SIZES.map((size) => ({ label: size, align: "center" as const, track: "minmax(min-content, 1fr)" }))]} minWidth="44rem">
+      <Board label={{ ko: "Shape 레시피", en: "Shape recipes" }} columns={[{ label: "Recipe", track: "minmax(9rem, 1fr)" }, ...CONTROL_SIZES.map((size) => ({ label: size, align: "center" as const, track: "minmax(min-content, 1fr)" }))]} minWidth="44rem">
         {RECIPES.map((recipe) => (
           <BoardRow key={recipe.name} size="lg">
             <TokenCell name={recipe.name} note={t(recipe.note)} />

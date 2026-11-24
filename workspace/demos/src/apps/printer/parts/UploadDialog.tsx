@@ -77,7 +77,7 @@ export const UploadDialog = ({ open, folder, onClose }: { open: boolean; folder:
                     {upload.error ?? (upload.done ? "올렸습니다" : `${Math.round(upload.progress * 100)}%`)} · {bytesText(upload.size)}
                   </Text>
                 </Inline>
-                <Meter value={upload.progress} tone={upload.error ? "error" : upload.done ? "success" : "primary"} weight="thin" />
+                <Meter progress value={upload.progress} tone={upload.error ? "error" : upload.done ? "success" : "primary"} weight="thin" />
               </Stack>
             ))}
           </Stack>

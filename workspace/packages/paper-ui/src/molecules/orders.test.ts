@@ -11,7 +11,9 @@ const src = dirname(molecules);
 const ALLOWED_FOLDERS = ["tokens", "internal", "primitives", "atoms"];
 const TOKEN_FILES = ["tokens/index", "tokens/layers.css"];
 
-const EXTRA_EDGES: Record<string, readonly string[]> = {};
+const EXTRA_EDGES: Record<string, readonly string[]> = {
+  ConfirmDialog: ["components/Dialog", "molecules/Notice"],
+};
 
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

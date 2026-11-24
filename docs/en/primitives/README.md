@@ -58,7 +58,7 @@ Some places do not follow the table as it is. The disabled state of the Draggabl
 
 This table describes the `disabled` of components. The `disabled` of a hook turns off only that behaviour. `usePressable({ disabled })` stops press and sets `data-disabled` but uses neither native `disabled` nor `aria-disabled`, so blocking the element is up to whoever uses the hook. `useDraggable` and `useDroppable` likewise stop only dragging and dropping. dragProps and dropProps contain an `aria-disabled` for elements built directly with the hook, and handleProps contains native `disabled`; components follow the table above instead of that `aria-disabled`.
 
-Children functions receive a read-only snapshot: Pressable `{ isActive, isFocused, isFocusVisible, isDisabled }`, Selectable `{ isSelected, isDisabled }`, SelectableGroup `{ selectedValues, isDisabled }`, RovingFocus `{ currentValue, isDisabled }`, Draggable `{ position, isDragging, isDisabled }`, Droppable `{ isDropTarget, isDisabled }`, Floating.Content `{ isOpen, presentation, placement, elevation }`, FormField `{ isDisabled, isInvalid, isRequired }`. A snapshot only reads state and cannot change it. A part inside Floating.Content that needs to open or close uses `useFloatingContext()`. Floating.Content and FormField are parts with a fixed structure, so they do not accept `as`.
+Children functions receive a read-only snapshot: Pressable `{ isActive, isFocused, isFocusVisible, isDisabled }`, Selectable `{ isSelected, isDisabled }`, SelectableGroup `{ selectedValues, isDisabled }`, RovingFocus `{ currentValue, isDisabled }`, Draggable `{ position, isDragging, isDisabled }`, Droppable `{ isDropTarget, isDisabled }`, Floating.Content `{ isOpen, presentation, placement, elevation }`, FormField `{ isDisabled, isInvalid, isRequired }`. A snapshot only reads state and cannot change it. A part inside Floating.Content that needs to open or close uses `useFloatingContext()`. FormField is a part with a fixed structure, so it does not accept `as`. Floating.Content accepts `as` (div by default, `as={Surface}` when it needs a face) but always sets its own role and id.
 
 `as` only changes the target and the ref; it does not create semantics. The example below makes a Stack into a surface: there is one element, and the props of Stack (`gap`) and of Surface (`fill` · `border`) are type-checked together.
 
@@ -93,6 +93,7 @@ A hook that touches the DOM returns one shape, `{ <part>Props, ...state }`. The 
 | useSelectable | selectProps | one aria attribute chosen by the role · data-selected |
 | useDraggable | dragProps · handleProps | data-dragging · data-disabled, aria-disabled on dragProps |
 | useDroppable | dropProps | data-drop-target · data-disabled · aria-disabled |
+| RovingFocus | (root) | data-orientation (`horizontal` · `vertical` · `both`) |
 | useRovingFocusItem | itemProps | data-roving-item (the value is the item's value) |
 | useFormFieldControl | controlProps | id · disabled · required · aria-invalid · aria-describedby, only the keys that have a value |
 | FormField | (wrapper) | data-disabled · data-invalid · data-required, parts carry data-part |
@@ -149,7 +150,7 @@ const { focusProps } = useFocusRing();
 </Box>
 ```
 
-`mergeRefs(...refs)` gathers callback refs and object refs into one callback and connects them to the same DOM node. When detached, a callback ref is called with null, and a callback ref that returned a cleanup runs that cleanup instead of receiving null.
+`mergeRefs(...refs)` gathers callback refs and object refs into one callback and connects them to the same DOM node. It returns a new callback on every call (so does `mergeProps` when two or more refs are given), so when the result goes to a `ref`, wrap it in `useMemo` or `useCallback` so the ref is not detached and attached again on every render. When detached, a callback ref is called with null, and a callback ref that returned a cleanup runs that cleanup instead of receiving null.
 
 `composeEventHandlers(caller, internal)` is the only rule that joins the caller and the internal behaviour. The caller runs first, and internal is skipped only when the event is cancelable, has `defaultPrevented`, and the caller called preventDefault. The `onClick` of Selectable runs before `onSelectedChange`, and if it calls `preventDefault()` the selection does not change; the `onClick` of Floating.Trigger and Close also runs before opening or closing and is cancelled by the same rule. The `onFocus` · `onKeyDown` of RovingFocus.Item and SelectableGroup.Item use this rule too. PressEvent is a notification that cannot be cancelled, so `onPress` has no cancellation, and cancelling is done in `onClick`. The preventDefault of a focus event does not cancel the browser's actual focus move. So for the input Atoms (Field · Textarea · Select · Checkbox · Radio · Switch), the caller's `onFocus` · `onBlur` also run first, and the focus judgement after them only records a move that has already happened, so preventDefault does not skip it. The `onChange` of Field also runs the caller first, and the value that decides the clear button is the value the caller left.
 

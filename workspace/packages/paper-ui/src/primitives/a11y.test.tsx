@@ -531,6 +531,7 @@ describe("roving item hook", () => {
     expect(a.getAttribute("data-roving-item")).toBe("a");
     expect([a.tabIndex, b.tabIndex]).toEqual([0, -1]);
     expect([a.dataset.current, b.dataset.current]).toEqual(["true", "false"]);
+    expect(a.parentElement?.getAttribute("data-orientation")).toBe("horizontal");
   });
 
   it("[primitives.composition.merge-props] keeps the item's ref when a forwardRef component was given none", () => {

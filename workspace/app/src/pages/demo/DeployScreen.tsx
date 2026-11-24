@@ -5,7 +5,7 @@ import { Box, Button, Divider, Field, Floating, FormField, Grid, Inline, Link, R
 
 import { CheckIcon, ClockIcon, CloseIcon, PlusIcon } from "../../compositions/icons";
 import {
-  DAY, DEPLOY_STATUSES, DEPLOY_STEPS, DataTable, DeployBadge, Dialog, DialogFooter, EmptyState, ENVS, Facts, FilterChip, Meter, PageTitle, Pager, Panel, PersonCell, SearchField, SERVICES, StatStrip, TableBar, Two,
+  DAY, DEPLOY_STATUSES, DEPLOY_STEPS, DataTable, DeployBadge, Dialog, DialogFooter, EmptyState, ENVS, Facts, FilterChip, JobProgress, PageTitle, Pager, Panel, PersonCell, SearchField, SERVICES, StatStrip, TableBar, Two,
   clock, formatClock, formatPercent, formatSeconds, formatStamp, progressOf, relative, summarize, useProjectName, useStore, useTable, wait,
   type Column, type Deployment, type Trigger,
 } from "./parts";
@@ -81,7 +81,7 @@ export const DeployScreen = () => {
     { id: "status", header: "상태", track: "7rem", compare: (a, b) => DEPLOY_STATUSES.indexOf(a.status) - DEPLOY_STATUSES.indexOf(b.status), render: (row) => (
       <Stack gap="xs">
         <Inline><DeployBadge status={row.status} /></Inline>
-        {row.status === "진행 중" ? <Meter value={progressOf(row, now).share * 100} label={`배포 #${row.no} 진행률`} accent="info" /> : null}
+        {row.status === "진행 중" ? <JobProgress value={progressOf(row, now).share * 100} label={`배포 #${row.no} 진행률`} accent="info" /> : null}
       </Stack>
     ) },
     { id: "run", header: "배포", track: "minmax(15rem, 2.6fr)", opens: true, compare: (a, b) => a.no - b.no, largestFirst: true, render: (row) => <Two title top={row.message} sub={`#${row.no} · ${row.version}`} mono /> },
@@ -289,7 +289,7 @@ export const DeploymentScreen = () => {
             <Text as="span" strong>{steps[progress.step]?.name} 중입니다</Text>
             <Text as="span" ink="tertiary" numeric>{formatPercent(progress.share * 100, 0)} · {formatSeconds(progress.elapsed)} / 약 {formatSeconds(run.planned)}</Text>
           </Inline>
-          <Meter value={progress.share * 100} label="배포 진행률" accent="info" />
+          <JobProgress value={progress.share * 100} label="배포 진행률" accent="info" />
         </Stack>
       ) : null}
       <Grid columns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 1fr) minmax(0, 22rem)" }} gap="xl" align="start">

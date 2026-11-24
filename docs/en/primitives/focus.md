@@ -22,12 +22,12 @@ An example that skips disabled items of a toolbar and cycles at both ends.
 
 | Root option | Default | Contract |
 | --- | --- | --- |
-| orientation | horizontal | horizontal / vertical / both |
-| dir | inherited | ltr / rtl; written to the DOM only when given, and when omitted the horizontal direction is decided by the direction inherited from the page |
-| loop | false | Cycle to the opposite side at the end |
-| disabled | false | Disables group navigation and the default Item |
-| currentValue / defaultCurrentValue | first enabled item | Controlled / uncontrolled Tab entry point. `currentValue` also accepts `null` |
-| onCurrentValueChange | none | Passes the value of the focused item, an empty-string value included |
+| `orientation` | `horizontal` | `horizontal` / `vertical` / `both` |
+| `dir` | inherited | `ltr` / `rtl`; written to the DOM only when given, and when omitted the horizontal direction is decided by the direction inherited from the page |
+| `loop` | `false` | Cycle to the opposite side at the end |
+| `disabled` | `false` | Disables group navigation and the default Item |
+| `currentValue` / `defaultCurrentValue` | first enabled item | Controlled / uncontrolled Tab entry point. `currentValue` also accepts `null` |
+| `onCurrentValueChange` | none | Passes the value of the focused item, an empty-string value included |
 
 When `currentValue` is `null` or a value that no enabled item has, the Tab entry point falls back to the first enabled item.
 

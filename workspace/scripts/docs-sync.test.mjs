@@ -36,3 +36,10 @@ test("[guardrails.verify.order] runs lint, typecheck, unit tests, build, the tar
   for (const [earlier, later] of [["eslint", "vite build"], ["tsc --noEmit", "vite build"]]) assert.ok(build.indexOf(earlier) >= 0 && build.indexOf(earlier) < build.indexOf(later), `${earlier} before ${later}`);
   assert.match(read("../../.github/workflows/ci.yml"), /run: pnpm verify/);
 });
+
+test("Vercel installs the pnpm version package.json pins in packageManager", () => {
+  const pinned = JSON.parse(read("../package.json")).packageManager.match(/^pnpm@(.+)$/)?.[1];
+  assert.ok(pinned, "package.json packageManager names pnpm");
+  const install = JSON.parse(read("../../vercel.json")).installCommand;
+  assert.ok(install.includes(`npm install -g pnpm@${pinned} `), `vercel.json installCommand installs pnpm@${pinned}`);
+});

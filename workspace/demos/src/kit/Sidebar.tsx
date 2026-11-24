@@ -40,7 +40,7 @@ const useHere = (item: NavItem, current: string | undefined) => {
 const Item = ({ item, current }: { item: NavItem; current: string | undefined }) => {
   const here = useHere(item, current);
   const lead = item.art ?? (item.glyph ? <Glyph name={item.glyph} /> : null);
-  const end = item.badge ?? (item.count !== undefined && item.count !== 0 ? <Badge accent="info" variant="solid" size="sm">{item.count}</Badge> : null);
+  const end = item.badge ?? (item.count !== undefined && item.count !== 0 ? <Badge accent="info" variant="soft" size="sm">{item.count}</Badge> : null);
   const body = (
     <>
       <Inline as="span" gap="sm" align="center" minWidth={0}>{lead}<Text as="span" ink="inherit" strong={here} truncate>{item.label}</Text></Inline>
@@ -48,7 +48,7 @@ const Item = ({ item, current }: { item: NavItem; current: string | undefined })
     </>
   );
   const shared = {
-    variant: here ? ("solid" as const) : ("muted" as const),
+    variant: here ? ("framed" as const) : ("muted" as const),
     fullWidth: true,
     justify: end ? ("between" as const) : ("start" as const),
     "aria-current": here ? ("page" as const) : undefined,

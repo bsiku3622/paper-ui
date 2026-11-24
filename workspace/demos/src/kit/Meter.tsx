@@ -1,4 +1,4 @@
-import { Box, Inline, Paint, Stack, Surface, Text } from "@studio-baeks/paper-ui";
+import { Box, Inline, Paint, Progress, Stack, Surface, Text } from "@studio-baeks/paper-ui";
 import type { Accent } from "@studio-baeks/paper-ui/tokens";
 
 export type MeterProps = {
@@ -7,13 +7,17 @@ export type MeterProps = {
   valueText?: string;
   tone?: Accent;
   weight?: "thin" | "base" | "thick";
+  progress?: boolean;
 };
 
+// `weight` sizes the role=meter bar only; `progress` draws Paper's Progress at its own height.
 const HEIGHT = { thin: "0.25rem", base: "0.375rem", thick: "0.625rem" } as const;
 
-export const Meter = ({ value, label, valueText, tone = "primary", weight = "base" }: MeterProps) => {
+export const Meter = ({ value, label, valueText, tone = "primary", weight = "base", progress = false }: MeterProps) => {
   const clamped = Math.min(1, Math.max(0, value));
-  const bar = (
+  const bar = progress ? (
+    <Progress variant="line" accent={tone} value={clamped} aria-label={label ?? valueText ?? "진행률"} aria-valuetext={valueText} />
+  ) : (
     <Surface
       fill="sunken"
       radius="full"

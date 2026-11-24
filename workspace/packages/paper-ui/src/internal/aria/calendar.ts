@@ -1,7 +1,8 @@
 import { useCalendar, useCalendarCell, useCalendarGrid, useRangeCalendar } from "@react-aria/calendar";
 import { GregorianCalendar, createCalendar, getLocalTimeZone, parseDate, toCalendar, isSameMonth, today, type CalendarDate } from "@internationalized/date";
 import { useCalendarState, useRangeCalendarState, type CalendarState, type RangeCalendarState } from "@react-stately/calendar";
-import { useMemo, type HTMLAttributes, type RefObject } from "react";
+import { useEffect, useMemo, type HTMLAttributes, type RefObject } from "react";
+import { paperError } from "../errors";
 
 export type CalendarOptions = {
   value?: string | null;
@@ -72,7 +73,18 @@ export const parseRangeValue = (range: DateRange | null | undefined): { start: C
   return start.compare(end) <= 0 ? { start, end } : { start: end, end: start };
 };
 
+export function useCalendarLimits(min: string | undefined, max: string | undefined): { minValue: CalendarDate | null; maxValue: CalendarDate | null } {
+  const minValue = parseIso(min);
+  const maxValue = parseIso(max);
+  const inverted = minValue !== null && maxValue !== null && minValue.compare(maxValue) > 0;
+  useEffect(() => {
+    if (inverted && process.env.NODE_ENV !== "production") console.error(paperError("A Calendar min is after its max; both are ignored.").message);
+  }, [inverted]);
+  return inverted ? { minValue: null, maxValue: null } : { minValue, maxValue };
+}
+
 export function useAriaCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, locale, ...labels }: CalendarOptions): AriaCalendar {
+  const limits = useCalendarLimits(min, max);
   const controlled = value === undefined ? undefined : parseIso(value);
   const state = useCalendarState({
     locale,
@@ -80,8 +92,7 @@ export function useAriaCalendar({ value, defaultValue, onValueChange, min, max, 
     ...(value === undefined ? {} : { value: controlled ?? null }),
     ...(defaultValue === undefined ? {} : { defaultValue: parseIso(defaultValue) }),
     onChange: (next) => onValueChange?.(next ? toIso(next as CalendarDate) : null),
-    minValue: parseIso(min),
-    maxValue: parseIso(max),
+    ...limits,
     isDateUnavailable: isDateUnavailable ? (date) => isDateUnavailable(toIso(date as CalendarDate)) : undefined,
     isDisabled: disabled,
     autoFocus,
@@ -91,14 +102,14 @@ export function useAriaCalendar({ value, defaultValue, onValueChange, min, max, 
 }
 
 export function useAriaRangeCalendar({ value, defaultValue, onValueChange, min, max, isDateUnavailable, disabled, autoFocus, locale, ...labels }: RangeCalendarOptions, ref: RefObject<HTMLElement | null>): AriaCalendar {
+  const limits = useCalendarLimits(min, max);
   const state = useRangeCalendarState({
     locale,
     createCalendar,
     ...(value === undefined ? {} : { value: parseRangeValue(value) }),
     ...(defaultValue === undefined ? {} : { defaultValue: parseRangeValue(defaultValue) }),
     onChange: (next) => onValueChange?.(next ? { start: toIso(next.start as CalendarDate), end: toIso(next.end as CalendarDate) } : null),
-    minValue: parseIso(min),
-    maxValue: parseIso(max),
+    ...limits,
     isDateUnavailable: isDateUnavailable ? (date) => isDateUnavailable(toIso(date as CalendarDate)) : undefined,
     isDisabled: disabled,
     autoFocus,

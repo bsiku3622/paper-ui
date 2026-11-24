@@ -33,6 +33,10 @@ test("[install.entry.tokens-server-safe] reports React, a stylesheet or a client
   ]);
   const aria = { ...CLEAN, "dist/tokens.js": 'import"@react-aria/utils";export const tokens={};' };
   assert.deepEqual(boundaryProblems(built(aria)), ["dist/tokens.js (loaded by dist/tokens.js) imports @react-aria/utils"]);
+  for (const specifier of ["@react-stately/calendar", "@react-types/shared", "react-aria", "react-aria-components", "react-aria-components/Select", "react-stately"]) {
+    const bound = { ...CLEAN, "dist/tokens.js": `import"${specifier}";export const tokens={};` };
+    assert.deepEqual(boundaryProblems(built(bound)), [`dist/tokens.js (loaded by dist/tokens.js) imports ${specifier}`]);
+  }
   const css = { ...CLEAN, "dist/theme-boot.js": 'import"./paper-ui.css";export const themeBootScript=1;', "dist/paper-ui.css": "" };
   assert.deepEqual(boundaryProblems((path) => (path.endsWith(".css") ? "" : css[path])), ["dist/theme-boot.js (loaded by dist/theme-boot.js) imports ./paper-ui.css"]);
   const client = { ...CLEAN, "dist/chunks/color-modes-1.js": '"use client";export const k=1;' };

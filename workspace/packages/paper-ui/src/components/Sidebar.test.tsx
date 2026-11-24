@@ -2,20 +2,29 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { Dialog } from "./Dialog";
+import { Floating } from "../primitives/float/Floating";
+import { stack } from "../primitives/float/Floating.css";
 import { controlSize } from "../primitives/control/Control.css";
 import { paintClass } from "../primitives/paint/Paint";
 import { Sidebar } from "./Sidebar";
-import { sidebarScrim } from "./Sidebar.css";
+import { sidebarScrim, sidebarWidth } from "./Sidebar.css";
 
 let drawer = false;
+const listeners = new Set<() => void>();
+const setDrawer = (next: boolean) => {
+  drawer = next;
+  act(() => listeners.forEach((notify) => notify()));
+};
 
 beforeEach(() => {
   drawer = false;
+  listeners.clear();
   window.matchMedia = ((query: string) => ({
     matches: drawer && query.startsWith("not all and"),
     media: query,
-    addEventListener: () => {},
-    removeEventListener: () => {},
+    addEventListener: (_type: string, notify: () => void) => { listeners.add(notify); },
+    removeEventListener: (_type: string, notify: () => void) => { listeners.delete(notify); },
   })) as unknown as typeof window.matchMedia;
 });
 
@@ -201,5 +210,134 @@ describe("Sidebar", () => {
     const scrim = document.querySelector<HTMLElement>(`.${sidebarScrim}`)!;
     expect(nav.getAttribute("style")).toMatch(/3\.5rem/);
     expect(scrim.getAttribute("style")).toBe(nav.getAttribute("style"));
+  });
+
+  it("[components.sidebar.drawer] lifts a popover opened inside the open drawer above it, and leaves a rail's popovers at their own tier", () => {
+    drawer = true;
+    const popover = (
+      <Sidebar label="Main" defaultOpen>
+        <Floating defaultOpen><Floating.Trigger>Anchor</Floating.Trigger><Floating.Content aria-label="Menu" data-testid="pop">Body</Floating.Content></Floating>
+      </Sidebar>
+    );
+    const { unmount } = render(popover);
+    expect(screen.getByTestId("pop").classList.contains(stack.modal)).toBe(true);
+    unmount();
+    drawer = false;
+    render(popover);
+    expect(screen.getByTestId("pop").classList.contains(stack.overlay)).toBe(true);
+  });
+
+  it("[components.sidebar.drawer] hides the page behind the open drawer from reading tools and shows it again when it closes", () => {
+    drawer = true;
+    render(<><main data-testid="page">Page</main><Shell /></>);
+    const page = screen.getByTestId("page");
+    expect(page.hasAttribute("aria-hidden")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "메뉴" }));
+    expect(page.getAttribute("aria-hidden")).toBe("true");
+    expect(document.querySelector("nav")!.closest("[aria-hidden]")).toBeNull();
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(page.hasAttribute("aria-hidden")).toBe(false);
+  });
+
+  it("[components.sidebar.drawer] keeps Tab inside the drawer, wrapping from the last stop to the first and back", () => {
+    drawer = true;
+    render(<Shell />);
+    fireEvent.click(screen.getByRole("button", { name: "메뉴" }));
+    const links = [...document.querySelectorAll<HTMLElement>("nav a, nav button")];
+    const first = links[0]!;
+    const last = links[links.length - 1]!;
+    act(() => last.focus());
+    fireEvent.keyDown(last, { key: "Tab" });
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(first, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(last);
+  });
+
+  it("[components.sidebar.drawer] leaves focus where it is when the window widens under an open drawer, and returns it only on a real close", () => {
+    drawer = true;
+    render(<Shell />);
+    const opener = screen.getByRole("button", { name: "메뉴" });
+    act(() => opener.focus());
+    fireEvent.click(opener);
+    const link = screen.getByRole("link", { name: "파일" });
+    act(() => link.focus());
+    setDrawer(false);
+    expect(document.activeElement).toBe(link);
+  });
+
+  it("[components.sidebar.dismiss] ignores an Escape pressed in a dialog that refuses it, and closes on one pressed in the drawer", () => {
+    drawer = true;
+    const onOpenChange = vi.fn();
+    render(
+      <Sidebar label="Main" defaultOpen onOpenChange={onOpenChange}>
+        <Dialog defaultOpen><Dialog.Content title="Stay" keyboardDismissDisabled><button type="button">Inside</button></Dialog.Content></Dialog>
+        <Sidebar.Item>하나</Sidebar.Item>
+      </Sidebar>,
+    );
+    fireEvent.keyDown(screen.getByRole("button", { name: "Inside" }), { key: "Escape" });
+    expect(onOpenChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("button", { name: "하나", hidden: true }), { key: "Escape" });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it("[components.sidebar.dismiss] keeps the drawer open for a prevented press and for a press with a modifier or another button", () => {
+    drawer = true;
+    const onOpenChange = vi.fn();
+    render(
+      <Sidebar label="Main" defaultOpen onOpenChange={onOpenChange}>
+        <Sidebar.Item as="a" href="/a" onClick={(event) => event.preventDefault()}>막힘</Sidebar.Item>
+        <Sidebar.Item as="a" href="/b">열기</Sidebar.Item>
+      </Sidebar>,
+    );
+    fireEvent.click(screen.getByRole("link", { name: "막힘" }));
+    for (const modifier of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+      fireEvent.click(screen.getByRole("link", { name: "열기" }), modifier);
+    }
+    expect(onOpenChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("link", { name: "열기" }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it("[components.sidebar.current] puts the badge after the label, leaves it out when null, and takes shape, accent, variant, disabled, className and data-testid", () => {
+    const press = vi.fn();
+    render(
+      <Sidebar label="Main" collapseBelow="never">
+        <Sidebar.Item icon={<svg data-testid="glyph" />} badge="3" className="mine" data-testid="one">하나</Sidebar.Item>
+        <Sidebar.Item badge={null} data-testid="two">둘</Sidebar.Item>
+        <Sidebar.Item shape="pill" accent="error" variant="soft" data-testid="three">셋</Sidebar.Item>
+        <Sidebar.Item disabled onClick={press} data-testid="four">넷</Sidebar.Item>
+      </Sidebar>,
+    );
+    const one = screen.getByTestId("one");
+    expect(one.classList.contains("mine")).toBe(true);
+    expect(one.querySelector("[data-testid=glyph]")).not.toBeNull();
+    expect(one.lastElementChild!.textContent).toBe("3");
+    expect(one.firstElementChild!.getAttribute("data-testid")).toBe("glyph");
+    expect(screen.getByTestId("two").querySelectorAll("span").length).toBe(1);
+    const same = paintClass({ accent: "primary", variant: "ghost", hoverable: true }).split(" ");
+    expect(same.every((name) => one.classList.contains(name))).toBe(true);
+    const three = screen.getByTestId("three");
+    expect(paintClass({ accent: "error", variant: "soft", hoverable: true }).split(" ").every((name) => three.classList.contains(name))).toBe(true);
+    expect(three.className).not.toBe(one.className);
+    fireEvent.click(screen.getByTestId("four"));
+    expect(press).not.toHaveBeenCalled();
+    expect((screen.getByTestId("four") as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("[components.sidebar.fold] counts an empty title as no title: no group name, and a collapsible one reports the development error", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    render(<Sidebar label="Main"><Sidebar.Group collapsible title=""><Sidebar.Item>하나</Sidebar.Item></Sidebar.Group></Sidebar>);
+    expect(error.mock.calls.some(([message]) => String(message).startsWith("[paper-ui] A collapsible Sidebar.Group needs a title"))).toBe(true);
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(screen.queryByRole("button", { name: "" })).toBeNull();
+    error.mockRestore();
+  });
+
+  it("[components.sidebar.rail] takes the rail width from width, lg by default", () => {
+    const { rerender } = render(<Sidebar label="Main" collapseBelow="never"><Sidebar.Item>하나</Sidebar.Item></Sidebar>);
+    expect(document.querySelector("nav")!.classList.contains(sidebarWidth.lg)).toBe(true);
+    rerender(<Sidebar label="Main" collapseBelow="never" width="xl"><Sidebar.Item>하나</Sidebar.Item></Sidebar>);
+    expect(document.querySelector("nav")!.classList.contains(sidebarWidth.xl)).toBe(true);
+    expect(document.querySelector("nav")!.classList.contains(sidebarWidth.lg)).toBe(false);
   });
 });

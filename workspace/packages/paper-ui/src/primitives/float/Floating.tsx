@@ -18,7 +18,7 @@ import { scrimPaint } from "../paint/recipes.css";
 import type { PolymorphicComponent, PolymorphicProps } from "../polymorphic";
 import type { Placement, PlacementSide } from "../types";
 import * as styles from "./Floating.css";
-import { nestElevation, type FloatingElevation, type FloatingPresentation } from "./nestElevation";
+import { ElevationContext, nestElevation, type FloatingElevation, type FloatingPresentation } from "./nestElevation";
 
 export type { FloatingPresentation };
 
@@ -45,7 +45,6 @@ export function useFloating({ open, defaultOpen = false, onOpenChange }: Floatin
 }
 type FloatingContext = { state: FloatingResult; triggerRef: RefObject<HTMLButtonElement | null>; contentId: string };
 const Context = createContext<FloatingContext | null>(null);
-const ElevationContext = createContext<FloatingElevation | undefined>(undefined);
 function useContextValue() {
   const context = useContext(Context);
   if (!context) throw paperError("Floating parts must be used inside <Floating>.");

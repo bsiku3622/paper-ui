@@ -47,8 +47,8 @@ The system stacks in three parts, and the docs and the playground are organised 
 |  | Field 1 | `FormField` |
 |  | Layout 3 | `Stack · Inline · Grid` |
 | Atoms | 17 | `Button · IconButton · Field · Textarea · Select · Checkbox · Switch · Radio · Label · Badge · Spinner · Divider · Link · Marker · SegmentControl · Slider · Progress` |
-| Molecules | 6 | `Notice · EmptyState · Stat · DescriptionList · PageHeader · SettingRow` |
-| Components | 10 | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog · Tabs · Toolbar` |
+| Molecules | 9 | `Notice · EmptyState · Stat · DescriptionList · PageHeader · SettingRow · Pager · Avatar · ConfirmDialog` |
+| Components | 11 | `Sidebar · Calendar · DatePicker · RangeCalendar · DateRangePicker · Table · Panel · Dialog · Tabs · Toolbar · Toast` |
 <!-- /generated:inventory.en -->
 
 Atoms are built on the Primitives and on shared recipes: each stands on the Primitives that give it its element, its press or selection and its field relations, and takes its colour from the Paint primitives.

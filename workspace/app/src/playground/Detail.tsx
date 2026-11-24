@@ -12,7 +12,9 @@ import { SectionHeading } from "../site/SectionHeading";
 import { codeOf, entryBySlug, importsOf, initialState, normalized, stateFromCode, type State } from "./registry";
 import type { Entry } from "./registry";
 import { ControlRow } from "./ControlRow";
+import { A11yPanel } from "./A11yPanel";
 import { PropsTable, VariantSheet } from "./Reference";
+import { StateStrip } from "./StateStrip";
 import { Caption, CompareBar, CompareCell, PinnedPane, type Pin } from "./Compare";
 import { PreviewPane, PreviewToolbar } from "./PreviewToolbar";
 import { DEFAULT_EXTRAS, PREVIEW_BACKGROUNDS, decodeState, encodeState, type PreviewBackground } from "./urlState";
@@ -232,8 +234,10 @@ const DetailView = ({ entry }: { entry: Entry }) => {
             <>
               <PropsTable entry={entry} />
               <VariantSheet entry={entry} harness={harness} ground={previewBackground} />
+              <StateStrip entry={entry} state={state} harness={harness} ground={previewBackground} />
             </>
           ) : null}
+          <A11yPanel entry={entry} state={state} />
         </Stack>
 
         <Surface fill="raised" radius="lg" padding="lg" elevation="sticky" shadow className={s.propsPanel}>

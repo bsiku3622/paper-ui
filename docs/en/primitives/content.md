@@ -4,7 +4,7 @@ The Content Primitive draws what is read on screen: text and icons. Neither take
 
 | Component | Public axes | Default |
 | --- | --- | --- |
-| Text | `as` · variant · ink · family=sans/mono · strong · numeric · truncate | variant=body, family=sans. Default tag: hero · headline · display · title=h1, heading=h2, subheading=h3, body · caption=p, label=span |
+| Text | `as` · variant · ink · family=sans/mono · strong · numeric · truncate | variant=body, family=sans. Default tag: hero · headline · display · title=h1, heading=h2, subheading=h3, lead · body · caption=p, label=span |
 | Icon | size=label/caption/body/subheading · ink · SVG children · className · aria-label · aria-labelledby | size=body (inside a control, that control's `control.icon`). The artboard is Shape's icon ladder, viewBox 24, default currentColor |
 
 ## Text
@@ -27,7 +27,7 @@ The names of the first three lines are the same as `INKS` in `/tokens`, and the 
 
 `strong` is one beat of emphasis. Omitted, it is the role's weight; `true` is the emphasis weight decided by the role ("Emphasis" in the [role table](../foundations/typography.md)); `false` is regular. Size, line height and letter spacing stay at the role's values. There is no prop to choose a weight name, so text of the same role does not split into several weights from screen to screen. A row heading in a table is `<Text strong>`, and 12px secondary text is `<Text variant="label" strong={false}>`.
 
-`truncate` cuts to a single line instead of wrapping and draws overflowing text as an ellipsis. It releases the minimum width so that the cell can shrink, so it truncates inside the cells of Inline · Grid too. Assistive technology reads the text that was not truncated.
+`truncate` cuts to a single line instead of wrapping and draws overflowing text as an ellipsis. The element becomes block while it does so, so giving it to a Text set inline within running text makes that Text stop being inline. It releases the minimum width so that the cell can shrink, so it truncates inside the cells of Inline · Grid too. Assistive technology reads the text that was not truncated.
 
 Line breaking is decided by the typeface. sans (the default) breaks Korean only between words (`keep-all`), and mono breaks anywhere (`anywhere`). The policy and its reasons are in [Typography › Line breaking](../foundations/typography.md#line-breaking).
 

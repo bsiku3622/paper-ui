@@ -94,7 +94,7 @@ One column is one state, and the [Verification](#verification) below points to t
 | Radio | itself (circle) | none | same as Checkbox | checked → primary solid surface and wash dot | same as Checkbox | same as Checkbox | Canvas surface · ButtonText rim, when on a Highlight surface and HighlightText dot | 24px hit area |
 | Label | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable | the text is decided by the OS | not applicable |
 | Badge | no focus | none; since `hoverable` is not given there is no hover color | none | none | not applicable | not applicable | remains as a border, the dot is CanvasText | not applicable |
-| Spinner | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable | ring GrayText, arc CanvasText | not applicable |
+| Spinner | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable | arc CanvasText (the tail transparent) | not applicable |
 | Divider | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable | it is a border, so it stays CanvasText | not applicable |
 | Link | itself (`radius.text`) | with `underline="hover"` the underline appears | — | — | a link has no disabled | — | LinkText | inline exception |
 | Marker | not applicable | not applicable | not applicable | not applicable | not applicable | not applicable | the OS's Mark · MarkText | not applicable |

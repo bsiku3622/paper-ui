@@ -1,7 +1,8 @@
 import { Badge, Box, Button, Panel, Stack, Surface, Table, Text, type PanelProps } from "@studio-baeks/paper-ui";
+import { LINE_SIDES, type LineSide } from "@studio-baeks/paper-ui/tokens";
 
 import { glyph } from "../demo";
-import { boolControl, defineSpec, enumControl, flag, local, pick, textControl, words } from "../schema";
+import { boolControl, defineSpec, enumControl, flag, local, pick, sample, textControl, words } from "../schema";
 import { pick as inLocale } from "../../../site/locale";
 
 const WORDS = {
@@ -23,7 +24,7 @@ export default defineSpec({
     boolControl<PanelProps, "collapsible">("collapsible", true),
     boolControl<PanelProps, "flush">("flush", true),
     boolControl<PanelProps, "shadow">("shadow"),
-    boolControl<PanelProps, "border">("border"),
+    enumControl<{ border: LineSide | "true" }, "border">("border", sample(["true", ...LINE_SIDES], "border takes true for the whole way round, or one of the line's sides")),
   ],
   defaults: { titleAs: "h2" },
   subject: (state, _harness, locale) => {
@@ -31,14 +32,14 @@ export default defineSpec({
     const flush = flag(state, "flush");
     return (
       <Panel
-        title={words(state, "title")}
+        title={words(state, "title") || undefined}
         titleAs={pick<NonNullable<PanelProps["titleAs"]>>(state, "titleAs")}
         icon={flag(state, "icon") ? glyph.thermometer : undefined}
         actions={flag(state, "actions") ? <Button size="sm" variant="ghost">{w.presets}</Button> : undefined}
         {...(flag(state, "collapsible") ? { collapsible: true as const } : {})}
         flush={flush}
         shadow={flag(state, "shadow")}
-        border={flag(state, "border")}
+        border={pick(state, "border") === "true" ? true : pick<LineSide>(state, "border")}
       >
         {flush ? (
           <Table aria-label={w.title}>

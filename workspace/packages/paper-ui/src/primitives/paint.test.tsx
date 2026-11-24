@@ -168,6 +168,13 @@ describe("Paint", () => {
     expect(paintClass({ accent: "info", variant: "soft", hoverable: true })).toBe([accentVariantClass.info.soft, hoverGate].join(" "));
   });
 
+  it("[primitives.paint.classes] puts no line or ink on without an accent, yet still paints a fill and a shadow", () => {
+    expect(paintClass({ variant: "ghost", fill: "raised" })).toBe(fillClass.raised);
+    expect(paintClass({ variant: "ghost", fill: "raised", shadow: true }).split(" ")).toEqual([fillClass.raised, restingShadow]);
+    expect(paintClass({ variant: "solid", shadow: true })).toBe(restingShadow);
+    expect(paintClass({ variant: "solid" })).toBe("");
+  });
+
   it("[primitives.paint.fill] paints a fill only on a variant with no face of its own, with the class a Surface uses", () => {
     for (const variant of FILLABLE_VARIANTS) {
       for (const fill of SURFACE_FILLS) expect(paintClass({ accent: "primary", variant, fill }).split(" "), `${variant} ${fill}`).toContain(fillClass[fill]);

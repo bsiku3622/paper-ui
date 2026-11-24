@@ -150,7 +150,7 @@ describe("DatePicker", () => {
     );
     expect(hiddenInput().required).toBe(true);
     expect(hiddenInput().validity.valueMissing).toBe(true);
-    expect(trigger().getAttribute("aria-required")).toBe("true");
+    expect(trigger().hasAttribute("aria-required")).toBe(false);
     act(() => hiddenInput().focus());
     expect(document.activeElement).toBe(trigger());
   });
@@ -162,7 +162,8 @@ describe("DatePicker", () => {
       </FormField>,
     );
     const button = screen.getByRole("button", { name: /Due/ });
-    expect(button.getAttribute("aria-required")).toBe("true");
+    expect(button.hasAttribute("aria-required")).toBe(false);
+    expect(button.parentElement!.querySelector("input")!.required).toBe(true);
     expect(button.getAttribute("aria-invalid")).toBe("true");
     expect(button.getAttribute("aria-describedby")).toBeTruthy();
     expect(button.parentElement!.hasAttribute("data-invalid")).toBe(true);

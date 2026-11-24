@@ -43,7 +43,7 @@ const PERIODS: Bilingual<readonly [string, string, string]> = { ko: ["1일", "7�
 
 type Row = { key: string; label: string; isDefault?: boolean; state: State };
 type Cell = { state: State; preview?: PreviewState; name: string; locale: SiteLocale };
-type BoardSpec = {
+export type BoardSpec = {
   slug: string;
   rows: string | readonly Row[];
   states: readonly BoardState[];
@@ -104,6 +104,20 @@ export const BOARDS: readonly BoardSpec[] = [
   { slug: "spinner", rows: [{ key: "ring", label: "ring", state: {} }], states: [], axes: [] },
 ];
 
+export const boardOf = (slug: string): BoardSpec | undefined => BOARDS.find((board) => board.slug === slug);
+
+export const drawBoardCell = ({ entry, board, harness, locale, held, group, name, cell }: { entry: Entry; board: BoardSpec; harness: unknown; locale: SiteLocale; held: State; group: BoardState | undefined; name: string; cell: string }) => {
+  const preview = group === "hover" || group === "active" || group === "focus" ? group : undefined;
+  const subject = board.draw ? board.draw({ state: held, preview, name, locale }) : entry.subject(held, harness, locale);
+  const drawing = board.named ? cloneElement(subject as ReactElement<{ "aria-label"?: string }>, { "aria-label": name }) : subject;
+  const previewed = preview === "active" ? previewAttributes("hover", "active") : preview ? previewAttributes(preview) : {};
+  return (
+    <div className={b.cell} data-cell={cell} {...(board.previewsParts ? {} : previewed)}>
+      {board.width ? <Box width={board.width}>{drawing}</Box> : drawing}
+    </div>
+  );
+};
+
 const rowsOf = (entry: Entry, board: BoardSpec): readonly Row[] =>
   typeof board.rows === "string"
     ? axisValues(entry, board.rows).map((value) => {
@@ -143,17 +157,9 @@ const AtomBoard = ({ entry, board }: { entry: Entry; board: BoardSpec }) => {
   const rowsName = typeof board.rows === "string" ? board.rows : rows.map((row) => row.key).join(" · ");
 
   const draw = (group: BoardState | undefined, row: Row, size: ControlSize) => {
-    const preview = group === "hover" || group === "active" || group === "focus" ? group : undefined;
     const held = normalized(entry, { ...values, ...row.state, size, ...(group === "disabled" ? { disabled: true } : {}) });
     const name = `${entry.name} ${row.key} ${size}${all && group ? ` ${inLocale(STATE_LABELS[group], locale)}` : ""}`;
-    const subject = board.draw ? board.draw({ state: held, preview, name, locale }) : entry.subject(held, harness, locale);
-    const drawing = board.named ? cloneElement(subject as ReactElement<{ "aria-label"?: string }>, { "aria-label": name }) : subject;
-    const previewed = preview === "active" ? previewAttributes("hover", "active") : preview ? previewAttributes(preview) : {};
-    return (
-      <div className={b.cell} data-cell={`${group ?? "rest"} ${row.key} ${size}`} {...(board.previewsParts ? {} : previewed)}>
-        {board.width ? <Box width={board.width}>{drawing}</Box> : drawing}
-      </div>
-    );
+    return drawBoardCell({ entry, board, harness, locale, held, group, name, cell: `${group ?? "rest"} ${row.key} ${size}` });
   };
 
   return (

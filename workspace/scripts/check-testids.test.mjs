@@ -57,3 +57,8 @@ test("[guardrails.testids.no-orphans] leaves no data-testid in the app or the ha
   assert.ok(references.length > 100, "the tests refer to them");
   assert.deepEqual(orphans({ definitions, references }).map(({ file, id }) => `${file}: ${id}`), []);
 });
+
+test("reads the specs that run against the build, which live in a directory named dist", () => {
+  const { references } = readRepository();
+  assert.ok(references.some(({ id }) => id === "consumer-field"), "tests/dist/consumer.spec.ts is read");
+});

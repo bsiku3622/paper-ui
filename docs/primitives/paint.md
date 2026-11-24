@@ -4,11 +4,11 @@ Paint Primitive는 Box 위에 색을 얹는 길입니다. 색이 오는 곳은 �
 
 | 컴포넌트 | 공개 축 | 기본값 |
 | --- | --- | --- |
-| Surface | Box 전체 + `fill` canvas / raised / sunken · `border` · `radius` · `shadow` · `elevation` · `theme` · `hoverable` · `selected` | div. 면 · 테두리 · 모서리 · 높이는 모두 opt-in, 테마가 있으면 fill 없이도 그 모드의 canvas |
-| Paint | Box 전체 + `accent` · `variant` · `fill` · `shadow` · `hoverable` · `selected` | div. accent가 없으면 칠하지 않음 |
+| Surface | Box 전체 + `fill` canvas / raised / sunken · `border` · `radius` · `shadow` · `elevation` · `top` · `theme` · `hoverable` · `selected` | div. 면 · 테두리 · 모서리 · 높이는 모두 opt-in, 테마가 있으면 fill 없이도 그 모드의 canvas |
+| Paint | Box 전체 + `accent` · `variant` · `fill` · `shadow` · `hoverable` · `selected` | div. accent는 선과 글자를 고르고, 면(`fill`)과 `shadow`는 accent 없이도 그려짐 |
 
 [contract:primitives.paint.class-functions]: #
-Atom이 이 층에 닿는 길은 class 함수 둘뿐입니다. `surfaceClass({ fill, border, radius, elevation, shadow, hoverable })`는 theme을 뺀 Surface의 class를, `paintClass({ accent, variant, fill, shadow, hoverable })`는 Paint의 class를 돌려줍니다. theme은 context가 필요해서 class만으로 만들 수 없습니다. 높이만 필요한 요소는 Surface를 거치지 않고 공개 class 지도 `elevation`(`@studio-baeks/paper-ui`)에서 tier의 class를 직접 받습니다. Surface의 `elevation` prop도 같은 지도입니다.
+Atom이 이 층에 닿는 길은 class 함수 둘뿐입니다. `surfaceClass({ fill, border, radius, elevation, top, shadow, hoverable })`는 theme을 뺀 Surface의 class를, `paintClass({ accent, variant, fill, shadow, hoverable })`는 Paint의 class를 돌려줍니다. theme은 context가 필요해서 class만으로 만들 수 없습니다. `top`은 `elevation`이 sticky일 때만 읽습니다. 높이만 필요한 요소는 Surface를 거치지 않고 공개 class 지도 `elevation`(`@studio-baeks/paper-ui`)에서 tier의 class를 직접 받습니다. Surface의 `elevation` prop도 같은 지도입니다.
 
 ## Surface — 면
 
@@ -59,7 +59,7 @@ Surface의 `fill` · `border` · `radius` · `elevation`은 각자 지도 하나
 Paint는 accent(의미)와 variant(시각 무게)를 고르면 그 조합의 색을 Box에 입힙니다. 조합은 지도 하나에서 오고, Button과 Badge가 같은 지도를 `paintClass`로 씁니다. 큰 면을 색으로 채우지 않는 것이 정체성이라, 의미가 있는 자리에만 씁니다.
 
 [contract:primitives.paint.classes]: #
-`accent`는 primary(중립)와 info · success · warning · error이고 `variant`는 solid · soft · framed · hairline · dashed · ghost · muted입니다. variant를 생략하면 solid이고, accent를 주지 않으면 아무 것도 칠하지 않습니다. `paintClass`는 Atom이 accent class에 닿는 유일한 길이고, `hoverable`일 때만 hover gate를 함께 붙입니다.
+`accent`는 primary(중립)와 info · success · warning · error이고 `variant`는 solid · soft · framed · hairline · dashed · ghost · muted입니다. variant를 생략하면 solid입니다. accent는 선과 글자를 고르는 축이라, accent 없이는 선도 글자 색도 입히지 않습니다. 그래도 `fill`의 면과 `shadow`는 accent와 상관없이 그려집니다. `paintClass`는 Atom이 accent class에 닿는 유일한 길이고, `hoverable`일 때만 hover gate를 함께 붙입니다.
 
 [contract:primitives.paint.fill]: #
 `solid`와 `soft`는 자기 면을 칠하고 `fill`을 받지 않습니다. 나머지 넷은 선과 글자만 정하고, 면은 `fill`이 Surface와 같은 class로 고르며, 안 주면 놓인 곳이 비칩니다.

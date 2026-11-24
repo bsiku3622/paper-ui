@@ -66,7 +66,7 @@ All of the package's CSS rules are inside the cascade layer `pui`. `pui` is divi
 pui.reset < pui.theme < pui.base < pui.utilities < pui.components
 ```
 
-`reset` has box-sizing, the body margin and the reset of the part button (`bareButton`); `theme` has the CSS variables; `base` has the document ground (the body's surface, the body role's type, and the focus ring). `utilities` has classes chosen by the names of shared axes, such as surface, ink, spacing, height, type roles, presets, and entrance and repetition (`presence` · `loop`). `components` has the styles of Primitives and Atoms and the reduced motion policy. So the type presets, sizes and colors beat the button reset. Only `@keyframes` and `@property` stand outside the layers.
+`reset` has box-sizing, the body margin and the reset of the part button (`bareButton`); `theme` has the CSS variables; `base` has the document ground (the body's surface, the body role's type, and the focus ring). `utilities` has classes chosen by the names of shared axes, such as surface, ink, spacing, height, type roles, presets, and entrance and repetition (`presence` · `loop`). `components` has the styles of Primitives, Atoms, Molecules and Components and the reduced motion policy. So the type presets, sizes and colors beat the button reset. Only `@keyframes` and `@property` stand outside the layers.
 
 The app's CSS belongs outside the layers by default. CSS outside the layers beats the package CSS regardless of load order and specificity. So a className the app passes to a component overrides even state rules such as hover and disabled, no matter in what order the stylesheets are loaded. With `!important` it is the other way around: the one inside a layer wins. The `!important` the package applies when the user has reduced motion (reduced motion) is stronger than the app's `!important`.
 
@@ -111,7 +111,7 @@ import { style } from "@vanilla-extract/css";
 import { sourceVars } from "@studio-baeks/paper-ui/tokens";
 
 export const dense = style({
-  vars: sourceVars({ shape: { control: { height: { md: "40px" } } } }),
+  vars: sourceVars({ shape: { control: { height: { md: "36px" } } } }),
 });
 ```
 
@@ -135,7 +135,7 @@ Paper UI targets both apps that render in the browser (CSR) and apps whose serve
 
 - **CSR** — Use the four entries as in the table above.
 - **SSR** — The server draws the components as HTML and the browser attaches to it. The stylesheet must be in the `<head>` of the document the server delivers, so that styles stand from the first paint.
-- **RSC** — The root entry is a `"use client"` boundary. A server component imports `tokens` and the vocabulary from `@studio-baeks/paper-ui/tokens`. The components of the root entry render as client components, so the props a server component passes must be serializable values, and hooks are called only inside client components. The class maps (`elevation` · `presence` · `loop`) and the class functions (`surfaceClass` · `paintClass`) are also exports of the root entry, so they belong to the client entry. If a server component imports them it gets a client reference, not a value, so keep the places that need a class inside client components.
+- **RSC** — The root entry is a `"use client"` boundary. A server component imports `tokens` and the vocabulary from `@studio-baeks/paper-ui/tokens`. The components of the root entry render as client components, so the props a server component passes must be serializable values, and hooks are called only inside client components. The class maps (`elevation` · `presence` · `loop` · `reveal` · `revealAfter`) and the class functions (`surfaceClass` · `paintClass` · `controlClass`) are also exports of the root entry, so they belong to the client entry. If a server component imports them it gets a client reference, not a value, so keep the places that need a class inside client components.
 
 ## Supported browsers
 
@@ -158,7 +158,7 @@ export const App = () => (
 );
 ```
 
-The settings `PaperProvider` takes are the theme, the language (`locale`) and the wording (`messages`). `defaultTheme` takes one of `light`, `dark` and `system` (default), and `system` follows the OS setting (`prefers-color-scheme`). The value the user chooses is kept in localStorage under `storageKey` (default `pui-theme`) and wins on the next visit. The boot script that applies it before the first paint and the storage rules are in [Theming](theming.md). `locale` decides the language of the wording Atoms speak for themselves, and is written to `<html lang>` and `<html dir>` only when you pass it. If you do not pass it, it only reads `<html lang>` and does not touch `<html>` ([Theme and language](../primitives/README.md#theme-and-language)).
+The settings `PaperProvider` takes are the theme, the language (`locale`), the wording (`messages`) and the corner step of controls (`controlShape`, see [Shape](../foundations/shape.md)). `defaultTheme` takes one of `light`, `dark` and `system` (default), and `system` follows the OS setting (`prefers-color-scheme`). The value the user chooses is kept in localStorage under `storageKey` (default `pui-theme`) and wins on the next visit; `storageKey={null}` keeps nothing. The boot script that applies it before the first paint and the storage rules are in [Theming](theming.md). `locale` decides the language of the wording Atoms speak for themselves, and is written to `<html lang>` and `<html dir>` only when you pass it. If you do not pass it, it only reads `<html lang>` and does not touch `<html>` ([Theme and language](../primitives/README.md#theme-and-language)).
 
 The values for the whole document are changed in `PaperProvider`. All the roles built on them follow, and the value of an inner Provider beats the outer one. They are applied after the page loads, so an app that draws on the server puts the same values in its stylesheet.
 
@@ -177,7 +177,7 @@ import { PaperProvider } from "@studio-baeks/paper-ui";
 
 export const App = () => (
   <PaperProvider
-    shape={{ radius: { control: { md: "10px" } }, control: { height: { md: "40px" } } }}
+    shape={{ radius: { control: { md: "10px" } }, control: { height: { md: "36px" } } }}
     color={{ light: { bg: { canvas: "#f3f3f5" } }, dark: { bg: { canvas: "#0c0c0e" } } }}
     palette={{ blue: { "600": "#2f6bff" } }}
     shadow={{ light: { resting: { "0": "0px 2px 8px 0px" } } }}
@@ -246,4 +246,4 @@ Every export of the root entry renders or runs without console errors in both Re
 
 The names the package exports are recorded in `packages/paper-ui/api/surface.json`. It holds the values and type names of the four entries, the leaf paths of `tokens`, the names of the CSS variables and layers the stylesheet emits, and the version, and `api.test.ts` checks that it equals the values computed from the source. When a name appears, disappears or moves, fix the record with `pnpm api:update` in the same change, and that diff reads as an API change in review.
 
-The record of an already released version (`api/released/<version>.json`) cannot be changed, and `pnpm api:update` refuses an attempt to change that version's names. The new version must be bumped to fit the change: in 0.x, minor if a name disappears or changes and patch if names are only added; after 1.0, major and minor respectively. A new version must also have a `## <version>` heading in `CHANGELOG.md`. Just before publishing (`prepublishOnly`), that version's record is left in `api/released/`. The record of a pre-release (`x.y.z-alpha` · `x.y.z-beta` · `x.y.z-rc.n`) is pinned in the same way, but it promises no names to the next version, so the bump is measured from the last stable version. This check measures from the first release. While `api/released/` is empty there is no baseline to measure against, so `pnpm api:update` fixes the record as it is. The current version 0.1.0 is that first release.
+The record of an already released version (`api/released/<version>.json`) cannot be changed, and `pnpm api:update` refuses an attempt to change that version's names. The new version must be bumped to fit the change: in 0.x, minor if a name disappears or changes and patch if names are only added; after 1.0, major and minor respectively. A new version must also have a `## <version>` heading in `CHANGELOG.md`. Just before publishing (`prepublishOnly`), that version's record is left in `api/released/`. The record of a pre-release (`x.y.z-alpha` · `x.y.z-beta` · `x.y.z-rc.n`) is pinned in the same way, but it promises no names to the next version, so the bump is measured from the last stable version. This check measures from the first release. The first release, 0.1.0, had no baseline to measure against, so `pnpm api:update` fixed the record as it was; every bump after it is measured from the last record in `api/released/`.

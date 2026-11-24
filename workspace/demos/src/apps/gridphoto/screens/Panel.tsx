@@ -171,7 +171,7 @@ const ExportBlock = ({ page }: { page: Page }) => {
             {saving?.kind === "image" ? `저장 중 ${percent}%` : "이 쪽만 이미지로"}
           </Button>
         </Stack>
-        {saving ? <Meter value={saving.done / saving.total} weight="thin" label={saving.kind === "pdf" ? "PDF 만드는 중" : "이미지 저장 중"} valueText={`${percent}%`} /> : null}
+        {saving ? <Meter progress value={saving.done / saving.total} weight="thin" label={saving.kind === "pdf" ? "PDF 만드는 중" : "이미지 저장 중"} valueText={`${percent}%`} /> : null}
       </Stack>
     </Anchor>
   );

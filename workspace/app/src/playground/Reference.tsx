@@ -121,20 +121,23 @@ const stripTitle = (axis: SheetAxis) => {
 
 export type SheetGround = SurfaceFill | "track";
 
+export const groundCard = (ground: SheetGround, theme: string) =>
+  ground === "track" ? { className: joinClass(r.sheet, previewStageTrack) } : { fill: ground, shadow: true, border: theme === "dark" && ground !== "raised", className: r.sheet };
+
 export const VariantSheet = ({ entry, harness, ground }: { entry: Entry; harness: unknown; ground: SheetGround }) => {
   const { locale } = useSiteLocale();
   const w = useWords(REFERENCE_WORDS);
   const theme = useResolvedTheme();
   const { sheet, Stage } = entry;
   if (!sheet) return null;
-  const base = normalized(entry, initialState(entry, locale));
+  const base = normalized(entry, { ...initialState(entry, locale), ...sheet.base });
   const draw = (values: State) => {
     const state = normalized(entry, { ...base, ...values });
     const subject = entry.subject(state, harness, locale);
     return <div className={r.drawing}>{Stage ? <Stage subject={subject} state={state} harness={harness} /> : subject}</div>;
   };
   const { matrix, strips = [] } = sheet;
-  const card = ground === "track" ? { className: joinClass(r.sheet, previewStageTrack) } : { fill: ground, shadow: true, border: theme === "dark" && ground !== "raised", className: r.sheet };
+  const card = groundCard(ground, theme);
   const rows = matrix ? axisValues(entry, matrix.rows) : [];
   const columns = matrix ? axisValues(entry, matrix.columns) : [];
   return (

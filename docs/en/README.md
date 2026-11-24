@@ -2,7 +2,7 @@
 
 Paper UI is a design system for complex web apps. Its skeleton is pure white and black, and color is added, in small amounts, only where it carries meaning. It combines Atlassian's density, shadcn's restrained neutrals, ChatGPT's quietness and SwiftUI's tidy finish into one grain.
 
-The system is built in three layers. **Foundations** decide every value on the screen. **Primitives** use those values to make the bases (first-order) and the pieces that add one ability to Box (second-order). **Atoms** are controls that do one job on top of them. The docs and the Playground are divided in the same order.
+The system is built in five layers. **Foundations** decide every value on the screen. **Primitives** use those values to make the bases (first-order) and the pieces that add one ability to Box (second-order). **Atoms** are controls that do one job on top of them. **Molecules** are small arrangements of a few Atoms, and **Components** are finished parts that only mean something as a set. The docs and the Playground are divided in the same order.
 
 ```text
 Foundations   Color → Typography → Shape → Layout → Motion
@@ -12,6 +12,10 @@ Primitives    first-order  Element · Content · A11y
                            Drag · Focus · Field · Layout
      ↓
 Atoms         Button · Field · Select · Checkbox · Badge …
+     ↓
+Molecules     Notice · EmptyState · Stat · DescriptionList …
+     ↓
+Components    Sidebar · Table · Panel · Dialog · DatePicker …
 ```
 
 ## Map
@@ -28,7 +32,7 @@ If you want to **use** the system, start with [Installation](get-started/install
 
 ## At a glance
 
-- **The product owns compositions.** The package provides Primitives and Atoms only. A screen-level composition becomes a shared API only when the same need keeps recurring in real products.
+- **The product owns compositions.** The package provides Primitives, Atoms, Molecules and Components. A screen-level composition above them is owned by the product app, and becomes a shared API only when the same need keeps recurring across products and its common responsibility is clear.
 - **Black does the work.** Even the primary action is black, not blue. This system has no `primaryColor`.
 - **One place for the source.** Every color, size and duration is written once, in the source of its system, and components and apps choose roles.
 - **Orthogonal axes.** A control picks meaning (accent), visual weight (variant), density (size) and type (fontSize) on separate axes.
@@ -68,3 +72,9 @@ A component page keeps its controls and preview options in the address. Only the
 With "With imports" on in the code block, Copy puts the package import line above the printed code on the clipboard, and a name the page declares itself (`parts`) is not imported. Off is the default, so Copy then carries only the printed code. The choice is remembered in this browser, and the code on screen and the editor stay plain JSX.
 The preview can have a direction of its own (LTR, RTL), a fixed width (fluid, 390, 768) and a theme (page, light, dark), and this changes only the preview; the page keeps its theme and direction. The width puts `max-width` and `container-type: inline-size` on the preview box, so a part that reacts to its container follows that width, and the box draws a `border.base` edge only while a fixed width is on. At the defaults nothing changes. The theme is applied by Surface's `theme`, so the inside of the preview and the Floating it opens follow that mode, but a part drawn in an outer layer takes its direction and theme from the page, and a note beside the toolbar says so whenever the direction or theme is changed.
 Pin keeps the current configuration beside the live preview. The pinned one is on the left and the live one on the right (stacked at phone width), a caption under each names the props that differ as `variant: soft → outline`, and the theme is named too when it differs. There is one pin only, Swap exchanges the pinned and the live configuration, and Unpin returns to one preview. The pinned pane is only a picture, so the pointer and keyboard do not reach it. The code block is always the live one, the pin is not kept in the address, and changing the language reopens the page, which drops the pin.
+
+### States and accessibility on the Playground
+
+A sized Atom's page draws its current configuration in each state the Atom has, under All combinations. The state list is the Overview board's (a mark has no hover, and Badge, Progress and Spinner have no strip at all); each cell carries one of the names rest, hover, pressed, focus and disabled, and it is a picture nothing can reach (`inert`, not read by assistive technology). The states are drawn with the same [state preview](atoms/states.md#state-vocabulary) as the Overview, and follow the controls.
+
+Under a component page there is a "Keyboard & roles" panel, folded by default. Open, it lists the roles, names, aria attributes and tab stops of the preview as drawn in one table, and the keys those roles answer to in a second. A name is an approximation read from `aria-labelledby`, `aria-label`, the label and the text in that order; what is `inert`, `aria-hidden` or `hidden`, and layers drawn outside the preview, are left out, and the tables follow the preview when it changes. Keys come from the role, and an entry that writes its own `keys` overrides them. The panel only describes what is drawn and changes nothing.

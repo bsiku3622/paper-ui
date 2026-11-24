@@ -5,12 +5,14 @@ import { paperError } from "../internal/errors";
 import { Button } from "../atoms/Button";
 import { IconButton } from "../atoms/IconButton";
 import { useScopeFocus } from "../internal/aria/focus";
-import { usePageScrollLock } from "../internal/aria/overlay";
+import { hideOutside, usePageScrollLock } from "../internal/aria/overlay";
+import { hasTitle } from "../internal/hasTitle";
 import { joinClass } from "../internal/joinClass";
 import { useMergedRef } from "../internal/refs";
 import { useControllableState } from "../internal/useControllableState";
 import { useMediaQuery } from "../internal/useMediaQuery";
 import { FocusScope } from "../primitives/a11y/focus";
+import { ElevationContext } from "../primitives/float/nestElevation";
 import type { ControlForm } from "../primitives/control/Control";
 import { controlSize } from "../primitives/control/Control.css";
 import { scrimPaint, sidebarPaint } from "../primitives/paint/recipes.css";
@@ -65,9 +67,13 @@ export type SidebarFooterProps = Omit<HTMLAttributes<HTMLDivElement>, "className
 
 const SidebarContext = createContext<{ dismiss: () => void; size: ControlSize }>({ dismiss: () => {}, size: "sm" });
 
+const DRAWER_ELEVATION = { tier: "modal", rank: 0 } as const;
+
 const useIsomorphicLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
-function DrawerFocus({ active }: { active: boolean }) {
+function DrawerFocus({ active, isOpen }: { active: boolean; isOpen: boolean }) {
+  const open = useRef(isOpen);
+  open.current = isOpen;
   const scope = useScopeFocus();
   const focusFirst = useRef(scope?.focusFirst);
   focusFirst.current = scope?.focusFirst;
@@ -75,7 +81,7 @@ function DrawerFocus({ active }: { active: boolean }) {
     if (!active) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     focusFirst.current?.({ tabbable: true });
-    return () => { if (opener?.isConnected) opener.focus(); };
+    return () => { if (!open.current && opener?.isConnected) opener.focus(); };
   }, [active]);
   return null;
 }
@@ -109,11 +115,20 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   useEffect(() => {
     if (!active) return;
     const close = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape" && !event.defaultPrevented) setOpen(false);
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const target = event.target;
+      const onPage = target === document.body || target === document.documentElement;
+      if (target instanceof Node && !onPage && !nav.current?.contains(target)) return;
+      setOpen(false);
     };
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
   }, [active, setOpen]);
+
+  useEffect(() => {
+    if (!active || nav.current === null) return;
+    return hideOutside([nav.current]);
+  }, [active]);
 
   return (
     <>
@@ -125,8 +140,10 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
           style={offset === undefined ? style : { [sidebarOffsetProperty]: offset, ...style }}
           {...rest}
         >
-          <DrawerFocus active={active} />
-          <SidebarContext.Provider value={context}>{children}</SidebarContext.Provider>
+          <DrawerFocus active={active} isOpen={isOpen} />
+          <ElevationContext.Provider value={drawer ? DRAWER_ELEVATION : undefined}>
+            <SidebarContext.Provider value={context}>{children}</SidebarContext.Provider>
+          </ElevationContext.Provider>
         </nav>
       </FocusScope>
       {active ? <Scrim offset={offset} onDismiss={dismiss} /> : null}
@@ -154,7 +171,11 @@ const SidebarItemImpl = forwardRef<HTMLElement, Omit<SidebarItemProps, "as" | "r
       variant={variant ?? "ghost"}
       aria-current={current ? "page" : undefined}
       className={joinClass(sidebarItem, className)}
-      onClick={(event: MouseEvent<HTMLElement>) => { (onClick as ((event: MouseEvent<HTMLElement>) => void) | undefined)?.(event); dismiss(); }}
+      onClick={(event: MouseEvent<HTMLElement>) => {
+        (onClick as ((event: MouseEvent<HTMLElement>) => void) | undefined)?.(event);
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        dismiss();
+      }}
       {...rest}
     >
       {icon}
@@ -174,13 +195,13 @@ const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(function Side
   const titleId = useId();
   const listId = useId();
   const [expanded, setExpanded] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
-  if (collapsible && title == null && process.env.NODE_ENV !== "production") {
+  if (collapsible && !hasTitle(title) && process.env.NODE_ENV !== "production") {
     console.error(paperError("A collapsible Sidebar.Group needs a title: the title names the button that folds it.").message);
   }
-  if (!collapsible || title == null) {
+  if (!collapsible || !hasTitle(title)) {
     return (
-      <div ref={ref} role={title == null ? undefined : "group"} aria-labelledby={title == null ? undefined : titleId} className={joinClass(sidebarGroup, className)} {...rest}>
-        {title == null ? null : <Text id={titleId} as="span" variant="label" ink="tertiary" className={joinClass(controlSize[size], sidebarGroupTitle)}>{title}</Text>}
+      <div ref={ref} role={hasTitle(title) ? "group" : undefined} aria-labelledby={hasTitle(title) ? titleId : undefined} className={joinClass(sidebarGroup, className)} {...rest}>
+        {hasTitle(title) ? <Text id={titleId} as="span" variant="label" ink="tertiary" className={joinClass(controlSize[size], sidebarGroupTitle)}>{title}</Text> : null}
         {children}
       </div>
     );

@@ -112,7 +112,9 @@ export const words = (state: State, key: string): string => (typeof state[key] =
 export type StageProps<H> = { subject: ReactElement; state: State; harness: H };
 
 export type SheetAxis = { key: string; with?: State };
-export type Sheet = { matrix?: { rows: string; columns: string }; strips?: readonly SheetAxis[] };
+export type Sheet = { matrix?: { rows: string; columns: string }; strips?: readonly SheetAxis[]; base?: State };
+
+export type KeyRow = { key: string; action: Bilingual<string> };
 
 type SpecOf<H> = {
   name: string;
@@ -126,6 +128,7 @@ type SpecOf<H> = {
   gated?: string;
   parts?: Readonly<Record<string, ElementType>>;
   sheet?: Sheet;
+  keys?: readonly KeyRow[];
 };
 
 export type Spec = Required<Pick<SpecOf<unknown>, "useHarness">> & Omit<SpecOf<unknown>, "useHarness">;

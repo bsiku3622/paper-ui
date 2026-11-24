@@ -151,7 +151,7 @@ export const UpdatesPanel = () => {
             );
           })}
         </Stack>
-        {progress ? <Meter value={progress.value} tone="info" weight="thin" label={`${progress.name === "all" ? "모든 구성 요소" : progress.name} 업데이트 중`} valueText={`${Math.round(progress.value * 100)}%`} /> : null}
+        {progress ? <Meter progress value={progress.value} tone="info" weight="thin" label={`${progress.name === "all" ? "모든 구성 요소" : progress.name} 업데이트 중`} valueText={`${Math.round(progress.value * 100)}%`} /> : null}
         <Divider />
         <Inline justify="between" align="center" gap="md" wrap>
           <Text as="span" variant="caption" ink="tertiary">{busy ? "출력 중에는 업데이트할 수 없습니다." : pending > 0 ? `올릴 수 있는 구성 요소 ${pending}개` : "모두 최신입니다."}</Text>

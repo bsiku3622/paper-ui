@@ -50,6 +50,9 @@ Molecule 계층은 2026-10-08에 한 번 없앤 적이 있습니다. 정리 비�
 | DescriptionList | 이름과 값을 짝지어 읽기만 하는 기록 | [DescriptionList](description-list.md) |
 | PageHeader | 되돌아가기 · 윗줄 · 제목 · 설명 · 메타 · 행동을 한 머리로 묶은 화면과 구역의 머리 | [PageHeader](page-header.md) |
 | SettingRow | 이름(과 설명)이 앞에, 결정하는 컨트롤이 끝에 서는 한 줄, 그리고 줄들을 선으로 쌓는 `SettingRow.List` | [SettingRow](setting-row.md) |
+| Pager | 이전 · 쪽 번호 · 다음을 고정된 번호 창으로 놓는 쪽 이동 | [Pager](pager.md) |
+| Avatar | 이름의 머리글자나 그림을 컨트롤 크기의 정사각형에 담고, 넘치는 수를 칩 하나로 줄이는 `Avatar.Group` | [Avatar](avatar.md) |
+| ConfirmDialog | `Dialog` 위에 서서 대기 · 실패 줄 · 위험 tone을 갖춘 예·아니오 확인 | [ConfirmDialog](confirm-dialog.md) |
 
 ## Molecule인가 Component인가
 

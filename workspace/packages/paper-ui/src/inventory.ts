@@ -29,12 +29,16 @@ export const INVENTORY = {
     "DescriptionList",
     "PageHeader",
     "SettingRow",
+    "Pager",
+    "Avatar",
+    "ConfirmDialog",
   ],
-  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog", "Tabs", "Toolbar"],
-  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"], Tabs: ["List", "Tab", "Panel"], Toolbar: ["Group", "Button", "Divider"], Stat: ["Group"], DescriptionList: ["Item"], SettingRow: ["List"] },
+  components: ["Sidebar", "Calendar", "DatePicker", "RangeCalendar", "DateRangePicker", "Table", "Panel", "Dialog", "Tabs", "Toolbar", "Toast"],
+  anatomy: { Select: ["Option", "Group"], SegmentControl: ["Item"], Sidebar: ["Item", "Group", "Divider", "Footer"], Table: ["Head", "Body", "Row", "Header", "Cell"], Dialog: ["Trigger", "Content", "Close"], Tabs: ["List", "Tab", "Panel"], Toolbar: ["Group", "Button", "Divider"], Stat: ["Group"], DescriptionList: ["Item"], SettingRow: ["List"], Avatar: ["Group"] },
   utilities: {
     Composition: ["mergeProps", "mergeRefs", "composeEventHandlers"],
     Theme: ["PaperProvider", "useTheme", "useResolvedTheme"],
+    Toast: ["useToast"],
   },
   classes: ["surfaceClass", "paintClass", "controlClass", "elevation", "presence", "loop", "reveal", "revealAfter"],
   foundations: [

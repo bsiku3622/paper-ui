@@ -2,6 +2,7 @@ import { forwardRef, useId, type ElementType, type HTMLAttributes, type ReactNod
 
 import { IconButton } from "../atoms/IconButton";
 import { paperError } from "../internal/errors";
+import { hasTitle } from "../internal/hasTitle";
 import { joinClass } from "../internal/joinClass";
 import { useControllableState } from "../internal/useControllableState";
 import { Icon } from "../primitives/Icon";
@@ -37,7 +38,7 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(function Panel(props, r
   const titleId = useId();
   const bodyId = useId();
   const [expanded, setExpanded] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
-  const named = title != null;
+  const named = hasTitle(title);
   const foldable = collapsible && named;
   if (collapsible && !named && process.env.NODE_ENV !== "production") {
     console.error(paperError("A collapsible Panel needs a title: the title names the button that folds it.").message);
