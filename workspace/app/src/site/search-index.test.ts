@@ -47,7 +47,8 @@ describe("[app.shell.search] the search index", () => {
     expect(search(INDEX, "modal", "en")[0]?.title.en).toBe("Dialog");
     expect(search(INDEX, "upload", "en").slice(0, 2).map((entry) => entry.title.en).sort()).toEqual(["FileDrop", "FileTrigger"]);
     expect(search(INDEX, "토글", "ko")[0]?.title.en).toBe("Switch");
-    expect(search(INDEX, "tabs", "en")[0]?.title.en).toBe("SegmentControl");
+    expect(search(INDEX, "segment", "en")[0]?.title.en).toBe("SegmentControl");
+    expect(search(INDEX, "tabs", "en").map((entry) => entry.title.en)).toContain("SegmentControl");
   });
 
   it("ranks an exact name over a prefix, a word start and a subsequence", () => {

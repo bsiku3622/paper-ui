@@ -375,6 +375,7 @@ test("[primitives.floating.geometry] a popover keeps the sm gap from its trigger
 });
 
 test("[primitives.floating.geometry] a popover opened while its trigger is still held down keeps the sm gap once the trigger is back up", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/playground/floating");
   const trigger = page.getByRole("button", { name: "설정 열기", exact: true });
   const panel = page.getByRole("dialog", { name: "설정", exact: true });

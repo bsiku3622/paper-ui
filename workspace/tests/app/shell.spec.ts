@@ -340,7 +340,7 @@ test("the group that holds the current page folds and stays folded until a page 
   await expect(current).toHaveText("Element");
   await expect(fold).toHaveAttribute("aria-expanded", "false");
   await page.goBack();
-  await expect(current).toHaveText("Color");
+  await expect(current).toContainText("Color");
   await expect(fold).toHaveAttribute("aria-expanded", "true");
   await expect(current).toBeVisible();
 });

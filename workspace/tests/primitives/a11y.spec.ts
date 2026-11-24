@@ -32,7 +32,7 @@ test("[primitives.roving-focus.direction] the dir control starts at its omission
   await expect(dir).toHaveText("inherit (default)");
   const toolbar = page.getByRole("toolbar", { name: "텍스트 도구" });
   await expect(toolbar).not.toHaveAttribute("dir", /./);
-  await page.evaluate(() => { document.documentElement.dir = "rtl"; });
+  await page.getByRole("radiogroup", { name: "미리보기 방향", exact: true }).getByRole("radio", { name: "RTL", exact: true }).click();
   const first = toolbar.getByRole("button", { name: "굵게", exact: true });
   await first.focus();
   await page.keyboard.press("ArrowLeft");

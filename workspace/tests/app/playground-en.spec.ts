@@ -47,7 +47,7 @@ test("every page of the sidebar speaks English", async ({ page }) => {
   expect(paths.length).toBeGreaterThan(40);
   for (const path of paths) {
     await page.goto(path);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
     const korean = (await spoken(page.getByRole("main"))).replace(/Aa 가나다?|TRACKING · 가나다|다람쥐 헌 쳇바퀴/g, "");
     expect(korean.match(HANGUL) === null, `${path}: ${korean.match(/.{0,30}[ᄀ-ᇿ㄰-㆏가-힣].{0,30}/)?.[0]}`).toBe(true);
   }

@@ -323,9 +323,9 @@ test("every testid on the Overview is one the tests above bind to a value", asyn
     "spec-pill-row", "field-pill", "select-pill", "button-pill-row",
     "spec-marks", "mark-checkbox", "mark-checkbox-off", "mark-radio", "mark-radio-off", "mark-switch", "mark-icon", "mark-spinner", "mark-badge", "mark-button",
     "formfield-field",
-    "link", "icon",
+    "link", "icon", "change-badge",
   ];
-  const present = await page.locator("[data-testid]").evaluateAll((elements) => [...new Set(elements.map((element) => element.getAttribute("data-testid")!))]);
+  const present = await page.getByRole("main").locator("[data-testid]").evaluateAll((elements) => [...new Set(elements.map((element) => element.getAttribute("data-testid")!))]);
   expect(present.sort()).toEqual([...new Set(bound)].sort());
 });
 

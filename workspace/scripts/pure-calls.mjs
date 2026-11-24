@@ -1,4 +1,4 @@
-const PURE_CALLS = new Set(["forwardRef", "createContext", "memo", "registerPart", "registerAtom", "Object.assign", "Object.fromEntries"]);
+const PURE_CALLS = new Set(["forwardRef", "createContext", "memo", "registerPart", "registerAtom", "makeDroppable", "Object.assign", "Object.fromEntries"]);
 
 const calleeName = (callee) => {
   if (callee?.type === "Identifier") return callee.name;

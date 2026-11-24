@@ -163,6 +163,7 @@ A closed set of values that a prop accepts is called an **axis**. Each axis is p
 |---|---|---|
 | `STATUSES` · `Status` | `tokens/colors.ts` | `status` of Field · Textarea · Select |
 | `CHOICE_STATUSES` · `ChoiceStatus` | `tokens/colors.ts` | `status` of Checkbox · Radio · Switch — a subset of `STATUSES` (`error`) |
+| `NOTICE_TONES` · `NoticeTone` | `tokens/colors.ts` | `tone` of Notice — `neutral` and the `STATUSES` |
 | `ACCENTS` · `Accent` | `tokens/colors.ts` | `accent` of Button · IconButton · Badge, `tokens.color.accent.<accent>` |
 | `ACCENT_TONES` · `AccentTone` | `tokens/colors.ts` | `tokens.color.accent.<accent>.<tone>` |
 | `VARIANTS` · `Variant` | `tokens/color-recipes.ts` | `variant` of Button · IconButton · Badge |
@@ -191,6 +192,10 @@ A closed set of values that a prop accepts is called an **axis**. Each axis is p
 | `DENSITIES` · `Density` | `tokens/shape.ts` | `density` of Table |
 | `DIALOG_SIZES` · `DialogSize` | `tokens/shape.ts` | `size` of Dialog |
 | `PROGRESS_VARIANTS` · `ProgressVariant` | `tokens/shape.ts` | `variant` of Progress |
+| `STAT_SIZES` · `StatSize` | `tokens/shape.ts` | `size` of Stat |
+| `EMPTY_STATE_SIZES` · `EmptyStateSize` | `tokens/shape.ts` | `size` of EmptyState |
+| `HEADER_LEVELS` · `HeaderLevel` | `tokens/shape.ts` | `level` of PageHeader — page · section |
+| `DESCRIPTION_LAYOUTS` · `DescriptionLayout` | `tokens/shape.ts` | `layout` of DescriptionList — rows · grid |
 | `DIMENSIONS` · `Dimension` | `tokens/shape.ts` | Named values of `width` · `height` of Box, `tokens.shape.dimension` |
 | `MEASURES` · `Measure` | `tokens/shape.ts` | The `measure.<measure>` width of Box, `tokens.shape.measure.<measure>` |
 | `ICON_SIZES` · `IconSize` | `tokens/shape.ts` | `size` of Icon, `iconSize` of IconButton — a subset of `TEXT_VARIANTS` |

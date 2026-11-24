@@ -20,7 +20,7 @@ export default defineSpec({
     textControl<StatProps, "unit">("unit", "MB/s"),
     textControl<StatProps, "note">("note", { ko: "지난주보다 3% 늘었습니다", en: "+3% from last week" }),
     enumControl<StatProps, "tone">("tone", vocab("STATUSES")),
-    enumControl<StatProps, "size">("size", vocab("STAT_SIZES"), { rootDefault: "md" }),
+    enumControl<StatProps, "size">("size", vocab("STAT_SIZES")),
   ],
   defaults: { size: "md" },
   sheet: { matrix: { rows: "size", columns: "tone" } },

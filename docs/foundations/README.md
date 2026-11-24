@@ -184,6 +184,7 @@ prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상
 |---|---|---|
 | `STATUSES` · `Status` | `tokens/colors.ts` | Field · Textarea · Select의 `status` |
 | `CHOICE_STATUSES` · `ChoiceStatus` | `tokens/colors.ts` | Checkbox · Radio · Switch의 `status` — `STATUSES`의 부분집합(`error`) |
+| `NOTICE_TONES` · `NoticeTone` | `tokens/colors.ts` | Notice의 `tone` — `neutral`과 `STATUSES` |
 | `ACCENTS` · `Accent` | `tokens/colors.ts` | Button · IconButton · Badge의 `accent`, `tokens.color.accent.<accent>` |
 | `ACCENT_TONES` · `AccentTone` | `tokens/colors.ts` | `tokens.color.accent.<accent>.<tone>` |
 | `VARIANTS` · `Variant` | `tokens/color-recipes.ts` | Button · IconButton · Badge의 `variant` |
@@ -212,6 +213,10 @@ prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상
 | `DENSITIES` · `Density` | `tokens/shape.ts` | Table의 `density` |
 | `DIALOG_SIZES` · `DialogSize` | `tokens/shape.ts` | Dialog의 `size` |
 | `PROGRESS_VARIANTS` · `ProgressVariant` | `tokens/shape.ts` | Progress의 `variant` |
+| `STAT_SIZES` · `StatSize` | `tokens/shape.ts` | Stat의 `size` |
+| `EMPTY_STATE_SIZES` · `EmptyStateSize` | `tokens/shape.ts` | EmptyState의 `size` |
+| `HEADER_LEVELS` · `HeaderLevel` | `tokens/shape.ts` | PageHeader의 `level` — page · section |
+| `DESCRIPTION_LAYOUTS` · `DescriptionLayout` | `tokens/shape.ts` | DescriptionList의 `layout` — rows · grid |
 | `DIMENSIONS` · `Dimension` | `tokens/shape.ts` | Box의 `width` · `height` 이름 값, `tokens.shape.dimension` |
 | `MEASURES` · `Measure` | `tokens/shape.ts` | Box의 `measure.<measure>` 폭, `tokens.shape.measure.<measure>` |
 | `ICON_SIZES` · `IconSize` | `tokens/shape.ts` | Icon의 `size`, IconButton의 `iconSize` — `TEXT_VARIANTS`의 부분집합 |

@@ -4,7 +4,7 @@ import { chooseProp, openPlayground } from "../support/harness";
 
 const openRtl = async (page: Page) => {
   await openPlayground(page, "calendar", "Calendar");
-  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  await page.getByRole("radiogroup", { name: "미리보기 방향", exact: true }).getByRole("radio", { name: "RTL", exact: true }).click();
   await chooseProp(page, "defaultValue", "2026-12-05");
 };
 
@@ -17,7 +17,7 @@ test("[components.calendar.keyboard] mirrors the previous and next arrows under 
   });
   expect(await transform(/previous|이전/i)).toBe("none");
   expect(await transform(/next|다음/i)).toBe("none");
-  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  await page.getByRole("radiogroup", { name: "미리보기 방향", exact: true }).getByRole("radio", { name: "RTL", exact: true }).click();
   expect(await transform(/previous|이전/i)).toBe("turned");
   expect(await transform(/next|다음/i)).toBe("turned");
 });

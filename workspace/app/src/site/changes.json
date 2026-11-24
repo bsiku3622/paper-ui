@@ -1,7 +1,7 @@
 {
   "checkpoint": {
     "ref": "checkpoint/2026-11-24",
-    "commit": "0413015"
+    "commit": "04130153"
   },
   "routes": {
     "/docs": {
@@ -11,11 +11,39 @@
         "docs/en/README.md"
       ]
     },
+    "/docs/atoms": {
+      "status": "mod",
+      "files": [
+        "docs/atoms/README.md",
+        "docs/en/atoms/README.md"
+      ]
+    },
     "/docs/components": {
       "status": "mod",
       "files": [
         "docs/components/README.md",
         "docs/en/components/README.md"
+      ]
+    },
+    "/docs/components/date-picker": {
+      "status": "mod",
+      "files": [
+        "docs/components/date-picker.md",
+        "docs/en/components/date-picker.md"
+      ]
+    },
+    "/docs/components/dialog": {
+      "status": "mod",
+      "files": [
+        "docs/components/dialog.md",
+        "docs/en/components/dialog.md"
+      ]
+    },
+    "/docs/components/table": {
+      "status": "mod",
+      "files": [
+        "docs/components/table.md",
+        "docs/en/components/table.md"
       ]
     },
     "/docs/components/tabs": {
@@ -32,11 +60,74 @@
         "docs/en/components/toolbar.md"
       ]
     },
+    "/docs/foundations": {
+      "status": "mod",
+      "files": [
+        "docs/en/foundations/README.md",
+        "docs/foundations/README.md"
+      ]
+    },
+    "/docs/foundations/color": {
+      "status": "mod",
+      "files": [
+        "docs/en/foundations/color.md",
+        "docs/foundations/color.md"
+      ]
+    },
+    "/docs/foundations/motion": {
+      "status": "mod",
+      "files": [
+        "docs/en/foundations/motion.md",
+        "docs/foundations/motion.md"
+      ]
+    },
+    "/docs/foundations/typography": {
+      "status": "mod",
+      "files": [
+        "docs/en/foundations/typography.md",
+        "docs/foundations/typography.md"
+      ]
+    },
+    "/docs/get-started/accessibility": {
+      "status": "new",
+      "files": [
+        "docs/en/get-started/accessibility.md",
+        "docs/get-started/accessibility.md"
+      ]
+    },
+    "/docs/get-started/install": {
+      "status": "mod",
+      "files": [
+        "docs/en/get-started/install.md",
+        "docs/get-started/install.md"
+      ]
+    },
+    "/docs/get-started/theming": {
+      "status": "mod",
+      "files": [
+        "docs/en/get-started/theming.md",
+        "docs/get-started/theming.md"
+      ]
+    },
     "/docs/molecules": {
       "status": "new",
       "files": [
         "docs/en/molecules/README.md",
         "docs/molecules/README.md"
+      ]
+    },
+    "/docs/molecules/description-list": {
+      "status": "new",
+      "files": [
+        "docs/en/molecules/description-list.md",
+        "docs/molecules/description-list.md"
+      ]
+    },
+    "/docs/molecules/empty-state": {
+      "status": "new",
+      "files": [
+        "docs/en/molecules/empty-state.md",
+        "docs/molecules/empty-state.md"
       ]
     },
     "/docs/molecules/notice": {
@@ -46,11 +137,53 @@
         "docs/molecules/notice.md"
       ]
     },
+    "/docs/molecules/page-header": {
+      "status": "new",
+      "files": [
+        "docs/en/molecules/page-header.md",
+        "docs/molecules/page-header.md"
+      ]
+    },
+    "/docs/molecules/setting-row": {
+      "status": "new",
+      "files": [
+        "docs/en/molecules/setting-row.md",
+        "docs/molecules/setting-row.md"
+      ]
+    },
+    "/docs/molecules/stat": {
+      "status": "new",
+      "files": [
+        "docs/en/molecules/stat.md",
+        "docs/molecules/stat.md"
+      ]
+    },
     "/docs/primitives": {
       "status": "mod",
       "files": [
         "docs/en/primitives/README.md",
         "docs/primitives/README.md"
+      ]
+    },
+    "/docs/primitives/drag": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/drag.md",
+        "docs/primitives/drag.md"
+      ]
+    },
+    "/docs/primitives/field": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/field.md",
+        "docs/primitives/field.md"
+      ]
+    },
+    "/docs/primitives/float": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/float.md",
+        "docs/primitives/float.md"
       ]
     },
     "/docs/primitives/focus": {
@@ -60,16 +193,172 @@
         "docs/primitives/focus.md"
       ]
     },
+    "/docs/primitives/press": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/press.md",
+        "docs/primitives/press.md"
+      ]
+    },
+    "/docs/primitives/select": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/select.md",
+        "docs/primitives/select.md"
+      ]
+    },
+    "/playground": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/Overview.tsx"
+      ]
+    },
+    "/playground/button": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/button.tsx"
+      ]
+    },
+    "/playground/calendar": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/calendar.tsx",
+        "workspace/packages/paper-ui/src/components/Calendar.css.ts",
+        "workspace/packages/paper-ui/src/components/Calendar.tsx",
+        "workspace/packages/paper-ui/src/internal/aria/calendar.ts"
+      ]
+    },
+    "/playground/date-picker": {
+      "status": "mod",
+      "files": [
+        "docs/components/date-picker.md",
+        "docs/en/components/date-picker.md",
+        "workspace/app/src/playground/registry/entries/date-picker.tsx",
+        "workspace/packages/paper-ui/src/components/DatePicker.css.ts",
+        "workspace/packages/paper-ui/src/components/DatePicker.tsx"
+      ]
+    },
+    "/playground/date-range-picker": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/date-range-picker.tsx",
+        "workspace/packages/paper-ui/src/components/DateRangePicker.tsx"
+      ]
+    },
+    "/playground/description-list": {
+      "status": "new",
+      "files": [
+        "workspace/app/src/playground/registry/entries/description-list.tsx",
+        "workspace/packages/paper-ui/src/molecules/DescriptionList.css.ts",
+        "workspace/packages/paper-ui/src/molecules/DescriptionList.tsx"
+      ]
+    },
+    "/playground/dialog": {
+      "status": "mod",
+      "files": [
+        "docs/components/dialog.md",
+        "docs/en/components/dialog.md",
+        "workspace/app/src/playground/registry/entries/dialog.tsx"
+      ]
+    },
+    "/playground/draggable": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/draggable.tsx",
+        "workspace/packages/paper-ui/src/primitives/drag/useDraggable.ts"
+      ]
+    },
+    "/playground/droppable": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/drag.md",
+        "docs/primitives/drag.md",
+        "workspace/packages/paper-ui/src/primitives/drag/Droppable.tsx"
+      ]
+    },
+    "/playground/empty-state": {
+      "status": "new",
+      "files": [
+        "workspace/app/src/playground/registry/entries/empty-state.tsx",
+        "workspace/packages/paper-ui/src/molecules/EmptyState.css.ts",
+        "workspace/packages/paper-ui/src/molecules/EmptyState.tsx"
+      ]
+    },
+    "/playground/field": {
+      "status": "mod",
+      "files": [
+        "docs/atoms/README.md",
+        "docs/en/atoms/README.md",
+        "workspace/packages/paper-ui/src/atoms/Field.tsx"
+      ]
+    },
+    "/playground/file-drop": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/drag.md",
+        "docs/primitives/drag.md",
+        "workspace/packages/paper-ui/src/primitives/drag/FileDrop.tsx"
+      ]
+    },
+    "/playground/floating": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/float.md",
+        "docs/primitives/float.md",
+        "workspace/packages/paper-ui/src/primitives/float/Floating.tsx"
+      ]
+    },
+    "/playground/form-field": {
+      "status": "mod",
+      "files": [
+        "docs/en/primitives/field.md",
+        "docs/primitives/field.md",
+        "workspace/packages/paper-ui/src/primitives/field/FormField.tsx"
+      ]
+    },
     "/playground/foundations/color": {
       "status": "mod",
       "files": [
+        "workspace/app/src/playground/foundations/ColorPage.tsx",
+        "workspace/app/src/playground/foundations/color-roles.ts",
         "workspace/packages/paper-ui/src/tokens/colors.ts"
+      ]
+    },
+    "/playground/foundations/motion": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/foundations/motion-roles.ts",
+        "workspace/packages/paper-ui/src/tokens/motion.ts"
       ]
     },
     "/playground/foundations/shape": {
       "status": "mod",
       "files": [
         "workspace/packages/paper-ui/src/tokens/shape.ts"
+      ]
+    },
+    "/playground/grid": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/grid.tsx"
+      ]
+    },
+    "/playground/icon": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/icon.tsx"
+      ]
+    },
+    "/playground/icon-button": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/icon-button.tsx"
+      ]
+    },
+    "/playground/link": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/link.tsx"
       ]
     },
     "/playground/notice": {
@@ -81,12 +370,101 @@
         "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
       ]
     },
+    "/playground/page-header": {
+      "status": "new",
+      "files": [
+        "workspace/app/src/playground/registry/entries/page-header.tsx",
+        "workspace/packages/paper-ui/src/molecules/PageHeader.css.ts",
+        "workspace/packages/paper-ui/src/molecules/PageHeader.tsx"
+      ]
+    },
+    "/playground/portal": {
+      "status": "mod",
+      "files": [
+        "workspace/packages/paper-ui/src/primitives/a11y/Portal.tsx"
+      ]
+    },
+    "/playground/progress": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/progress.tsx"
+      ]
+    },
+    "/playground/range-calendar": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/range-calendar.tsx",
+        "workspace/packages/paper-ui/src/components/RangeCalendar.tsx"
+      ]
+    },
     "/playground/roving-focus": {
       "status": "mod",
       "files": [
         "docs/en/primitives/focus.md",
         "docs/primitives/focus.md",
         "workspace/packages/paper-ui/src/primitives/focus/RovingFocus.tsx"
+      ]
+    },
+    "/playground/segment-control": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/segment-control.tsx"
+      ]
+    },
+    "/playground/select": {
+      "status": "mod",
+      "files": [
+        "docs/atoms/README.md",
+        "docs/en/atoms/README.md",
+        "workspace/packages/paper-ui/src/atoms/Select.css.ts",
+        "workspace/packages/paper-ui/src/atoms/Select.tsx"
+      ]
+    },
+    "/playground/selectable": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/selectable.tsx"
+      ]
+    },
+    "/playground/selectable-group": {
+      "status": "mod",
+      "files": [
+        "workspace/packages/paper-ui/src/primitives/select/SelectableGroup.tsx"
+      ]
+    },
+    "/playground/setting-row": {
+      "status": "new",
+      "files": [
+        "workspace/app/src/playground/registry/entries/setting-row.tsx",
+        "workspace/packages/paper-ui/src/molecules/SettingRow.css.ts",
+        "workspace/packages/paper-ui/src/molecules/SettingRow.tsx"
+      ]
+    },
+    "/playground/slider": {
+      "status": "mod",
+      "files": [
+        "docs/atoms/README.md",
+        "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/slider.tsx",
+        "workspace/packages/paper-ui/src/atoms/Slider.tsx"
+      ]
+    },
+    "/playground/stat": {
+      "status": "new",
+      "files": [
+        "workspace/app/src/playground/registry/entries/stat.tsx",
+        "workspace/packages/paper-ui/src/molecules/Stat.css.ts",
+        "workspace/packages/paper-ui/src/molecules/Stat.tsx"
+      ]
+    },
+    "/playground/table": {
+      "status": "mod",
+      "files": [
+        "docs/components/table.md",
+        "docs/en/components/table.md",
+        "workspace/app/src/playground/registry/entries/table.tsx",
+        "workspace/packages/paper-ui/src/components/Table.tsx",
+        "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
       ]
     },
     "/playground/tabs": {
@@ -97,6 +475,12 @@
         "workspace/app/src/playground/registry/entries/tabs.tsx",
         "workspace/packages/paper-ui/src/components/Tabs.css.ts",
         "workspace/packages/paper-ui/src/components/Tabs.tsx"
+      ]
+    },
+    "/playground/textarea": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/textarea.tsx"
       ]
     },
     "/playground/toolbar": {
@@ -113,216 +497,1104 @@
     "README.md",
     "workspace/app/scripts/docs/extract-snippets.mjs",
     "workspace/app/src/docs/DocsNav.tsx",
+    "workspace/app/src/docs/Prose.test.tsx",
+    "workspace/app/src/docs/Prose.tsx",
     "workspace/app/src/docs/docs.test.ts",
     "workspace/app/src/docs/generated/docs-map.ts",
+    "workspace/app/src/docs/generated/generated.test.ts",
     "workspace/app/src/docs/generated/inventory.ts",
     "workspace/app/src/docs/generated/notes.ts",
+    "workspace/app/src/docs/generated/typography.ts",
+    "workspace/app/src/docs/links.test.ts",
+    "workspace/app/src/docs/links.ts",
+    "workspace/app/src/docs/prose.css.ts",
     "workspace/app/src/pages/Changes.tsx",
+    "workspace/app/src/pages/Docs.test.tsx",
+    "workspace/app/src/pages/Docs.tsx",
+    "workspace/app/src/pages/Home.tsx",
+    "workspace/app/src/paperdown-markdown.test.ts",
+    "workspace/app/src/playground/Compare.tsx",
+    "workspace/app/src/playground/ControlRow.tsx",
+    "workspace/app/src/playground/Detail.tsx",
     "workspace/app/src/playground/PlaygroundNav.tsx",
+    "workspace/app/src/playground/PreviewToolbar.tsx",
+    "workspace/app/src/playground/detail.css.ts",
+    "workspace/app/src/playground/registry/code.ts",
     "workspace/app/src/playground/registry/demo.tsx",
     "workspace/app/src/playground/registry/entries/examples.css.ts",
+    "workspace/app/src/playground/registry/imports.test.tsx",
     "workspace/app/src/playground/registry/index.ts",
+    "workspace/app/src/playground/registry/jsx.test.tsx",
+    "workspace/app/src/playground/registry/jsx.ts",
+    "workspace/app/src/playground/registry/registry.test.tsx",
+    "workspace/app/src/playground/registry/urlState.test.ts",
+    "workspace/app/src/playground/urlState.ts",
     "workspace/app/src/routes.tsx",
     "workspace/app/src/site/ChangeBadge.tsx",
     "workspace/app/src/site/PageHeader.tsx",
+    "workspace/app/src/site/RouteError.tsx",
+    "workspace/app/src/site/SearchPalette.tsx",
     "workspace/app/src/site/SidebarNav.test.tsx",
     "workspace/app/src/site/SidebarNav.tsx",
     "workspace/app/src/site/SiteHeader.tsx",
+    "workspace/app/src/site/SiteLayout.tsx",
     "workspace/app/src/site/changes.test.ts",
     "workspace/app/src/site/changes.ts",
+    "workspace/app/src/site/search-index.test.ts",
+    "workspace/app/src/site/search-index.ts",
+    "workspace/app/src/site/search.css.ts",
+    "workspace/app/src/site/shell.css.ts",
     "workspace/app/src/site/site-core.ts",
     "workspace/app/src/site/site-map.test.ts",
     "workspace/app/src/site/site-map.ts",
+    "workspace/app/src/site/useCopy.test.tsx",
+    "workspace/app/src/site/useCopy.ts",
+    "workspace/demos/src/apps/admin/auth/LoginGate.tsx",
+    "workspace/demos/src/apps/classes/pages/Calendar.tsx",
+    "workspace/demos/src/apps/classes/pages/Rooms.tsx",
+    "workspace/demos/src/apps/classes/pages/admin/Overrides.tsx",
+    "workspace/demos/src/apps/classes/pages/admin/parts.tsx",
+    "workspace/demos/src/apps/classes/ui/parts.tsx",
+    "workspace/demos/src/apps/paperdown/lib/markdown.ts",
+    "workspace/demos/src/apps/paperdown/parts/Header.tsx",
+    "workspace/demos/src/apps/printer/pages/Heightmap.tsx",
+    "workspace/demos/src/apps/wiki/parts/Rows.tsx",
+    "workspace/demos/src/kit/Avatar.tsx",
+    "workspace/demos/vite.config.ts",
+    "workspace/eslint-rules/aria-boundary.test.js",
+    "workspace/eslint-rules/manifest.js",
+    "workspace/eslint-rules/paper.test.js",
+    "workspace/eslint-rules/source-isolation.js",
+    "workspace/eslint-rules/source-isolation.test.js",
+    "workspace/eslint.config.js",
     "workspace/fixtures/harness/src/case-names.ts",
+    "workspace/fixtures/harness/src/cases/dialog.tsx",
     "workspace/fixtures/harness/src/cases/exports.tsx",
     "workspace/fixtures/harness/src/cases/molecules.tsx",
+    "workspace/fixtures/harness/src/cases/molecules/description-list.tsx",
+    "workspace/fixtures/harness/src/cases/molecules/empty-state.tsx",
     "workspace/fixtures/harness/src/cases/molecules/notice.tsx",
+    "workspace/fixtures/harness/src/cases/molecules/page-header.tsx",
+    "workspace/fixtures/harness/src/cases/molecules/setting-row.tsx",
+    "workspace/fixtures/harness/src/cases/molecules/stat.tsx",
+    "workspace/fixtures/harness/src/cases/rtl.tsx",
+    "workspace/fixtures/harness/src/cases/table.tsx",
     "workspace/fixtures/harness/src/cases/tabs.tsx",
     "workspace/fixtures/harness/src/cases/toolbar.tsx",
     "workspace/fixtures/harness/src/main.tsx",
     "workspace/package.json",
     "workspace/packages/paper-ui/CHANGELOG.md",
     "workspace/packages/paper-ui/README.md",
+    "workspace/packages/paper-ui/api/size-budget.json",
     "workspace/packages/paper-ui/api/surface.json",
+    "workspace/packages/paper-ui/src/atoms/Field.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/Select.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/Slider.test.tsx",
+    "workspace/packages/paper-ui/src/atoms/input-parts.css.ts",
+    "workspace/packages/paper-ui/src/components/Calendar.test.tsx",
+    "workspace/packages/paper-ui/src/components/DatePicker.test.tsx",
+    "workspace/packages/paper-ui/src/components/DateRangePicker.test.tsx",
+    "workspace/packages/paper-ui/src/components/Dialog.test.tsx",
+    "workspace/packages/paper-ui/src/components/RangeCalendar.test.tsx",
+    "workspace/packages/paper-ui/src/components/Table.test.tsx",
     "workspace/packages/paper-ui/src/components/Tabs.test.tsx",
     "workspace/packages/paper-ui/src/components/Toolbar.test.tsx",
     "workspace/packages/paper-ui/src/index.ts",
+    "workspace/packages/paper-ui/src/internal/aria/i18n.tsx",
     "workspace/packages/paper-ui/src/internal/locale.test.ts",
+    "workspace/packages/paper-ui/src/internal/measure.ts",
     "workspace/packages/paper-ui/src/internal/messages.ts",
+    "workspace/packages/paper-ui/src/internal/rangeShare.test.ts",
+    "workspace/packages/paper-ui/src/internal/render-target.ts",
+    "workspace/packages/paper-ui/src/internal/useAriaDrop.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useAriaPress.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useFormReset.ts",
+    "workspace/packages/paper-ui/src/internal/useMediaQuery.test.tsx",
+    "workspace/packages/paper-ui/src/internal/useSlidingThumb.test.tsx",
     "workspace/packages/paper-ui/src/inventory.test.ts",
     "workspace/packages/paper-ui/src/inventory.ts",
+    "workspace/packages/paper-ui/src/molecules/DescriptionList.test.tsx",
+    "workspace/packages/paper-ui/src/molecules/EmptyState.test.tsx",
     "workspace/packages/paper-ui/src/molecules/Notice.test.tsx",
+    "workspace/packages/paper-ui/src/molecules/PageHeader.test.tsx",
+    "workspace/packages/paper-ui/src/molecules/SettingRow.test.tsx",
+    "workspace/packages/paper-ui/src/molecules/Stat.test.tsx",
     "workspace/packages/paper-ui/src/molecules/color-ownership.test.ts",
     "workspace/packages/paper-ui/src/molecules/orders.test.ts",
+    "workspace/packages/paper-ui/src/primitives/a11y.test.tsx",
+    "workspace/packages/paper-ui/src/primitives/drag/FileDrop.test.tsx",
     "workspace/packages/paper-ui/src/primitives/interaction.test.tsx",
+    "workspace/packages/paper-ui/src/theme/PaperProvider.tsx",
+    "workspace/packages/paper-ui/src/theme/provider.test.tsx",
+    "workspace/packages/paper-ui/src/theme/scope.test.tsx",
+    "workspace/packages/paper-ui/src/theme/store.test.ts",
+    "workspace/packages/paper-ui/src/theme/store.ts",
+    "workspace/packages/paper-ui/src/tokens/color.test.ts",
+    "workspace/packages/paper-ui/src/tokens/control-recipes.test.ts",
+    "workspace/packages/paper-ui/src/tokens/elevation-recipes.test.ts",
+    "workspace/packages/paper-ui/src/tokens/motion.test.ts",
+    "workspace/packages/paper-ui/src/tokens/overrides.test.ts",
+    "workspace/packages/paper-ui/src/tokens/overrides.ts",
     "workspace/packages/paper-ui/src/tokens/public.ts",
     "workspace/packages/paper-ui/src/tokens/vocabulary.test.ts",
     "workspace/packages/paper-ui/src/tokens/vocabulary.ts",
+    "workspace/packages/paper-ui/vite.config.ts",
     "workspace/playwright.config.ts",
+    "workspace/playwright.dist.config.ts",
     "workspace/scripts/changes-core.mjs",
     "workspace/scripts/changes-core.test.mjs",
     "workspace/scripts/changes-sync.hooks.mjs",
     "workspace/scripts/changes-sync.mjs",
     "workspace/scripts/check-contracts.mjs",
+    "workspace/scripts/check-contracts.test.mjs",
+    "workspace/scripts/pure-calls.mjs",
+    "workspace/scripts/pure-calls.test.mjs",
+    "workspace/scripts/smoke-dist.mjs",
+    "workspace/scripts/smoke-dist.test.mjs",
+    "workspace/tests/app/overview.spec.ts",
+    "workspace/tests/app/playground-controls.spec.ts",
+    "workspace/tests/app/playground-detail.spec.ts",
     "workspace/tests/app/playground.spec.ts",
+    "workspace/tests/app/search.spec.ts",
     "workspace/tests/app/shell.spec.ts",
+    "workspace/tests/app/sidebar-fold.spec.ts",
+    "workspace/tests/atoms/rtl.spec.ts",
+    "workspace/tests/components/calendar-rtl.spec.ts",
+    "workspace/tests/components/date-picker.spec.ts",
+    "workspace/tests/components/date-range-picker.spec.ts",
+    "workspace/tests/components/rtl.spec.ts",
+    "workspace/tests/components/table.spec.ts",
     "workspace/tests/components/tabs.spec.ts",
     "workspace/tests/components/toolbar.spec.ts",
     "workspace/tests/dist/consumer.spec.ts",
+    "workspace/tests/molecules/description-list.spec.ts",
+    "workspace/tests/molecules/empty-state.spec.ts",
     "workspace/tests/molecules/notice-forced-colors.spec.ts",
-    "workspace/tests/molecules/notice.spec.ts"
+    "workspace/tests/molecules/notice.spec.ts",
+    "workspace/tests/molecules/page-header.spec.ts",
+    "workspace/tests/molecules/setting-row.spec.ts",
+    "workspace/tests/molecules/stat.spec.ts",
+    "workspace/tests/primitives/interaction.spec.ts"
   ],
   "commits": [
     {
-      "hash": "677af15",
+      "hash": "9915f77d",
+      "subject": "docs: restore playground preview contracts"
+    },
+    {
+      "hash": "540309fb",
+      "subject": "Merge branch 'wp/fix-registry-entries-a' into dev/overnight"
+    },
+    {
+      "hash": "f564d16e",
+      "subject": "Merge branch 'wp/fix-playground-ui' into dev/overnight"
+    },
+    {
+      "hash": "4e1051bf",
+      "subject": "Merge branch 'wp/docs-system-pages' into dev/overnight"
+    },
+    {
+      "hash": "89c6b56f",
+      "subject": "Merge branch 'wp/playground-detail' into dev/overnight"
+    },
+    {
+      "hash": "f226b6d1",
+      "subject": "Merge branch 'wp/mol-setting-row' into dev/overnight"
+    },
+    {
+      "hash": "ebe19f50",
+      "subject": "Merge branch 'wp/mol-page-header' into dev/overnight"
+    },
+    {
+      "hash": "04c2543b",
+      "subject": "Merge branch 'wp/mol-description-list' into dev/overnight"
+    },
+    {
+      "hash": "f0d003eb",
+      "subject": "Merge branch 'wp/mol-stat' into dev/overnight"
+    },
+    {
+      "hash": "03c238cb",
+      "subject": "Merge branch 'wp/mol-empty-state' into dev/overnight"
+    },
+    {
+      "hash": "842fc118",
+      "subject": "Merge branch 'wp/fix-theme' into dev/overnight"
+    },
+    {
+      "hash": "c0c5d8b6",
+      "subject": "Merge branch 'wp/fix-table' into dev/overnight"
+    },
+    {
+      "hash": "e77d07bb",
+      "subject": "Merge branch 'wp/fix-site-shell' into dev/overnight"
+    },
+    {
+      "hash": "9ad6c01e",
+      "subject": "Merge branch 'wp/fix-rtl-e2e' into dev/overnight"
+    },
+    {
+      "hash": "7e734d0c",
+      "subject": "Merge branch 'wp/fix-prim-select-focus' into dev/overnight"
+    },
+    {
+      "hash": "62941eca",
+      "subject": "Merge branch 'wp/fix-prim-float' into dev/overnight"
+    },
+    {
+      "hash": "fb68fd01",
+      "subject": "Merge branch 'wp/fix-prim-drag-press-field' into dev/overnight"
+    },
+    {
+      "hash": "1760a6c9",
+      "subject": "Merge branch 'wp/fix-internal-runtime' into dev/overnight"
+    },
+    {
+      "hash": "375d5c53",
+      "subject": "Merge branch 'wp/fix-docs-shape-motion-vocab' into dev/overnight"
+    },
+    {
+      "hash": "c779318f",
+      "subject": "Merge branch 'wp/fix-docs-color-type' into dev/overnight"
+    },
+    {
+      "hash": "d55ecea3",
+      "subject": "Merge branch 'wp/fix-dialog-docs' into dev/overnight"
+    },
+    {
+      "hash": "0233c379",
+      "subject": "Merge branch 'wp/fix-calendar-pickers' into dev/overnight"
+    },
+    {
+      "hash": "84226c7b",
+      "subject": "Merge branch 'wp/fix-build-tooling' into dev/overnight"
+    },
+    {
+      "hash": "6cb1eb63",
+      "subject": "Merge branch 'wp/fix-atoms-inputs' into dev/overnight"
+    },
+    {
+      "hash": "27a36f7f",
+      "subject": "Merge branch 'wp/fix2-site-demos-markup' into dev/overnight"
+    },
+    {
+      "hash": "30397f6b",
+      "subject": "Merge branch 'wp/fix2-site-demos-forms' into dev/overnight"
+    },
+    {
+      "hash": "03cc5002",
+      "subject": "Merge branch 'wp/fix2-code-lint-rules' into dev/overnight"
+    },
+    {
+      "hash": "fbc92ab1",
+      "subject": "Merge branch 'wp/site-search' into dev/overnight"
+    },
+    {
+      "hash": "964d31ad",
+      "subject": "fix: tidy playground address, toolbar and pin"
+    },
+    {
+      "hash": "69f3cb9e",
+      "subject": "test: check rail border in both directions, fix slider title"
+    },
+    {
+      "hash": "67d80bcc",
+      "subject": "fix: keep Playground segment on font load, add 2px margin"
+    },
+    {
+      "hash": "168277b6",
+      "subject": "docs: drop hard count from components overview"
+    },
+    {
+      "hash": "2e0d7aef",
+      "subject": "fix: keep docs header on error, hide stale notice"
+    },
+    {
+      "hash": "d8f7ef4a",
+      "subject": "fix: remeasure docs scroll boxes on font load"
+    },
+    {
+      "hash": "29ef3727",
+      "subject": "docs: note range limits and direction reread"
+    },
+    {
+      "hash": "caa2f26d",
+      "subject": "fix: reread calendar direction on each render"
+    },
+    {
+      "hash": "91887d40",
+      "subject": "docs: document scratch flag and budget upkeep"
+    },
+    {
+      "hash": "889b41b8",
+      "subject": "chore: trim smoke-dist comments to the traps"
+    },
+    {
+      "hash": "8b4f01b8",
+      "subject": "refactor: move pure-call selection into a tested module"
+    },
+    {
+      "hash": "00f544ce",
+      "subject": "test: add rtl harness case and specs"
+    },
+    {
+      "hash": "e986331d",
+      "subject": "test: note shared stylesheets are out of scope and drop a no-op replace"
+    },
+    {
+      "hash": "27906e81",
+      "subject": "fix: keep code actions off the code on phones"
+    },
+    {
+      "hash": "e6d6a456",
+      "subject": "test: pin segment spill, board spread, labels"
+    },
+    {
+      "hash": "b2a58b4c",
+      "subject": "fix: re-measure Playground segment on resize"
+    },
+    {
+      "hash": "529df383",
+      "subject": "test: tighten DescriptionList ink and mono checks"
+    },
+    {
+      "hash": "b9ba4a84",
+      "subject": "docs: state which DescriptionList props each layout uses"
+    },
+    {
+      "hash": "fa7d3cbd",
+      "subject": "test: check EmptyState cell wraps in own box"
+    },
+    {
+      "hash": "09dd711f",
+      "subject": "test: check tertiary ink class on EmptyState"
+    },
+    {
+      "hash": "676c7f78",
+      "subject": "docs: trim EmptyState intro and a11y note"
+    },
+    {
+      "hash": "6eb42bed",
+      "subject": "docs: tighten theming framework recipe"
+    },
+    {
+      "hash": "df45c1c8",
+      "subject": "fix: tell the two disabled switches apart"
+    },
+    {
+      "hash": "65caab2e",
+      "subject": "test: cover registry controls added in audit"
+    },
+    {
+      "hash": "fe8a570d",
+      "subject": "fix: give draggable transfer mode real items"
+    },
+    {
+      "hash": "9a7b39d2",
+      "subject": "test: match date labels in both locales"
+    },
+    {
+      "hash": "cf04db3d",
+      "subject": "test: cover sidebar fold, hash and load errors"
+    },
+    {
+      "hash": "3d35ec68",
+      "subject": "test: tighten the one-part import budget"
+    },
+    {
+      "hash": "f64492d4",
+      "subject": "docs: reword SettingRow Notice pointer"
+    },
+    {
+      "hash": "5f97e650",
+      "subject": "test: pin SegmentControl aria-label in SettingRow"
+    },
+    {
+      "hash": "60ba6e7a",
+      "subject": "feat: pin and compare playground previews"
+    },
+    {
+      "hash": "6ca49589",
+      "subject": "fix: keep description out of the SettingRow sheet"
+    },
+    {
+      "hash": "e7aee415",
+      "subject": "docs: tidy PageHeader changelog spacing"
+    },
+    {
+      "hash": "3869ca93",
+      "subject": "fix: use strips in PageHeader sheet"
+    },
+    {
+      "hash": "88ba1f5e",
+      "subject": "fix: align wrapped PageHeader actions at start"
+    },
+    {
+      "hash": "070a727b",
+      "subject": "chore: drop generated changes.json from branch"
+    },
+    {
+      "hash": "0038cff9",
+      "subject": "test: name days by month in rtl spec"
+    },
+    {
+      "hash": "39fb3987",
+      "subject": "test: ignore change badges in sidebar names"
+    },
+    {
+      "hash": "079799e0",
+      "subject": "docs: reword EmptyState title note"
+    },
+    {
+      "hash": "e331eee5",
+      "subject": "fix: reset and announce the home copy button"
+    },
+    {
+      "hash": "f434992c",
+      "subject": "fix: keep docs on language switch, report load errors"
+    },
+    {
+      "hash": "eb6c8ab3",
+      "subject": "fix: make overflowing docs blocks keyboard scrollable"
+    },
+    {
+      "hash": "4ccbd0a2",
+      "subject": "fix: survive a malformed docs hash"
+    },
+    {
+      "hash": "bde47f09",
+      "subject": "fix: key sidebar fold state by stable ids"
+    },
+    {
+      "hash": "dbf940bb",
+      "subject": "feat: add preview environment toolbar"
+    },
+    {
+      "hash": "813200e7",
+      "subject": "feat: copy playground code with imports"
+    },
+    {
+      "hash": "ce6a65f4",
+      "subject": "feat: add dir, mode and role controls"
+    },
+    {
+      "hash": "5b635030",
+      "subject": "feat: keep playground state in the address"
+    },
+    {
+      "hash": "7c72645a",
+      "subject": "test: note pipe limit in table cell count"
+    },
+    {
+      "hash": "8c8d1849",
+      "subject": "test: check stat label contrast on its own face"
+    },
+    {
+      "hash": "0ce6d602",
+      "subject": "fix: treat empty stat note as missing for tone"
+    },
+    {
+      "hash": "1045923c",
+      "subject": "docs: say stat group children sit directly under it"
+    },
+    {
+      "hash": "d489c6a8",
+      "subject": "docs: drop contract markers from stat english twin"
+    },
+    {
+      "hash": "dcb0dde8",
+      "subject": "feat: add as to icon button, unset selected"
+    },
+    {
+      "hash": "4bda7a99",
+      "subject": "fix: sample a button, not a span, in link entry"
+    },
+    {
+      "hash": "52558bc9",
+      "subject": "feat: let icon entry omit its label"
+    },
+    {
+      "hash": "39c9b32d",
+      "subject": "feat: add indeterminate and range controls"
+    },
+    {
+      "hash": "7f65def0",
+      "subject": "feat: add gap, rows and autoFlow to grid entry"
+    },
+    {
+      "hash": "69dbf165",
+      "subject": "docs: note the consumer list and override errors"
+    },
+    {
+      "hash": "89c8e103",
+      "subject": "test: cover control and elevation recipes"
+    },
+    {
+      "hash": "178ea3f8",
+      "subject": "feat: add shape control to textarea entry"
+    },
+    {
+      "hash": "fa69573d",
+      "subject": "docs: say a mounted Provider ignores config changes"
+    },
+    {
+      "hash": "bfe2891b",
+      "subject": "fix: keep theme conflict error across re-renders"
+    },
+    {
+      "hash": "1abf15cc",
+      "subject": "fix: label date entries per locale"
+    },
+    {
+      "hash": "817e158a",
+      "subject": "docs: name both props that block alertdialog dismissal"
+    },
+    {
+      "hash": "1a878f90",
+      "subject": "test: hold dist css and one-part import to budgets"
+    },
+    {
+      "hash": "104ccd20",
+      "subject": "perf: mark module-level calls pure for tree-shaking"
+    },
+    {
+      "hash": "6e5ee266",
+      "subject": "docs: correct table and date picker blurbs"
+    },
+    {
+      "hash": "fc78af84",
+      "subject": "fix: tell a wrong override value from a wrong path"
+    },
+    {
+      "hash": "21fa0362",
+      "subject": "docs: add accessibility page"
+    },
+    {
+      "hash": "f68d750f",
+      "subject": "docs: add theming recipes and troubleshooting"
+    },
+    {
+      "hash": "1d70e2ce",
+      "subject": "fix: name Overview controls, stop link demo nav"
+    },
+    {
+      "hash": "10b132e5",
+      "subject": "fix: narrow the DescriptionList stage to fit its sheet"
+    },
+    {
+      "hash": "24edafb0",
+      "subject": "docs: complete the vocabulary table and test it"
+    },
+    {
+      "hash": "faf872ad",
+      "subject": "docs: fix English badge preset row"
+    },
+    {
+      "hash": "0a025256",
+      "subject": "docs: add new motion consumers to the English table"
+    },
+    {
+      "hash": "eecee12d",
+      "subject": "test: add EmptyState e2e spec"
+    },
+    {
+      "hash": "a132aa69",
+      "subject": "fix: list every motion consumer and test both ways"
+    },
+    {
+      "hash": "4053b009",
+      "subject": "feat: add EmptyState playground and harness case"
+    },
+    {
+      "hash": "9276c490",
+      "subject": "docs: add EmptyState page"
+    },
+    {
+      "hash": "f30a4cb4",
+      "subject": "feat: add EmptyState molecule"
+    },
+    {
+      "hash": "fbacc534",
+      "subject": "docs: add label control contract and fix rule comment"
+    },
+    {
+      "hash": "0aeb0ced",
+      "subject": "docs: correct color contrast and role-path text"
+    },
+    {
+      "hash": "a1e00f45",
+      "subject": "fix: align typography preset docs and badge row"
+    },
+    {
+      "hash": "0b8f4d1e",
+      "subject": "docs: say alertdialog keeps outside-press dismissal"
+    },
+    {
+      "hash": "8e2419f2",
+      "subject": "fix: pass registry checks for PageHeader entry"
+    },
+    {
+      "hash": "526ff383",
+      "subject": "test: reach the Field input by its role"
+    },
+    {
+      "hash": "5d285ba4",
+      "subject": "docs: pin picker value and rtl contracts"
+    },
+    {
+      "hash": "d02f275f",
+      "subject": "refactor: share select and picker frame styles"
+    },
+    {
+      "hash": "124afa1f",
+      "subject": "fix: follow dir ancestor in calendar"
+    },
+    {
+      "hash": "efbe6e40",
+      "subject": "fix: read picker values as calendar does"
+    },
+    {
+      "hash": "1dc332b1",
+      "subject": "test: label wraps Slider and Progress"
+    },
+    {
+      "hash": "dc403250",
+      "subject": "fix: guard the aria boundary in source-isolation"
+    },
+    {
+      "hash": "8879c399",
+      "subject": "fix: lint demos with the source isolation rule"
+    },
+    {
+      "hash": "fe9764e1",
+      "subject": "fix: name the table box only while a region"
+    },
+    {
+      "hash": "ec9205d0",
+      "subject": "fix: follow focus while a controlled group is empty"
+    },
+    {
+      "hash": "be656067",
+      "subject": "fix: use hairline variant in PageHeader examples"
+    },
+    {
+      "hash": "6202e820",
+      "subject": "chore: record PageHeader in api and readmes"
+    },
+    {
+      "hash": "e5b0c8f1",
+      "subject": "fix: drop redundant list role"
+    },
+    {
+      "hash": "cd4a919b",
+      "subject": "docs: tighten the Escape sentence and name check"
+    },
+    {
+      "hash": "9ba0405c",
+      "subject": "test: cover the theme scope hooks"
+    },
+    {
+      "hash": "20e38d7d",
+      "subject": "fix: let a replaced PaperProvider take its config"
+    },
+    {
+      "hash": "dafcd56a",
+      "subject": "test: give slow docs and sheet checks 60 s"
+    },
+    {
+      "hash": "87d764ac",
+      "subject": "test: fail on a committed .only"
+    },
+    {
+      "hash": "fe551f53",
+      "subject": "fix: remove smoke:dist scratch when it fails"
+    },
+    {
+      "hash": "58652a15",
+      "subject": "test: drop unread SettingRow test ids"
+    },
+    {
+      "hash": "ce3e70d5",
+      "subject": "test: cover Meta+K, composing Enter, blocked storage"
+    },
+    {
+      "hash": "0db95585",
+      "subject": "fix: give header search its own narrow cell"
+    },
+    {
+      "hash": "1e75a590",
+      "subject": "fix: ignore composing keys and match K by code"
+    },
+    {
+      "hash": "8f91c768",
+      "subject": "test: add SettingRow playground, harness and e2e"
+    },
+    {
+      "hash": "06bb8e5a",
+      "subject": "docs: add SettingRow page"
+    },
+    {
+      "hash": "53e44c24",
+      "subject": "feat: add SettingRow molecule"
+    },
+    {
+      "hash": "e4dd9d37",
+      "subject": "docs: tighten Space comment and FileTrigger changelog"
+    },
+    {
+      "hash": "14fd283c",
+      "subject": "test: assert FileTrigger chooser on Space key up"
+    },
+    {
+      "hash": "b221960b",
+      "subject": "chore: record DescriptionList in the API and docs map"
+    },
+    {
+      "hash": "725c61f6",
+      "subject": "test: add Stat playground entry, case and spec"
+    },
+    {
+      "hash": "1c483c56",
+      "subject": "docs: add Stat page and table row"
+    },
+    {
+      "hash": "a1f883bf",
+      "subject": "feat: add Stat molecule"
+    },
+    {
+      "hash": "1ee84f74",
+      "subject": "docs: add PageHeader changelog entry"
+    },
+    {
+      "hash": "76a1053c",
+      "subject": "test: add PageHeader harness case and e2e spec"
+    },
+    {
+      "hash": "b2e41391",
+      "subject": "feat: add PageHeader playground entry"
+    },
+    {
+      "hash": "a992c445",
+      "subject": "docs: add PageHeader page in ko and en"
+    },
+    {
+      "hash": "ca8df891",
+      "subject": "feat: add PageHeader molecule"
+    },
+    {
+      "hash": "34111a3d",
+      "subject": "fix: drop unread test ids from the harness"
+    },
+    {
+      "hash": "1f6ce0ff",
+      "subject": "fix: log wrapped option error once per component"
+    },
+    {
+      "hash": "881a4f80",
+      "subject": "fix: wire overrides date error to its field"
+    },
+    {
+      "hash": "71939c17",
+      "subject": "fix: give classes notice a live role"
+    },
+    {
+      "hash": "c6b8414f",
+      "subject": "fix: give height map table cell roles"
+    },
+    {
+      "hash": "d6eeb6d2",
+      "subject": "fix: announce admin login error and refocus field"
+    },
+    {
+      "hash": "89d242b9",
+      "subject": "test: drop unused table test id"
+    },
+    {
+      "hash": "8bdd5441",
+      "subject": "fix: type the dialog name warning test"
+    },
+    {
+      "hash": "db327285",
+      "subject": "feat: add DescriptionList playground and e2e"
+    },
+    {
+      "hash": "61544423",
+      "subject": "docs: add DescriptionList pages"
+    },
+    {
+      "hash": "0a71562f",
+      "subject": "test: cover DescriptionList contracts"
+    },
+    {
+      "hash": "17c43aba",
+      "subject": "feat: add DescriptionList molecule"
+    },
+    {
+      "hash": "50975ea0",
+      "subject": "test: cover internal media, press, drop, thumb"
+    },
+    {
+      "hash": "1c318b9a",
+      "subject": "refactor: extract FormFieldScope from FormField"
+    },
+    {
+      "hash": "f7bd7103",
+      "subject": "chore: regenerate records after merges"
+    },
+    {
+      "hash": "e04730bd",
+      "subject": "docs: cover nested popovers, Escape and dialog name"
+    },
+    {
+      "hash": "3d8b13c1",
+      "subject": "fix: keep popovers in a modal out of the inert"
+    },
+    {
+      "hash": "85feb32d",
+      "subject": "fix: refuse unsafe urls in paperdown links"
+    },
+    {
+      "hash": "2bbd3f17",
+      "subject": "fix: hide the avatar beside a printed name"
+    },
+    {
+      "hash": "e9ded88c",
+      "subject": "fix: drop empty label from dot badges"
+    },
+    {
+      "hash": "32268441",
+      "subject": "fix: keep wiki row dividers out of the list"
+    },
+    {
+      "hash": "677af159",
       "subject": "Merge branch 'wp/cmp-toolbar' into dev/overnight"
     },
     {
-      "hash": "001a820",
+      "hash": "001a8200",
       "subject": "Merge branch 'wp/cmp-tabs' into dev/overnight"
     },
     {
-      "hash": "58febca",
+      "hash": "58febcab",
       "subject": "Merge branch 'wp/molecules-layer' into dev/overnight"
     },
     {
-      "hash": "e525688",
+      "hash": "e525688a",
       "subject": "test: tighten Notice icon and action checks, add RTL"
     },
     {
-      "hash": "292b12d",
+      "hash": "292b12df",
       "subject": "test: forbid dynamic imports in molecules"
     },
     {
-      "hash": "d132eee",
+      "hash": "d132eeef",
       "subject": "fix: hide custom Notice icons and skip empty titles"
     },
     {
-      "hash": "a0c626d",
+      "hash": "a0c626de",
       "subject": "style: sort the lineFrame import"
     },
     {
-      "hash": "603723c",
+      "hash": "603723c2",
       "subject": "test: expect the Molecules sidebar heading"
     },
     {
-      "hash": "8f522af",
+      "hash": "8f522afc",
       "subject": "fix: contain the Notice tone word and shorten its sample"
     },
     {
-      "hash": "3914f3f",
+      "hash": "3914f3fb",
       "subject": "docs: record the molecules layer in 0.1.6"
     },
     {
-      "hash": "c03686b",
+      "hash": "c03686bf",
       "subject": "docs: add the Molecules layer and Notice pages"
     },
     {
-      "hash": "9371f47",
+      "hash": "9371f47d",
       "subject": "feat: add Molecules to the Playground and Notice entry"
     },
     {
-      "hash": "9c30262",
+      "hash": "9c302628",
       "subject": "test: add the molecules harness case and Notice specs"
     },
     {
-      "hash": "777647c",
+      "hash": "777647c7",
       "subject": "test: sort the vocabulary names"
     },
     {
-      "hash": "9cad60d",
+      "hash": "9cad60d2",
       "subject": "feat: add Notice molecule"
     },
     {
-      "hash": "0c17510",
+      "hash": "32c19dc6",
+      "subject": "docs: describe table scroll box and sort ink"
+    },
+    {
+      "hash": "720f3fde",
+      "subject": "fix: reach and name the table scroll box"
+    },
+    {
+      "hash": "713a4475",
+      "subject": "fix: ink the header of a sorted column without onSort"
+    },
+    {
+      "hash": "6d6a7900",
+      "subject": "fix: return 0 from rangeShare for NaN input"
+    },
+    {
+      "hash": "d78b7590",
+      "subject": "docs: add changelog bullets for drag and press"
+    },
+    {
+      "hash": "a09696de",
+      "subject": "test: pin Space and region behaviour"
+    },
+    {
+      "hash": "895e823a",
+      "subject": "docs: say FileTrigger takes name as plain attr"
+    },
+    {
+      "hash": "fcb4f55f",
+      "subject": "fix: drop empty description and error"
+    },
+    {
+      "hash": "f1d44536",
+      "subject": "fix: click on Space at key up for div targets"
+    },
+    {
+      "hash": "661668f8",
+      "subject": "fix: stop Escape and cancel on pointercancel"
+    },
+    {
+      "hash": "eff569d5",
+      "subject": "fix: make FileDrop a plain region"
+    },
+    {
+      "hash": "291a5c81",
+      "subject": "docs: describe select and focus fixes"
+    },
+    {
+      "hash": "94231076",
+      "subject": "fix: render a Tab stop before items register"
+    },
+    {
+      "hash": "f1582ad5",
+      "subject": "fix: keep controlled values not yet mounted"
+    },
+    {
+      "hash": "787933d5",
+      "subject": "docs: note input atom fixes in changelog"
+    },
+    {
+      "hash": "1b5bfff9",
+      "subject": "docs: update field, select, slider contracts"
+    },
+    {
+      "hash": "4fd6502a",
+      "subject": "fix: sync input atoms with reset, readOnly, options"
+    },
+    {
+      "hash": "0c175103",
       "subject": "docs: describe tabs fallback tab stop"
     },
     {
-      "hash": "7dd93aa",
+      "hash": "7dd93aa5",
       "subject": "test: check tabs underline in rtl"
     },
     {
-      "hash": "3011cfb",
+      "hash": "2f911be0",
+      "subject": "docs: describe the search palette"
+    },
+    {
+      "hash": "bea7091b",
+      "subject": "feat: add search palette and header button"
+    },
+    {
+      "hash": "3011cfb6",
       "subject": "fix: let underline tabs span their row"
     },
     {
-      "hash": "223ef70",
+      "hash": "223ef707",
       "subject": "test: pin toolbar rtl, button look and bare item"
     },
     {
-      "hash": "4e5a50b",
+      "hash": "62177ac1",
+      "subject": "feat: add site search index and color role anchors"
+    },
+    {
+      "hash": "4e5a50bc",
       "subject": "fix: draw toolbar playground icons from the demo glyphs"
     },
     {
-      "hash": "a121d42",
+      "hash": "a121d427",
       "subject": "chore: record toolbar in the api surface"
     },
     {
-      "hash": "e00098c",
+      "hash": "e00098c6",
       "subject": "docs: add the toolbar page"
     },
     {
-      "hash": "abee9e9",
+      "hash": "abee9e96",
       "subject": "docs: add tabs page, entry and record"
     },
     {
-      "hash": "c7823b5",
+      "hash": "c7823b56",
       "subject": "test: cover toolbar in the harness and e2e"
     },
     {
-      "hash": "2ed28b9",
+      "hash": "2ed28b92",
       "subject": "test: add tabs harness case and spec"
     },
     {
-      "hash": "021e4b6",
+      "hash": "021e4b67",
       "subject": "feat: add toolbar component"
     },
     {
-      "hash": "6f612d7",
+      "hash": "6f612d77",
       "subject": "chore: refresh the changes since the checkpoint"
     },
     {
-      "hash": "f42efd4",
+      "hash": "f42efd41",
       "subject": "Merge branch 'wp/badges' into dev/overnight"
     },
     {
-      "hash": "70d9c28",
+      "hash": "70d9c282",
       "subject": "feat: add the molecules layer and its guards"
     },
     {
-      "hash": "26877aa",
+      "hash": "26877aab",
       "subject": "feat: add tabs component"
     },
     {
-      "hash": "ce5c901",
+      "hash": "ce5c901e",
       "subject": "feat: add molecule messages and formatMessage"
     },
     {
-      "hash": "9d0910a",
+      "hash": "9d0910a9",
       "subject": "feat: add the molecule vocabularies"
     },
     {
-      "hash": "48c6d9b",
+      "hash": "48c6d9bc",
       "subject": "fix: guard old Node and test folded count"
     },
     {
-      "hash": "a83dcc0",
+      "hash": "a83dcc09",
       "subject": "chore: add generated changes data"
     },
     {
-      "hash": "a2884d3",
+      "hash": "a2884d33",
       "subject": "docs: describe badges and the Changes page"
     },
     {
-      "hash": "33618f7",
+      "hash": "33618f74",
       "subject": "feat: add the Changes page and header link"
     },
     {
-      "hash": "20a5f76",
+      "hash": "20a5f769",
       "subject": "feat: show MOD and NEW badges in the sidebars"
     },
     {
-      "hash": "5f083ce",
+      "hash": "5f083cea",
       "subject": "feat: add changes generator against the checkpoint"
     }
   ]
