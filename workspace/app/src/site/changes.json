@@ -1179,6 +1179,26 @@
   ],
   "commits": [
     {
+      "hash": "01a7fc2a",
+      "subject": "test: reach the table scroll box with the helper"
+    },
+    {
+      "hash": "7db691d7",
+      "subject": "docs: settle the last cross-check contradictions"
+    },
+    {
+      "hash": "845b8184",
+      "subject": "test: find closed drawers and badged links"
+    },
+    {
+      "hash": "e9de360e",
+      "subject": "fix: list visibility among the state transitions"
+    },
+    {
+      "hash": "cd1fec06",
+      "subject": "chore: regenerate records after merges"
+    },
+    {
       "hash": "1e9c990c",
       "subject": "Merge branch 'wp/fix-crosscheck-polish' into dev/overnight"
     },

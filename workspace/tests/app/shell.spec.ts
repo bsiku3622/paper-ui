@@ -13,8 +13,8 @@ const SUFFIX = " — paper-ui";
 
 const main = (page: Page) => page.getByRole("main");
 const header = (page: Page) => page.getByRole("banner");
-const docsNav = (page: Page) => page.getByRole("navigation", { name: "문서 목차" });
-const playgroundNav = (page: Page) => page.getByRole("navigation", { name: "플레이그라운드 목차" });
+const docsNav = (page: Page) => page.getByRole("navigation", { name: "문서 목차", includeHidden: true });
+const playgroundNav = (page: Page) => page.getByRole("navigation", { name: "플레이그라운드 목차", includeHidden: true });
 const toggle = (page: Page) => page.getByRole("button", { name: /테마로 전환/ });
 
 const contentWidth = (locator: Locator) =>
@@ -316,14 +316,14 @@ test("at 390 the header is static and the sidebars are closed drawers that a men
     const menu = page.locator(`button[aria-controls="${await list.getAttribute("id")}"]`);
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(list).toHaveAttribute("inert", "");
-    await expect(list.getByRole("link", { name: link, exact: true })).not.toBeInViewport();
+    await expect(list.getByRole("link", { name: new RegExp(`^${link}(\\s|$)`), includeHidden: true })).not.toBeInViewport();
     await menu.click();
     await expect(menu).toHaveAttribute("aria-expanded", "true");
     await expect(menu).toHaveAttribute("aria-label", "목차 닫기");
-    await expect(list.getByRole("link", { name: link, exact: true })).toBeInViewport();
-    await list.getByRole("link", { name: link, exact: true }).click();
+    await expect(list.getByRole("link", { name: new RegExp(`^${link}(\\s|$)`), includeHidden: true })).toBeInViewport();
+    await list.getByRole("link", { name: new RegExp(`^${link}(\\s|$)`), includeHidden: true }).click();
     await expect(list).toHaveAttribute("inert", "");
-    await expect(list.getByRole("link", { name: link, exact: true })).not.toBeInViewport();
+    await expect(list.getByRole("link", { name: new RegExp(`^${link}(\\s|$)`), includeHidden: true })).not.toBeInViewport();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
   }
 });

@@ -23,9 +23,9 @@
 | RovingFocus | Tab · 방향키 · Home End | 그룹에 Tab 정지가 하나이고 방향키가 실제 포커스를 옮기며, Home · End는 첫 · 마지막 활성 항목으로 갑니다. Tab은 그룹을 떠납니다 | [Focus](../primitives/focus.md#그룹-focus-탐색) |
 | Tabs | ← → · Home End · Enter Space | 줄은 Tab 정지가 하나입니다. 화살표가 이전 · 다음 탭으로, Home · End가 처음 · 마지막 탭으로 포커스를 옮기고 `disabled` 탭은 건너뜁니다. 자동 활성화에서는 포커스가 닿는 순간 선택되고, `manual`에서는 Enter · Space가 선택합니다 | [Tabs](../components/tabs.md#키보드) · [선택](../components/tabs.md#선택) |
 | Toolbar | Tab · 방향키 · Home End | 줄은 Tab 정지가 하나입니다. 가로일 때 왼쪽 · 오른쪽, 세로일 때 위 · 아래 방향키가 포커스를 옮기고 Home · End는 처음과 끝으로 갑니다. 끝에서 돌지 않고 멈추며 비활성 버튼은 건너뜁니다 | [Toolbar](../components/toolbar.md#탐색) |
-| Calendar | 방향키 · PageUp PageDown · Home End · Enter Space | 날 하나만 탭 정지입니다. 방향키가 하루 · 한 주씩, PageUp · PageDown이 한 달씩, Home · End가 그 달의 첫날과 끝날로 옮기고 Enter · Space가 고릅니다 | [Calendar](../components/date-picker.md#키보드와-locale) |
+| Calendar | 방향키 · PageUp PageDown · Home End · Enter Space | 날 하나만 탭 정지입니다. 방향키가 하루 · 한 주씩, PageUp · PageDown이 한 달씩(Shift를 더하면 한 해씩), Home · End가 그 달의 첫날과 끝날로 옮기고 Enter · Space가 고릅니다 | [Calendar](../components/date-picker.md#키보드와-locale) |
 | DatePicker · DateRangePicker | Escape | 값을 바꾸지 않고 팝업을 닫습니다. 날을 고르면 팝업이 닫히고 포커스가 단추로 돌아옵니다 | [DatePicker](../components/date-picker.md#datepicker) · [기간](../components/date-picker.md#기간) |
-| Table(옆으로 넘칠 때) | 방향키 | 표가 상자보다 넓을 때만 스크롤 상자가 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다 | [Table](../components/table.md#줄임과-좁은-화면) |
+| Table(넘칠 때) | 방향키 | 표가 상자보다 넓거나 `maxHeight`보다 길 때만 스크롤 상자가 탭 정지가 되어 방향키로 움직입니다. 넘치지 않으면 탭 정지가 아닙니다 | [Table](../components/table.md#줄임과-좁은-화면) |
 | Pager | Tab · Enter Space | 컨트롤을 Tab으로 차례로 지나고 Enter(링크는 Enter, 버튼은 Enter · Space)로 누릅니다. 방향키로 움직이는 줄이 아니라 평범한 탭 순서이고, `disabled`인 끝은 순서에서 빠집니다 | [Pager](../molecules/pager.md#접근성) |
 | Toast | Escape · Tab | 포커스가 알림 안에 있을 때 Escape는 그 알림을 닫고 다른 키는 닫지 않습니다. 닫기 버튼과 `action` 버튼은 일반 Tab 순서에 들지만 줄이 문서 맨 끝에 있어 Tab을 여러 번 눌러야 닿습니다. 알림이 닫히면 포커스는 그 알림으로 오기 전의 요소가 돌려받습니다 | [Toast](../components/toast.md#멈춤과-닫기) |
 | ConfirmDialog | Enter Space · Escape | 처음 포커스는 `default`에서 확인 버튼에, `danger`에서 취소 버튼에 놓여 되돌릴 수 없는 일이 Enter 한 번으로 실행되지 않습니다. 두 버튼은 평범한 컨트롤이라 Enter · Space로 눌리고, 닫히면 포커스가 `trigger`로 돌아갑니다. 기다리는 중에는 Escape와 바깥 누르기로 닫히지 않습니다. 나머지 Escape와 포커스 가두기는 Dialog의 행이 말합니다 | [ConfirmDialog](../molecules/confirm-dialog.md#tone과-포커스) · [기다림](../molecules/confirm-dialog.md#기다림과-실패) |

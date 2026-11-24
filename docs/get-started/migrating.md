@@ -4,7 +4,7 @@
 
 ## 0.1.5에서 0.1.6으로
 
-0.1.6은 데이터 표 · 패널 · 대화상자 · 진행 막대 · 파일 부품 · `framed` variant와 Molecules 층을 더합니다. 0.1.5가 내놓은 이름은 하나도 없애거나 바꾸지 않았고, 이는 API 테스트가 0.1.5의 기록과 견주어 지킵니다. 그러므로 코드를 고치지 않아도 올릴 수 있습니다. 다만 선택된 컨트롤과 다크의 첫 면은 코드 변경 없이 모습이 달라지므로 아래 두 절을 먼저 읽어 주세요.
+0.1.6은 데이터 표 · 패널 · 대화상자 · 탭 · 도구 막대 · 알림(Toast) · 진행 막대 · 파일 부품 · `framed` variant와 Molecules 층을 더합니다. 0.1.5가 내놓은 이름은 하나도 없애거나 바꾸지 않았고, 이는 API 테스트가 0.1.5의 기록과 견주어 지킵니다. 그러므로 코드를 고치지 않아도 올릴 수 있습니다. 다만 선택된 컨트롤과 다크의 첫 면은 코드 변경 없이 모습이 달라지므로 아래 두 절을 먼저 읽어 주세요.
 
 ### 새로 생긴 이름
 
@@ -68,7 +68,7 @@ Molecules는 Atom과 Component 사이에 새로 생긴 실험 단계의 층입�
 
 ### 새 문구
 
-`close`("Close", "닫기")는 `Dialog`의 닫기 버튼 이름입니다. Molecules도 자기 문구를 말하므로 `PaperMessages`에 `noticeInfo` · `noticeSuccess` · `noticeWarning` · `noticeError` · `pagerLabel` · `pagerPrevious` · `pagerNext` · `pagerPage` · `avatarMore` · `confirmConfirm` · `confirmCancel` · `confirmFailed` · `toastRegion` · `toastDismiss`가 영어와 한국어로 더해졌습니다. `PaperProvider`의 `messages`가 키마다 덮어씁니다([테마와 언어](../primitives/README.md#테마와-언어)).
+`close`("Close", "닫기")는 `Dialog`의 닫기 버튼 이름입니다. Molecules와 Toast도 자기 문구를 말하므로 `PaperMessages`에 `noticeInfo` · `noticeSuccess` · `noticeWarning` · `noticeError` · `pagerLabel` · `pagerPrevious` · `pagerNext` · `pagerPage` · `avatarMore` · `confirmConfirm` · `confirmCancel` · `confirmFailed` · `toastRegion` · `toastDismiss`가 영어와 한국어로 더해졌습니다. `PaperProvider`의 `messages`가 키마다 덮어씁니다([테마와 언어](../primitives/README.md#테마와-언어)).
 
 ```tsx
 import type { ReactNode } from "react";

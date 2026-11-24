@@ -4,6 +4,7 @@ import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors"
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { TYPOGRAPHY_SOURCE } from "../../packages/paper-ui/src/tokens/typography";
 import { openHarness } from "../support/harness";
+import { reachByKeyboard } from "../support/keyboard";
 import { resolved, style } from "../support/style";
 
 const LIGHT = COLOR_VALUES_BY_MODE.light;
@@ -182,8 +183,7 @@ test("[components.table.overflow] draws Paper's focus ring on the scroll box for
   await box.click({ position: { x: 4, y: 4 } });
   await expect(box).toBeFocused();
   expect((await ring()).outlineStyle).toBe("none");
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
+  await reachByKeyboard(page, box);
   await expect(box).toBeFocused();
   await expect(box).toHaveAttribute("data-focus-visible", "true");
   expect(await ring()).toEqual({
@@ -198,8 +198,7 @@ test("[components.table.overflow] draws the scroll box's focus ring in Highlight
   await page.emulateMedia({ forcedColors: "active" });
   const box = page.getByTestId("overflow");
   await box.click({ position: { x: 4, y: 4 } });
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
+  await reachByKeyboard(page, box);
   await expect(box).toHaveAttribute("data-focus-visible", "true");
   const highlight = await resolved(page, "Highlight");
   await expect.poll(async () => (await style(box, "outlineStyle", "outlineColor"))).toEqual({ outlineStyle: "solid", outlineColor: highlight });

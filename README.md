@@ -55,7 +55,7 @@ Atoms are built on the Primitives and on shared recipes: each stands on the Prim
 
 The theme is one attribute, `<html data-pui-theme>`, and one store per document. `PaperProvider` keeps the user's choice under `storageKey` (`pui-theme` by default), `themeBootScript` from `@studio-baeks/paper-ui/theme-boot` applies it before the first paint, and a subtree takes its own mode through `<Surface theme="light | dark | inverse">`.
 
-Every Foundations system writes its numbers once, in its source, and exposes roles that select from it: [docs/foundations](docs/foundations/README.md). Product-specific compositions are owned by consuming applications. The package exposes three kinds of names: components and hooks (Primitives and Atoms), `tokens` with its role
+Every Foundations system writes its numbers once, in its source, and exposes roles that select from it: [docs/foundations](docs/foundations/README.md). Product-specific compositions are owned by consuming applications. The package exposes three kinds of names: components and hooks (Primitives, Atoms, Molecules and Components), `tokens` with its role
 rules, and the vocabulary, one constant and one type for each axis (`Accent`, `Variant`, `SurfaceFill`, `Space` …).
 `<Box as="…">` remains the typed route to semantic HTML when an application needs it.
 

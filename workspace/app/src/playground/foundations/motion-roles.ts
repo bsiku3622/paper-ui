@@ -20,7 +20,7 @@ export const roleNote = (role: MotionRole, locale: SiteLocale = "ko"): string =>
 export const TRANSITION_PROPERTIES = {
   press: ["transform"],
   hover: [STATE_TINT_PROPERTY, "border-color", "color"],
-  state: ["background-color", "color", "border-color", "box-shadow", "inset-inline-start", "transform", "width"],
+  state: ["background-color", "color", "border-color", "box-shadow", "inset-inline-start", "transform", "visibility", "width"],
 } as const satisfies Partial<Record<MotionRole, readonly string[]>>;
 
 export const LOOP_NOTES: Record<Loop, { note: Bilingual; usedBy: Bilingual }> = {

@@ -4,7 +4,7 @@ This page gathers, version by version, what changes in your code when you upgrad
 
 ## From 0.1.5 to 0.1.6
 
-0.1.6 adds the data table, the panel, the dialog, the progress bar, the file parts, the `framed` variant and the Molecules layer. It removes and renames no name that 0.1.5 exported, and the API test keeps that by comparing against the record of 0.1.5. So you can upgrade without editing code. A selected control and the first surface in dark mode do look different without any code change, though, so read the next two sections first.
+0.1.6 adds the data table, the panel, the dialog, tabs, the toolbar, the toast, the progress bar, the file parts, the `framed` variant and the Molecules layer. It removes and renames no name that 0.1.5 exported, and the API test keeps that by comparing against the record of 0.1.5. So you can upgrade without editing code. A selected control and the first surface in dark mode do look different without any code change, though, so read the next two sections first.
 
 ### New names
 
@@ -68,7 +68,7 @@ Other behavior that an app can notice has changed in the places below. The full 
 
 ### New wording
 
-`close` ("Close", "닫기") names the close button of a `Dialog`. The Molecules speak their own wording too, so `PaperMessages` gains `noticeInfo`, `noticeSuccess`, `noticeWarning`, `noticeError`, `pagerLabel`, `pagerPrevious`, `pagerNext`, `pagerPage`, `avatarMore`, `confirmConfirm`, `confirmCancel`, `confirmFailed`, `toastRegion` and `toastDismiss`, in English and Korean. `PaperProvider`'s `messages` overrides each key ([Theme and language](../primitives/README.md#theme-and-language)).
+`close` ("Close", "닫기") names the close button of a `Dialog`. The Molecules and Toast speak their own wording too, so `PaperMessages` gains `noticeInfo`, `noticeSuccess`, `noticeWarning`, `noticeError`, `pagerLabel`, `pagerPrevious`, `pagerNext`, `pagerPage`, `avatarMore`, `confirmConfirm`, `confirmCancel`, `confirmFailed`, `toastRegion` and `toastDismiss`, in English and Korean. `PaperProvider`'s `messages` overrides each key ([Theme and language](../primitives/README.md#theme-and-language)).
 
 ```tsx
 import type { ReactNode } from "react";
