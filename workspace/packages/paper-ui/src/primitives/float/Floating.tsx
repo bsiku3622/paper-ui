@@ -84,14 +84,14 @@ const TriggerImpl = forwardRef<HTMLElement, Omit<FloatingTriggerProps, "as" | "r
   };
   const bare = Tag === "button" ? { className: bareButton } : undefined;
   const target = targetProps(Tag, { disabled, type, href, activateOnKey: true, kind: "control" });
-  return <Tag {...mergeProps(bare, target, props)} ref={ref} aria-haspopup="dialog" aria-expanded={state.isOpen}
-    aria-controls={state.isOpen ? contentId : undefined} onClick={composeEventHandlers(onClick, toggle)} onKeyDown={composeEventHandlers(onKeyDown, target.onKeyDown)} />;
+  const popup = { "aria-haspopup": "dialog", "aria-expanded": state.isOpen, "aria-controls": state.isOpen ? contentId : undefined } as const;
+  return <Tag {...mergeProps(popup, bare, target, props)} ref={ref} onClick={composeEventHandlers(onClick, toggle)} onKeyDown={composeEventHandlers(onKeyDown, target.onKeyDown)} />;
 });
 const Trigger = registerPart(TriggerImpl) as PolymorphicComponent<FloatingButtonOwnProps, "button">;
 
 type FloatingCommonProps = {
   children: ReactNode | ((state: FloatingContentState) => ReactNode);
-  role?: "dialog" | "alertdialog" | "listbox";
+  role?: "dialog" | "alertdialog" | "listbox" | "menu";
   id?: never;
   dismissable?: boolean;
   keyboardDismissDisabled?: boolean;
@@ -199,11 +199,11 @@ function Shown({ rootRef, isExiting, forwardedRef, ...props }: ShownProps) {
   const [unanchored, setUnanchored] = useState(false);
   const [, place] = useReducer((count: number) => count + 1, 0);
   const reported = useRef(false);
-  const unnamed = useRef(false);
-  unnamed.current = role !== "listbox" && !attributes["aria-label"] && !attributes["aria-labelledby"];
+  const unnamed = useRef<string | null>(null);
+  unnamed.current = role !== "listbox" && !attributes["aria-label"] && !attributes["aria-labelledby"] ? (role === "menu" ? "menu" : "dialog") : null;
   useEffect(() => {
-    if (unnamed.current && process.env.NODE_ENV !== "production") {
-      console.error(paperError("A Floating dialog needs a name: give Floating.Content aria-label or aria-labelledby.").message);
+    if (unnamed.current !== null && process.env.NODE_ENV !== "production") {
+      console.error(paperError(`A Floating ${unnamed.current} needs a name: give Floating.Content aria-label or aria-labelledby.`).message);
     }
   }, []);
 

@@ -1153,6 +1153,31 @@ describe("floating options", () => {
     error.mockRestore();
   });
 
+  it("[primitives.floating.role] a menu takes focus like a dialog, names itself in the dev error, and a listbox does not take focus", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const view = render(<Floating defaultOpen><Floating.Trigger>Anchor</Floating.Trigger><Floating.Content role="menu" aria-label="Actions"><button>First</button></Floating.Content></Floating>);
+    expect(screen.getByRole("menu", { name: "Actions" })).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByText("First"));
+    expect(error).not.toHaveBeenCalled();
+    view.unmount();
+    render(<Floating defaultOpen><Floating.Trigger>Anchor</Floating.Trigger><Floating.Content role="menu"><button>First</button></Floating.Content></Floating>);
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(String(error.mock.calls[0]?.[0])).toContain("A Floating menu needs a name");
+    error.mockRestore();
+  });
+
+  it("[primitives.floating.trigger-aria] lets the caller's aria-haspopup, aria-expanded and aria-controls win over the Trigger's own", () => {
+    const { rerender } = render(<Floating defaultOpen><Floating.Trigger>Anchor</Floating.Trigger><Floating.Content aria-label="Panel">Body</Floating.Content></Floating>);
+    const anchor = () => screen.getByText("Anchor");
+    expect(anchor().getAttribute("aria-haspopup")).toBe("dialog");
+    expect(anchor().getAttribute("aria-expanded")).toBe("true");
+    expect(anchor().getAttribute("aria-controls")).toBe(screen.getByRole("dialog").id);
+    rerender(<Floating defaultOpen><Floating.Trigger aria-haspopup="menu" aria-expanded={false} aria-controls="elsewhere">Anchor</Floating.Trigger><Floating.Content aria-label="Panel">Body</Floating.Content></Floating>);
+    expect(anchor().getAttribute("aria-haspopup")).toBe("menu");
+    expect(anchor().getAttribute("aria-expanded")).toBe("false");
+    expect(anchor().getAttribute("aria-controls")).toBe("elsewhere");
+  });
+
   it("[primitives.floating.nesting] a popover opened inside a modal is the top layer React Aria keeps out of the inert, and a modal opened above it takes the mark away", () => {
     const TOP = "data-react-aria-top-layer";
     const topOf = (name: string) => {

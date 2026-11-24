@@ -34,6 +34,7 @@
 | 쪽으로 나눈 목록의 쪽 이동 | `Pager` | 쪽 수를 아는 목록에 씁니다. 번호는 자리 수가 정해진 창으로 보이고, 무한 스크롤이나 "더 보기"는 이 부품의 일이 아닙니다 | [Pager](../molecules/pager.md) |
 | 탭 줄과 아래 패널 | `Tabs` | 진짜 `tablist`입니다. 보기를 바꾸는 값이면 SegmentControl이고, 아래 내용 한 덩어리를 바꾸면 Tabs입니다 | [Tabs](../components/tabs.md) |
 | 같은 모양의 버튼 줄 | `Toolbar` | 버튼이 스무 개여도 Tab 정지는 하나이고 방향키로 움직입니다 | [Toolbar](../components/toolbar.md) |
+| 버튼 하나가 여는 행동 목록 | `Menu` | 방향키 · Home · End와 글자 입력으로 움직이고, 항목을 고르면 닫히며, 켜고 끄는 항목도 둘 수 있습니다 | [Menu](../components/menu.md) |
 | 화면 옆의 내비게이션 | `Sidebar` | 넓은 화면에서는 레일, 좁은 화면에서는 서랍입니다. 항목은 `Sidebar.Item as={Link}`로 라우터에 잇습니다 | [Components](../components/sidebar.md) |
 | 떠서 열리는 작은 패널 | `Floating` | 누르면 여는 popover와 modal입니다. 면 · 여백은 Content가 정합니다 | [Float](../primitives/float.md) |
 | 이동 | `Link` · `<Button as={Link}>` | 문장 안의 이동은 Link, 버튼 모양의 이동은 Button의 `as`로 태그 하나만 그립니다 | [Atoms](../atoms/README.md#as--같은-자리의-역할을-바꾸는-축) |

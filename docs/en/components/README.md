@@ -16,3 +16,4 @@ A Component is a finished part that ties Atoms and Primitives together to do one
 | Tabs | A real tablist that joins a row of tabs to the panels under it | [Tabs](tabs.md) |
 | Toolbar | A row of buttons in groups: one Tab stop, arrow-key movement, toggle buttons | [Toolbar](toolbar.md) |
 | Toast | A stack of notices at the bottom that go away by themselves, raised with `useToast()`: read aloud, paused while read, with an undo action | [Toast](toast.md) |
+| Menu | The list of actions that a button opens. Arrow keys, Home, End and typing move; toggle items, group headings and dividers | [Menu](menu.md) |

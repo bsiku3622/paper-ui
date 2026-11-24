@@ -34,6 +34,7 @@ A table to walk one line at a time. Every part is imported from `@studio-baeks/p
 | Moving between the pages of a paged list | `Pager` | For a list whose page count you know. The numbers show as a window with a fixed number of slots, and infinite scroll or a "load more" button is not this part's job | [Pager](../molecules/pager.md) |
 | A row of tabs with a panel below | `Tabs` | A real `tablist`. A value that changes the view is a SegmentControl; one block of content below is Tabs | [Tabs](../components/tabs.md) |
 | A row of buttons of one kind | `Toolbar` | Twenty buttons are still one Tab stop, moved with the arrow keys | [Toolbar](../components/toolbar.md) |
+| A list of actions that one button opens | `Menu` | It moves by the arrow keys, Home, End and typing, closes when an item is chosen, and can hold toggle items | [Menu](../components/menu.md) |
 | Navigation beside the screen | `Sidebar` | A rail on wide screens and a drawer on narrow ones. Join items to a router with `Sidebar.Item as={Link}` | [Components](../components/sidebar.md) |
 | A small panel that floats open | `Floating` | A popover and a modal opened by pressing. The Content decides face and padding | [Float](../primitives/float.md) |
 | Going somewhere | `Link` · `<Button as={Link}>` | A link in a sentence is Link; a link that looks like a button draws a single tag through Button's `as` | [Atoms](../atoms/README.md#as--the-axis-that-changes-the-role-in-the-same-place) |

@@ -20,6 +20,7 @@
 | `Tabs` · `TabsProps` · `TabsListProps` · `TabsTabProps` · `TabsPanelProps` · `TabsVariant` · `TabsActivation` | Component | 패널과 짝을 이루는 진짜 tablist입니다. `underline`과 `pill` 두 모습이 있습니다 | [Tabs](../components/tabs.md) |
 | `Toolbar` · `ToolbarProps` · `ToolbarGroupProps` · `ToolbarButtonProps` · `ToolbarDividerProps` | Component | `RovingFocus` 위에 서서 Tab 정지가 하나인 버튼 줄입니다 | [Toolbar](../components/toolbar.md) |
 | `Toast` · `useToast` · `ToastProps` · `ToastAction` · `ToastFunction` · `ToastOptions` · `ToastPlacement` | Component | 바닥에 쌓였다가 저절로 사라지는 알림입니다. `useToast()`가 알림을 띄우는 함수를 돌려줍니다 | [Toast](../components/toast.md) |
+| `Menu` · `MenuProps` · `MenuTriggerProps` · `MenuContentProps` · `MenuItemProps` · `MenuCheckItemProps` · `MenuHeadingProps` · `MenuDividerProps` | Component | 버튼이 여는 행동 목록입니다. 방향키 · Home · End · 글자 입력으로 움직이고 `role="menu"`입니다. 여는 버튼은 `<Button as={Menu.Trigger}>`로 만듭니다 | [Menu](../components/menu.md) |
 | `Progress` · `ProgressProps` | Atom | 네이티브 `<progress>`로 그린 진행 막대입니다. `value`가 없으면 맥동하는 미정 진행입니다 | [Progress](../atoms/README.md#progress) |
 | `PROGRESS_VARIANTS` · `ProgressVariant` | Foundations | 진행 막대의 두 모습(`track` · `line`) 어휘입니다 | [Progress](../atoms/README.md#progress) |
 | `FileTrigger` · `FileTriggerProps` | Primitive | 누르면 파일 선택창을 여는 부품입니다. `onFiles`가 `File` 배열을 받습니다 | [Press](../primitives/press.md#filetrigger) |

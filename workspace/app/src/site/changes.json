@@ -46,6 +46,13 @@
         "docs/en/components/dialog.md"
       ]
     },
+    "/docs/components/menu": {
+      "status": "new",
+      "files": [
+        "docs/components/menu.md",
+        "docs/en/components/menu.md"
+      ]
+    },
     "/docs/components/panel": {
       "status": "mod",
       "files": [
@@ -623,6 +630,16 @@
         "docs/primitives/a11y.md"
       ]
     },
+    "/playground/menu": {
+      "status": "new",
+      "files": [
+        "docs/components/menu.md",
+        "docs/en/components/menu.md",
+        "workspace/app/src/playground/registry/entries/menu.tsx",
+        "workspace/packages/paper-ui/src/components/Menu.css.ts",
+        "workspace/packages/paper-ui/src/components/Menu.tsx"
+      ]
+    },
     "/playground/notice": {
       "status": "new",
       "files": [
@@ -1050,6 +1067,7 @@
     "workspace/fixtures/harness/src/cases/dialog.tsx",
     "workspace/fixtures/harness/src/cases/exports.tsx",
     "workspace/fixtures/harness/src/cases/forced.tsx",
+    "workspace/fixtures/harness/src/cases/menu.tsx",
     "workspace/fixtures/harness/src/cases/molecules.tsx",
     "workspace/fixtures/harness/src/cases/molecules/avatar.tsx",
     "workspace/fixtures/harness/src/cases/molecules/confirm-dialog.tsx",
@@ -1097,6 +1115,7 @@
     "workspace/packages/paper-ui/src/components/DatePicker.test.tsx",
     "workspace/packages/paper-ui/src/components/DateRangePicker.test.tsx",
     "workspace/packages/paper-ui/src/components/Dialog.test.tsx",
+    "workspace/packages/paper-ui/src/components/Menu.test.tsx",
     "workspace/packages/paper-ui/src/components/Panel.test.tsx",
     "workspace/packages/paper-ui/src/components/RangeCalendar.test.tsx",
     "workspace/packages/paper-ui/src/components/Sidebar.test.tsx",
@@ -1212,6 +1231,7 @@
     "workspace/tests/components/date-range-picker.spec.ts",
     "workspace/tests/components/dialog.spec.ts",
     "workspace/tests/components/forced-colors.spec.ts",
+    "workspace/tests/components/menu.spec.ts",
     "workspace/tests/components/panel.spec.ts",
     "workspace/tests/components/rtl.spec.ts",
     "workspace/tests/components/sidebar.spec.ts",
@@ -1249,6 +1269,14 @@
   ],
   "commits": [
     {
+      "hash": "5174dcb4",
+      "subject": "Merge branch 'wp/rec-cmp-menu' into dev/overnight"
+    },
+    {
+      "hash": "e7cfc9fe",
+      "subject": "chore: refresh the change data"
+    },
+    {
       "hash": "bfc2ea05",
       "subject": "Merge branch 'wp/rec-table-scroll' into dev/overnight"
     },
@@ -1271,6 +1299,26 @@
     {
       "hash": "42321aed",
       "subject": "Merge branch 'wp/rec-atoms-controls' into dev/overnight"
+    },
+    {
+      "hash": "312580d1",
+      "subject": "docs: note menu keys in floating sample"
+    },
+    {
+      "hash": "b0ac9af3",
+      "subject": "docs: fix menu heading sentence and float space"
+    },
+    {
+      "hash": "b9723ed4",
+      "subject": "fix: use secondary ink for menu hint"
+    },
+    {
+      "hash": "62a3d56c",
+      "subject": "test: cover menu option-tab keydown"
+    },
+    {
+      "hash": "b67d1f42",
+      "subject": "test: cover menu trigger toggle and strict tab"
     },
     {
       "hash": "cf07ec28",
@@ -1309,6 +1357,14 @@
       "subject": "fix: close the drawer when the window passes md"
     },
     {
+      "hash": "d368b191",
+      "subject": "docs: list menu in the choosing and migrating pages"
+    },
+    {
+      "hash": "24bf8a13",
+      "subject": "fix: align menu rows and heading"
+    },
+    {
       "hash": "d97b837d",
       "subject": "docs: align composed handler text and warn on inner rtl locale"
     },
@@ -1319,6 +1375,10 @@
     {
       "hash": "77e62b4e",
       "subject": "test: keep scroll tab stop checks on webkit"
+    },
+    {
+      "hash": "1b519a2f",
+      "subject": "fix: close menu on option tab in webkit"
     },
     {
       "hash": "1452df33",
@@ -1339,6 +1399,10 @@
     {
       "hash": "900a916b",
       "subject": "fix: leave dialog closeLabel control empty"
+    },
+    {
+      "hash": "eb68bf00",
+      "subject": "fix: settle menu playground entry and engines"
     },
     {
       "hash": "9da0f7a5",
@@ -1389,6 +1453,10 @@
       "subject": "docs: note the weak dark selected face"
     },
     {
+      "hash": "cabe65b5",
+      "subject": "fix: type menu content and floating role entry"
+    },
+    {
       "hash": "59e61572",
       "subject": "docs: mark the calendar pick context as internal"
     },
@@ -1407,6 +1475,18 @@
     {
       "hash": "2e94e2cc",
       "subject": "docs: state lineRule as the public line, scope raw-color"
+    },
+    {
+      "hash": "84d1775d",
+      "subject": "test: add menu harness case and spec"
+    },
+    {
+      "hash": "6ae7533d",
+      "subject": "docs: add menu docs, entry and floating notes"
+    },
+    {
+      "hash": "c4da6f91",
+      "subject": "feat: add menu component"
     },
     {
       "hash": "23c5ac9d",
@@ -1523,6 +1603,10 @@
     {
       "hash": "bbb35116",
       "subject": "feat: inert page and fading scrim for drawer"
+    },
+    {
+      "hash": "1036a3fd",
+      "subject": "feat: add menu role and caller aria to Floating"
     },
     {
       "hash": "f206021c",

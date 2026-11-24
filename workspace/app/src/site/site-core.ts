@@ -27,7 +27,7 @@ export const DOC_GROUPS: readonly DocGroup[] = [
     "avatar",
     "confirm-dialog",
   ] },
-  { id: "components", label: "Components", ko: "Components", docs: ["README", "sidebar", "date-picker", "table", "panel", "dialog", "tabs", "toolbar", "toast"] },
+  { id: "components", label: "Components", ko: "Components", docs: ["README", "sidebar", "date-picker", "table", "panel", "dialog", "tabs", "toolbar", "toast", "menu"] },
   { id: "project", label: "Project", ko: "프로젝트", docs: ["site-contracts"] },
 ];
 

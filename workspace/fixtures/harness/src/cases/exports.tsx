@@ -1,6 +1,6 @@
 import {
   Badge, Box, Button, Calendar, FileTrigger, DateRangePicker, RangeCalendar, Checkbox, Control, DatePicker, Divider, Draggable, Droppable, Field, FileDrop, Floating, FocusScope, FormField, Grid, Icon, IconButton, INVENTORY, PRIMITIVE_GROUPS, PRIMITIVE_ORDERS, Inline, Label, Link, Marker, LiveRegion, Paint, PaperProvider, Portal, Pressable,
-  Progress, Radio, RovingFocus, Scroll, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Tabs, Toolbar, Toast, Text, Textarea, VisuallyHidden,
+  Progress, Radio, RovingFocus, Scroll, SegmentControl, Sidebar, Select, Selectable, SelectableGroup, Slider, Spinner, Stack, Surface, Switch, Table, Panel, Dialog, Tabs, Toolbar, Toast, Menu, Text, Textarea, VisuallyHidden,
   announce, clearAnnouncements, composeEventHandlers, controlClass, elevation, loop, mergeProps, mergeRefs, paintClass, presence, reveal, revealAfter, surfaceClass,
   useDraggable, useDroppable, useFloating, useFloatingContext, useFocusRing, useFocusWithin, useFormField, useFormFieldControl, useOverflowing, usePressable, useResolvedTheme, useRovingFocusItem, useSelectable, useSelectableGroup, useTheme, useToast,
 } from "@studio-baeks/paper-ui";
@@ -81,6 +81,7 @@ const COMPONENTS: Record<ComponentName, ReactNode> = {
   Tabs: <Tabs defaultValue="a"><Tabs.List aria-label="Tabs"><Tabs.Tab value="a">Tabs</Tabs.Tab></Tabs.List><Tabs.Panel value="a">Tabs</Tabs.Panel></Tabs>,
   Toolbar: <Toolbar aria-label="Toolbar"><Toolbar.Button>Toolbar</Toolbar.Button></Toolbar>,
   Toast: <Toast>Toast</Toast>,
+  Menu: <Menu><Button as={Menu.Trigger}>Menu</Button><Menu.Content aria-label="Menu"><Menu.Item>Menu</Menu.Item></Menu.Content></Menu>,
   RangeCalendar: <RangeCalendar aria-label="RangeCalendar" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} />,
   DateRangePicker: <DateRangePicker aria-label="DateRangePicker" defaultValue={{ start: "2026-11-05", end: "2026-11-12" }} />,
   Sidebar: <Sidebar label="Sidebar" collapseBelow="never"><Sidebar.Item as="button">Item</Sidebar.Item></Sidebar>,
