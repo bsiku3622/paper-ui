@@ -22,6 +22,12 @@ export default defineSpec({
     enumControl<SegmentControlProps, "dir">("dir", local<SegmentControlProps, "dir">()(["ltr", "rtl"], "the two directions a row can read in"), { omitted: "inherit" }),
   ],
   defaults: { variant: "track", size: "md", shape: "pill" },
+  omitted: {
+    value: "state the sample drives itself as it is used, not a value to choose",
+    defaultValue: "the sample starts at its first segment",
+    onValueChange: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+  },
   sheet: { matrix: { rows: "shape", columns: "variant" }, strips: [{ key: "size" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

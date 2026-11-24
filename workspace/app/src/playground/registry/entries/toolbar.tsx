@@ -25,6 +25,23 @@ export default defineSpec({
     boolControl<ToolbarButtonProps, "disabled">("disabled", false, { target: "Toolbar.Button" }),
   ],
   defaults: { orientation: "horizontal", size: "sm" },
+  omitted: {
+    children: "the sample's own content, written in the sample's words",
+    "aria-label": "the accessible name, written in the sample's words",
+    dir: "the direction the toolbar inherits from the page",
+    accent: "a Button face axis, chosen on the Button page",
+    shadow: "a Button face axis, chosen on the Button page",
+    strong: "a Button face axis, chosen on the Button page",
+    fill: "a Button face axis, chosen on the Button page",
+    fontSize: "a Button face axis, chosen on the Button page",
+    shape: "a Button face axis, chosen on the Button page",
+    gap: "a Button face axis, chosen on the Button page",
+    justify: "a Button face axis, chosen on the Button page",
+    align: "a Button face axis, chosen on the Button page",
+    variant: "a Button face axis, chosen on the Button page",
+    selected: "the sample's bold and italic buttons carry it from their own state",
+    icon: "a slot the sample fills with its own content",
+  },
   sheet: { strips: [{ key: "size" }, { key: "orientation" }] },
   useHarness: () => {
     const [bold, setBold] = useState(true);

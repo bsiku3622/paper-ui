@@ -1,7 +1,7 @@
 import { Control, Inline, type ControlProps } from "@studio-baeks/paper-ui";
 
 import { glyph } from "../demo";
-import { answer, answerControl, defineSpec, enumControl, pick, vocab } from "../schema";
+import { answer, answerControl, defineSpec, enumControl, pick, vocab, boxAxes } from "../schema";
 import { controlSample } from "./examples.css";
 import { pick as inLocale } from "../../../site/locale";
 
@@ -25,6 +25,11 @@ export default defineSpec({
     enumControl<ControlProps, "iconSize">("iconSize", vocab("ICON_SIZES"), { omitted: "auto" }),
   ],
   defaults: { size: "md", anatomy: "label", shape: "rounded" },
+  omitted: {
+    ...boxAxes(),
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     const form = {

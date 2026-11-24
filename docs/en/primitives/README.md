@@ -157,9 +157,9 @@ const { focusProps } = useFocusRing();
 ## Where the package stops
 
 ```text
-Foundations → Primitives → Atoms
+Foundations → Primitives → Atoms → Molecules → Components
 ```
 
-The package provides only Primitives that compose layout and single-role Atoms. Larger combinations such as page headers, tables and menus are owned by the app until the same need repeats in real products and the boundary of a common API becomes clear. When an app needs meaningful HTML, it uses the `as` of a Primitive like `<Box as="section">` or writes its own markup directly.
+The package provides Primitives, Atoms, Molecules and Components. Screen-level compositions such as app shells, routing frames and product-specific screens are owned by the app until the same need repeats in real products and the boundary of a common API becomes clear. When an app needs meaningful HTML, it uses the `as` of a Primitive like `<Box as="section">` or writes its own markup directly.
 
 Working examples are in the [Primitives](/playground/box) list of the Playground.

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Box, Button, Grid, Stack } from "@studio-baeks/paper-ui";
 
-import { Anchor, Glyph, PageHeader } from "../../../kit";
+import { Glyph, PageHeader } from "../../../kit";
 import { usePlayer } from "../state/player";
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 };
 
 export const EntityHeader = ({ art, eyebrow, title, description, meta, actions }: Props) => (
-  <Anchor>
+  <>
     <Grid columns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap="xl" align="end">
       <Box width="lg" maxWidth="full">{art}</Box>
       <Stack gap="lg" minWidth={0}>
@@ -23,7 +23,7 @@ export const EntityHeader = ({ art, eyebrow, title, description, meta, actions }
         {actions}
       </Stack>
     </Grid>
-  </Anchor>
+  </>
 );
 
 export const PlayButtons = ({ ids }: { ids: readonly string[] }) => {

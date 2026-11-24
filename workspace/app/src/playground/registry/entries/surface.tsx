@@ -1,7 +1,7 @@
 import { Surface, Text, type SurfaceProps } from "@studio-baeks/paper-ui";
 import { LINE_SIDES, type LineSide } from "@studio-baeks/paper-ui/tokens";
 
-import { boolControl, defineSpec, enumControl, flag, pick, sample, subset, vocab } from "../schema";
+import { boolControl, defineSpec, enumControl, flag, pick, sample, subset, vocab, boxAxes } from "../schema";
 
 export default defineSpec({
   name: "Surface",
@@ -18,6 +18,11 @@ export default defineSpec({
     boolControl<SurfaceProps, "selected">("selected"),
   ],
   defaults: {},
+  omitted: {
+    ...boxAxes(),
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   subject: (state) => (
     <Surface
       data-testid="surface-example"

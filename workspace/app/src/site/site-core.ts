@@ -28,6 +28,7 @@ export const DOC_GROUPS: readonly DocGroup[] = [
     "confirm-dialog",
   ] },
   { id: "components", label: "Components", ko: "Components", docs: ["README", "sidebar", "date-picker", "table", "panel", "dialog", "tabs", "toolbar", "toast"] },
+  { id: "project", label: "Project", ko: "프로젝트", docs: ["site-contracts"] },
 ];
 
 export type DocEntry = { slug: string; group: string; title: string; file: string; titleEn?: string };

@@ -1,7 +1,7 @@
 import { Inline, type InlineProps } from "@studio-baeks/paper-ui";
 
 import { sunkenBoxes } from "../demo";
-import { boolControl, defineSpec, enumControl, flag, pick, vocab } from "../schema";
+import { boolControl, defineSpec, enumControl, flag, pick, vocab, boxAxes } from "../schema";
 
 export default defineSpec({
   name: "Inline",
@@ -15,6 +15,11 @@ export default defineSpec({
     boolControl<InlineProps, "wrap">("wrap"),
   ],
   defaults: {},
+  omitted: {
+    ...boxAxes(),
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   subject: (state) => (
     <Inline
       gap={pick<NonNullable<InlineProps["gap"]>>(state, "gap")}

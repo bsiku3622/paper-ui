@@ -18,6 +18,9 @@ export default defineSpec({
     textControl<Props, "children">("children", "다람쥐 헌 쳇바퀴 Aa 0123"),
   ],
   defaults: { variant: "body", family: "sans" },
+  omitted: {
+    as: "the element follows the page's outline (a heading level or a paragraph), not a style",
+  },
   subject: (state) => (
     <Text variant={pick<NonNullable<Props["variant"]>>(state, "variant")} family={pick<NonNullable<Props["family"]>>(state, "family")} ink={pick<NonNullable<Props["ink"]>>(state, "ink")} strong={answer(state, "strong")} numeric={flag(state, "numeric")} truncate={flag(state, "truncate")}>
       {words(state, "children")}

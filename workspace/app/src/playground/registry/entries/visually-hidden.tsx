@@ -15,6 +15,11 @@ export default defineSpec({
   blurb: { ko: "콘텐츠를 화면에서 숨기고 접근성 트리에 남깁니다. focusable은 skip link처럼 포커스될 때 보이는 콘텐츠를 만듭니다.", en: "Hides content from the screen and keeps it in the accessibility tree. focusable makes content that is visible when focused, like a skip link." },
   controls: [],
   defaults: {},
+  omitted: {
+    as: "the element the sample stands on; the sample draws the one element it is about",
+    focusable: "the sample draws a plain one and a focusable one side by side",
+    disabled: "a native attribute that the hidden box forwards",
+  },
   subject: (_state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     return (

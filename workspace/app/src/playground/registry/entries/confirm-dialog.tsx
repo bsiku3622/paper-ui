@@ -28,6 +28,15 @@ export default defineSpec({
     boolControl<ConfirmDialogProps, "errorText">("errorText", false, { example: { ko: WORDS.ko.wrong, en: WORDS.en.wrong }, type: "ReactNode | ((error: unknown) => ReactNode)", behaviorOnly: WHY }),
   ],
   defaults: { tone: "default" },
+  omitted: {
+    open: "state of the root, opened by the sample's own trigger",
+    defaultOpen: "the sample starts closed so a closed render shows its trigger",
+    onOpenChange: "a function; a select cannot hold one",
+    trigger: "a slot the sample fills with its own content",
+    cancelLabel: "text in the sample's words",
+    onConfirm: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+  },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     const fails = flag(state, "errorText");

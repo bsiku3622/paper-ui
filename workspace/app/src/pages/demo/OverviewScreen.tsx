@@ -50,7 +50,7 @@ export const OverviewScreen = () => {
   const serviceColumns: readonly Column<Metrics>[] = [
     { id: "service", header: "서비스", track: "minmax(10rem, 2fr)", opens: true, render: (row) => <Two title top={row.id} sub={resourceOf(row.id)?.env ?? ""} /> },
     { id: "health", header: "상태", track: "6rem", render: (row) => <HealthBadge health={row.health} /> },
-    { id: "p95", header: "p95", track: "5rem", render: (row) => <Text as="span" numeric ink={row.health === "정상" ? "secondary" : "primary"}>{row.p95 ? `${row.p95.toLocaleString("ko-KR")}ms` : "—"}</Text> },
+    { id: "p95", header: "p95", track: "5rem", end: true, render: (row) => <Text as="span" numeric ink={row.health === "정상" ? "secondary" : "primary"}>{row.p95 ? `${row.p95.toLocaleString("ko-KR")}ms` : "—"}</Text> },
     { id: "cpu", header: "CPU", track: "minmax(6rem, 1fr)", render: (row) => <Meter value={row.cpu} label={`${row.id} CPU ${row.cpu}%`} accent={loadAccent(row.cpu)} /> },
   ];
 

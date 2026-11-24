@@ -27,6 +27,12 @@ export default defineSpec({
     enumControl<{ border: LineSide | "true" }, "border">("border", sample(["true", ...LINE_SIDES], "border takes true for the whole way round, or one of the line's sides")),
   ],
   defaults: { titleAs: "h2" },
+  omitted: {
+    children: "the sample's own content, written in the sample's words",
+    open: "state the sample drives itself as it is used, not a value to choose",
+    defaultOpen: "the sample states it through its own control",
+    onOpenChange: "a function; a select cannot hold one",
+  },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     const flush = flag(state, "flush");

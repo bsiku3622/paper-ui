@@ -51,12 +51,12 @@ export const DataTable = <T,>({ label, columns, rows, rowKey, sort, onSort, sele
                 {column.sortable && onSort ? (
                   <Pressable onPress={() => onSort(column.id)} aria-label={`${column.header} 정렬`}>
                     <Inline gap="xs" align="center">
-                      <Text as="span" variant="label" strong={sort?.id === column.id} ink={sort?.id === column.id ? "primary" : "tertiary"}>{column.header}</Text>
+                      <Text as="span" variant="label" strong={sort?.id === column.id} ink={sort?.id === column.id ? "primary" : "secondary"}>{column.header}</Text>
                       {sort?.id === column.id ? <Glyph name={sort.desc ? "arrow-down" : "arrow-up"} size="label" /> : null}
                     </Inline>
                   </Pressable>
                 ) : (
-                  <Text as="span" variant="label" strong={false} ink="tertiary" truncate>{column.header}</Text>
+                  <Text as="span" variant="label" strong={false} ink="secondary" truncate>{column.header}</Text>
                 )}
               </Box>
             ))}

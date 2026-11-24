@@ -5,7 +5,7 @@ import { AppShell, Art, Glyph, PageHeader, SurfaceLink } from "../kit";
 
 export const Launcher = () => (
   <AppShell name="Paper 앱" kind="board">
-    <PageHeader title="Paper 앱" description="Paper로만 그린 앱 여덟 개입니다. 데이터는 모두 지어낸 것입니다." />
+    <PageHeader title="Paper 앱" description="Paper의 부품으로 만든 앱 여덟 개입니다. 데이터는 모두 지어낸 것입니다." />
     <Grid columns="repeat(auto-fill, minmax(17rem, 1fr))" gap="xl">
       {APPS.map((app) => (
         <SurfaceLink key={app.id} to={`/${app.id}`} card padding="md">

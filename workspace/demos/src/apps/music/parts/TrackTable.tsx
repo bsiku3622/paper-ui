@@ -45,7 +45,7 @@ type HeadProps = { label: string; sortKey?: SortKey; sort?: Sort; onSort?: (key:
 
 const Head = ({ label, sortKey, sort, onSort, rule = false, end = false }: HeadProps) => {
   const active = sortKey !== undefined && sort?.key === sortKey;
-  const text = <Text as="span" variant="label" strong={active} ink={active ? "primary" : "tertiary"}>{label}</Text>;
+  const text = <Text as="span" variant="label" strong={active} ink={active ? "primary" : "secondary"}>{label}</Text>;
   return (
     <Inline gap="md" align="stretch" minWidth={0} justify={rule ? "between" : end ? "end" : "start"}>
       {sortKey && onSort ? (
@@ -73,7 +73,7 @@ export const TrackTable = ({ label, tracks, context, layout = "cover", columns =
     <Box role="table" aria-label={label}>
       <Box role="rowgroup">
         <Grid role="row" columns={grid} gap="md" paddingX="md" paddingY="sm">
-          {hasLead ? <Box role="columnheader"><Text as="span" variant="label" strong={false} ink="tertiary">#</Text></Box> : null}
+          {hasLead ? <Box role="columnheader"><Text as="span" variant="label" strong={false} ink="secondary">#</Text></Box> : null}
           <Box role="columnheader" minWidth={0} aria-sort={ariaSort("title")}><Head label={layout === "number" ? "곡" : "노래"} sortKey="title" sort={sort} onSort={onSort} rule={wide} /></Box>
           {columns.map((item) => (
             <Box role="columnheader" key={item} minWidth={0} hideBelow="md" aria-sort={ariaSort(item)}><Head label={EXTRA_LABEL[item]} sortKey={item} sort={sort} onSort={onSort} rule /></Box>

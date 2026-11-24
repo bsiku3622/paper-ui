@@ -3,7 +3,7 @@ import { Link as RouterLink } from "react-router-dom";
 
 import { Box, Button, Grid, Inline, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Glyph, PageHeader, relative } from "../../../kit";
+import { Glyph, PageHeader, relative } from "../../../kit";
 import { ALBUM_BY_ID, ARTIST_BY_ID, TRACK_BY_ID, type Album } from "../data/catalog";
 import { EDITORIAL, MIXES, NEW_ALBUMS } from "../data/collections";
 import { AlbumCard, ArtistCard, PlaylistCard, Shelf, Slot } from "../parts/cards";
@@ -18,7 +18,7 @@ const Resume = () => {
   const album = ALBUM_BY_ID.get(track.albumId)!;
   const artist = ARTIST_BY_ID.get(track.artistId)!;
   return (
-    <Anchor>
+    <>
       <Grid columns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap="xl" align="center">
         <Box width="md" maxWidth="full"><AlbumArt album={album} /></Box>
         <Stack gap="md" minWidth={0}>
@@ -33,7 +33,7 @@ const Resume = () => {
           </Inline>
         </Stack>
       </Grid>
-    </Anchor>
+    </>
   );
 };
 

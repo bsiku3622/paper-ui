@@ -67,6 +67,9 @@ moves only with a version that has one: `pnpm api:update` refuses otherwise.
 - `Link` is a polymorphic target like `Box` and `Pressable`: `<Button as={Link} href="/x">`, `<Text as={Link} href underline>` and the like keep the anchor's `href` and Link's own props in their types. `Link` on a tag other than `a` or `button` (a `span`, say) logs an error once in development, since it would be a link the keyboard cannot reach.
 - `badge` given `false`, `true` or an empty string, as `badge={count > 0 && <Badge>}` does, no longer makes the `Button` or `IconButton` `position: relative` or draws an empty badge span; `0` is still drawn.
 - Under forced colours (Windows high contrast) the faces and shadows that stood alone as an edge now leave a 1px solid border in the OS text colour: the surface of a floating `Floating.Content` (a `Dialog`, the list of a `Select`, the panel of a `DatePicker` and a `DateRangePicker`) and a `Panel` that has no `border` of its own. The band of a `RangeCalendar`, which was painted in the page colour and so disappeared between its two endpoints, is now drawn as a line above and below.
+- Under forced colours the chosen day of a `Calendar`, and the two ends of a `RangeCalendar` range, are drawn as a Highlight face with HighlightText text, where they looked like every other day. The day now carries `data-selected` while it is chosen.
+- Under forced colours a disabled `Slider` is drawn in GrayText (fill and knob rim) and a disabled `SegmentControl` keeps its chosen segment as a GrayText face, where both still looked enabled.
+- Under `prefers-contrast: more` the chosen segment of an outline `SegmentControl` gains an `ink.primary` inner rim, as the thumb of a track one already had.
 
 ## 0.1.5
 
@@ -113,3 +116,4 @@ First release. Nothing before it was published: the earlier commits on `origin/m
 - `tokens.shape.selection.size` is a source of its own: Checkbox and Radio boxes do not follow the control height, and a Switch track is the box's height and a rim, one and a half times as long.
 - `tokens.typography` is `role` and `preset`. The Palette is not public; its CSS variables stay, and `sourceVars()` still names them.
 - ESM only; peers `react` and `react-dom` `^18.2.0 || ^19.0.0`.
+- The Color foundations page names its column headers in the site's language, hides them once the rows stack on a phone, and its palette and accent tables are focusable, named regions while they scroll sideways.

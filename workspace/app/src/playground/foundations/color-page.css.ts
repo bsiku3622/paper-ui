@@ -16,7 +16,7 @@ const track = { display: "grid", gridTemplateColumns: ROW, gap: tokens.layout.ga
 export const columns = style({
   ...track,
   paddingInline: tokens.shape.inset.md,
-  "@media": { [narrow]: { gridTemplateColumns: ROW_NARROW }, [stacked]: { gridTemplateColumns: "minmax(0, 1fr)" } },
+  "@media": { [narrow]: { gridTemplateColumns: ROW_NARROW }, [stacked]: { display: "none" } },
 });
 export const row = style({
   ...track,

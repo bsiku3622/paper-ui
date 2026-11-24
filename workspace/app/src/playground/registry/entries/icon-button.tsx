@@ -27,6 +27,10 @@ export default defineSpec({
     enumControl<IconButtonProps<ElementType>, "as">("as", sample(["button", "a"] as const, "the two elements a button-shaped control renders as; as takes any tag")),
   ],
   defaults: { accent: "primary", variant: "solid", size: "md", shape: "pill", as: "button" },
+  omitted: {
+    "aria-label": "the accessible name, written in the sample's words",
+    children: "the icon drawn inside, which the sample picks",
+  },
   sheet: { matrix: { rows: "accent", columns: "variant" }, strips: [{ key: "size" }, { key: "shape" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

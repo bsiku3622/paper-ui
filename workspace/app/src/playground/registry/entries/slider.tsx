@@ -22,6 +22,10 @@ export default defineSpec({
     boolControl<SliderProps, "disabled">("disabled"),
   ],
   defaults: { size: "md" },
+  omitted: {
+    value: "state the sample drives itself as it is used, not a value to choose",
+    defaultValue: "the sample starts at its own value",
+  },
   sheet: { strips: [{ key: "size" }, { key: "status" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

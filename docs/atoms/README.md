@@ -236,7 +236,10 @@ SegmentControl은 `role=radiogroup`이고 SegmentControl.Item은 `role=radio`입
 `variant="underline"`인 SegmentControl은 탭처럼 섭니다. 면이 없고 묶음 아래에 `border.base` 선 한 줄을 그으며, 고른 칸 아래에서 `ink.primary` 막대(`stroke.emphasis`)가 그 선을 덮고 미끄러집니다. 칸에도 면이 없어서 hover는 글자색만 `ink.primary`로 올리고, 고르지 않은 칸은 `ink.secondary`입니다. 체크는 없고 모서리(`shape`)는 그려지지 않습니다. 아래 목록이나 내용을 바꾸는 자리, 곧 페이지 위에 홀로 놓인 줄에 씁니다.
 
 [contract:atoms.segment.forced-colors]: #
-forced colors에서 track SegmentControl은 ButtonFace 트랙을 ButtonText 테가 두르고 고른 칸의 칩은 Highlight, 글자는 HighlightText이며 고르지 않은 칸은 ButtonText입니다. outline은 ButtonFace 면에 ButtonText 선이고 고른 칸이 Highlight 면과 HighlightText 글자이며, underline은 ButtonText 선 위로 Highlight 막대가 미끄러집니다.
+forced colors에서 track SegmentControl은 ButtonFace 트랙을 ButtonText 테가 두르고 고른 칸의 칩은 Highlight, 글자는 HighlightText이며 고르지 않은 칸은 ButtonText입니다. outline은 ButtonFace 면에 ButtonText 선이고 고른 칸이 Highlight 면과 HighlightText 글자이며, underline은 ButtonText 선 위로 Highlight 막대가 미끄러집니다. 비활성 SegmentControl에서는 고른 칸이 GrayText 면과 Canvas 글자(thumb는 GrayText 칩)로 남아, 켜진 것처럼 보이지 않습니다.
+
+[contract:atoms.segment.contrast-more]: #
+`prefers-contrast: more`에서 outline SegmentControl의 고른 칸은 옅은 `control.chosen` 면에 더해 `ink.primary` 안쪽 테를 얻고, 고르지 않은 칸은 얻지 않습니다.
 
 [contract:atoms.slider.native]: #
 Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출은 브라우저가 맡고, `min` · `max` · `step`은 native 뜻 그대로입니다. FormField의 관계와 오류는 다른 입력과 같은 규칙으로 받습니다.
@@ -251,7 +254,7 @@ Slider는 native `input type=range`입니다. 끌기 · 방향키 · 폼 제출�
 `origin`을 주면 채움이 그 값의 자리에서 손잡이까지 이어지고, 손잡이가 어느 쪽에 있든 그 사이만 칠합니다. -100 ~ 100처럼 0이 "바꾸지 않음"인 값은 `origin={0}`으로 가운데에서 채웁니다. 주지 않으면 채움은 `min`에서 시작합니다.
 
 [contract:atoms.slider.forced-colors]: #
-forced colors에서 Slider의 채움은 Highlight, 홈은 ButtonFace입니다. `origin`이 있으면 origin에서 손잡이까지만 Highlight이고, `dir=rtl`에서는 오른쪽에서 채웁니다.
+forced colors에서 Slider의 채움은 Highlight, 홈은 ButtonFace입니다. `origin`이 있으면 origin에서 손잡이까지만 Highlight이고, `dir=rtl`에서는 오른쪽에서 채웁니다. 비활성 Slider는 채움이 GrayText, 손잡이 테가 GrayText입니다.
 
 ## Progress
 

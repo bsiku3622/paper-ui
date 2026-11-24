@@ -13,7 +13,7 @@ import { controlLineRoom, controlShape, controlSize } from "../primitives/contro
 import { useControlShape } from "../primitives/control/shape";
 import { Icon } from "../primitives/Icon";
 import { paintClass } from "../primitives/paint/Paint";
-import { calendarRangePaint, dotPaint } from "../primitives/paint/recipes.css";
+import { calendarDayPaint, calendarRangePaint, dotPaint } from "../primitives/paint/recipes.css";
 import { Text } from "../primitives/Text";
 import { VALUE_ATTRIBUTE, VARIANT_LINE, stateAttributes, type ControlShape, type ControlSize } from "../tokens";
 import * as styles from "./Calendar.css";
@@ -54,12 +54,13 @@ function CalendarCell({ calendar, iso, marked, range, size, shape }: CellProps) 
       <div
         {...mergeProps(cell.buttonProps, focusProps)}
         ref={ref}
-        {...stateAttributes({ active: cell.isPressed, disabled: cell.isDisabled, focusVisible: isFocusVisible })}
+        {...stateAttributes({ active: cell.isPressed, disabled: cell.isDisabled, focusVisible: isFocusVisible, selected: chosen })}
         className={joinClass(
           controlClass({ size, anatomy: "icon", shape, strong: cell.isToday || chosen }),
           paintClass({ accent: "primary", variant, hoverable: true }),
           controlLineRoom[VARIANT_LINE[variant]],
           styles.calendarDay,
+          calendarDayPaint,
           joined && (range.start ? styles.calendarDayStart : styles.calendarDayEnd),
         )}
       >

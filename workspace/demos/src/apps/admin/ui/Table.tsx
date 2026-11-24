@@ -46,7 +46,7 @@ export const Table = <T,>({ label, rows, rowKey, columns, card, stackBelow = "xl
           <Grid role="row" columns={template} gap="sm" paddingX={side} paddingY="sm">
             {columns.map((column) => (
               <Box key={column.id} role="columnheader" minWidth={0}>
-                <Text as="span" variant="label" strong={false} ink="tertiary">{column.header}</Text>
+                <Text as="span" variant="label" strong={false} ink="secondary">{column.header}</Text>
               </Box>
             ))}
           </Grid>

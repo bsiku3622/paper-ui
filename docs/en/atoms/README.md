@@ -222,7 +222,9 @@ A SegmentControl with `variant="outline"` stands in the same look as the frame o
 
 A SegmentControl with `variant="underline"` stands like tabs. It has no surface and draws one `border.base` line under the group, and an `ink.primary` bar (`stroke.emphasis`) covers that line under the chosen segment and slides with the choice. The segments have no surface either, so hover only raises the text to `ink.primary`, and unchosen segments are `ink.secondary`. There is no check, and the corner (`shape`) is not drawn. Use it where the choice changes the list or content below, a row standing alone on the page.
 
-Under forced colors a track SegmentControl is a ButtonFace track in a ButtonText outline, the chip of the chosen segment is Highlight with HighlightText text, and unchosen segments are ButtonText. The outline variant is a ButtonFace face with a ButtonText line, the chosen segment a Highlight face with HighlightText text, and the underline variant slides a Highlight bar over a ButtonText line.
+Under forced colors a track SegmentControl is a ButtonFace track in a ButtonText outline, the chip of the chosen segment is Highlight with HighlightText text, and unchosen segments are ButtonText. The outline variant is a ButtonFace face with a ButtonText line, the chosen segment a Highlight face with HighlightText text, and the underline variant slides a Highlight bar over a ButtonText line. A disabled SegmentControl keeps its chosen segment as a GrayText face with Canvas text (the thumb chip is GrayText), so it does not look enabled.
+
+Under `prefers-contrast: more` the chosen segment of an outline SegmentControl gains an `ink.primary` inner rim on top of its pale `control.chosen` face, and an unchosen segment gains none.
 
 Slider is a native `input type=range`. Dragging, arrow keys and form submission are handled by the browser, and `min` · `max` · `step` have their native meaning. It receives FormField's relations and errors by the same rules as other inputs.
 
@@ -232,7 +234,7 @@ An uncontrolled Slider draws its fill again from the reset value when its form r
 
 With `origin`, the fill runs from that value's place to the thumb and paints only what lies between, on whichever side the thumb stands. A value whose 0 means "unchanged", such as -100 to 100, fills from the middle with `origin={0}`. Without it the fill starts at `min`.
 
-Under forced colors the fill of a Slider is Highlight and the groove is ButtonFace. With `origin` only the part from the origin to the thumb is Highlight, and under `dir=rtl` the fill starts from the right.
+Under forced colors the fill of a Slider is Highlight and the groove is ButtonFace. With `origin` only the part from the origin to the thumb is Highlight, and under `dir=rtl` the fill starts from the right. A disabled Slider has a GrayText fill and a GrayText knob rim.
 
 Checkbox's `indeterminate` is a DOM property, not an attribute, so a layout effect sets it on the input directly. The ref passed in is left as it is, so the callback ref is not called again when the value changes. When a click clears the property in the browser, it is set again after the event while the prop is true.
 

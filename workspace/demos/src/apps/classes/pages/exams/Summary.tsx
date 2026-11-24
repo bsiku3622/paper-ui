@@ -1,6 +1,6 @@
 import { Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Stat, StatRow } from "../../../../kit";
+import { Stat, StatRow } from "../../../../kit";
 import { hhmm } from "../../data/periods";
 import { dayLabel, rangeLabel, type Countdown, type MyExams } from "../../lib/exams";
 
@@ -23,7 +23,7 @@ export const Summary = ({ mine, count, days }: { mine: MyExams; count: Countdown
   const { period, exams, missing, subjects } = mine;
   const separate = exams.filter((exam) => exam.date === null).length;
   return (
-    <Anchor>
+    <>
       <Stack gap="lg">
         <Stack gap="xs">
           <Text as="h2" variant="subheading">{period.title}</Text>
@@ -35,6 +35,6 @@ export const Summary = ({ mine, count, days }: { mine: MyExams; count: Countdown
           <Stat label="시험이 있는 과목" value={subjects - missing.length} unit={`/ ${subjects}과목`} note={missing.length > 0 ? `${missing.length}과목은 시간표에 없습니다` : "모든 과목에 시험이 있습니다"} />
         </StatRow>
       </Stack>
-    </Anchor>
+    </>
   );
 };

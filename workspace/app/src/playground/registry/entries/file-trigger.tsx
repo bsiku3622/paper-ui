@@ -22,6 +22,11 @@ export default defineSpec({
     boolControl<FileTriggerProps, "disabled">("disabled", false, { target: "Button" }),
   ],
   defaults: { multiple: false, disabled: false },
+  omitted: {
+    onFiles: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   useHarness: () => {
     const [names, setNames] = useState<string[]>([]);
     return { names, pick: (files: File[]) => setNames(files.map((file) => file.name)) };

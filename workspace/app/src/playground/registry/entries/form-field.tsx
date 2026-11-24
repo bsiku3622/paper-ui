@@ -18,6 +18,15 @@ export default defineSpec({
     boolControl<FormFieldProps, "required">("required", true),
   ],
   defaults: { disabled: false, required: false },
+  omitted: {
+    "aria-describedby": "set by the FormField itself from its description and error",
+    id: "set by the FormField itself so its label and control stay joined",
+    invalid: "driven by the sample's own button, since it is a result of validation",
+    description: "text in the sample's words",
+    error: "text in the sample's words",
+    label: "text in the sample's words",
+    children: "the control the field wraps, which the sample picks",
+  },
   useHarness: () => {
     const [invalid, setInvalid] = useState(false);
     return { invalid, toggle: () => setInvalid((value) => !value) };

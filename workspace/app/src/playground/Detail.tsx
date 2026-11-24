@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { Button, EmptyState, IconButton, Inline, Pressable, SegmentControl, Stack, Surface, Text, SelectableGroup, VisuallyHidden, useResolvedTheme } from "@studio-baeks/paper-ui";
@@ -9,6 +9,7 @@ import { joinClass } from "../joinClass";
 import { pick as inLocale, useSiteLocale, useWords, type Bilingual } from "../site/locale";
 import { PageHeader } from "../site/PageHeader";
 import { SectionHeading } from "../site/SectionHeading";
+import { ScrollRegion, useScrollLabel } from "../site/ScrollRegion";
 import { useCopy } from "../site/useCopy";
 import { codeOf, entryBySlug, importsOf, initialState, normalized, stateFromCode, type State } from "./registry";
 import type { Entry } from "./registry";
@@ -30,6 +31,8 @@ const DETAIL_WORDS = {
   ko: { copied: "복사됨", copy: "복사", copyLink: "링크 복사", pin: "고정", copyAs: "복사할 내용", jsxOnly: "JSX", withImports: "가져오기 포함", closeEdit: "코드 편집 닫기", edit: "코드 편집", editor: "컴포넌트 코드 편집", background: "미리보기 배경", backgroundSuffix: "배경", code: "코드", reset: "초기화", none: "토글할 prop 이 없는 컴포넌트입니다. 위 미리보기가 기본 형태입니다." },
   en: { copied: "Copied", copy: "Copy", copyLink: "Copy link", pin: "Pin", copyAs: "What Copy puts on the clipboard", jsxOnly: "JSX", withImports: "With imports", closeEdit: "Close code editor", edit: "Edit code", editor: "Edit component code", background: "Preview background", backgroundSuffix: "background", code: "Code", reset: "Reset", none: "This component has no props to toggle. The preview above is its default form." },
 } as const satisfies Bilingual<Record<string, string>>;
+
+const CODE_NAME: Bilingual = { ko: "코드", en: "Code" };
 
 const readPreviewBackground = (given?: PreviewBackground): PreviewBackground => {
   if (given) return given;
@@ -70,6 +73,8 @@ const readCopyImports = (): boolean => {
 
 const CodeBlock = ({ code, imports, onChange, error }: { code: string; imports: () => string; onChange: (code: string) => void; error?: string }) => {
   const w = useWords(DETAIL_WORDS);
+  const scrollLabel = useScrollLabel(CODE_NAME);
+  const errorId = useId();
   const [editing, setEditing] = useState(false);
   const [withImports, setWithImports] = useState(readCopyImports);
   const chooseCopy = (next: string) => {
@@ -97,9 +102,9 @@ const CodeBlock = ({ code, imports, onChange, error }: { code: string; imports: 
           {editing ? <CloseIcon /> : <EditIcon />}
         </IconButton>
       </div>
-      {editing ? <textarea className={s.codeEditor} value={code} onChange={(event) => onChange(event.currentTarget.value)} spellCheck={false} aria-label={w.editor} /> : <pre><code>{code}</code></pre>}
+      {editing ? <textarea className={s.codeEditor} value={code} onChange={(event) => onChange(event.currentTarget.value)} spellCheck={false} aria-label={w.editor} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} /> : <ScrollRegion as="pre" label={scrollLabel}><code>{code}</code></ScrollRegion>}
       {lines ? <Text as="div" variant="caption" family="mono" ink="secondary" className={s.codeImports} data-testid="code-imports">{lines}</Text> : null}
-      {error ? <Text variant="caption" ink="error" className={s.codeError}>{error}</Text> : null}
+      <div aria-live="polite">{error ? <Text id={errorId} variant="caption" ink="error" className={s.codeError}>{error}</Text> : null}</div>
     </Surface>
   );
 };

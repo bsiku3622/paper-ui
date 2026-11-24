@@ -18,10 +18,10 @@ export const Stat = ({ label, value, unit, note, tone, small = false }: StatProp
   const variant = small ? "heading" : "display";
   return (
     <Stack gap="xs" minWidth={0}>
-      <Text as="span" variant="label" strong={false} ink="tertiary" truncate>{label}</Text>
+      <Text as="span" variant="label" strong={false} ink="secondary" truncate>{label}</Text>
       <Inline gap="xs" align="baseline">
         <Text as="span" variant={variant} numeric ink={tone ?? "primary"}>{value}</Text>
-        {unit ? <Text as="span" ink="tertiary">{unit}</Text> : null}
+        {unit ? <Text as="span" ink="secondary">{unit}</Text> : null}
       </Inline>
       {note ? <Text as="span" variant="label" strong={false} ink="tertiary" truncate>{note}</Text> : null}
     </Stack>

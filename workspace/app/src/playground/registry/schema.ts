@@ -8,6 +8,10 @@ export type State = Record<string, string | boolean | undefined>;
 
 export type VocabularyName = { [K in keyof typeof vocabulary]: (typeof vocabulary)[K] extends readonly string[] ? K : never }[keyof typeof vocabulary];
 
+export const because = (reason: string, ...props: readonly string[]): Record<string, string> => Object.fromEntries(props.map((prop) => [prop, reason]));
+export const BOX_AXES = ["padding", "paddingX", "paddingY", "width", "minWidth", "maxWidth", "height", "minHeight", "maxHeight", "overflow", "overflowX", "overflowY", "hideBelow"] as const;
+export const boxAxes = (): Record<string, string> => because("a Box axis, drawn and printed on the Box page where every value of it is chosen", ...BOX_AXES);
+
 export type Source =
   | { kind: "vocabulary"; name: VocabularyName }
   | { kind: "subset"; name: VocabularyName; reason: string; plus?: readonly string[] }
@@ -126,6 +130,8 @@ type SpecOf<H> = {
   Stage?: ComponentType<StageProps<H>>;
   preview?: "stage" | "flush";
   gated?: string;
+  omitted?: Readonly<Record<string, string>>;
+  props?: readonly string[];
   parts?: Readonly<Record<string, ElementType>>;
   sheet?: Sheet;
   keys?: readonly KeyRow[];

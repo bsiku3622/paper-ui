@@ -19,6 +19,10 @@ export default defineSpec({
     enumControl<ProgressProps, "size">("size", vocab("CONTROL_SIZES")),
   ],
   defaults: { accent: "primary", variant: "track", size: "md" },
+  omitted: {
+    "aria-label": "the accessible name, written in the sample's words",
+    max: "the sample's value is a fraction of one; a max would only rescale it",
+  },
   sheet: { strips: [{ key: "size" }, { key: "variant" }, { key: "accent" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

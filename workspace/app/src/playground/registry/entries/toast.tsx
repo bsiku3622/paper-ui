@@ -33,6 +33,11 @@ export default defineSpec({
     boolControl<RaiseProps, "action">("action", false, { target: "Raise", behaviorOnly: WHY, example: { ko: "되돌리기 버튼", en: "an undo button" }, type: "{ label, onSelect }" }),
   ],
   defaults: { placement: "bottom-end", max: 3, duration: 5000, tone: "neutral" },
+  omitted: {
+    label: "an accessible name that the locale's messages give",
+    dismissLabel: "an accessible name that the locale's messages give",
+    children: "the sample's own content, written in the sample's words",
+  },
   parts: {
     Raise: named(
       `const Raise = ({ tone, action, message, undo, children }) => {

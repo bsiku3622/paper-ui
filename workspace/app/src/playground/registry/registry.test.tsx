@@ -1,6 +1,8 @@
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { renderHook } from "@testing-library/react";
+import { resolve } from "node:path";
+import ts from "typescript";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { PaperProvider } from "@studio-baeks/paper-ui";
@@ -382,6 +384,26 @@ describe("English", () => {
       expect(transfer.html).toContain("전달한 횟수: ");
     });
 
+    it("prints Floating's placement, offsets, flip, closeOnBlur and keyboardDismissDisabled on the popover", () => {
+      const code = draw("floating", { placement: "top end", offset: "lg", crossOffset: "md", flip: false, closeOnBlur: true, keyboardDismissDisabled: true }).code;
+      for (const part of ['placement="top end"', 'offset="lg"', 'crossOffset="md"', "flip={false}", "closeOnBlur", "keyboardDismissDisabled"]) expect(code).toContain(part);
+      const modal = draw("floating", { presentation: "modal", placement: "top end" }).code;
+      expect(modal).not.toContain("placement");
+    });
+
+    it("prints FocusScope's three options from its switches", () => {
+      expect(draw("focus-scope", {}).code).toContain("<FocusScope contain restoreFocus autoFocus>");
+      const off = draw("focus-scope", { contain: false, restoreFocus: false, autoFocus: false }).code;
+      expect(off).toContain("<FocusScope>");
+    });
+
+    it("wraps the Theme sample in a PaperProvider that carries controlShape", () => {
+      const on = draw("theme", { controlShape: "sharp" });
+      expect(on.code).toContain('<PaperProvider controlShape="sharp">');
+      expect(draw("theme", {}).code).not.toContain("controlShape");
+      expect(on.html).not.toBe(draw("theme", {}).html);
+    });
+
     it("draws SegmentControl's dir", () => {
       expect(draw("segment-control", { dir: "rtl" }).code).toContain('dir="rtl"');
     });
@@ -440,5 +462,69 @@ describe("the state strip under an Atom", () => {
 
   it("[app.playground.states-strip] draws nothing for a page that is not a sized Atom", () => {
     for (const entry of REGISTRY.filter((candidate) => !BOARDS.some((board) => board.slug === candidate.slug))) expect(stripOf(entry), entry.name).toBe("");
+  });
+});
+
+describe("the controls of an entry", () => {
+  const PACKAGE = `${resolve(import.meta.dirname, "../../../../packages/paper-ui")}/`;
+  const INHERITED: Record<string, string> = { "data-testid": "goes to the visible box (Atom contract), which a sample has no reason to name", className: "goes to the visible box (Atom contract), which a sample has no reason to restyle", style: "goes to the visible box (Atom contract), which a sample has no reason to restyle", ref: "goes to the element that carries the meaning, which a sample never reads" };
+
+  let tables: Map<string, ReadonlySet<string>> | undefined;
+  const ownProps = (): Map<string, ReadonlySet<string>> => {
+    if (tables) return tables;
+    const config = ts.getParsedCommandLineOfConfigFile(`${PACKAGE}tsconfig.json`, {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} })!;
+    const program = ts.createProgram({ rootNames: [`${PACKAGE}src/index.ts`], options: config.options });
+    const checker = program.getTypeChecker();
+    const exported = checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(`${PACKAGE}src/index.ts`)!)!);
+    tables = new Map();
+    for (const symbol of exported) {
+      if (!symbol.name.endsWith("Props")) continue;
+      const type = checker.getDeclaredTypeOfSymbol(symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol);
+      const names = new Set<string>();
+      for (const part of type.isUnion() ? type.types : [type]) {
+        for (const prop of checker.getPropertiesOfType(part)) {
+          if (prop.declarations?.some((declaration) => declaration.getSourceFile().fileName.startsWith(PACKAGE))) names.add(prop.name);
+        }
+      }
+      tables.set(symbol.name, names);
+    }
+    return tables;
+  };
+  const typesOf = (entry: Entry): string[] => {
+    if (entry.props) return [...entry.props];
+    const table = ownProps();
+    const targets = entry.controls.flatMap((control) => (control.target?.startsWith(`${entry.name}.`) ? [control.target] : []));
+    return [...new Set([entry.name, ...targets])].map((name) => `${name.replace(/[.\s]/g, "")}Props`).filter((name) => table.has(name));
+  };
+  const required = (entry: Entry): string[] => {
+    const table = ownProps();
+    const names = new Set<string>();
+    for (const type of typesOf(entry)) {
+      expect(table.has(type), `${entry.name} names ${type}`).toBe(true);
+      for (const prop of table.get(type)!) names.add(prop);
+    }
+    return [...names];
+  };
+
+  const problemsOf = (entry: Pick<Entry, "name" | "controls" | "omitted">, own: string[]): string[] => {
+    const controlled = new Set(entry.controls.map((control) => control.prop));
+    const reasons: Record<string, string> = { ...INHERITED, ...entry.omitted };
+    const problems: string[] = [];
+    for (const prop of own) if (!controlled.has(prop) && !reasons[prop]) problems.push(`${entry.name}.${prop} has neither a control nor a reason`);
+    for (const [prop, reason] of Object.entries(entry.omitted ?? {})) {
+      if (!own.includes(prop)) problems.push(`${entry.name}.${prop} is omitted but is no prop`);
+      if (controlled.has(prop)) problems.push(`${entry.name}.${prop} has a control and a reason`);
+      if (reason === "") problems.push(`${entry.name}.${prop} has an empty reason`);
+    }
+    return problems;
+  };
+
+  it("cover every prop the entry's component owns with a control or a reason, and give a reason only for a prop that exists", () => {
+    expect(REGISTRY.flatMap((entry) => problemsOf(entry, required(entry)))).toEqual([]);
+  }, 120_000);
+
+  it("reports a prop with no control and no reason, and a reason for a prop that does not exist", () => {
+    const fake = { name: "Fake", controls: [{ prop: "tone" }] as unknown as Control[], omitted: { ghost: "not a prop" } };
+    expect(problemsOf(fake, ["tone", "size"])).toEqual(["Fake.size has neither a control nor a reason", "Fake.ghost is omitted but is no prop"]);
   });
 });

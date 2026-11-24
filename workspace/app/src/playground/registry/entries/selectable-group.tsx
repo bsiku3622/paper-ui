@@ -19,8 +19,23 @@ export default defineSpec({
     enumControl<SelectableGroupProps, "selectionMode">("selectionMode", local<SelectableGroupProps, "selectionMode">()(["single", "multiple"], "SelectableGroup's own two selection modes")),
     boolControl<SelectableGroupProps, "selectionRequired">("selectionRequired", false, { behaviorOnly: "a required selection only refuses the last deselect, which a static render does not show" }),
     boolControl<SelectableGroupProps, "disabled">("disabled"),
+    enumControl<SelectableGroupProps, "orientation">("orientation", local<SelectableGroupProps, "orientation">()(["horizontal", "vertical", "both"], "ORIENTATIONS plus RovingFocus's own 'both', which the group inherits"), { behaviorOnly: "the axis is the arrow keys that move focus, which a static render does not show" }),
+    enumControl<SelectableGroupProps, "dir">("dir", local<SelectableGroupProps, "dir">()(["ltr", "rtl"], "the two writing directions"), { omitted: "inherit", behaviorOnly: "the direction flips which arrow key is next, which a static render does not show" }),
+    // The sample starts with loop on so the arrow keys wrap; the component default stays off.
+    boolControl<SelectableGroupProps, "loop">("loop", true, { behaviorOnly: "wrapping happens on a key press, which a static render does not show" }),
   ],
-  defaults: { selectionMode: "single", selectionRequired: false, disabled: false },
+  defaults: { selectionMode: "single", selectionRequired: false, disabled: false, orientation: "horizontal", loop: false },
+  omitted: {
+    currentValue: "state the sample drives itself as it is used, not a value to choose",
+    defaultCurrentValue: "the sample starts at its selected item",
+    onCurrentValueChange: "a function; a select cannot hold one",
+    selectedValues: "state the sample drives itself as it is used, not a value to choose",
+    defaultSelectedValues: "the sample is controlled, so the stage can read what is selected",
+    onSelectedValuesChange: "a function; a select cannot hold one",
+    onChange: "typed never; selection is reported through onSelectedValuesChange",
+    children: "the sample's own content, written in the sample's words",
+    as: "the sample sets it to Inline so the group lays out its items",
+  },
   useHarness: () => {
     const [values, setValues] = useState<string[]>(["left"]);
     const [last, setLast] = useState(true);
@@ -37,9 +52,11 @@ export default defineSpec({
       selectionMode={pick<NonNullable<SelectableGroupProps["selectionMode"]>>(state, "selectionMode")}
       selectionRequired={flag(state, "selectionRequired")}
       disabled={flag(state, "disabled")}
+      orientation={pick<NonNullable<SelectableGroupProps["orientation"]>>(state, "orientation")}
+      dir={pick<NonNullable<SelectableGroupProps["dir"]>>(state, "dir")}
+      loop={flag(state, "loop")}
       selectedValues={values}
       onSelectedValuesChange={named("setSelectedValues", setValues)}
-      loop
     >
       <SelectableGroup.Item value="left" className={control}>{w.left}</SelectableGroup.Item>
       <SelectableGroup.Item value="center" className={control}>{w.center}</SelectableGroup.Item>

@@ -21,6 +21,18 @@ export default defineSpec({
     enumControl<PressableProps, "motion">("motion", local<PressableProps, "motion">()(["none", "press"], "Pressable's own two motions: none, or the 1px press of a button")),
   ],
   defaults: { disabled: false, motion: "none" },
+  omitted: {
+    onPress: "a function; a select cannot hold one",
+    onPressStart: "a function; a select cannot hold one",
+    onPressEnd: "a function; a select cannot hold one",
+    onPressUp: "a function; a select cannot hold one",
+    onPressChange: "a function; a select cannot hold one",
+    preventFocusOnPress: "a pointer behaviour a static render does not show",
+    cancelOnPointerExit: "a pointer behaviour a static render does not show",
+    allowTextSelection: "a pointer behaviour a static render does not show",
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   useHarness: () => {
     const [count, setCount] = useState(0);
     return { count, press: () => setCount((value) => value + 1) };

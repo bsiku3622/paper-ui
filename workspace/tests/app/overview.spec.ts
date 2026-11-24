@@ -245,11 +245,11 @@ test("Field, Select and Button of one size share the ladder's height", async ({ 
   await open(page);
   for (const size of CONTROL_SIZES) {
     const group = page.getByTestId(`spec-size-${size}`);
-    await boxStyle(group.getByLabel(`field ${size}`), height(size));
-    await boxStyle(group.getByLabel(`select ${size}`), height(size));
+    await boxStyle(group.getByLabel(`입력칸 ${size}`), height(size));
+    await boxStyle(group.getByLabel(`선택 ${size}`), height(size));
     await expectStyle(group.getByRole("button", { name: "Button" }), height(size));
   }
-  await boxStyle(page.getByTestId("spec-size-md").getByLabel("field md"), radius(tokens.shape.radius.control.md));
+  await boxStyle(page.getByTestId("spec-size-md").getByLabel("입력칸 md"), radius(tokens.shape.radius.control.md));
 });
 
 test("the controls of the base row share one corner and each its own inset", async ({ page }) => {

@@ -102,6 +102,8 @@ type OverviewWords = {
   search: string;
   run: string;
   serif: string;
+  fieldOf: (size: string) => string;
+  selectOf: (size: string) => string;
   baseLabel: string;
   valueLabel: string;
   pillLabel: string;
@@ -158,6 +160,8 @@ const OVERVIEW: Bilingual<OverviewWords> = {
     search: "검색",
     run: "실행",
     serif: "본명조",
+    fieldOf: (size) => `입력칸 ${size}`,
+    selectOf: (size) => `선택 ${size}`,
     baseLabel: "라벨 padding",
     valueLabel: "값 padding",
     pillLabel: "shape=pill — 검색 한 줄 (Field · Select · Button 같은 곡선)",
@@ -212,6 +216,8 @@ const OVERVIEW: Bilingual<OverviewWords> = {
     search: "Search",
     run: "Run",
     serif: "Serif",
+    fieldOf: (size) => `field ${size}`,
+    selectOf: (size) => `select ${size}`,
     baseLabel: "label padding",
     valueLabel: "value padding",
     pillLabel: "shape=pill — one search row (Field · Select · Button, the same curve)",
@@ -337,10 +343,10 @@ export const Overview = () => {
       {CONTROL_SIZES.map((size) => (
         <Spec key={size} label={`size ${size} — ${SIZE_NAMES[size]} ${px(tokens.shape.control.height[size])} · radius ${px(tokens.shape.radius.control[size])}`} testid={`spec-size-${size}`}>
           <Box width="10rem">
-            {size === "sm" ? <Field size={size} defaultValue="11.25" trailing="pt" aria-label={`field ${size}`} /> : <Field size={size} placeholder="Field" aria-label={`field ${size}`} />}
+            {size === "sm" ? <Field size={size} defaultValue="11.25" trailing="pt" aria-label={w.fieldOf(size)} /> : <Field size={size} placeholder="Field" aria-label={w.fieldOf(size)} />}
           </Box>
           <Box width="9rem">
-            <Select size={size} aria-label={`select ${size}`}><Select.Option value="a">{size === "sm" ? w.serif : "Select"}</Select.Option></Select>
+            <Select size={size} aria-label={w.selectOf(size)}><Select.Option value="a">{size === "sm" ? w.serif : "Select"}</Select.Option></Select>
           </Box>
           <Button size={size}>Button</Button>
         </Spec>

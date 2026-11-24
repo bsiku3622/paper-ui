@@ -23,6 +23,9 @@ export default defineSpec({
     boolControl<SelectProps, "disabled">("disabled"),
   ],
   defaults: { size: "md", shape: "rounded", variant: "hairline" },
+  omitted: {
+    children: "the options, which the sample writes",
+  },
   sheet: { matrix: { rows: "fill", columns: "variant" }, strips: [{ key: "shape" }, { key: "size" }, { key: "status" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

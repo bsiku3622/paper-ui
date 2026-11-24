@@ -3,7 +3,7 @@ import { Link as RouterLink, useSearchParams } from "react-router-dom";
 
 import { Box, Button, Grid, Inline, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Glyph, PageHeader, SectionHeader, Segmented, Tabs, formatNumber, relative } from "../../../kit";
+import { Glyph, PageHeader, SectionHeader, Segmented, Tabs, formatNumber, relative } from "../../../kit";
 import { ARTIST_BY_ID, GENRES, formatTrackCount, genreName, spoken } from "../data/catalog";
 import { NEW_ALBUMS, NEW_ENTRY, TOP_ALBUMS, TOP_TRACKS, rankMove } from "../data/collections";
 import { AlbumCard, TileLink } from "../parts/cards";
@@ -19,7 +19,7 @@ const Featured = () => {
   const album = NEW_ALBUMS[0]!;
   const artist = ARTIST_BY_ID.get(album.artistId)!;
   return (
-    <Anchor>
+    <>
       <Grid columns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap="xl" align="center">
         <Box width="md" maxWidth="full"><AlbumArt album={album} /></Box>
         <Stack gap="md" minWidth={0}>
@@ -34,7 +34,7 @@ const Featured = () => {
           </Inline>
         </Stack>
       </Grid>
-    </Anchor>
+    </>
   );
 };
 

@@ -28,6 +28,14 @@ export default defineSpec({
     boolControl<DialogContentProps, "keyboardDismissDisabled">("keyboardDismissDisabled", false, { target: "Dialog.Content", behaviorOnly: WHY }),
   ],
   defaults: { size: "sm", role: "dialog", actionsLayout: "row", dismissable: true },
+  omitted: {
+    open: "state of the root, opened by the sample's own trigger",
+    defaultOpen: "the sample starts closed so a closed render shows its trigger",
+    onOpenChange: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+    actions: "a slot the sample fills with its own content",
+    initialFocusRef: "a ref to a node of the sample",
+  },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     return (

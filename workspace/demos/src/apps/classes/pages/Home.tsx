@@ -3,7 +3,7 @@ import { Link as RouterLink, useSearchParams } from "react-router-dom";
 
 import { Badge, Box, Button, Divider, Grid, Inline, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Empty, Glyph, PageHeader, Segmented, Stat, StatRow, SurfaceLink, useStored } from "../../../kit";
+import { Empty, Glyph, PageHeader, Segmented, Stat, StatRow, SurfaceLink, useStored } from "../../../kit";
 import { CATEGORY_ACCENT, timeLabel, weekMarkers, weekOf as termWeek } from "../lib/calendar";
 import { collectSubjects, buildHome, dayBlocks, deriveHomeView, planHome } from "../lib/home";
 import { duration, koreanName } from "../lib/utils";
@@ -133,14 +133,14 @@ export const Home = () => {
         </Inline>
       ) : null}
 
-      <Anchor>
+      <>
         <StatRow>
           <Stat label="오늘 수업" value={home.today.length} unit="교시" note={home.hasClass ? (view.freeMinutes > 0 ? `공강 ${duration(view.freeMinutes)}` : "공강 없음") : (home.offLabel ?? "")} />
           <Stat label="남은 수업" value={home.hasClass ? upcoming + (view.current ? 1 : 0) : 0} unit="개" note={!home.hasClass ? (home.offLabel ?? "") : view.next ? `다음 ${koreanName(view.next.subject)}` : "오늘은 끝났습니다"} />
           <Stat label="이번 주" value={weekPeriods} unit="교시" note={`${subjects.length}개 과목`} />
           <Stat label="이번 학기" value={credits} unit="학점" note={`${mine.length}개 과목`} />
         </StatRow>
-      </Anchor>
+      </>
 
       <Card padding="xl">
         <Grid columns={{ base: 1, lg: "minmax(0, 1fr) auto minmax(0, 15rem) auto minmax(0, 17rem)" }} gap="xl" align="stretch">

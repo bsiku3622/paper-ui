@@ -18,6 +18,17 @@ export default defineSpec({
   blurb: { ko: "transfer drag 데이터를 받는 대상입니다. 수용 가능한 데이터 형식과 copy·move 작업을 결정하고 native 또는 키보드 drop을 처리합니다.", en: "The target that receives transfer drag data. It decides the accepted data types and the copy or move operation, and handles native or keyboard drops." },
   controls: [boolControl<DroppableProps, "disabled">("disabled", false, { target: "Droppable" })],
   defaults: { disabled: false },
+  omitted: {
+    getDropOperation: "a function; a select cannot hold one",
+    getDropOperationForPoint: "a function; a select cannot hold one",
+    onDropEnter: "a function; a select cannot hold one",
+    onDropMove: "a function; a select cannot hold one",
+    onDropExit: "a function; a select cannot hold one",
+    onDropActivate: "a function; a select cannot hold one",
+    onDrop: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   useHarness: () => {
     const [received, setReceived] = useState("");
     return { received, setReceived };

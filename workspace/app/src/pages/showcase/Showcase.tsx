@@ -68,11 +68,13 @@ export const Showcase = () => {
         </Inline>
       </Surface>
       <Box as="main" id="main" tabIndex={-1}>
-        <iframe key={`${app.id}:${theme}`} src={app.src} title={words.frame(name)} className={s.frame} />
+        <iframe key={`${app.id}:${theme}`} src={frameSrc(app.src, theme)} title={words.frame(name)} className={s.frame} />
       </Box>
     </Box>
   );
 };
+
+const frameSrc = (src: string, theme: string) => (src.startsWith("/demos/") ? `${src}?theme=${theme}` : src);
 
 const useNavigateTo = () => {
   const [, setParams] = useSearchParams();

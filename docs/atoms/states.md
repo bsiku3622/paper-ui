@@ -118,8 +118,8 @@ Checkbox · Radio · Switch는 포인터로 누르는 동안(`:active`) 표식 �
 | Divider | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | border라 CanvasText로 남음 | 해당 없음 |
 | Link | 자신(`radius.text`) | `underline="hover"`면 밑줄이 뜸 | — | — | 링크에는 disabled가 없음 | — | LinkText | inline 예외 |
 | Marker | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | OS의 Mark · MarkText | 해당 없음 |
-| SegmentControl | 칸(Item) | track은 고르지 않은 칸의 글자가 `ink.primary`로, outline은 고르지 않은 칸에 hover tint | — | track은 고른 칸 위로 `control.thumb` 칸이 미끄러짐, outline은 고른 칸에 `control.chosen` 면과 앞 체크 | `opacity.disabled` · `not-allowed` | — | ButtonFace 트랙(outline은 틀) · ButtonText 테, 고른 칸은 Highlight 면 · HighlightText 글자 | 칸 전체 |
-| Slider | 자신 | 없음 | — | — | `opacity.disabled` · `not-allowed` | `status="error"` → 막대에 error 잉크 안쪽 테 | ButtonFace 막대 · Highlight 채움 · ButtonText 손잡이 테 | 막대 위아래로 24px |
+| SegmentControl | 칸(Item) | track은 고르지 않은 칸의 글자가 `ink.primary`로, outline은 고르지 않은 칸에 hover tint | — | track은 고른 칸 위로 `control.thumb` 칸이 미끄러짐, outline은 고른 칸에 `control.chosen` 면과 앞 체크 | `opacity.disabled` · `not-allowed` | — | ButtonFace 트랙(outline은 틀) · ButtonText 테, 고른 칸은 Highlight 면 · HighlightText 글자, 비활성이면 GrayText 면 · Canvas 글자 | 칸 전체 |
+| Slider | 자신 | 없음 | — | — | `opacity.disabled` · `not-allowed` | `status="error"` → 막대에 error 잉크 안쪽 테 | ButtonFace 막대 · Highlight 채움 · ButtonText 손잡이 테, 비활성은 GrayText 채움 · GrayText 손잡이 테 | 막대 위아래로 24px |
 | Progress | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | ButtonFace 홈 · Highlight 채움 | 해당 없음 |
 
 ## Focus와 transition

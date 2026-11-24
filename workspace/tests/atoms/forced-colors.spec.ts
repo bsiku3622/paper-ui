@@ -243,6 +243,72 @@ test.describe("the Slider and the SegmentControl", () => {
   });
 });
 
+test.describe("the chosen day and the disabled edges", () => {
+  test.skip(({ contextOptions }) => !isForced({ contextOptions }), "forced colours are emulated only by chromium-forced-colors");
+
+  test.beforeEach(async ({ page }) => {
+    await openHarness(page, "forced");
+  });
+
+  test("[foundations.color.forced-colors] the chosen day of a Calendar and the ends of a RangeCalendar are a Highlight face with HighlightText, and the other days are not", async ({ page }) => {
+    const { Highlight: highlight, HighlightText: highlightText } = await systems(page, "Highlight", "HighlightText");
+    const chosen = page.getByTestId("forced-calendar").locator("[data-selected]");
+    await expect(chosen).toHaveCount(1);
+    const day = await painted(chosen);
+    expect([day.backgroundColor, day.color]).toEqual([highlight, highlightText]);
+    const other = await painted(page.getByTestId("forced-calendar").getByRole("button", { name: /November 19/ }).first());
+    expect(other.backgroundColor).not.toBe(highlight);
+    const ends = page.getByTestId("forced-range").locator("[data-selected]");
+    await expect(ends).toHaveCount(2);
+    for (const end of await ends.all()) expect((await painted(end)).backgroundColor).toBe(highlight);
+  });
+
+  test("[foundations.color.forced-colors] a day that is only today is not a Highlight face, and a focused chosen day keeps its ring outside the face", async ({ page }) => {
+    const { Highlight: highlight } = await systems(page, "Highlight");
+    const today = page.getByTestId("forced-calendar-today");
+    const days = await today.locator("[role=button]").all();
+    expect(days.length).toBeGreaterThan(27);
+    for (const day of days) expect((await painted(day)).backgroundColor).not.toBe(highlight);
+    const chosen = page.getByTestId("forced-calendar").locator("[data-selected]");
+    await chosen.focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(chosen).toHaveAttribute("data-focus-visible", "true");
+    const ring = await chosen.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { color: style.outlineColor, style: style.outlineStyle, offset: parseFloat(style.outlineOffset) };
+    });
+    expect([ring.color, ring.style]).toEqual([highlight, "solid"]);
+    expect(ring.offset).toBeGreaterThan(0);
+  });
+
+  test("[foundations.color.forced-colors] an unavailable chosen day is a GrayText face with Canvas text, not Highlight", async ({ page }) => {
+    const { GrayText: gray, Canvas: canvas } = await systems(page, "GrayText", "Canvas");
+    const day = await painted(page.getByTestId("forced-calendar-disabled").locator("[data-selected]"));
+    expect([day.backgroundColor, day.color]).toEqual([gray, canvas]);
+  });
+
+  test("[atoms.slider.forced-colors] a disabled Slider's fill is GrayText in a ButtonFace groove, and its knob rim is GrayText", async ({ page }) => {
+    const [gray, buttonFace] = [await swatch(page, "GrayText"), await swatch(page, "ButtonFace")];
+    const channels = (colour: string) => colour.match(/[\d.]+/g)!.map(Number);
+    const near = (a: string, b: string) => channels(a).every((channel, index) => Math.abs(channel - channels(b)[index]!) <= 2);
+    const [fill, groove] = await paintedAt(page, page.getByTestId("forced-slider-disabled"), [0.1, 0.9]);
+    expect([near(fill!, gray), near(groove!, buttonFace)]).toEqual([true, true]);
+    const [from, between, past] = await paintedAt(page, page.getByTestId("forced-slider-origin-disabled"), [0.2, 0.65, 0.95]);
+    expect([near(from!, buttonFace), near(between!, gray), near(past!, buttonFace)]).toEqual([true, true, true]);
+  });
+
+  test("[atoms.segment.forced-colors] a disabled SegmentControl's chosen segment is a GrayText face with Canvas text, not Highlight", async ({ page }) => {
+    const { GrayText: gray, Canvas: canvas, Highlight: highlight } = await systems(page, "GrayText", "Canvas", "Highlight");
+    const outline = await painted(page.getByTestId("forced-segment-outline-disabled").getByRole("radio", { name: "Two" }));
+    expect([outline.backgroundColor, outline.color]).toEqual([gray, canvas]);
+    const track = page.getByTestId("forced-segment-track-disabled");
+    expect((await painted(track.locator(":scope > span[aria-hidden]"))).backgroundColor).toBe(gray);
+    expect((await painted(track.getByRole("radio", { name: "Two" }))).color).toBe(canvas);
+    expect((await painted(track.locator(":scope > span[aria-hidden]"))).backgroundColor).not.toBe(highlight);
+  });
+});
+
 test.describe("the room a control keeps for its line", () => {
   test.skip(({ contextOptions }) => !isForced({ contextOptions }), "forced colours are emulated only by chromium-forced-colors");
 
@@ -334,6 +400,14 @@ test.describe("under increased contrast", () => {
       probe.remove();
       return resolved;
     }, reference);
+
+  test("[atoms.segment.contrast-more] the chosen segment of an outline SegmentControl gains an ink ring, and an unchosen one gains none", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "none", contrast: "more" });
+    await openHarness(page, "forced");
+    const outline = page.getByTestId("forced-segment-outline");
+    await expectStyle(outline.getByRole("radio", { name: "Two" }), { boxShadow: strokeRing(tokens.color.ink.primary) });
+    expect((await painted(outline.getByRole("radio", { name: "One" }))).boxShadow).toBe("none");
+  });
 
   for (const scheme of ["light", "dark"] as const) {
     test(`[foundations.color.contrast-more] [atoms.mark.contrast-more] in ${scheme}, the border role stands 3:1 off the raised face, and a selected item gains an ink ring`, async ({ page }) => {

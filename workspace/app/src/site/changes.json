@@ -340,6 +340,13 @@
         "docs/primitives/select.md"
       ]
     },
+    "/docs/project/site-contracts": {
+      "status": "new",
+      "files": [
+        "docs/en/project/site-contracts.md",
+        "docs/project/site-contracts.md"
+      ]
+    },
     "/playground": {
       "status": "mod",
       "files": [
@@ -360,6 +367,12 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md"
+      ]
+    },
+    "/playground/box": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/box.tsx"
       ]
     },
     "/playground/button": {
@@ -455,6 +468,7 @@
       "files": [
         "docs/en/primitives/drag.md",
         "docs/primitives/drag.md",
+        "workspace/app/src/playground/registry/entries/droppable.tsx",
         "workspace/packages/paper-ui/src/primitives/drag/Droppable.tsx"
       ]
     },
@@ -471,6 +485,7 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/field.tsx",
         "workspace/packages/paper-ui/src/atoms/Field.tsx"
       ]
     },
@@ -479,7 +494,14 @@
       "files": [
         "docs/en/primitives/drag.md",
         "docs/primitives/drag.md",
+        "workspace/app/src/playground/registry/entries/file-drop.tsx",
         "workspace/packages/paper-ui/src/primitives/drag/FileDrop.tsx"
+      ]
+    },
+    "/playground/file-trigger": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/file-trigger.tsx"
       ]
     },
     "/playground/floating": {
@@ -487,8 +509,15 @@
       "files": [
         "docs/en/primitives/float.md",
         "docs/primitives/float.md",
+        "workspace/app/src/playground/registry/entries/floating.tsx",
         "workspace/packages/paper-ui/src/primitives/float/Floating.css.ts",
         "workspace/packages/paper-ui/src/primitives/float/Floating.tsx"
+      ]
+    },
+    "/playground/focus-scope": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/focus-scope.tsx"
       ]
     },
     "/playground/form-field": {
@@ -496,6 +525,7 @@
       "files": [
         "docs/en/primitives/field.md",
         "docs/primitives/field.md",
+        "workspace/app/src/playground/registry/entries/form-field.tsx",
         "workspace/packages/paper-ui/src/primitives/field/FormField.tsx"
       ]
     },
@@ -503,6 +533,7 @@
       "status": "mod",
       "files": [
         "workspace/app/src/playground/foundations/ColorPage.tsx",
+        "workspace/app/src/playground/foundations/color-page.css.ts",
         "workspace/app/src/playground/foundations/color-roles.ts",
         "workspace/packages/paper-ui/src/tokens/colors.ts"
       ]
@@ -552,6 +583,12 @@
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
         "workspace/app/src/playground/registry/entries/icon-button.tsx"
+      ]
+    },
+    "/playground/inline": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/inline.tsx"
       ]
     },
     "/playground/link": {
@@ -611,7 +648,14 @@
       "files": [
         "docs/en/primitives/a11y.md",
         "docs/primitives/a11y.md",
+        "workspace/app/src/playground/registry/entries/portal.tsx",
         "workspace/packages/paper-ui/src/primitives/a11y/Portal.tsx"
+      ]
+    },
+    "/playground/pressable": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/pressable.tsx"
       ]
     },
     "/playground/progress": {
@@ -639,6 +683,7 @@
       "files": [
         "docs/en/primitives/focus.md",
         "docs/primitives/focus.md",
+        "workspace/app/src/playground/registry/entries/roving-focus.tsx",
         "workspace/packages/paper-ui/src/primitives/focus/RovingFocus.tsx"
       ]
     },
@@ -656,6 +701,7 @@
       "files": [
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
+        "workspace/app/src/playground/registry/entries/select.tsx",
         "workspace/packages/paper-ui/src/atoms/Select.css.ts",
         "workspace/packages/paper-ui/src/atoms/Select.tsx"
       ]
@@ -669,6 +715,7 @@
     "/playground/selectable-group": {
       "status": "mod",
       "files": [
+        "workspace/app/src/playground/registry/entries/selectable-group.tsx",
         "workspace/packages/paper-ui/src/primitives/select/SelectableGroup.tsx"
       ]
     },
@@ -695,7 +742,14 @@
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
         "workspace/app/src/playground/registry/entries/slider.tsx",
-        "workspace/packages/paper-ui/src/atoms/Slider.tsx"
+        "workspace/packages/paper-ui/src/atoms/Slider.tsx",
+        "workspace/packages/paper-ui/src/primitives/paint/recipes.css.ts"
+      ]
+    },
+    "/playground/stack": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/stack.tsx"
       ]
     },
     "/playground/stat": {
@@ -745,7 +799,8 @@
       "status": "mod",
       "files": [
         "docs/en/primitives/content.md",
-        "docs/primitives/content.md"
+        "docs/primitives/content.md",
+        "workspace/app/src/playground/registry/entries/text.tsx"
       ]
     },
     "/playground/textarea": {
@@ -754,6 +809,12 @@
         "docs/atoms/README.md",
         "docs/en/atoms/README.md",
         "workspace/app/src/playground/registry/entries/textarea.tsx"
+      ]
+    },
+    "/playground/theme": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/theme.tsx"
       ]
     },
     "/playground/toast": {
@@ -774,6 +835,12 @@
         "workspace/app/src/playground/registry/entries/toolbar.tsx",
         "workspace/packages/paper-ui/src/components/Toolbar.tsx"
       ]
+    },
+    "/playground/visually-hidden": {
+      "status": "mod",
+      "files": [
+        "workspace/app/src/playground/registry/entries/visually-hidden.tsx"
+      ]
     }
   },
   "shared": [
@@ -781,6 +848,10 @@
     "README.md",
     "workspace/app/scripts/docs/extract-snippets.mjs",
     "workspace/app/src/compositions/ThemeToggle.tsx",
+    "workspace/app/src/docs/Contents.test.tsx",
+    "workspace/app/src/docs/Contents.tsx",
+    "workspace/app/src/docs/DocPager.test.tsx",
+    "workspace/app/src/docs/DocPager.tsx",
     "workspace/app/src/docs/DocsNav.tsx",
     "workspace/app/src/docs/Prose.test.tsx",
     "workspace/app/src/docs/Prose.tsx",
@@ -804,7 +875,10 @@
     "workspace/app/src/pages/Home.tsx",
     "workspace/app/src/pages/demo/DashboardScreen.tsx",
     "workspace/app/src/pages/demo/DeployScreen.tsx",
+    "workspace/app/src/pages/demo/OverviewScreen.tsx",
     "workspace/app/src/pages/demo/parts.tsx",
+    "workspace/app/src/pages/showcase/Showcase.tsx",
+    "workspace/app/src/pages/showcase/apps.test.ts",
     "workspace/app/src/paperdown-markdown.test.ts",
     "workspace/app/src/playground/A11yPanel.tsx",
     "workspace/app/src/playground/Compare.tsx",
@@ -855,27 +929,50 @@
     "workspace/app/src/site/site-map.ts",
     "workspace/app/src/site/useCopy.test.tsx",
     "workspace/app/src/site/useCopy.ts",
+    "workspace/demos/README.md",
+    "workspace/demos/package.json",
     "workspace/demos/src/apps/admin/auth/LoginGate.tsx",
+    "workspace/demos/src/apps/admin/ui/Summary.tsx",
+    "workspace/demos/src/apps/admin/ui/Table.tsx",
+    "workspace/demos/src/apps/classes/pages/Admin.tsx",
+    "workspace/demos/src/apps/classes/pages/Analysis.tsx",
     "workspace/demos/src/apps/classes/pages/Calendar.tsx",
+    "workspace/demos/src/apps/classes/pages/Home.tsx",
     "workspace/demos/src/apps/classes/pages/Rooms.tsx",
     "workspace/demos/src/apps/classes/pages/admin/Overrides.tsx",
     "workspace/demos/src/apps/classes/pages/admin/Sync.tsx",
     "workspace/demos/src/apps/classes/pages/admin/parts.tsx",
+    "workspace/demos/src/apps/classes/pages/exams/Summary.tsx",
     "workspace/demos/src/apps/classes/ui/parts.tsx",
     "workspace/demos/src/apps/gridphoto/screens/PageStrip.tsx",
     "workspace/demos/src/apps/gridphoto/screens/Panel.tsx",
     "workspace/demos/src/apps/gridphoto/screens/Stage.tsx",
+    "workspace/demos/src/apps/music/pages/Browse.tsx",
+    "workspace/demos/src/apps/music/pages/Home.tsx",
+    "workspace/demos/src/apps/music/pages/Radio.tsx",
+    "workspace/demos/src/apps/music/pages/Search.tsx",
+    "workspace/demos/src/apps/music/parts/TrackTable.tsx",
+    "workspace/demos/src/apps/music/parts/header.tsx",
     "workspace/demos/src/apps/paperdown/lib/markdown.ts",
     "workspace/demos/src/apps/paperdown/parts/Header.tsx",
     "workspace/demos/src/apps/printer/pages/Heightmap.tsx",
+    "workspace/demos/src/apps/printer/panels/StatusPanel.tsx",
     "workspace/demos/src/apps/printer/parts/SystemPanels.tsx",
     "workspace/demos/src/apps/printer/parts/UploadDialog.tsx",
     "workspace/demos/src/apps/printer/shell/Shell.tsx",
+    "workspace/demos/src/apps/printer/ui/DataTable.tsx",
+    "workspace/demos/src/apps/wiki/pages/RecentDiscussPage.tsx",
+    "workspace/demos/src/apps/wiki/pages/RecentPage.tsx",
+    "workspace/demos/src/apps/wiki/pages/UserPage.tsx",
     "workspace/demos/src/apps/wiki/parts/Rows.tsx",
+    "workspace/demos/src/kit/Anchor.tsx",
     "workspace/demos/src/kit/Avatar.tsx",
     "workspace/demos/src/kit/Meter.tsx",
     "workspace/demos/src/kit/Sidebar.tsx",
+    "workspace/demos/src/kit/Stat.tsx",
     "workspace/demos/src/kit/Toast.tsx",
+    "workspace/demos/src/kit/index.ts",
+    "workspace/demos/src/launcher/Launcher.tsx",
     "workspace/demos/vite.config.ts",
     "workspace/eslint-rules/aria-boundary.test.js",
     "workspace/eslint-rules/manifest.js",
@@ -1002,7 +1099,10 @@
     "workspace/scripts/pure-calls.test.mjs",
     "workspace/scripts/smoke-dist.mjs",
     "workspace/scripts/smoke-dist.test.mjs",
+    "workspace/tests/app/demo.spec.ts",
+    "workspace/tests/app/docs.spec.ts",
     "workspace/tests/app/foundations-boards.spec.ts",
+    "workspace/tests/app/foundations-color.spec.ts",
     "workspace/tests/app/overview.spec.ts",
     "workspace/tests/app/playground-controls.spec.ts",
     "workspace/tests/app/playground-detail.spec.ts",
@@ -1044,6 +1144,182 @@
     "workspace/tests/support/system-colors.ts"
   ],
   "commits": [
+    {
+      "hash": "b27524a7",
+      "subject": "Merge branch 'int/batch5' into dev/overnight"
+    },
+    {
+      "hash": "5b398be7",
+      "subject": "fix: read the toast exit time when it is used"
+    },
+    {
+      "hash": "23bb999c",
+      "subject": "test: expect the Surface specimen's line"
+    },
+    {
+      "hash": "21b4aa1a",
+      "subject": "chore: refresh the change data"
+    },
+    {
+      "hash": "79659537",
+      "subject": "Merge branch 'wp/docs-front-door' into dev/overnight"
+    },
+    {
+      "hash": "34313e42",
+      "subject": "Merge branch 'wp/fix2-site-demos-claims' into dev/overnight"
+    },
+    {
+      "hash": "851be60a",
+      "subject": "Merge branch 'wp/fix2-site-scroll-regions' into dev/overnight"
+    },
+    {
+      "hash": "836d8bce",
+      "subject": "Merge branch 'wp/fix2-visual-arcfield-table' into dev/overnight"
+    },
+    {
+      "hash": "f391cd50",
+      "subject": "Merge branch 'wp/fix2-visual-docs-leftovers' into dev/overnight"
+    },
+    {
+      "hash": "a4ac522f",
+      "subject": "Merge branch 'wp/fix2-code-forced-edges' into dev/overnight"
+    },
+    {
+      "hash": "3e964058",
+      "subject": "Merge branch 'wp/fix-registry-guard' into dev/overnight"
+    },
+    {
+      "hash": "3c248ecc",
+      "subject": "Merge branch 'wp/fix2-visual-color-page' into dev/overnight"
+    },
+    {
+      "hash": "c4ddf52d",
+      "subject": "Merge branch 'wp/fix2-site-demos-theme-ink' into dev/overnight"
+    },
+    {
+      "hash": "a69ef093",
+      "subject": "docs: fix pager link wording in site contracts"
+    },
+    {
+      "hash": "7d3b0d72",
+      "subject": "test: resolve registry guard path from the test file and cover its failures"
+    },
+    {
+      "hash": "5d5e4d18",
+      "subject": "fix: pin disabled chosen edges in forced colors"
+    },
+    {
+      "hash": "fa68798d",
+      "subject": "feat: guard registry coverage of component props"
+    },
+    {
+      "hash": "abeaa550",
+      "subject": "fix: draw playground code focus ring inside"
+    },
+    {
+      "hash": "373b3b7f",
+      "subject": "test: pin the arcfield table scroller region"
+    },
+    {
+      "hash": "abbce3aa",
+      "subject": "fix: re-measure the arcfield scroller on fonts"
+    },
+    {
+      "hash": "6b3fe1fe",
+      "subject": "docs: reword the demo theme note"
+    },
+    {
+      "hash": "7faec276",
+      "subject": "fix: label the meter bar from name too"
+    },
+    {
+      "hash": "e2fbf538",
+      "subject": "fix: localize variant table label, cover color page regions"
+    },
+    {
+      "hash": "4da20b24",
+      "subject": "docs: rewrap demos readme intro"
+    },
+    {
+      "hash": "ac7894fc",
+      "subject": "docs: describe forced-colors chosen day and disabled"
+    },
+    {
+      "hash": "d4437e64",
+      "subject": "fix: draw chosen day and disabled edges in forced colors"
+    },
+    {
+      "hash": "052dd396",
+      "subject": "docs: drop page headers from unshipped screen examples"
+    },
+    {
+      "hash": "99d7ea57",
+      "subject": "feat: add contents and previous/next to docs"
+    },
+    {
+      "hash": "717a8bac",
+      "subject": "docs: add start paths and a site contracts page"
+    },
+    {
+      "hash": "96fd900a",
+      "subject": "fix: read demo labels and headers in secondary ink"
+    },
+    {
+      "hash": "bb4db79c",
+      "subject": "fix: name the upload and page progress bars"
+    },
+    {
+      "hash": "e1a08cb2",
+      "subject": "fix: frame demo apps in the site theme"
+    },
+    {
+      "hash": "4eb4ac88",
+      "subject": "test: keep showcase and launcher app ids aligned"
+    },
+    {
+      "hash": "69456cb8",
+      "subject": "refactor: drop the no-op Anchor and toneOf export"
+    },
+    {
+      "hash": "da458d11",
+      "subject": "docs: say what the demo apps are built from"
+    },
+    {
+      "hash": "5563c284",
+      "subject": "fix: localize overview size labels"
+    },
+    {
+      "hash": "d2be68b6",
+      "subject": "fix: make playground code block reachable by keyboard"
+    },
+    {
+      "hash": "93edfe8d",
+      "subject": "fix: localize and stack the Color page header"
+    },
+    {
+      "hash": "0cc8f8dc",
+      "subject": "fix: make the arcfield table scroller focusable"
+    },
+    {
+      "hash": "b3be0128",
+      "subject": "fix: right-align p95 in the arcfield overview"
+    },
+    {
+      "hash": "7bd974c5",
+      "subject": "docs: name Molecules and Components in layer text"
+    },
+    {
+      "hash": "5d142eef",
+      "subject": "docs: list every PaperProvider prop in Theming"
+    },
+    {
+      "hash": "89bf6d25",
+      "subject": "docs: add Control to the second-order diagram"
+    },
+    {
+      "hash": "632003e9",
+      "subject": "chore: refresh the change data"
+    },
     {
       "hash": "402fc412",
       "subject": "Merge branch 'wp/fix-forced-colors' into dev/overnight"

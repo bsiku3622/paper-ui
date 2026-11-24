@@ -25,6 +25,12 @@ export default defineSpec({
     boolControl<RangeCalendarProps, "disabled">("disabled"),
   ],
   defaults: { size: "xs", shape: "rounded" },
+  omitted: {
+    isDateUnavailable: "a function; a select cannot hold one",
+    focusOnMount: "moves focus into the calendar on mount, which would pull focus from the page each time the sample redraws",
+    value: "state the sample drives itself as it is used, not a value to choose",
+    onValueChange: "a function; a select cannot hold one",
+  },
   sheet: { strips: [{ key: "shape" }, { key: "size" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

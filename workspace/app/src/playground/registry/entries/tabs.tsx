@@ -22,6 +22,11 @@ export default defineSpec({
     enumControl<TabsProps, "activation">("activation", local<TabsProps, "activation">()(["automatic", "manual"], "Tabs' own union: whether focus selects, or only Enter and Space do")),
   ],
   defaults: { variant: "underline", size: "md", activation: "automatic" },
+  omitted: {
+    value: "state the sample drives itself as it is used, not a value to choose",
+    defaultValue: "the sample starts at its first tab",
+    onValueChange: "a function; a select cannot hold one",
+  },
   sheet: { matrix: { rows: "variant", columns: "size" } },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

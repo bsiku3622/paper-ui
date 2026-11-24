@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Badge, Box, Button, Grid, Inline, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Art, Glyph, PageHeader, SectionHeader } from "../../../kit";
+import { Art, Glyph, PageHeader, SectionHeader } from "../../../kit";
 import { ARTISTS, ARTIST_BY_ID } from "../data/catalog";
 import { STATIONS, artistStationTracks, onAir, radioQueue, type Station } from "../data/collections";
 import { Shelf, Slot } from "../parts/cards";
@@ -32,7 +32,7 @@ const Featured = ({ station }: { station: Station }) => {
   const { tuning, tune } = useTune(station.name, () => radioQueue(station));
   const now = onAir(station);
   return (
-    <Anchor>
+    <>
       <Grid columns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap="xl" align="center">
         <Box width="lg" maxWidth="full"><Art seed={station.seed} kind="cover" ratio="1 / 1" radius="md" label={`${station.name} 표지`} /></Box>
         <Stack gap="md" minWidth={0}>
@@ -45,7 +45,7 @@ const Featured = ({ station }: { station: Station }) => {
           <Inline gap="sm"><Button loading={tuning} loadingLabel="방송국에 연결하는 중" onClick={tune}><Glyph name="play" />듣기</Button></Inline>
         </Stack>
       </Grid>
-    </Anchor>
+    </>
   );
 };
 

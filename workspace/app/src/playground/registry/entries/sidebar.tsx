@@ -27,6 +27,19 @@ export default defineSpec({
     enumControl<SidebarItemProps, "shape">("shape", vocab("CONTROL_SHAPES"), { target: "Sidebar.Item" }),
   ],
   defaults: { collapseBelow: "md", size: "sm", width: "lg", defaultOpen: true, shape: "rounded" },
+  omitted: {
+    label: "text in the sample's words",
+    open: "state the sample drives itself as it is used, not a value to choose",
+    onOpenChange: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+    icon: "a slot the sample fills with its own content",
+    badge: "a slot the sample fills with its own content",
+    accent: "the sample keeps its items at the default look so the rows read as one list",
+    variant: "the sample keeps its items at the default look so the rows read as one list",
+    disabled: "the sample keeps its items enabled so the rows read as one list",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+    title: "text in the sample's words",
+  },
   useHarness: () => {
     const [open, setOpen] = useState(false);
     return { open, setOpen };

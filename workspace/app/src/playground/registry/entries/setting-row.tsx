@@ -21,6 +21,11 @@ export default defineSpec({
     boolControl<SettingRowProps, "disabled">("disabled"),
   ],
   defaults: { orientation: "horizontal" },
+  omitted: {
+    id: "set by the SettingRow itself so its label and control stay joined",
+    required: "a form constraint, which the sample has no form to show",
+    children: "the control the row holds, which the sample picks by orientation",
+  },
   sheet: { strips: [{ key: "orientation" }, { key: "disabled" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

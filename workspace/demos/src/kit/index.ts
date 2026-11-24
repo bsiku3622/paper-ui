@@ -4,8 +4,7 @@ export { Sidebar, SidebarBrand, SidebarCard, type NavItem, type NavSection, type
 export { Tabs, Segmented, type TabItem, type TabsProps, type SegmentOption } from "./Tabs";
 export { PageHeader, SectionHeader, type PageHeaderProps } from "./PageHeader";
 export { Stat, StatRow, type StatProps } from "./Stat";
-export { Anchor } from "./Anchor";
-export { Avatar, Person, toneOf, type AvatarProps } from "./Avatar";
+export { Avatar, Person, type AvatarProps } from "./Avatar";
 export { Art, type ArtKind, type ArtProps } from "./Art";
 export { Meter, type MeterProps } from "./Meter";
 export { Empty } from "./Empty";

@@ -52,3 +52,64 @@ test("[app.docs.links-resolve] every link a docs page draws resolves: a doc link
     await expect(page.getByRole("heading", { level: 1 }).first(), `${at} has an h1`).toBeVisible();
   }
 });
+
+const contentsOf = (page: Page) => page.getByTestId("docs-contents");
+
+const contentsHold = async (page: Page, name: string) => {
+  await page.goto("/docs/get-started/install");
+  await settled(page);
+  const list = contentsOf(page);
+  await expect(page.getByRole("navigation", { name })).toBeVisible();
+  const links = await list.locator("a").evaluateAll((anchors) => (anchors as HTMLAnchorElement[]).map((anchor) => ({ id: decodeURIComponent(anchor.hash.slice(1)), text: anchor.textContent ?? "" })));
+  const headings = await page.getByTestId("prose").locator("h2").evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, text: node.textContent ?? "" })));
+  expect(links.length).toBeGreaterThanOrEqual(4);
+  expect(links, "the list is the h2 headings of the body, in order").toEqual(headings);
+  for (const { id } of links) expect(await hasId(page, id), `#${id} exists`).toBe(true);
+  await list.locator("a").nth(2).click();
+  await expect(page).toHaveURL(new RegExp(`#${encodeURIComponent(links[2]!.id)}$|#${links[2]!.id}$`));
+};
+
+test("[app.docs.contents] a page with four or more h2 headings lists them above the body as links to the ids the body gives, and a shorter page has no list", async ({ page }) => {
+  await contentsHold(page, "이 페이지의 목차");
+  await page.goto("/docs/primitives/element");
+  await settled(page);
+  await expect(contentsOf(page)).toHaveCount(0);
+  await page.goto("/docs");
+  await settled(page);
+  await expect(contentsOf(page)).toHaveCount(0);
+});
+
+test.describe("English", () => {
+  test.use({ locale: "en-US" });
+
+  test("[app.docs.contents] the list reads the English body and carries an English name", async ({ page }) => {
+    await contentsHold(page, "Contents of this page");
+    await expect(contentsOf(page).locator("a").first()).not.toHaveText(/[가-힣]/);
+  });
+
+  test("[app.docs.pager] the English site names the neighbours by their English titles", async ({ page }) => {
+    await page.goto("/docs/get-started/install");
+    await settled(page);
+    const nav = page.getByRole("navigation", { name: "Previous and next page" });
+    await expect(nav.getByTestId("docs-pager-previous")).toContainText("Philosophy");
+    await expect(nav.getByTestId("docs-pager-next")).toContainText("Theming");
+  });
+});
+
+test("[app.docs.pager] the end of each page links to the docs before and after it in the sidebar order, the first has only a next and the last only a previous", async ({ page }) => {
+  const nav = page.getByRole("navigation", { name: "이전 · 다음 문서" });
+  const last = SLUGS.length - 1;
+  for (const index of [0, 1, last]) {
+    await page.goto(pathOf(SLUGS[index]!));
+    await settled(page);
+    const hrefs = await nav.locator("a").evaluateAll((anchors) => (anchors as HTMLAnchorElement[]).map((anchor) => anchor.getAttribute("href")));
+    const expected = [SLUGS[index - 1], SLUGS[index + 1]].filter((slug) => slug !== undefined).map((slug) => pathOf(slug));
+    expect(hrefs, SLUGS[index]).toEqual(expected);
+    expect(hrefs.length).toBe(index === 0 || index === last ? 1 : 2);
+  }
+  await page.goto(pathOf(SLUGS[1]!));
+  await settled(page);
+  await nav.getByTestId("docs-pager-next").click();
+  await expect(page).toHaveURL(pathOf(SLUGS[2]!));
+  await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+});

@@ -34,6 +34,15 @@ export default defineSpec({
     boolControl<TableCellProps, "truncate">("truncate", false, { target: "Table.Cell" }),
   ],
   defaults: { density: "regular", sort: "none" },
+  omitted: {
+    children: "the sample's own content, written in the sample's words",
+    width: "a column axis the sample sets on its own columns",
+    maxWidth: "a column axis the sample sets on its own columns",
+    minWidth: "a column axis the sample sets on its own columns",
+    hideBelow: "a column axis the sample sets on its own columns",
+    numeric: "a column axis the sample sets on its own columns",
+    onSort: "a function; a select cannot hold one",
+  },
   sheet: { strips: [{ key: "density" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

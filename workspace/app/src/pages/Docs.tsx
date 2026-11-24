@@ -4,6 +4,8 @@ import { DOCS } from "virtual:paper-docs";
 
 import { Button, Notice, Stack, Text } from "@studio-baeks/paper-ui";
 
+import { Contents } from "../docs/Contents";
+import { DocPager } from "../docs/DocPager";
 import { loadDocBody } from "../docs/content";
 import { safeDecode } from "../docs/links";
 import { Prose } from "../docs/Prose";
@@ -78,7 +80,9 @@ export const Docs = () => {
     <Stack gap="xl">
       <PageHeader group={groupLabel} name={title} />
       {notice ? <Notice>{notice}</Notice> : null}
+      <Contents>{current.text}</Contents>
       <Prose file={activeDoc.file} lang={current.translated ? "en" : "ko"}>{current.text}</Prose>
+      <DocPager docs={DOCS} slug={activeDoc.slug} />
     </Stack>
   );
 };

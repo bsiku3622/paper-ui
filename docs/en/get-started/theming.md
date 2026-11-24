@@ -17,6 +17,9 @@ The canonical source of the mode is one attribute, `<html data-pui-theme>`. The 
 | `defaultTheme` | `system` | The choice before the user picks one. If there is a stored value, that value wins |
 | `storageKey` | `pui-theme` | The localStorage key that holds the choice. If `null`, nothing is stored |
 | `controlShape` | none | The default corner of every control in the app: sharp · small · rounded · pill. The `shape` given to a control wins ([Shape](../foundations/shape.md#radius)) |
+| `locale` | none | The language of the wording Atoms say on their own (a BCP 47 tag). Written to `<html lang>` and `<html dir>` only when given ([Theme and language](../primitives/README.md#theme-and-language)) |
+| `messages` | none | A `Partial<PaperMessages>` laid over the default wording key by key ([Theme and language](../primitives/README.md#theme-and-language)) |
+| `color` · `palette` · `shadow` · `opacity` · source variables | none | Override the colors, palette, shadow, opacity and the `shape` · `layout` · `typography` sources for the whole document. Changing only one region is in [Installation › Overriding sources](install.md#overriding-sources) |
 
 `defaultTheme` and `storageKey` are read when a Provider attaches. While a Provider stays mounted, a changed value is ignored, and one error is logged during development.
 

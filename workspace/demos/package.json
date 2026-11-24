@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Eight apps drawn with @studio-baeks/paper-ui alone, shown on the site's /demo page.",
+  "description": "Eight apps built from @studio-baeks/paper-ui's parts, shown on the site's /demo page.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

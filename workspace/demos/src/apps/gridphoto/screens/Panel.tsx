@@ -3,7 +3,7 @@ import { useId } from "react";
 
 import { Badge, Box, Button, Divider, Grid, IconButton, Inline, Select, Stack, Surface, Switch, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Glyph, Meter, Segmented, Stat, StatRow, formatBytes, useFace } from "../../../kit";
+import { Glyph, Meter, Segmented, Stat, StatRow, formatBytes, useFace } from "../../../kit";
 import { activeFit, hasSheet, headingOf, isFlagged, isUnsure, pdfBytes, sizeLine } from "../model/derive";
 import type { Filter, Page, RatioChoice } from "../model/types";
 import { paths } from "../paths";
@@ -156,7 +156,7 @@ const ExportBlock = ({ page }: { page: Page }) => {
   const [size, unit] = ready.length > 0 ? formatBytes(pdfBytes(ready)).split(" ") : ["—", undefined];
   const can = page.status === "ready";
   return (
-    <Anchor>
+    <>
       <Stack gap="lg">
         <StatRow>
           <Stat small label="PDF에 들어가는 쪽" value={ready.length} unit="쪽" note={waiting > 0 ? `${waiting}쪽 처리 중` : flagged > 0 ? `확인 필요 ${flagged}쪽` : "모두 확인했습니다"} />
@@ -173,7 +173,7 @@ const ExportBlock = ({ page }: { page: Page }) => {
         </Stack>
         {saving ? <Meter progress value={saving.done / saving.total} weight="thin" label={saving.kind === "pdf" ? "PDF 만드는 중" : "이미지 저장 중"} valueText={`${percent}%`} /> : null}
       </Stack>
-    </Anchor>
+    </>
   );
 };
 

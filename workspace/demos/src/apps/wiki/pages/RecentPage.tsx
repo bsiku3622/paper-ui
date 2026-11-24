@@ -2,7 +2,7 @@ import { Fragment, useMemo, useState } from "react";
 
 import { Box, Checkbox, Divider, Inline, Select, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Empty, Stat, StatRow } from "../../../kit";
+import { Empty, Stat, StatRow } from "../../../kit";
 import { DAY_MS, present } from "../lib/text";
 import { Page } from "../parts/Page";
 import { Pager, usePage } from "../parts/Pager";
@@ -55,13 +55,13 @@ export const RecentPage = () => {
   return (
     <Page title="최근 변경" description="위키 전체의 편집을 시간 순서로 모았습니다.">
       <Stack gap="xl">
-        <Anchor>
+        <>
           <StatRow min="6rem">
             <Stat label="24시간 동안 편집" value={stats.day.toLocaleString("ko-KR")} unit="건" note={`편집한 사람 ${stats.people}명`} />
             <Stat label="90일 동안 새 문서" value={stats.created.toLocaleString("ko-KR")} unit="개" note={`되돌림 ${stats.reverted}건`} />
             <Stat label="전체 편집" value={index.revs.length.toLocaleString("ko-KR")} unit="건" note={`문서 ${index.articles.size}개`} />
           </StatRow>
-        </Anchor>
+        </>
 
         <Inline gap="md" align="center" wrap>
           <Box width="md">

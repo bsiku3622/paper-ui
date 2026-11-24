@@ -173,12 +173,34 @@ test("editing the code moves the controls, and code that cannot be read says so"
   await expect(page.getByRole("textbox", { name: "label", exact: true })).toHaveValue("저장");
   await editor.fill('<Inline><Checkbox size="huge" /></Inline>');
   await expect(page.getByText(/size: "huge"/)).toBeVisible();
+  await expect(editor).toHaveAttribute("aria-invalid", "true");
+  const message = await editor.getAttribute("aria-describedby");
+  await expect(page.locator(`[id="${message}"]`)).toContainText(/size: "huge"/);
   await expect(nativeSelect(control(page, "size"))).toHaveValue("lg");
 
   await openPlayground(page, "grid", "Grid");
   await page.getByRole("button", { name: "코드 편집" }).click();
   await page.getByRole("textbox", { name: "컴포넌트 코드 편집" }).fill('<Grid columns={2} gap="sm" width="full"></Grid>');
   await expect(item(page, "columns", "2")).toBeChecked();
+});
+
+test("the printed code is a named, keyboard-reachable region only while it scrolls sideways", async ({ page }) => {
+  await openPlayground(page, "button", "Button");
+  const code = page.getByTestId("code-block").locator("pre");
+  await expect(code).not.toHaveAttribute("tabindex", /.*/);
+  await code.evaluate((element) => { element.style.width = "6rem"; });
+  await expect(code).toHaveAttribute("tabindex", "0");
+  await expect(page.getByRole("region", { name: "코드 (가로로 스크롤)" })).toBeVisible();
+  await code.focus();
+  await expect(code).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(code).toBeFocused();
+  await expect(code).toHaveCSS("outline-style", "solid");
+  await expect(code).toHaveCSS("outline-offset", /^-/);
+  await expect(page.getByTestId("code-block").locator("[aria-live=polite]")).toHaveCount(1);
+  await code.evaluate((element) => { element.style.width = ""; });
+  await expect(code).not.toHaveAttribute("tabindex", /.*/);
 });
 
 test("the preview background switch is one group with one choice", async ({ page }) => {

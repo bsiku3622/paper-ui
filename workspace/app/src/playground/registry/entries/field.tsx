@@ -35,6 +35,9 @@ export default defineSpec({
     boolControl<FieldProps, "numeric">("numeric"),
   ],
   defaults: { type: "text", size: "md", shape: "rounded", variant: "hairline" },
+  omitted: {
+    onClear: "a function; a select cannot hold one",
+  },
   sheet: { matrix: { rows: "fill", columns: "variant" }, strips: [{ key: "shape" }, { key: "size" }, { key: "status" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

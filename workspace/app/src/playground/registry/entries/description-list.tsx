@@ -24,6 +24,10 @@ export default defineSpec({
     boolControl<DescriptionListItemProps, "truncate">("truncate", false, { target: "DescriptionList.Item" }),
   ],
   defaults: { layout: "rows", dividers: true, labelWidth: "sm", min: "md" },
+  omitted: {
+    children: "the sample's own content, written in the sample's words",
+    label: "the term of each item, written in the sample's words",
+  },
   sheet: { matrix: { rows: "layout", columns: "mono" }, strips: [{ key: "truncate" }, { key: "numeric" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

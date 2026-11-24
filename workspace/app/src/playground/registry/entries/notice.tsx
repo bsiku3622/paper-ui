@@ -23,6 +23,10 @@ export default defineSpec({
     enumControl<NoticeProps, "live">("live", local<NoticeProps, "live">()(["auto", "off"], "Notice's own union: whether the tone gives the region a live role")),
   ],
   defaults: { tone: "neutral", live: "auto" },
+  omitted: {
+    children: "the sample's own content, written in the sample's words",
+    toneLabel: "text of the tone's name for a screen reader, which the locale's messages give",
+  },
   sheet: { matrix: { rows: "tone", columns: "action" }, strips: [{ key: "icon" }, { key: "live" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

@@ -1,6 +1,6 @@
 import { Paint, Text, type PaintProps } from "@studio-baeks/paper-ui";
 
-import { boolControl, defineSpec, enumControl, faceProps, flag, pick, vocab } from "../schema";
+import { boolControl, defineSpec, enumControl, faceProps, flag, pick, vocab, boxAxes } from "../schema";
 import { paintSample } from "./examples.css";
 
 export default defineSpec({
@@ -16,6 +16,11 @@ export default defineSpec({
     boolControl<PaintProps, "aria-disabled">("aria-disabled", false, { key: "disabled", label: "aria-disabled" }),
   ],
   defaults: { variant: "solid" },
+  omitted: {
+    ...boxAxes(),
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   subject: (state) => (
     <Paint
       data-testid="paint-example"

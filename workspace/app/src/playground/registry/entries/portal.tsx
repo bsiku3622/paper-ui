@@ -36,6 +36,12 @@ export default defineSpec({
   blurb: { ko: "자식을 container(기본은 document.body)로 옮깁니다. 하나뿐인 root(display contents)가 열린 자리의 테마를 다시 걸어, 옮겨진 내용도 열린 자리의 모드로 그려지고, 열린 자리의 방향과 덮어쓴 Shape·Layout·Typography 원본도 함께 옮겨집니다. Floating의 panel과 backdrop이 이 길로 옮겨집니다.", en: "Moves its children into a container (document.body by default). The single root (display contents) reapplies the theme of where it was opened, so moved content is drawn in that place's mode, and the direction and any overridden Shape, Layout and Typography sources move with it. The panel and backdrop of Floating travel this way." },
   controls: [],
   defaults: {},
+  omitted: {
+    container: "an element outside the sample",
+    opener: "an element the sample does not draw",
+    topLayer: "a browser feature the sample cannot show by a switch",
+    children: "the sample's own content, written in the sample's words",
+  },
   parts: {
     PortalExample: named(
       `const PortalExample = ({ openLabel, closeLabel, note }) => {

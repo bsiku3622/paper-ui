@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-import { Button, Field, FocusScope, Stack, Surface } from "@studio-baeks/paper-ui";
+import { Button, Field, FocusScope, Stack, Surface, type FocusScopeProps } from "@studio-baeks/paper-ui";
 
 import { named } from "../jsx";
-import { defineSpec } from "../schema";
+import { boolControl, defineSpec, flag } from "../schema";
 import { pick as inLocale, useWords } from "../../../site/locale";
 
 const WORDS = {
@@ -14,19 +14,24 @@ const WORDS = {
 export default defineSpec({
   name: "FocusScope",
   blurb: { ko: "자식의 초기 포커스, 범위 안의 포커스 유지, 해제 뒤 원래 요소로의 복귀를 독립적으로 고릅니다.", en: "Chooses independently the initial focus of a child, keeping focus inside the scope, and returning to the original element after release." },
-  controls: [],
+  controls: [
+    boolControl<FocusScopeProps, "contain">("contain", true, { behaviorOnly: "the scope mounts after a press, so focus is held inside it only once it is open" }),
+    boolControl<FocusScopeProps, "restoreFocus">("restoreFocus", true, { behaviorOnly: "focus returns to the opener only after the scope is released" }),
+    boolControl<FocusScopeProps, "autoFocus">("autoFocus", true, { behaviorOnly: "focus lands in the scope only as it mounts" }),
+  ],
   defaults: {},
+  omitted: { children: "the scope's content is the sample itself" },
   gated: "the opener mounts the scope, so focus enters and returns only after a press",
   useHarness: () => {
     const [open, setOpen] = useState(false);
     return { open, setOpen };
   },
-  subject: (_state, { setOpen }, locale) => {
+  subject: (state, { setOpen }, locale) => {
     const w = inLocale(WORDS, locale);
     return (
     // Opened by an explicit user action; focus enters the new scope and is restored on close.
     // eslint-disable-next-line jsx-a11y/no-autofocus -- the example shows focus landing on the first input as the scope opens
-    <FocusScope contain restoreFocus autoFocus>
+    <FocusScope contain={flag(state, "contain")} restoreFocus={flag(state, "restoreFocus")} autoFocus={flag(state, "autoFocus")}>
       <Surface as={Stack} role="group" aria-label={w.group} gap="sm" padding="md" border radius="md" width="full">
         <Field aria-label={w.first} placeholder={w.auto} />
         <Button onClick={named("close", () => setOpen(false))}>{w.close}</Button>

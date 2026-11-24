@@ -18,6 +18,13 @@ export default defineSpec({
     enumControl<SelectableProps, "role">("role", sample(["checkbox", "switch", "radio", "tab", "option"] as const, "role takes any ARIA role; these are the ones that name aria-checked or aria-selected instead of aria-pressed"), { target: "Pressable", omitted: "button" }),
   ],
   defaults: { disabled: false },
+  omitted: {
+    selected: "state the sample drives itself as it is used, not a value to choose",
+    onSelectedChange: "a function; a select cannot hold one",
+    current: "a navigation state, which the sample's selection does not use",
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     return (

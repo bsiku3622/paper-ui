@@ -48,6 +48,19 @@ export default defineSpec({
     enumControl<MoveDragOptions, "keyboardStep">("keyboardStep", subset("SPACES", ["xs", "sm", "md", "lg"], "xl and above are page distances, too far for one arrow press"), { behaviorOnly: "the step is how far an arrow key moves the box, which a static render does not show" }),
   ],
   defaults: { disabled: false, mode: "move", activation: "surface", axis: "both", keyboardStep: "sm" },
+  omitted: {
+    position: "state the sample drives itself as it is used, not a value to choose",
+    defaultPosition: "the sample starts where the stage puts it",
+    onPositionChange: "a function; a select cannot hold one",
+    onDragStart: "a function; a select cannot hold one",
+    onDragMove: "a function; a select cannot hold one",
+    onDragEnd: "a function; a select cannot hold one",
+    onDragCancel: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+    getItems: "a function; a select cannot hold one",
+    getAllowedDropOperations: "a function; a select cannot hold one",
+  },
   useHarness: () => {
     const [count, setCount] = useState(0);
     return { count, bump: () => setCount((value) => value + 1) };

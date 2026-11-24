@@ -190,6 +190,8 @@ export const spinnerPaint = styleVariants({
   },
 });
 
+const itemOff = "&:is(:disabled, [aria-disabled=true], [data-disabled])";
+const segmentOff = { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.grayText, borderColor: SYSTEM_COLORS.grayText, color: SYSTEM_COLORS.canvas } as const;
 export const segmentPaint = {
   track: style({
     backgroundColor: tokens.color.control.track,
@@ -199,7 +201,7 @@ export const segmentPaint = {
     backgroundColor: tokens.color.control.thumb,
     "@media": {
       [CONTRAST]: { boxShadow: strokeRing(tokens.color.ink.primary) },
-      [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.highlight },
+      [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.highlight, selectors: { "[data-disabled] > &": { backgroundColor: SYSTEM_COLORS.grayText } } },
     },
   }),
   item: style({
@@ -207,7 +209,7 @@ export const segmentPaint = {
     selectors: { [`&${SELECTED_SELECTOR}`]: { color: tokens.color.ink.primary } },
     "@media": {
       "(hover: hover)": { selectors: { [`&${pointedAt}${ENABLED_SELECTOR}`]: { color: tokens.color.ink.primary } } },
-      [FORCED]: { forcedColorAdjust: "none", color: SYSTEM_COLORS.buttonText, selectors: { [`&${SELECTED_SELECTOR}`]: { color: SYSTEM_COLORS.highlightText } } },
+      [FORCED]: { forcedColorAdjust: "none", color: SYSTEM_COLORS.buttonText, selectors: { [`&${SELECTED_SELECTOR}`]: { color: SYSTEM_COLORS.highlightText }, [`&${SELECTED_SELECTOR}${itemOff}`]: { color: SYSTEM_COLORS.canvas } } },
     },
   }),
   outline: style({
@@ -228,12 +230,13 @@ export const segmentPaint = {
     borderColor: tokens.color.border.base,
     selectors: { [`&${SELECTED_SELECTOR}`]: { backgroundColor: tokens.color.control.chosen, color: tokens.color.ink.primary } },
     "@media": {
+      [CONTRAST]: { selectors: { [`&${SELECTED_SELECTOR}`]: { boxShadow: strokeRing(tokens.color.ink.primary) } } },
       "(hover: hover)": { selectors: { [`&${pointedAt}${ENABLED_SELECTOR}:not(${SELECTED_SELECTOR})`]: { backgroundColor: tokens.color.interaction.bgHover.onSurface } } },
       [FORCED]: {
         forcedColorAdjust: "none",
         color: SYSTEM_COLORS.buttonText,
         borderColor: SYSTEM_COLORS.buttonText,
-        selectors: { [`&${SELECTED_SELECTOR}`]: { backgroundColor: SYSTEM_COLORS.highlight, color: SYSTEM_COLORS.highlightText } },
+        selectors: { [`&${SELECTED_SELECTOR}`]: { backgroundColor: SYSTEM_COLORS.highlight, color: SYSTEM_COLORS.highlightText }, [`&${SELECTED_SELECTOR}${itemOff}`]: segmentOff },
       },
     },
   }),
@@ -247,6 +250,8 @@ const sliderEnd = `calc(${sliderVars.thumb} / 2 + (100% - ${sliderVars.thumb}) *
 const sliderFill = (fill: string, track: string, side: string) => `linear-gradient(to ${side}, ${fill} ${sliderEnd}, ${track} ${sliderEnd})`;
 const sliderThumbPaint = { backgroundColor: tokens.color.accent.primary.wash, borderColor: tokens.color.accent.primary.solid };
 const sliderForcedThumb = { backgroundColor: SYSTEM_COLORS.buttonFace, borderColor: SYSTEM_COLORS.buttonText };
+const sliderOff = ":is(:disabled, [data-disabled])";
+const sliderOffThumb = { backgroundColor: SYSTEM_COLORS.buttonFace, borderColor: SYSTEM_COLORS.grayText };
 export const sliderPaint = style({
   backgroundImage: sliderFill(tokens.color.accent.primary.solid, tokens.color.control.track, "right"),
   selectors: {
@@ -263,6 +268,10 @@ export const sliderPaint = style({
         "&:dir(rtl)": { backgroundImage: sliderFill(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace, "left") },
         "&::-webkit-slider-thumb": sliderForcedThumb,
         "&::-moz-range-thumb": sliderForcedThumb,
+        [`&${sliderOff}`]: { backgroundImage: sliderFill(SYSTEM_COLORS.grayText, SYSTEM_COLORS.buttonFace, "right") },
+        [`&:dir(rtl)${sliderOff}`]: { backgroundImage: sliderFill(SYSTEM_COLORS.grayText, SYSTEM_COLORS.buttonFace, "left") },
+        [`&${sliderOff}::-webkit-slider-thumb`]: sliderOffThumb,
+        [`&${sliderOff}::-moz-range-thumb`]: sliderOffThumb,
       },
     },
   },
@@ -280,7 +289,11 @@ export const sliderOriginPaint = style({
   "@media": {
     [FORCED]: {
       backgroundImage: sliderSpan(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace, "right"),
-      selectors: { "&:dir(rtl)": { backgroundImage: sliderSpan(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace, "left") } },
+      selectors: {
+        "&:dir(rtl)": { backgroundImage: sliderSpan(SYSTEM_COLORS.highlight, SYSTEM_COLORS.buttonFace, "left") },
+        [`&${sliderOff}`]: { backgroundImage: sliderSpan(SYSTEM_COLORS.grayText, SYSTEM_COLORS.buttonFace, "right") },
+        [`&:dir(rtl)${sliderOff}`]: { backgroundImage: sliderSpan(SYSTEM_COLORS.grayText, SYSTEM_COLORS.buttonFace, "left") },
+      },
     },
   },
 });
@@ -304,6 +317,18 @@ export const progressPaint = styleVariants(Object.fromEntries(ACCENTS.map((accen
 export const calendarRangePaint = style({
   backgroundColor: tokens.color.accent.primary.soft,
   "@media": { [FORCED]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.canvas, ...lineFrame({ side: "top" }), ...lineFrame({ side: "bottom" }), borderColor: SYSTEM_COLORS.buttonText } },
+});
+const chosenDay = `&${stateSelector("selected")}`;
+const chosenDayOff = `${chosenDay}${stateSelector("disabled")}`;
+export const calendarDayPaint = style({
+  "@media": {
+    [FORCED]: {
+      selectors: {
+        [chosenDay]: { forcedColorAdjust: "none", backgroundColor: SYSTEM_COLORS.highlight, color: SYSTEM_COLORS.highlightText, borderColor: SYSTEM_COLORS.highlight },
+        [chosenDayOff]: { backgroundColor: SYSTEM_COLORS.grayText, color: SYSTEM_COLORS.canvas, borderColor: SYSTEM_COLORS.grayText },
+      },
+    },
+  },
 });
 export const datePickerEmptyPaint = style({ color: tokens.color.ink.tertiary });
 export const datePickerIconPaint = style({ color: tokens.color.ink.secondary });

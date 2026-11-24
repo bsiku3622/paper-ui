@@ -3,15 +3,22 @@ import { ACCENTS, ACCENT_TONES, VARIANTS, type ColorMode } from "@studio-baeks/p
 import { ACCENT_PALETTE, ACCENT_PALETTES, ACCENT_STEPS, PALETTE_TOKENS, VARIANT_RECIPE } from "@paper-ui/inspect/color";
 
 import { pick as inLocale, useSiteLocale, useWords, type Bilingual, type SiteLocale } from "../../site/locale";
+import { ScrollRegion, useScrollLabel } from "../../site/ScrollRegion";
 import { SectionHeading } from "../../site/SectionHeading";
 import { GROUPS, ROLE_NOTES, formatPalettePath, hexAt, roleAnchor, rolesOf, selectionAt } from "./color-roles";
 import { Chip, StepGrid, Swatch } from "./kit";
 import type { ChipRole } from "./kit.css";
 import * as s from "./color-page.css";
 
+const COLUMN_TOKEN: Bilingual = { ko: "토큰과 설명", en: "Token and description" };
+const COLUMN_VALUE: Record<ColorMode, Bilingual> = {
+  light: { ko: "라이트 값", en: "Light value" },
+  dark: { ko: "다크 값", en: "Dark value" },
+};
+
 const useThemeValues = (): { mode: ColorMode; label: string } => {
   const mode = useResolvedTheme() === "dark" ? "dark" : "light";
-  return { mode, label: mode === "dark" ? "Dark value" : "Light value" };
+  return { mode, label: useWords(COLUMN_VALUE[mode]) };
 };
 
 const ColorValue = ({ path, mode, compact = false }: { path: ChipRole; mode: ColorMode; compact?: boolean }) => {
@@ -38,7 +45,7 @@ const ColorGroup = ({ title, description, branches }: (typeof GROUPS)[number]) =
   return (
     <Stack as="section" className={s.section} gap="md">
       <SectionHeading title={title} description={inLocale(description, locale)} />
-      <Inline className={s.columns} align="center" gap="md"><Text variant="label">Token and description</Text><Text variant="label">{label}</Text></Inline>
+      <Inline className={s.columns} align="center" gap="md"><Text variant="label">{inLocale(COLUMN_TOKEN, locale)}</Text><Text variant="label">{label}</Text></Inline>
       <Stack gap="sm">
         {rolesOf(branches).map((role) => <div className={s.row} key={role} id={roleAnchor(role)}>
           <Stack className={s.copy} gap="sm">
@@ -57,13 +64,18 @@ const ACCENT_NOTE: Bilingual = {
   en: "The five semantic names share the same five tones. solid is a filled face and a status dot, wash is text on a solid, ink is coloured text on the ground, soft is a pale face, and subtle is muted text.",
 };
 
+const ACCENT_SCROLL: Bilingual = { ko: "Accent tone 표", en: "Accent tones" };
+const PALETTE_SCROLL: Bilingual = { ko: "팔레트 표", en: "Palette matrix" };
+const VARIANT_SCROLL: Bilingual = { ko: "Accent × variant 표", en: "Accent × variant matrix" };
+
 const AccentGroup = () => {
   const { mode } = useThemeValues();
   const note = useWords(ACCENT_NOTE);
+  const scrollLabel = useScrollLabel(ACCENT_SCROLL);
   return (
     <Stack as="section" className={s.section} gap="md">
       <SectionHeading title="Accent" description={note} />
-      <div className={s.toneScroll}>
+      <ScrollRegion className={s.toneScroll} label={scrollLabel}>
         <div className={s.toneColumns}><Text variant="label">Accent</Text>{ACCENT_TONES.map((tone) => <Text key={tone} variant="label">{tone}</Text>)}</div>
         {ACCENTS.map((accent) => (
           <div className={s.toneRow} key={accent}>
@@ -74,7 +86,7 @@ const AccentGroup = () => {
             {ACCENT_TONES.map((tone) => <ColorValue key={tone} path={`accent.${accent}.${tone}`} mode={mode} compact />)}
           </div>
         ))}
-      </div>
+      </ScrollRegion>
     </Stack>
   );
 };
@@ -86,6 +98,7 @@ const PALETTE_NOTE: Bilingual = {
 
 const PaletteMatrix = () => {
   const note = useWords(PALETTE_NOTE);
+  const scrollLabel = useScrollLabel(PALETTE_SCROLL);
   const isDark = useResolvedTheme() === "dark";
   const steps = isDark ? [...ACCENT_STEPS].reverse() : ACCENT_STEPS;
   const rows = [
@@ -95,14 +108,16 @@ const PaletteMatrix = () => {
   return (
     <Stack gap="md">
       <Inline align="baseline" justify="between" wrap><SectionHeading title="Palette" description={note} /><Text variant="caption" family="mono" ink="tertiary">{isDark ? "950 → 50" : "50 → 950"}</Text></Inline>
-      <Surface className={s.paletteScroll} fill="raised" border radius="lg" padding="md">
-        <StepGrid steps={steps.length} data-testid="palette-matrix">
-          <span className={s.headCell} />{steps.map((step) => <Text key={step} className={s.headCell} variant="caption" family="mono" ink="tertiary">{step}</Text>)}
-          {rows.flatMap((row) => [
-            <Text key={`${row.name}-label`} className={s.rowLabel} variant="caption">{row.name}</Text>,
-            ...row.values.map((color, index) => <Swatch key={`${row.name}-${steps[index]}`} color={color} label={`${row.name} ${steps[index]}`} />),
-          ])}
-        </StepGrid>
+      <Surface fill="raised" border radius="lg" padding="md">
+        <ScrollRegion className={s.paletteScroll} label={scrollLabel}>
+          <StepGrid steps={steps.length} data-testid="palette-matrix">
+            <span className={s.headCell} />{steps.map((step) => <Text key={step} className={s.headCell} variant="caption" family="mono" ink="tertiary">{step}</Text>)}
+            {rows.flatMap((row) => [
+              <Text key={`${row.name}-label`} className={s.rowLabel} variant="caption">{row.name}</Text>,
+              ...row.values.map((color, index) => <Swatch key={`${row.name}-${steps[index]}`} color={color} label={`${row.name} ${steps[index]}`} />),
+            ])}
+          </StepGrid>
+        </ScrollRegion>
       </Surface>
     </Stack>
   );
@@ -117,6 +132,8 @@ const recipeCaption = (variant: (typeof VARIANTS)[number], locale: SiteLocale) =
   return inLocale(RECIPE_CAPTION, locale)(face, ink, hover);
 };
 
+const VARIANT_TABLE: Bilingual = { ko: "Accent와 Button variant 조합", en: "Accent and button variant combinations" };
+
 const VARIANT_NOTE: Bilingual = {
   ko: "Atom은 accent와 variant 두 축만 말하고, 각 조합이 어떤 tone을 쓰는지는 color profile이 정합니다. 각 칸은 실제 Button과 Badge입니다.",
   en: "An Atom speaks only of two axes, accent and variant; the color profile decides which tone each combination uses. Each cell is a real Button and Badge.",
@@ -125,11 +142,13 @@ const VARIANT_NOTE: Bilingual = {
 const AccentVariantGroup = () => {
   const { locale } = useSiteLocale();
   const note = useWords(VARIANT_NOTE);
+  const scrollLabel = useScrollLabel(VARIANT_SCROLL);
+  const tableLabel = useWords(VARIANT_TABLE);
   return (
   <Stack as="section" className={s.section} gap="md">
     <SectionHeading title="Accent × variant" description={note} />
-    <div className={s.toneScroll}>
-      <div role="table" aria-label="Accent and button variant combinations" data-testid="color-variant-matrix">
+    <ScrollRegion className={s.toneScroll} label={scrollLabel}>
+      <div role="table" aria-label={tableLabel} data-testid="color-variant-matrix">
         <div role="row" className={s.toneColumns}>
           <Text role="columnheader" variant="label">Variant</Text>
           {ACCENTS.map((accent) => <Text key={accent} role="columnheader" variant="label">{accent}</Text>)}
@@ -149,7 +168,7 @@ const AccentVariantGroup = () => {
           </div>
         ))}
       </div>
-    </div>
+    </ScrollRegion>
   </Stack>
   );
 };

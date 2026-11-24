@@ -3,7 +3,7 @@ import { Link as RouterLink, useParams } from "react-router-dom";
 
 import { Badge, Button, Inline, Link, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Avatar, Empty, Stat, StatRow, Tabs } from "../../../kit";
+import { Avatar, Empty, Stat, StatRow, Tabs } from "../../../kit";
 import { isAnonymous, userByName } from "../data/users";
 import { inlineText, parseComment } from "../lib/markup";
 import { articlePath, loginPath, threadPath, userPath } from "../lib/paths";
@@ -53,13 +53,13 @@ export const UserPage = () => {
       actions={<Avatar name={name} size="lg" />}
     >
       <Stack gap="xl">
-        <Anchor>
+        <>
           <StatRow min="6rem">
             <Stat label="편집" value={contribs.length.toLocaleString("ko-KR")} unit="건" note={firstAt ? `첫 편집 ${day(firstAt)}` : undefined} />
             <Stat label="만든 문서" value={String(created.length)} unit="개" />
             <Stat label="토론 댓글" value={String(posts.length)} unit="개" />
           </StatRow>
-        </Anchor>
+        </>
 
         {!loggedIn && contribs.length === 0 ? (
           <Inline gap="sm" align="center" wrap>

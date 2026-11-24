@@ -11,25 +11,57 @@ const WORDS = {
   en: { open: "Open settings", settings: "Settings", nameLabel: "Display name", nameHint: "The name shown on screen.", openConfirm: "Open confirmation", nested: "Nested confirmation", inner: "The inner window closes first.", closeConfirm: "Close confirmation", close: "Close settings" },
 };
 
+const PLACEMENTS = ["top", "top start", "top end", "bottom", "bottom start", "bottom end", "start", "start top", "start bottom", "end", "end top", "end bottom"] as const;
+const GAPS = subset("SPACES", ["xs", "sm", "md", "lg"], "xl and above are page distances, too wide a gap between an anchor and its panel", ["none"]);
+
 const panel = { as: Surface, fill: "raised", border: true, radius: "md", padding: "lg", width: "md", maxWidth: "full" } as const;
 
 export default defineSpec({
   name: "Floating",
-  blurb: { ko: "Trigger·Content·Close로 열린 상태, Portal, 배치, 중첩 닫기와 focus 복원을 연결합니다. Trigger·Close는 onClick을 받는 native button이고, Trigger는 클릭에 스스로 focus를 가져옵니다. presentation이 modal이면 배경 조작과 스크롤을 차단하고, popover이면 anchorRef나 Trigger 곁에 서며 offset은 gap 단계로 고릅니다. 위치와 elevation(z와 그림자), 열고 닫는 움직임과 닫는 방식을 맡고 면·테두리·모서리는 호출자의 className이 정합니다.", en: "Connects the open state, Portal, placement, nested closing and focus restoration through Trigger, Content and Close. Trigger and Close are native buttons that take onClick, and Trigger takes focus itself on click. With presentation modal it blocks background interaction and scrolling; popover stands by anchorRef or the Trigger, with offset chosen from the gap steps. It owns position and elevation (z and shadow), the motion of opening and closing, and how it is dismissed; face, border and corners are the caller's className." },
+  blurb: { ko: "Trigger·Content·Close로 열린 상태, Portal, 배치, 중첩 닫기와 focus 복원을 연결합니다. Trigger·Close는 onClick을 받는 native button이고, Trigger는 클릭에 스스로 focus를 가져옵니다. presentation이 modal이면 배경 조작과 스크롤을 차단하고, popover이면 anchorRef나 Trigger 곁에 서고, placement로 어느 쪽 어느 정렬에 설지, offset과 crossOffset으로 얼마나 띄우고 밀지(gap 단계), flip으로 자리가 모자랄 때 반대쪽으로 넘길지 고릅니다. Escape는 keyboardDismissDisabled로, 포커스가 나가면 닫는 동작은 closeOnBlur로 정합니다. 위치와 elevation(z와 그림자), 열고 닫는 움직임과 닫는 방식을 맡고 면·테두리·모서리는 호출자의 className이 정합니다.", en: "Connects the open state, Portal, placement, nested closing and focus restoration through Trigger, Content and Close. Trigger and Close are native buttons that take onClick, and Trigger takes focus itself on click. With presentation modal it blocks background interaction and scrolling; popover stands by anchorRef or the Trigger, with placement choosing the side and alignment, offset and crossOffset how far to hold off and slide (gap steps), and flip whether it turns to the other side when there is no room. keyboardDismissDisabled turns Escape off and closeOnBlur closes the panel when focus leaves it. It owns position and elevation (z and shadow), the motion of opening and closing, and how it is dismissed; face, border and corners are the caller's className." },
   controls: [
     enumControl<FloatingContentProps, "presentation">("presentation", local<FloatingContentProps, "presentation">()(["popover", "modal"], "Floating.Content's own two ways to stand: beside its anchor, or over a scrim"), { target: "Floating.Content", behaviorOnly: "Floating renders nothing until it opens, so a closed render has no markup for it" }),
     boolControl<FloatingContentProps, "dismissable">("dismissable", true, { target: "Floating.Content", behaviorOnly: "dismissal happens after the panel opens" }),
-    enumControl<FloatingPopoverProps, "offset">("offset", subset("SPACES", ["xs", "sm", "md", "lg"], "xl and above are page distances, too wide a gap between an anchor and its panel", ["none"]), { target: "Floating.Content", behaviorOnly: "the gap is the distance of the open panel from its anchor" }),
+    boolControl<FloatingContentProps, "keyboardDismissDisabled">("keyboardDismissDisabled", false, { target: "Floating.Content", behaviorOnly: "Escape is pressed after the panel opens" }),
+    boolControl<FloatingContentProps, "closeOnBlur">("closeOnBlur", false, { target: "Floating.Content", behaviorOnly: "focus leaves the panel after it opens" }),
+    enumControl<FloatingPopoverProps, "placement">("placement", local<FloatingPopoverProps, "placement">()(PLACEMENTS, "Floating's own twelve places around an anchor, each a side with an optional alignment"), { target: "Floating.Content", behaviorOnly: "the place is where the open panel stands against its anchor" }),
+    enumControl<FloatingPopoverProps, "offset">("offset", GAPS, { target: "Floating.Content", behaviorOnly: "the gap is the distance of the open panel from its anchor" }),
+    enumControl<FloatingPopoverProps, "crossOffset">("crossOffset", GAPS, { target: "Floating.Content", behaviorOnly: "the shift is the open panel's slide along its anchor's edge" }),
+    boolControl<FloatingPopoverProps, "flip">("flip", true, { target: "Floating.Content", behaviorOnly: "the panel flips to the other side only when the open panel meets the edge of the screen" }),
   ],
-  defaults: { presentation: "popover", dismissable: true, offset: "sm" },
+  defaults: { presentation: "popover", dismissable: true, keyboardDismissDisabled: false, closeOnBlur: false, placement: "bottom start", offset: "sm", crossOffset: "none", flip: true },
+  omitted: {
+    open: "state of the root; the entry's own Trigger and Close drive it",
+    defaultOpen: "state of the root; the panel starts closed so a closed render shows the Trigger",
+    onOpenChange: "callback with nothing on the page to receive it",
+    children: "the panel's content is the sample itself",
+    role: "dialog is the one role the sample's name and focus handling describe; alertdialog and listbox belong to the callers that build them",
+    id: "typed never; the Floating gives the panel its id",
+    as: "the panel is the one div; the Trigger and Close take their element from the Atom handed to as",
+    autoFocus: "moving focus on open is already shown by initialFocusRef, and a switch would only turn the title's focus off",
+    restoreFocus: "returning focus to the Trigger is the contract the sample shows by closing it",
+    initialFocusRef: "a ref to a node of the sample, which a select cannot name",
+    closeOnInteractOutside: "a function of the pressed element",
+    portalContainer: "an element outside the sample",
+    anchorRef: "a ref to an element outside the sample; the Trigger is the anchor",
+    fitAnchor: "the sample's panel has its own width, so matching the Trigger's width would hide the Trigger's own sizing",
+    underlayClassName: "a class for a modal's scrim, which a sample has no stylesheet to give",
+  },
   useHarness: () => ({ title: useRef<HTMLHeadingElement>(null) }),
   subject: (state, { title }, locale) => {
     const w = inLocale(WORDS, locale);
-    const standing = pick<FloatingPresentation>(state, "presentation") === "modal" ? { presentation: "modal" as const } : { offset: pick<NonNullable<FloatingPopoverProps["offset"]>>(state, "offset") };
+    const standing = pick<FloatingPresentation>(state, "presentation") === "modal"
+      ? { presentation: "modal" as const }
+      : {
+          placement: pick<NonNullable<FloatingPopoverProps["placement"]>>(state, "placement"),
+          offset: pick<NonNullable<FloatingPopoverProps["offset"]>>(state, "offset"),
+          crossOffset: pick<NonNullable<FloatingPopoverProps["crossOffset"]>>(state, "crossOffset"),
+          flip: flag(state, "flip"),
+        };
     return (
       <Floating>
         <Button as={Floating.Trigger} variant="hairline">{w.open}</Button>
-        <Floating.Content {...panel} aria-label={w.settings} {...standing} dismissable={flag(state, "dismissable")} initialFocusRef={named("titleRef", title)}>
+        <Floating.Content {...panel} aria-label={w.settings} {...standing} dismissable={flag(state, "dismissable")} keyboardDismissDisabled={flag(state, "keyboardDismissDisabled")} closeOnBlur={flag(state, "closeOnBlur")} initialFocusRef={named("titleRef", title)}>
           <Stack gap="md">
             <Text as="h2" variant="heading" ref={named("titleRef", title)} tabIndex={-1}>{w.settings}</Text>
             <FormField label={w.nameLabel} description={w.nameHint}>

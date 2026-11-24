@@ -3,7 +3,7 @@ import { Link as RouterLink } from "react-router-dom";
 
 import { Box, Button, Divider, IconButton, Inline, Stack, Surface, Text, useResolvedTheme, useTheme } from "@studio-baeks/paper-ui";
 
-import { Anchor, Art, Empty, Glyph, Stat, StatRow, Tabs, useFace } from "../../../kit";
+import { Art, Empty, Glyph, Stat, StatRow, Tabs, useFace } from "../../../kit";
 import { Ring } from "../content/Ring";
 import { baseName } from "../files";
 import { bytesText, clockText, grams, hms, longDuration, metres, millimetres, stampText } from "../format";
@@ -144,7 +144,7 @@ export const StatusPanel = () => {
   const queue = sim.queue.length;
   const reprint = () => print.file && send(`SDCARD_PRINT_FILE FILENAME="${baseName(print.file)}"`);
   return (
-    <Anchor>
+    <>
       <Card>
         {(inverted) => (
           <Stack gap="md" padding={inverted ? undefined : "lg"}>
@@ -196,7 +196,7 @@ export const StatusPanel = () => {
           </Stack>
         )}
       </Card>
-    </Anchor>
+    </>
   );
 };
 

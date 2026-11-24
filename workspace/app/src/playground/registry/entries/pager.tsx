@@ -19,6 +19,16 @@ export default defineSpec({
     enumControl<PagerProps, "shape">("shape", vocab("CONTROL_SHAPES")),
   ],
   defaults: { defaultPage: 1, siblings: 1, boundary: 1, size: "sm", shape: "rounded" },
+  omitted: {
+    page: "state the sample drives itself as it is used, not a value to choose",
+    onPageChange: "a function; a select cannot hold one",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+    linkProps: "a function; a select cannot hold one",
+    label: "an accessible name that the locale's messages give",
+    previousLabel: "an accessible name that the locale's messages give",
+    nextLabel: "an accessible name that the locale's messages give",
+    pageLabel: "an accessible name that the locale's messages give",
+  },
   sheet: { matrix: { rows: "size", columns: "shape" }, base: { pages: "3", siblings: "0" } },
   subject: (state) => {
     const page = pick(state, "defaultPage");

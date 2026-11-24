@@ -22,6 +22,9 @@ paper-ui의 테마는 두 가지를 구분합니다. **선택**은 사용자가 
 | `defaultTheme` | `system` | 사용자가 고르기 전의 선택. 저장된 값이 있으면 그 값이 이깁니다 |
 | `storageKey` | `pui-theme` | 선택을 담는 localStorage 키. `null`이면 저장하지 않습니다 |
 | `controlShape` | 없음 | 앱 전체 컨트롤의 기본 모서리. sharp · small · rounded · pill이고, 컨트롤에 준 `shape`가 이깁니다([Shape](../foundations/shape.md#radius)) |
+| `locale` | 없음 | Atom이 스스로 말하는 문구의 언어(BCP 47 태그). 줄 때만 `<html lang>`과 `<html dir>`에 씁니다([테마와 언어](../primitives/README.md#테마와-언어)) |
+| `messages` | 없음 | Atom의 기본 문구를 키 단위로 덮어쓰는 `Partial<PaperMessages>`([테마와 언어](../primitives/README.md#테마와-언어)) |
+| `color` · `palette` · `shadow` · `opacity` · 원본 변수 | 없음 | 문서 전체의 색·팔레트·그림자·불투명도와 `shape` · `layout` · `typography` 원본을 덮어씁니다. 한 영역만 바꾸는 길은 [설치 › 원본 덮어쓰기](install.md#원본-덮어쓰기)에 있습니다 |
 
 `defaultTheme`와 `storageKey`는 Provider가 붙을 때 읽습니다. Provider가 마운트돼 있는 동안 바꾼 값은 무시되고, 개발 중에 오류가 한 번 남습니다.
 

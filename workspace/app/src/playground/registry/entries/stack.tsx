@@ -1,7 +1,7 @@
 import { Stack, type StackProps } from "@studio-baeks/paper-ui";
 
 import { sunkenBoxes } from "../demo";
-import { defineSpec, enumControl, pick, subset, vocab } from "../schema";
+import { defineSpec, enumControl, pick, subset, vocab, boxAxes } from "../schema";
 import { pick as inLocale } from "../../../site/locale";
 
 const WORDS = {
@@ -18,6 +18,11 @@ export default defineSpec({
     enumControl<StackProps, "justify">("justify", vocab("JUSTIFIES")),
   ],
   defaults: {},
+  omitted: {
+    ...boxAxes(),
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     const justify = pick<NonNullable<StackProps["justify"]>>(state, "justify");

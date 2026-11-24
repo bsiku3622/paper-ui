@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+import { THEME_STORAGE_KEY } from "../../packages/paper-ui/src/theme/boot";
 import { SHAPE_SOURCE } from "../../packages/paper-ui/src/tokens/shape";
 import { pageErrors } from "../support/console";
 import { nativeSelect } from "../support/select";
@@ -46,8 +47,15 @@ test("picking an app puts it in the address and the frame opens it under /demos/
   await page.getByRole("navigation", { name: "앱" }).getByRole("link", { name: "Doodle" }).click();
   await expect(page).toHaveURL(/\/demo\?app=doodle$/);
   await expect(page.getByRole("navigation", { name: "앱" }).getByRole("link", { name: "Doodle" })).toHaveAttribute("aria-current", "page");
-  await expect(page.locator("iframe")).toHaveAttribute("src", "/demos/doodle/");
+  await expect(page.locator("iframe")).toHaveAttribute("src", /^\/demos\/doodle\/\?theme=(light|dark)$/);
   await expect(page.getByRole("link", { name: "새 탭에서 열기" })).toHaveAttribute("href", "/demos/doodle/");
+});
+
+test("a demo app in the frame opens in the theme the site shows, whatever the system theme is", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript((key) => localStorage.setItem(key, "dark"), THEME_STORAGE_KEY);
+  await page.goto("/demo?app=admin");
+  await expect(page.locator("iframe")).toHaveAttribute("src", "/demos/admin/?theme=dark");
 });
 
 test("an address naming no app shows Arcfield", async ({ page }) => {
@@ -111,6 +119,15 @@ test("below the md breakpoint the sidebar leaves and the column takes the whole 
   expect((await page.getByRole("main").boundingBox())!.width).toBe(767 - 2 * SHAPE_SOURCE.space.xl);
   await page.setViewportSize({ width: 768, height: 800 });
   await expect(page.getByRole("complementary")).toBeVisible();
+});
+
+test("a table that overflows on a phone is a named, focusable region, and one that fits is not", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(ARCFIELD);
+  const scroller = page.locator('[role="region"][tabindex="0"][aria-label="서비스 상태"]');
+  await expect(scroller).toHaveCount(1);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(scroller).toHaveCount(0);
 });
 
 test("a long word in a table cell is cut by an ellipsis instead of breaking the row", async ({ page }) => {

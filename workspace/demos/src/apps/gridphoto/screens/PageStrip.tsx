@@ -46,7 +46,7 @@ const Thumb = memo(function Thumb({ page, number, here, progress }: { page: Page
         over={{
           topEnd: flagged ? <Badge size="xs" variant="solid" accent={page.status === "failed" ? "error" : "warning"}>!</Badge> : null,
           center: working ? <Spinner size="sm" label={`${number}쪽 처리 중`} /> : null,
-          bottom: working ? <Box paddingX="sm" paddingY="xs"><Meter progress value={progress} weight="thin" /></Box> : null,
+          bottom: working ? <Box paddingX="sm" paddingY="xs"><Meter progress name={`${number}쪽 처리 진행률`} value={progress} weight="thin" /></Box> : null,
         }}
       />
       <Text as="span" variant="label" strong={here} ink={here ? "primary" : "tertiary"} numeric>{number}</Text>

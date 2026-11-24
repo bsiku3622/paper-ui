@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 
 import { Button, Inline, Spinner, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, formatNumber, Glyph, PageHeader, Stat, StatRow, Tabs, useToast } from "../../../kit";
+import { formatNumber, Glyph, PageHeader, Stat, StatRow, Tabs, useToast } from "../../../kit";
 import { termLabel } from "../data/build";
 import { termIndex } from "../lib/index";
 import { useClasses } from "../state";
@@ -105,14 +105,14 @@ export const AnalysisPage = () => {
         <Hint>학번은 수강 인원과 분포에 적용됩니다. 교사와 강의실은 학번과 상관없이 학교 전체의 한 주를 셉니다.</Hint>
       </Stack>
 
-      <Anchor>
+      <>
         <StatRow>
           <Stat label="주간 총 시수" value={formatNumber(totalPeriods)} unit="교시" note="모든 분반의 합" />
           <Stat label="사용 중인 강의실" value={rooms.length} unit="곳" note="한 주에 한 번이라도" />
           <Stat label="수강 중인 과목" value={counts.length} unit="개" note="고른 학번 기준" />
           <Stat label="평균 수강 인원" value={average.toFixed(1)} unit="명" note="과목당 · 고른 학번" />
         </StatRow>
-      </Anchor>
+      </>
 
       {busy ? (
         <Stack align="center" gap="md" padding="3xl">

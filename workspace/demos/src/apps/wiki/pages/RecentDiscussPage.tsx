@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { Stack } from "@studio-baeks/paper-ui";
 
-import { Anchor, Empty, Stat, StatRow, Tabs } from "../../../kit";
+import { Empty, Stat, StatRow, Tabs } from "../../../kit";
 import { DAY_MS, present } from "../lib/text";
 import { Page } from "../parts/Page";
 import { Pager, usePage } from "../parts/Pager";
@@ -27,13 +27,13 @@ export const RecentDiscussPage = () => {
   return (
     <Page title="최근 토론" description="문서마다 열린 토론을 가장 최근에 글이 달린 순서로 모았습니다.">
       <Stack gap="xl">
-        <Anchor>
+        <>
           <StatRow min="6rem">
             <Stat label="진행 중인 토론" value={String(open.length)} unit="개" />
             <Stat label="24시간 동안 새 댓글" value={String(comments.filter((comment) => now - comment.at < DAY_MS).length)} unit="개" />
             <Stat label="전체 댓글" value={String(comments.length)} unit="개" note={`토론 ${threads.length}개`} />
           </StatRow>
-        </Anchor>
+        </>
         <Tabs
           label="토론 상태"
           value={tab}

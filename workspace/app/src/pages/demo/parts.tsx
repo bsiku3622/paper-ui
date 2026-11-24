@@ -932,6 +932,24 @@ const HeaderCell = <T,>({ column, sort, onSort }: { column: Column<T>; sort: Sor
 
 const CHECK_TRACK = "1.5rem";
 
+const useOverflows = () => {
+  const box = useRef<HTMLDivElement>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const measure = () => setOverflows(element.scrollWidth > element.clientWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    if (element.firstElementChild) observer.observe(element.firstElementChild);
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, []);
+  return [box, overflows] as const;
+};
+
 export const DataTable = <T,>({ label, columns, rows, rowKey, sort, onSort, onOpen, selection, empty }: {
   label: string; columns: readonly Column<T>[]; rows: readonly T[]; rowKey: (row: T) => string; sort: Sort; onSort: (id: string) => void;
   onOpen?: (row: T) => void; selection?: Selection<T>; empty?: ReactNode;
@@ -939,8 +957,9 @@ export const DataTable = <T,>({ label, columns, rows, rowKey, sort, onSort, onOp
   const tracks = [selection ? CHECK_TRACK : null, ...columns.map((column) => column.track)].filter(Boolean).join(" ");
   const keys = rows.map(rowKey);
   const chosen = selection ? keys.filter((key) => selection.selected.has(key)).length : 0;
+  const [scroller, overflows] = useOverflows();
   return (
-    <Box overflowX="auto">
+    <Box ref={scroller} overflowX="auto" {...(overflows ? { tabIndex: 0, role: "region", "aria-label": label } : {})}>
       <Box role="table" aria-label={label} minWidth="min-content">
         <Box role="rowgroup">
           <Grid role="row" columns={tracks} gap="sm" paddingX="xl" paddingY="sm" align="center">

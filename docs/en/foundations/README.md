@@ -1,6 +1,6 @@
 # Overview
 
-Foundations define every value used on screen. Color, type, shape, layout and time each form one system, and anything that spans more than one is handled by a composition on top of them. Primitives and Atoms only choose these values. A component never writes a number or a color of its own.
+Foundations define every value used on screen. Color, type, shape, layout and time each form one system, and anything that spans more than one is handled by a composition on top of them. Primitives, Atoms, Molecules and Components only choose these values. A component never writes a number or a color of its own.
 
 ## First order and second order
 

@@ -3,7 +3,7 @@ import { Link as RouterLink, useSearchParams } from "react-router-dom";
 
 import { Box, Button, Field, Grid, IconButton, Inline, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { Anchor, Empty, Glyph, PageHeader, SectionHeader, Tabs } from "../../../kit";
+import { Empty, Glyph, PageHeader, SectionHeader, Tabs } from "../../../kit";
 import { ALBUM_BY_ID, ARTIST_BY_ID, GENRES, genreName, topTracksOfArtist, type Artist, type Track } from "../data/catalog";
 import { PLAYLISTS_STATIC } from "../data/collections";
 import { josa } from "../data/josa";
@@ -20,7 +20,7 @@ const Top = ({ artist, track, ids }: { artist?: Artist; track?: Track; ids: read
   const player = usePlayer();
   if (artist) {
     return (
-      <Anchor>
+      <>
         <Grid columns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap="xl" align="center">
           <Box width="md" maxWidth="full"><ArtistArt artist={artist} /></Box>
           <Stack gap="md" minWidth={0}>
@@ -35,13 +35,13 @@ const Top = ({ artist, track, ids }: { artist?: Artist; track?: Track; ids: read
             </Inline>
           </Stack>
         </Grid>
-      </Anchor>
+      </>
     );
   }
   if (!track) return null;
   const album = ALBUM_BY_ID.get(track.albumId)!;
   return (
-    <Anchor>
+    <>
       <Grid columns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap="xl" align="center">
         <Box width="md" maxWidth="full"><AlbumArt album={album} /></Box>
         <Stack gap="md" minWidth={0}>
@@ -56,7 +56,7 @@ const Top = ({ artist, track, ids }: { artist?: Artist; track?: Track; ids: read
           </Inline>
         </Stack>
       </Grid>
-    </Anchor>
+    </>
   );
 };
 

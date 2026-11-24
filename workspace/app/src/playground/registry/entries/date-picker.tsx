@@ -30,6 +30,14 @@ export default defineSpec({
     boolControl<DatePickerProps, "disabled">("disabled"),
   ],
   defaults: { size: "md", shape: "rounded", variant: "hairline" },
+  omitted: {
+    form: "a native attribute of the hidden input, which the sample has no form to show",
+    name: "a native attribute of the hidden input, which the sample has no form to show",
+    value: "state the sample drives itself as it is used, not a value to choose",
+    onValueChange: "a function; a select cannot hold one",
+    isDateUnavailable: "a function; a select cannot hold one",
+    required: "a form constraint, which the sample has no form to show",
+  },
   sheet: { matrix: { rows: "fill", columns: "variant" }, strips: [{ key: "shape" }, { key: "size" }, { key: "status" }] },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);

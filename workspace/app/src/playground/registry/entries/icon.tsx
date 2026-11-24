@@ -18,6 +18,9 @@ export default defineSpec({
     enumControl<IconProps, "size">("size", vocab("ICON_SIZES"), { omitted: "auto" }),
   ],
   defaults: {},
+  omitted: {
+    "aria-labelledby": "the sample names the icon with a label control instead",
+  },
   subject: (state, _harness, locale) => {
     const w = inLocale(WORDS, locale);
     return (

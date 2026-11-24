@@ -1,6 +1,6 @@
 import { Grid, Surface, Text, type GridProps } from "@studio-baeks/paper-ui";
 
-import { defineSpec, enumControl, pick, sample, vocab } from "../schema";
+import { defineSpec, enumControl, pick, sample, vocab, boxAxes } from "../schema";
 
 const CELLS = [1, 2, 3, 4, 5, 6];
 
@@ -19,6 +19,11 @@ export default defineSpec({
     enumControl<GridProps, "justifyItems">("justifyItems", vocab("JUSTIFY_ITEMS")),
   ],
   defaults: {},
+  omitted: {
+    ...boxAxes(),
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   subject: (state) => {
     const columns = pick(state, "columns");
     const rows = pick(state, "rows");

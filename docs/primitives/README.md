@@ -194,9 +194,9 @@ const { focusProps } = useFocusRing();
 ## 패키지가 멈추는 곳
 
 ```text
-Foundations → Primitives → Atoms
+Foundations → Primitives → Atoms → Molecules → Components
 ```
 
-패키지는 배치를 조합하는 Primitive와 단일 역할의 Atom까지만 제공합니다. 페이지 헤더·표·메뉴 같은 더 큰 조합은 실제 제품에서 같은 요구가 반복되어 공통 API의 경계가 분명해질 때까지 앱이 소유합니다. 앱에서 의미 있는 HTML이 필요하면 `<Box as="section">`처럼 Primitive의 `as`를 쓰거나 앱의 markup을 직접 씁니다.
+패키지는 Primitive, Atom, Molecule, Component까지 제공합니다. 앱 셸, 라우팅 틀, 제품 고유의 화면처럼 화면 단위의 조합은 실제 제품에서 같은 요구가 반복되어 공통 API의 경계가 분명해질 때까지 앱이 소유합니다. 앱에서 의미 있는 HTML이 필요하면 `<Box as="section">`처럼 Primitive의 `as`를 쓰거나 앱의 markup을 직접 씁니다.
 
 동작 예제는 Playground의 [Primitives](/playground/box) 목록에서 확인합니다.

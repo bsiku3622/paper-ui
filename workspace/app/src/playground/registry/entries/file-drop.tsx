@@ -22,6 +22,13 @@ export default defineSpec({
     boolControl<FileDropProps, "disabled">("disabled", false),
   ],
   defaults: { multiple: false, disabled: false },
+  omitted: {
+    onFiles: "a function; a select cannot hold one",
+    onReject: "a function; a select cannot hold one",
+    onDrop: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   useHarness: () => {
     const [names, setNames] = useState<string[]>([]);
     const [times, setTimes] = useState(0);

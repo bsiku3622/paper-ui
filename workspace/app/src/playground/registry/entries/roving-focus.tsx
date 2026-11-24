@@ -21,6 +21,14 @@ export default defineSpec({
     boolControl<RovingFocusProps, "loop">("loop", true, { behaviorOnly: "wrapping happens on a key press, which a static render does not show" }),
   ],
   defaults: { orientation: "horizontal", loop: false },
+  omitted: {
+    disabled: "the sample shows a disabled item instead, which the group steps past",
+    currentValue: "state the sample drives itself as it is used, not a value to choose",
+    defaultCurrentValue: "the sample starts at its first item",
+    onCurrentValueChange: "a function; a select cannot hold one",
+    children: "the sample's own content, written in the sample's words",
+    as: "the element the sample stands on; the sample draws the one element it is about",
+  },
   useHarness: () => {
     const [last, setLast] = useState(true);
     return { last, remove: () => setLast(false), restore: () => setLast(true) };

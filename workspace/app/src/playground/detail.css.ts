@@ -1,6 +1,6 @@
 import { globalStyle, style, styleVariants } from "@vanilla-extract/css";
 
-import { SURFACE_FILLS, codeRule, lineRule, tokens } from "@studio-baeks/paper-ui/tokens";
+import { SURFACE_FILLS, codeRule, focusRing, lineRule, tokens } from "@studio-baeks/paper-ui/tokens";
 
 import { navHeight } from "../site/shell.css";
 
@@ -128,6 +128,8 @@ globalStyle(`${codeBlock} pre`, {
   color: tokens.color.ink.primary,
   tabSize: 2,
 });
+
+globalStyle(`${codeBlock} pre:focus-visible`, { ...focusRing, outlineOffset: `calc(0px - ${tokens.shape.focus.offset})` });
 
 export const codeActions = style({
   position: "absolute",
