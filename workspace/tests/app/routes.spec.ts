@@ -19,10 +19,39 @@ test("the slugs of the renamed primitives land on their new pages", async ({ pag
   }
 });
 
-test("an unknown docs slug lands on the docs overview", async ({ page }) => {
+test("an unknown path shows the not-found page with its status in the title, and a missing doc slug does too, inside the docs sidebar", async ({ page }) => {
+  await page.goto("/no/such/page");
+  await expect(page).toHaveURL(/\/no\/such\/page$/);
+  await expect(page).toHaveTitle("404 페이지를 찾을 수 없습니다 — paper-ui");
+  await expect(page.getByRole("main").getByRole("heading", { level: 1, name: "페이지를 찾을 수 없습니다" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "문서 읽기" })).toHaveAttribute("href", "/docs");
+  await expect(page.getByRole("main").getByRole("link", { name: "플레이그라운드 살펴보기" })).toHaveAttribute("href", "/playground");
   await page.goto("/docs/no-such-doc");
-  await expect(page).toHaveURL(/\/docs$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Overview" })).toBeVisible();
+  await expect(page).toHaveURL(/\/docs\/no-such-doc$/);
+  await expect(page).toHaveTitle("404 페이지를 찾을 수 없습니다 — paper-ui");
+  await expect(page.getByTestId("not-found")).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "플레이그라운드 살펴보기" }).click();
+  await expect(page).toHaveURL(/\/playground$/);
+  await expect(page).toHaveTitle("플레이그라운드 — paper-ui");
+});
+
+test.describe("in English", () => {
+  test.use({ locale: "en-US" });
+  test("the not-found page speaks English", async ({ page }) => {
+    await page.goto("/no/such/page");
+    await expect(page).toHaveTitle("404 Page not found — paper-ui");
+    await expect(page.getByRole("main").getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Read the docs" })).toHaveAttribute("href", "/docs");
+  });
+});
+
+test("the not-found page takes focus on arrival from a client-side navigation, and the former slugs still redirect", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => { window.history.pushState({}, "", "/missing"); window.dispatchEvent(new PopStateEvent("popstate")); });
+  await expect(page.getByTestId("not-found")).toBeVisible();
+  await expect(page.getByRole("main")).toBeFocused();
+  await page.goto("/playground/iconbutton");
+  await expect(page).toHaveURL(/\/playground\/icon-button$/);
 });
 
 test("the docs sidebar lists the groups of DOC_GROUPS in order, one link per doc", async ({ page }) => {

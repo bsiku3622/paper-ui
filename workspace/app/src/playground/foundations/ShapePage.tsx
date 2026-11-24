@@ -26,6 +26,11 @@ const STROKE_SPECIMEN: Record<keyof typeof SHAPE_SOURCE.stroke, React.ReactNode>
   icon: <Cell><Icon size="body"><circle cx="12" cy="12" r="8" /><path d="M8 12h8" /></Icon></Cell>,
 };
 
+const FOCUS_NOTES: Record<keyof typeof SHAPE_SOURCE.focus, Bilingual> = {
+  width: { ko: "고리 두께 — 3배로 과장해 그렸습니다", en: "The ring's thickness, drawn at three times" },
+  offset: { ko: "고리와 상자 사이의 간격 — 3배로 과장해 그렸습니다", en: "The gap between ring and box, drawn at three times" },
+};
+
 const ShapeSource = () => {
   const t = useT();
   return (
@@ -58,8 +63,8 @@ const ShapeSource = () => {
       ))}
       {leafPaths(SHAPE_SOURCE.focus).map((name) => (
         <BoardRow key={name}>
-          <TokenCell name={`shape.focus.${name}`} />
-          <Cell><div className={s.focusBox} /></Cell>
+          <TokenCell name={`shape.focus.${name}`} note={t(FOCUS_NOTES[name])} />
+          <Cell><div className={s.focusBox[name]} data-testid={`shape-focus-${name}`} /></Cell>
           <ValueCell>{resolved(shape.focus[name])}</ValueCell>
         </BoardRow>
       ))}

@@ -24,6 +24,7 @@ export const matrix = style({
 export const rowHead = style({ justifySelf: "start" });
 
 export const strip = style({ display: "flex", flexWrap: "wrap", alignItems: "flex-end", columnGap: tokens.layout.gap.lg, rowGap: tokens.layout.gap.md });
+export const stripTop = style({ alignItems: "flex-start" });
 export const stripCell = style({ display: "flex", flexDirection: "column", alignItems: "center", gap: tokens.layout.gap.sm, "@media": { print: { minWidth: 0, maxWidth: "100%" } } });
 
 // Mono text breaks anywhere, and a table column shrinks to its shortest break, so a name or a value would be cut mid-word.

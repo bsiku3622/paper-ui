@@ -61,7 +61,7 @@ const contentsHold = async (page: Page, name: string) => {
   const list = contentsOf(page);
   await expect(page.getByRole("navigation", { name })).toBeVisible();
   const links = await list.locator("a").evaluateAll((anchors) => (anchors as HTMLAnchorElement[]).map((anchor) => ({ id: decodeURIComponent(anchor.hash.slice(1)), text: anchor.textContent ?? "" })));
-  const headings = await page.getByTestId("prose").locator("h2").evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, text: node.textContent ?? "" })));
+  const headings = await page.getByTestId("prose").locator("h2").evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, text: Array.from(node.childNodes).filter((child) => child.nodeType === Node.TEXT_NODE || (child as Element).tagName !== "A").map((child) => child.textContent).join("") })));
   expect(links.length).toBeGreaterThanOrEqual(4);
   expect(links, "the list is the h2 headings of the body, in order").toEqual(headings);
   for (const { id } of links) expect(await hasId(page, id), `#${id} exists`).toBe(true);
@@ -112,4 +112,38 @@ test("[app.docs.pager] the end of each page links to the docs before and after i
   await nav.getByTestId("docs-pager-next").click();
   await expect(page).toHaveURL(pathOf(SLUGS[2]!));
   await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("[app.docs.anchors] a heading shows its # link on hover and on focus, and the heading does not move", async ({ page }) => {
+  await page.goto("/docs/get-started/install");
+  await settled(page);
+  const heading = page.getByTestId("prose").locator("h2").nth(1);
+  const link = heading.getByTestId("prose-anchor");
+  await expect(link).toHaveCSS("opacity", "0");
+  const before = await heading.boundingBox();
+  await heading.hover();
+  await expect(link).toHaveCSS("opacity", "1");
+  const after = await heading.boundingBox();
+  expect({ width: after?.width, height: after?.height }).toEqual({ width: before?.width, height: before?.height });
+  await page.mouse.move(0, 0);
+  await link.focus();
+  await expect(link).toHaveCSS("opacity", "1");
+  await link.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`#${encodeURIComponent((await heading.getAttribute("id"))!)}$`));
+});
+
+test("[app.docs.code-copy] a code block copies its text with a button that appears on hover and says it copied", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are a chromium grant");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/get-started/install");
+  await settled(page);
+  const block = page.getByTestId("prose-code").first();
+  const button = block.getByRole("button", { name: "코드 복사" });
+  await expect(button).toHaveCSS("opacity", "0");
+  await block.hover();
+  await expect(button).toHaveCSS("opacity", "1");
+  const expected = await block.locator("pre").evaluate((pre) => (pre.textContent ?? "").replace(/\n$/, ""));
+  await button.click();
+  await expect(button).toHaveText("복사됨");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
 });

@@ -47,3 +47,41 @@ test("a motion duration bar moves on focus and on click, not only on hover", asy
   await track.press("Enter");
   await expect.poll(left).toBeGreaterThan(start);
 });
+
+test("the focus width and offset samples draw a thick ring and a visible gap, not the same ring", async ({ page }) => {
+  await page.goto("/playground/foundations/shape");
+  const ring = (name: string) => page.getByTestId(`shape-focus-${name}`).evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { width: parseFloat(style.outlineWidth), offset: parseFloat(style.outlineOffset) };
+  });
+  const [width, offset] = [await ring("width"), await ring("offset")];
+  expect(width.width).toBeGreaterThan(offset.width);
+  expect(offset.offset).toBeGreaterThan(width.offset);
+});
+
+test("a font family stack breaks only after its commas", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto("/playground/foundations/typography");
+  const name = page.locator("span", { hasText: /^-apple-system,$/ }).first();
+  const lineHeight = await name.evaluate((element) => parseFloat(getComputedStyle(element).lineHeight));
+  expect((await name.boundingBox())!.height).toBeLessThan(lineHeight * 1.5);
+  await expect(name).toHaveCSS("white-space", "nowrap");
+});
+
+test("the calendar sheet aligns its strips by their top, so month heads line up", async ({ page }) => {
+  await page.goto("/playground/calendar");
+  await expect(page.locator("[data-sheet=strip]").first()).toHaveCSS("align-items", "flex-start");
+  await page.goto("/playground/button");
+  await expect(page.locator("[data-sheet=strip]").first()).toHaveCSS("align-items", "flex-end");
+});
+
+test("the layout z stack alternates raised and sunken faces", async ({ page }) => {
+  await page.goto("/playground/foundations/layout");
+  await page.locator("code", { hasText: /^layout\.elevation\.lifted$/ }).first().waitFor();
+  const faces = await page.evaluate(() => {
+    const stack = [...document.querySelectorAll("div")].find((div) => div.children.length >= 2 && [...div.children].every((child) => child.tagName === "SPAN" && getComputedStyle(child).position === "absolute"));
+    return stack ? [...stack.children].map((child) => getComputedStyle(child).backgroundColor) : [];
+  });
+  expect(faces.length).toBeGreaterThanOrEqual(2);
+  expect(faces[1]).not.toBe(faces[0]);
+});

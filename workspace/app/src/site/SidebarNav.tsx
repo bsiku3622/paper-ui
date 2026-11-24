@@ -4,8 +4,10 @@ import { Link as RouterLink, useLocation } from "react-router-dom";
 import { Badge, Sidebar, VisuallyHidden } from "@studio-baeks/paper-ui";
 
 import { ChangeBadge, useSpoken } from "./ChangeBadge";
-import type { ChangeStatus } from "./changes";
-import { useWords } from "./locale";
+import { isActive } from "./activeNav";
+import { HAS_CHANGES, type ChangeStatus } from "./changes";
+import { useSiteLocale, useWords } from "./locale";
+import { CHANGES_NAV, SITE_NAV } from "./site-map";
 import * as s from "./shell.css";
 
 export const SIDEBAR_ID = "site-sidebar";
@@ -84,8 +86,22 @@ const useFolded = (list: string, groups: SidebarGroup[], current: string) => {
   return [folded, toggle] as const;
 };
 
-export const SidebarNav = ({ id, label, groups, open, onOpenChange }: { id: string; label: string; groups: SidebarGroup[]; open: boolean; onOpenChange: (open: boolean) => void }) => {
-  const current = here(useLocation().pathname);
+const SITE_GROUP = { ko: "사이트", en: "Site" } as const;
+
+const SiteLinks = ({ pathname, marked }: { pathname: string; marked: boolean }) => {
+  const { locale } = useSiteLocale();
+  const links = HAS_CHANGES ? [...SITE_NAV, CHANGES_NAV] : SITE_NAV;
+  const active = links.find(({ to }) => isActive(pathname, to))?.to;
+  return (
+    <Sidebar.Group title={SITE_GROUP[locale]} className={s.phoneOnly}>
+      {links.map(({ to, label }) => <Row key={to} link={{ label: label[locale], to }} current={marked && to === active} />)}
+    </Sidebar.Group>
+  );
+};
+
+export const SidebarNav = ({ id, label, groups, open, onOpenChange, drawerOnly = false }: { id: string; label: string; groups: SidebarGroup[]; open: boolean; onOpenChange: (open: boolean) => void; drawerOnly?: boolean }) => {
+  const { pathname } = useLocation();
+  const current = here(pathname);
   const [folded, toggle] = useFolded(id, groups, current);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -98,7 +114,8 @@ export const SidebarNav = ({ id, label, groups, open, onOpenChange }: { id: stri
   }, [current, open]);
 
   return (
-    <Sidebar ref={nav} id={SIDEBAR_ID} label={label} offset={s.navHeight} collapseBelow="md" open={open} onOpenChange={onOpenChange}>
+    <Sidebar ref={nav} id={SIDEBAR_ID} label={label} offset={s.navHeight} collapseBelow="md" open={open} onOpenChange={onOpenChange} className={drawerOnly ? s.phoneOnly : undefined}>
+      <SiteLinks pathname={pathname} marked={drawerOnly} />
       {groups.map((group, index) => {
         const blocks = group.blocks.map((block, at) => <Block key={block.heading ?? at} block={block} current={current} />);
         const name = group.label;

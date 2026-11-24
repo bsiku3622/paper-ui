@@ -10,6 +10,10 @@ Every link a doc draws works. A doc link reaches a page in the doc list, an anch
 
 A doc page puts a contents list above the body when the body has four or more `##` headings. Each entry is the heading's text and links to the id the body gives that heading (a repeated heading gets `-1`, as in the body), and a page with fewer than four headings has no list. The entries come from the body that is shown, so a page without a translation, shown in the Korean original, lists Korean headings, and the name of the list (the `nav` label) follows the language of the site.
 
+Each `##` and `###` heading in a doc body ends with a `#` link to the heading's id. The link's name carries the heading's title in the doc's language. It shows when the pointer is over the heading or keyboard focus is on the link, and otherwise stays invisible (shown on a screen without a pointer) while keeping its place, so the heading never moves.
+
+Each code block in a doc has a copy button at its top right. Pressing it puts the block's text on the clipboard, and the button and the status announcement say "Copied" for a moment. It stays hidden until the pointer is over the block or focus is inside it, and is always shown on a screen without a pointer. The code keeps clear of the button on its right.
+
 The end of a doc page has links to the docs that stand before and after it in the sidebar's order (`DOC_GROUPS`). A link names that doc's title (the English title when you read English and a translation exists) and the name of its group; the first doc has only a next link, and the last only a previous link. A link is one `Button` drawn as a link (`as`), and no separate button goes inside a link.
 
 The five Foundations pages of the Playground (Color · Typography · Shape · Layout · Motion) each draw their title and sections without errors.
@@ -33,6 +37,8 @@ Cmd/Ctrl+K or the search button in the header opens a search over the Playground
 ## Preview on the Playground
 
 A component page keeps its controls and preview options in the address. Only the controls that differ from their defaults are written, as `?c=variant:soft,shadow:1` (text is URI-encoded), and the preview options, the background and the like, are written separately as `bg`, `theme`, `w` and `dir`. Opening that address shows the same preview, an unknown key or a value that is not among the choices is ignored, and what is read goes through the same normalisation the code panel reads with, so it can never become a state the code panel could not produce. A change overwrites the address instead of adding history, and the language is not stored, so a link opens in the language of whoever opens it. Copy link puts that address on the clipboard. The preview background is written to the address only when it is chosen on this page or the link carries it, so a saved background preference does not leak into it. Reset clears the options from the address and returns the background to the default, but leaves the saved background preference alone.
+
+Changing the language reopens the component page, so the controls and the code draft return to their start, because the initial strings differ by language and the page is keyed by language.
 
 With "With imports" on in the code block, Copy puts the package import line above the printed code on the clipboard, and a name the page declares itself (`parts`) is not imported. Off is the default, so Copy then carries only the printed code. The choice is remembered in this browser, and the code on screen and the editor stay plain JSX.
 

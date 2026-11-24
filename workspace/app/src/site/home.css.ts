@@ -58,6 +58,7 @@ export const sceneHeadCentered = style({ textAlign: "center", maxWidth: tokens.s
 export const eyebrow = style({ marginBottom: tokens.layout.gap.md });
 
 export const statement = style({ paddingBlock: `${tokens.layout.section.start} ${tokens.layout.section.end}` });
+export const skipTarget = style({ selectors: { "&:focus": { outline: "none" } } });
 export const statementText = style({ maxWidth: tokens.shape.measure.xl, marginInline: "auto" });
 const lightUp = keyframes({ from: { color: tokens.color.ink.tertiary } });
 export const statementWord = style({

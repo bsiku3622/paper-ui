@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -42,7 +42,7 @@ describe("Prose", () => {
 
   it("gives headings an id and keeps each table in a scroll wrapper", () => {
     const { container } = renderProse();
-    expect(screen.getByRole("heading", { name: "Links" }).id).toBe("links");
+    expect(screen.getByRole("heading", { name: /^Links/ }).id).toBe("links");
     const table = container.querySelector("[data-testid=prose] > [data-testid=prose-table] > table");
     expect(table?.querySelectorAll("tr")).toHaveLength(2);
     expect(container.querySelectorAll("table")).toHaveLength(1);
@@ -80,5 +80,43 @@ describe("Prose scroll boxes", () => {
   it("leaves a block that fits out of the tab order", () => {
     const { container } = render(<MemoryRouter><Prose file="atoms/README.md">{"```\nshort\n```\n"}</Prose></MemoryRouter>);
     expect(container.querySelector("pre")?.hasAttribute("tabindex")).toBe(false);
+  });
+});
+
+describe("Prose anchors and copy", () => {
+  const SOURCE_WITH = "## Alpha\n\n### Inner `code`\n\n#### Skipped\n\n```ts\nconst a = 1;\nconst b = 2;\n```\n";
+
+  it("[app.docs.anchors] puts a named # link to its own id in each h2 and h3, in the language of the doc", () => {
+    const { container } = render(<MemoryRouter><Prose file="atoms/README.md" lang="en">{SOURCE_WITH}</Prose></MemoryRouter>);
+    for (const heading of container.querySelectorAll("h2, h3")) {
+      const link = heading.querySelector("a")!;
+      expect(link.getAttribute("href")).toBe(`#${heading.id}`);
+      expect(link.textContent).toBe("#");
+    }
+    expect(screen.getByRole("link", { name: "Link to Alpha" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Link to Inner code" })).toBeTruthy();
+    expect(container.querySelector("h4 a")).toBeNull();
+  });
+
+  it("[app.docs.anchors] names the link in Korean for a Korean doc", () => {
+    render(<MemoryRouter><Prose file="atoms/README.md" lang="ko">{"## 알파\n"}</Prose></MemoryRouter>);
+    expect(screen.getByRole("link", { name: "알파 제목으로 가는 링크" })).toBeTruthy();
+  });
+
+  it("[app.docs.code-copy] puts the text of the block on the clipboard and says it was copied", async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const { container } = render(<MemoryRouter><Prose file="atoms/README.md" lang="en">{SOURCE_WITH}</Prose></MemoryRouter>);
+    const button = screen.getByRole("button", { name: "Copy code" });
+    expect(container.querySelector("[data-testid=prose-code]")?.contains(button)).toBe(true);
+    fireEvent.click(button);
+    await waitFor(() => expect(button.textContent).toBe("Copied"));
+    expect(writeText).toHaveBeenCalledWith("const a = 1;\nconst b = 2;");
+    expect(screen.getByRole("status").textContent).toBe("Copied");
+  });
+
+  it("[app.docs.code-copy] gives each code block its own button", () => {
+    render(<MemoryRouter><Prose file="atoms/README.md" lang="ko">{"```\na\n```\n\n```\nb\n```\n"}</Prose></MemoryRouter>);
+    expect(screen.getAllByRole("button", { name: "코드 복사" })).toHaveLength(2);
   });
 });

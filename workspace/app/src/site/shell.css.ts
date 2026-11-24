@@ -2,7 +2,9 @@ import { createVar, globalStyle, style, styleVariants } from "@vanilla-extract/c
 
 import { emphasisRule, tokens } from "@studio-baeks/paper-ui/tokens";
 
-export const narrow = `screen and (max-width: ${tokens.layout.breakpoint.md})`;
+// Sidebar draws its drawer below the breakpoint, so a max-width at the breakpoint would overlap it by one pixel.
+export const narrow = `screen and (not (min-width: ${tokens.layout.breakpoint.md}))`;
+const wide = `print, (min-width: ${tokens.layout.breakpoint.md})`;
 
 const ROW = `calc(${tokens.shape.control.height.sm} + ${tokens.shape.inset.lg} + ${tokens.shape.inset.lg})`;
 export const navHeight = createVar();
@@ -10,7 +12,6 @@ const frameMax = createVar();
 const frameGutter = createVar();
 globalStyle(":root", {
   vars: { [navHeight]: ROW, [frameMax]: tokens.layout.container.content, [frameGutter]: tokens.layout.gutter },
-  "@media": { [narrow]: { vars: { [navHeight]: "0px" } } },
 });
 globalStyle("html", { scrollPaddingTop: navHeight });
 // <main> takes focus from the skip link; the page itself shows no ring.
@@ -32,10 +33,7 @@ export const wideFrame = style({
 
 export const logoMark = style({ display: "block" });
 
-export const header = style({
-  height: navHeight,
-  "@media": { [narrow]: { position: "static", height: "auto" } },
-});
+export const header = style({ height: navHeight });
 
 export const headerInner = style([
   frame,
@@ -46,21 +44,13 @@ export const headerInner = style([
     alignItems: "center",
     columnGap: tokens.layout.gap.lg,
     height: "100%",
-    "@media": {
-      [narrow]: {
-        gridTemplateColumns: "minmax(0, 1fr) auto",
-        gridTemplateAreas: '"brand tools" "nav search"',
-        rowGap: tokens.layout.gap.sm,
-        paddingBlock: tokens.shape.inset.md,
-      },
-    },
+    "@media": { [narrow]: { gridTemplateColumns: "minmax(0, 1fr) auto", gridTemplateAreas: '"brand tools"' } },
   },
 ]);
 export const brand = style({ gridArea: "brand" });
-export const headerNav = style({ gridArea: "nav", justifySelf: "end", "@media": { [narrow]: { justifySelf: "start" } } });
-export const headerActions = style({ gridArea: "tools", justifySelf: "end", "@media": { [narrow]: { display: "contents" } } });
-export const headerTools = style({ "@media": { [narrow]: { gridArea: "tools", justifySelf: "end" } } });
-export const headerSearch = style({ "@media": { [narrow]: { gridArea: "search", justifySelf: "end" } } });
+export const headerNav = style({ gridArea: "nav", justifySelf: "end", "@media": { [narrow]: { display: "none" } } });
+export const headerActions = style({ gridArea: "tools", justifySelf: "end" });
+export const headerChanges = style({ "@media": { [narrow]: { display: "none" } } });
 
 export const navLink = styleVariants({
   bar: {
@@ -92,6 +82,7 @@ export const sidebarFrame = style([
 ]);
 
 export const menuButton = style({ display: "none", "@media": { [narrow]: { display: "inline-flex" } } });
+export const phoneOnly = style({ "@media": { [wide]: { display: "none" } } });
 
 export const content = style({
   minWidth: 0,

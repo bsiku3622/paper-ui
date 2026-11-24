@@ -252,7 +252,7 @@ test("Home's content starts where the header's content starts, at every width", 
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await settled(page);
-    const brand = await header(page).getByRole("link").first().boundingBox();
+    const brand = await header(page).getByRole("link").or(header(page).getByRole("button")).first().boundingBox();
     const hero = await page.getByTestId("home-column").locator("> *").first().boundingBox();
     expect(Math.round(hero!.x), `${width}`).toBe(Math.round(brand!.x));
   }
@@ -302,11 +302,12 @@ test("the theme toggle has a name for the theme it goes to, and flips the docume
   await expect(page.locator("html")).toHaveAttribute("data-pui-theme", "light");
 });
 
-test("at 390 the header is static and the sidebars are closed drawers that a menu button in the header opens, and that close on a link", async ({ page }) => {
+test("at 390 the header is one sticky row and the sidebars are closed drawers that a menu button in the header opens, and that close on a link", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/docs/foundations/color");
   await settled(page);
-  await expect(header(page)).toHaveCSS("position", "static");
+  await expect(header(page)).toHaveCSS("position", "sticky");
+  expect((await header(page).boundingBox())!.height).toBe(roleDp(tokens.shape.control.height.sm) + 2 * roleDp(tokens.shape.inset.lg));
   await expect(main(page)).toHaveCSS("padding-left", px(roleDp(tokens.layout.gutter)));
   for (const [route, nav, link] of [["/docs/foundations/color", docsNav, "Typography"], ["/playground/button", playgroundNav, "Badge"]] as const) {
     await page.goto(route);
@@ -326,6 +327,50 @@ test("at 390 the header is static and the sidebars are closed drawers that a men
     await expect(list.getByRole("link", { name: new RegExp(`^${link}(\\s|$)`), includeHidden: true })).not.toBeInViewport();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
   }
+});
+
+test("at 390 the header stays at the top while the page scrolls, and its menu opens a drawer that leads with the site's pages on every page that has chrome", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ["/docs/foundations/color", "/playground/button", "/changes", "/"]) {
+    await page.goto(route);
+    await settled(page);
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(() => page.evaluate(() => window.scrollY), route).toBeGreaterThan(0);
+    expect((await header(page).boundingBox())!.y, `${route}: the header stays at the top`).toBe(0);
+    await expect(header(page).getByRole("navigation")).toBeHidden();
+    const menu = header(page).getByRole("button", { name: /^(목차|메뉴) 열기$/ });
+    await menu.click();
+    const site = page.getByRole("group", { name: "사이트" });
+    await expect(site.getByRole("link", { name: "문서", exact: true })).toBeVisible();
+    await expect(site.getByRole("link", { name: "플레이그라운드", exact: true })).toHaveAttribute("href", "/playground");
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+  }
+});
+
+test("at 768 the sidebar is a rail beside the page and the header keeps its navigation, with no menu button", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/docs/foundations/color");
+  await settled(page);
+  await expect(page.getByRole("button", { name: "목차 열기" })).toBeHidden();
+  await expect(header(page).getByRole("navigation")).toBeVisible();
+  const rail = (await docsNav(page).boundingBox())!;
+  expect((await main(page).boundingBox())!.x, "the page starts beside the rail").toBeGreaterThanOrEqual(rail.x + rail.width);
+});
+
+test("at 767 the header drops its navigation for the menu button, and an open drawer closes when the window grows past the breakpoint", async ({ page }) => {
+  await page.setViewportSize({ width: 767, height: 900 });
+  await page.goto("/docs/foundations/color");
+  await settled(page);
+  await expect(header(page).getByRole("navigation")).toBeHidden();
+  const menu = page.locator(`button[aria-controls="${await docsNav(page).getAttribute("id")}"]`);
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(menu).toBeHidden();
+  await page.setViewportSize({ width: 767, height: 900 });
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(docsNav(page)).toBeHidden();
 });
 
 test("in a short window a sidebar scrolls inside itself and stays under the header, to its last link", async ({ page }) => {

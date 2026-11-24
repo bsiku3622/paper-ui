@@ -140,3 +140,10 @@ for (const width of [1440, 390]) {
     expect(actions && code && code.y >= actions.y + actions.height).toBe(true);
   });
 }
+
+test("the preview keeps at least half of a 900 px window by folding the Props panel under it", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 900 });
+  await openPlayground(page, "button", "Button");
+  const stage = await page.getByTestId("preview-stage").boundingBox();
+  expect(stage!.width).toBeGreaterThan(450);
+});

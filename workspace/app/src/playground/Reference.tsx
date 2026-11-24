@@ -122,6 +122,8 @@ const stripTitle = (axis: SheetAxis) => {
   return held.length === 0 ? axis.key : `${axis.key} · ${held.join(" ")}`;
 };
 
+const TOP_ALIGNED_STRIPS: readonly string[] = ["calendar", "range-calendar"];
+
 export type SheetGround = SurfaceFill | "track";
 
 export const groundCard = (ground: SheetGround, theme: string) =>
@@ -169,7 +171,7 @@ export const VariantSheet = ({ entry, harness, ground }: { entry: Entry; harness
               {strips.map((axis) => (
                 <Stack key={stripTitle(axis)} gap="sm">
                   <Text variant="caption" family="mono" ink="secondary">{stripTitle(axis)}</Text>
-                  <div className={r.strip} data-sheet="strip">
+                  <div className={joinClass(r.strip, TOP_ALIGNED_STRIPS.includes(entry.slug) && r.stripTop)} data-sheet="strip">
                     {axisValues(entry, axis.key).map((step) => (
                       <div key={step.label} className={r.stripCell}>
                         {draw({ ...axis.with, [axis.key]: step.value })}

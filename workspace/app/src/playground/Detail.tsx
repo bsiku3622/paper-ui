@@ -28,8 +28,8 @@ const FOLDED = { surface: "sunken", into: "canvas" } as const satisfies Record<s
 const FOLDED_TITLE: Bilingual = { ko: "다크에서는 canvas와 같은 단계", en: "In dark, the same step as canvas" };
 
 const DETAIL_WORDS = {
-  ko: { copied: "복사됨", copy: "복사", copyLink: "링크 복사", pin: "고정", copyAs: "복사할 내용", jsxOnly: "JSX", withImports: "가져오기 포함", closeEdit: "코드 편집 닫기", edit: "코드 편집", editor: "컴포넌트 코드 편집", background: "미리보기 배경", backgroundSuffix: "배경", code: "코드", props: "Props", reset: "초기화", none: "토글할 prop이 없습니다. 위 미리보기가 기본 형태입니다." },
-  en: { copied: "Copied", copy: "Copy", copyLink: "Copy link", pin: "Pin", copyAs: "What Copy puts on the clipboard", jsxOnly: "JSX", withImports: "With imports", closeEdit: "Close code editor", edit: "Edit code", editor: "Edit component code", background: "Preview background", backgroundSuffix: "background", code: "Code", props: "Props", reset: "Reset", none: "There are no props to toggle. The preview above is its default form." },
+  ko: { copied: "복사됨", copy: "복사", copyLink: "링크 복사", pin: "고정", copyAs: "복사할 내용", jsxOnly: "JSX", withImports: "가져오기 포함", closeEdit: "코드 편집 닫기", edit: "코드 편집", editor: "컴포넌트 코드 편집", background: "미리보기 배경", backgroundSuffix: "배경", code: "코드", props: "Props", reset: "초기화", propsOnly: "props만 코드에 반영됩니다", none: "토글할 prop이 없습니다. 위 미리보기가 기본 형태입니다." },
+  en: { copied: "Copied", copy: "Copy", copyLink: "Copy link", pin: "Pin", copyAs: "What Copy puts on the clipboard", jsxOnly: "JSX", withImports: "With imports", closeEdit: "Close code editor", edit: "Edit code", editor: "Edit component code", background: "Preview background", backgroundSuffix: "background", code: "Code", props: "Props", reset: "Reset", propsOnly: "Only props are reflected in the code", none: "There are no props to toggle. The preview above is its default form." },
 } as const satisfies Bilingual<Record<string, string>>;
 
 const CODE_NAME: Bilingual = { ko: "코드", en: "Code" };
@@ -103,6 +103,7 @@ export const CodeBlock = ({ code, imports, onChange, error }: { code: string; im
         </IconButton>
       </div>
       {editing ? <textarea className={s.codeEditor} value={code} onChange={(event) => onChange(event.currentTarget.value)} spellCheck={false} aria-label={w.editor} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} /> : <ScrollRegion as="pre" label={scrollLabel}><code>{code}</code></ScrollRegion>}
+      {editing ? <Text variant="caption" ink="secondary" className={s.codeNote} data-testid="code-sync-note">{w.propsOnly}</Text> : null}
       {lines ? <Text as="div" variant="caption" family="mono" ink="secondary" className={s.codeImports} data-testid="code-imports">{lines}</Text> : null}
       <div aria-live="polite">{error ? <Text id={errorId} variant="caption" ink="error" className={s.codeError}>{error}</Text> : null}</div>
     </Surface>

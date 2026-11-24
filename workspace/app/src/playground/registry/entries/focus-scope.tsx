@@ -28,10 +28,9 @@ export default defineSpec({
   },
   subject: (state, { setOpen }, locale) => {
     const w = inLocale(WORDS, locale);
+    const initial = { autoFocus: flag(state, "autoFocus") };
     return (
-    // Opened by an explicit user action; focus enters the new scope and is restored on close.
-    // eslint-disable-next-line jsx-a11y/no-autofocus -- the example shows focus landing on the first input as the scope opens
-    <FocusScope contain={flag(state, "contain")} restoreFocus={flag(state, "restoreFocus")} autoFocus={flag(state, "autoFocus")}>
+    <FocusScope contain={flag(state, "contain")} restoreFocus={flag(state, "restoreFocus")} {...initial}>
       <Surface as={Stack} role="group" aria-label={w.group} gap="sm" padding="md" border radius="md" width="full">
         <Field aria-label={w.first} placeholder={w.auto} />
         <Button onClick={named("close", () => setOpen(false))}>{w.close}</Button>

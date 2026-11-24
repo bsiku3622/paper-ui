@@ -1,6 +1,6 @@
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { renderHook } from "@testing-library/react";
+import { fireEvent, render, renderHook } from "@testing-library/react";
 import { resolve } from "node:path";
 import ts from "typescript";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -183,6 +183,29 @@ describe("code", () => {
     expect(checked).toBeGreaterThan(400);
   });
 
+  it("prints the checked mark controls as defaultChecked, with no readOnly, and the preview clicks", () => {
+    for (const slug of ["checkbox", "switch", "radio"]) {
+      const entry = REGISTRY.find((item) => item.slug === slug)!;
+      const on = withKey(entry, "checked", true);
+      const code = codeOf(entry, on, harnessOf(entry));
+      expect(code, slug).toContain("defaultChecked");
+      expect(code, slug).not.toMatch(/readOnly|\bchecked\b/);
+      expect(codeOf(entry, withKey(entry, "checked", false), harnessOf(entry)), slug).not.toContain("defaultChecked");
+      const { container, unmount } = render(createElement(PaperProvider, null, entry.subject(withKey(entry, "checked", false), harnessOf(entry), "ko")));
+      const input = container.querySelector("input")!;
+      expect(input.checked, slug).toBe(false);
+      fireEvent.click(input);
+      expect(input.checked, slug).toBe(true);
+      unmount();
+    }
+  });
+
+  it("prints the FocusScope autoFocus control as the autoFocus prop", () => {
+    const entry = REGISTRY.find((item) => item.slug === "focus-scope")!;
+    expect(codeOf(entry, withKey(entry, "autoFocus", true), harnessOf(entry))).toContain("autoFocus");
+    expect(codeOf(entry, withKey(entry, "autoFocus", false), harnessOf(entry))).not.toContain("autoFocus");
+  });
+
   it("prints a prop equal to the component's own default as no prop at all", () => {
     for (const { entry, control } of enums) {
       const own = entry.defaults[control.prop];
@@ -284,7 +307,6 @@ describe("stage", () => {
 
 describe("English", () => {
   const HANGUL = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/;
-  const SPECIMENS: ReadonlySet<string> = new Set(["text"]);
   const english = ({ children }: { children?: React.ReactNode }) => <SiteLocaleProvider initial="en"><PaperProvider>{children}</PaperProvider></SiteLocaleProvider>;
 
   it("says every blurb in English", () => {
@@ -293,7 +315,6 @@ describe("English", () => {
 
   it("draws every example, its code and its controls' words in English", () => {
     for (const entry of REGISTRY) {
-      if (SPECIMENS.has(entry.slug)) continue;
       const harness = renderHook(() => entry.useHarness(), { wrapper: english }).result.current;
       const state = normalized(entry, initialState(entry, "en"));
       expect(markup(entry.subject(state, harness, "en")), entry.name).not.toMatch(HANGUL);
@@ -307,7 +328,6 @@ describe("English", () => {
 
   it("prints no English aria-label in the Korean code", () => {
     for (const entry of REGISTRY) {
-      if (SPECIMENS.has(entry.slug)) continue;
       const code = codeOf(entry, base(entry), harnessOf(entry), "ko");
       expect(code, entry.name).not.toMatch(/aria-label="[A-Za-z][A-Za-z ]*"/);
     }

@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { tokens } from "../../packages/paper-ui/src/tokens";
 import { MOTION } from "../../packages/paper-ui/src/tokens/motion-recipes";
+import { tab } from "../support/keyboard";
 import { expectStyle, profile } from "../support/style";
 
 test.use({ locale: "en-US" });
@@ -23,6 +24,23 @@ test("the footer's links are Link Atoms in a quiet ink: no mark at rest, an unde
   await expectStyle(link, { color: tokens.color.ink.secondary, textDecorationLine: "none" });
   await link.hover();
   await expectStyle(link, { textDecorationLine: "underline" });
+});
+
+test("a skip link after the hero carries a keyboard user past the Wall to the statement, and shows only while it has focus", async ({ page }) => {
+  await page.goto("/");
+  const skip = page.getByRole("link", { name: "Skip the showcase", exact: true });
+  await expect(skip).not.toBeInViewport();
+  await page.getByRole("link", { name: "Explore the Playground", exact: true }).focus();
+  await tab(page);
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press("Enter");
+  const statement = page.getByTestId("home-statement").locator("xpath=..");
+  await expect(statement).toBeFocused();
+  await expect(statement).toBeInViewport();
+  expect(await statement.evaluate((after) => Boolean(document.querySelector('[data-testid="home-wall"]')!.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await tab(page);
+  await expect(page.getByTestId("home-wall").locator(":focus")).toHaveCount(0);
 });
 
 test("the brand label is a neutral badge", async ({ page }) => {

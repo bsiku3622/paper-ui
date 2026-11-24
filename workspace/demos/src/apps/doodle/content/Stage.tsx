@@ -12,6 +12,7 @@ import * as css from "./stage.css";
 const ZOOM = { min: 0.45, max: 1.65 } as const;
 export const SHEET = { width: 610, height: 740, step: 720 } as const;
 const PEN_WIDTH = 2.2;
+const NUDGE = { small: 8, large: 40 } as const;
 
 const clamp = (zoom: number) => Math.min(ZOOM.max, Math.max(ZOOM.min, zoom));
 const INTERACTIVE = "button, input, textarea, select, a, iframe, label, [role='button'], [role='menuitem'], [data-stage-nodrag]";
@@ -269,17 +270,19 @@ export type PlacedProps = {
   kind: "sheet" | "block" | "tool";
   selected?: boolean;
   movable?: boolean;
+  label?: string;
   onSelect?: () => void;
   onMoved?: (x: number, y: number) => void;
   children: ReactNode;
 };
 
-export const Placed = ({ x, y, width, minHeight, kind, selected = false, movable = false, onSelect, onMoved, children }: PlacedProps) => {
+export const Placed = ({ x, y, width, minHeight, kind, selected = false, movable = false, label, onSelect, onMoved, children }: PlacedProps) => {
   const { tool, zoom } = useContext(StageContext);
   const [delta, setDelta] = useState<Point | null>(null);
   const start = useRef<Point | null>(null);
   const moved = useRef<Point | null>(null);
   const can = movable && tool === "select";
+  const [said, setSaid] = useState("");
 
   const down = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (tool !== "select" || kind === "tool") return;
@@ -305,6 +308,23 @@ export const Placed = ({ x, y, width, minHeight, kind, selected = false, movable
     if (last && Math.hypot(last.x, last.y) > 1) onMoved?.(x + last.x, y + last.y);
   };
 
+  const key = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!can || event.target !== event.currentTarget || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "Escape") {
+      setSaid("");
+      event.currentTarget.blur();
+      return;
+    }
+    const step = event.shiftKey ? NUDGE.large : NUDGE.small;
+    const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const by = moves[event.key];
+    if (!by) return;
+    event.preventDefault();
+    const at = { x: Math.round(x + by[0]), y: Math.round(y + by[1]) };
+    onMoved?.(at.x, at.y);
+    setSaid(`위치 ${at.x}, ${at.y}`);
+  };
+
   return (
     <div
       className={kind === "block" ? `${css.item} ${selected ? elevation.overlay : elevation.sticky}` : css.item}
@@ -323,7 +343,9 @@ export const Placed = ({ x, y, width, minHeight, kind, selected = false, movable
       onPointerMove={move}
       onPointerUp={up}
       onPointerCancel={up}
+      {...(can ? { tabIndex: 0, role: "group", "aria-label": label, onKeyDown: key, onFocus: onSelect, onBlur: () => setSaid("") } : {})}
     >
+      {can ? <VisuallyHidden as="span" role="status">{said}</VisuallyHidden> : null}
       {children}
     </div>
   );

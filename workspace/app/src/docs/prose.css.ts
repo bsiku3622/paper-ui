@@ -40,6 +40,26 @@ globalStyle(`${prose} blockquote`, {
   color: tokens.color.ink.secondary,
 });
 
+export const codeBlock = style({ position: "relative" });
+globalStyle(`${codeBlock} pre`, { paddingInlineEnd: tokens.shape.dimension.width.xs });
+export const copy = style({
+  position: "absolute",
+  insetBlockStart: tokens.shape.inset.sm,
+  insetInlineEnd: tokens.shape.inset.sm,
+  opacity: 0,
+  selectors: { [`${codeBlock}:hover &, ${codeBlock}:focus-within &`]: { opacity: 1 } },
+  "@media": { "(hover: none)": { opacity: 1 }, print: { display: "none" } },
+});
+
+export const anchor = style({
+  marginInlineStart: tokens.shape.inset.sm,
+  opacity: 0,
+  textDecoration: "none",
+  selectors: { "&:focus-visible": { opacity: 1 } },
+  "@media": { "(hover: none)": { opacity: 1 }, print: { display: "none" } },
+});
+globalStyle(`${prose} :is(h2, h3):hover > ${anchor}`, { opacity: 1 });
+
 export const tableScroll = style({ overflowX: "auto", margin: `0 0 ${tokens.layout.gap.lg}`, selectors: { "&:focus-visible": focusRing }, "@media": { print: { overflow: "visible" } } });
 globalStyle(`${prose} table`, { width: "100%", borderCollapse: "collapse" });
 globalStyle(`${prose} th`, {
@@ -53,6 +73,6 @@ globalStyle(`${prose} td`, {
   padding: `${tokens.shape.inset.sm} ${tokens.shape.inset.md}`,
   ...lineRule({ side: "bottom" }),
 });
-globalStyle(`${prose} th:last-child, ${prose} td:last-child`, { minWidth: "10rem" });
+globalStyle(`${prose} th, ${prose} td`, { "@media": { [`screen and (max-width: ${tokens.layout.breakpoint.sm})`]: { minInlineSize: "10em" } } });
 globalStyle(`${prose} td code`, codeRule("compact"));
 globalStyle(`${prose} hr`, { border: "none", ...lineRule({ side: "top" }), margin: `${tokens.layout.gap.xl} 0` });

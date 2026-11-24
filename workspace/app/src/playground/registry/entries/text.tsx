@@ -15,7 +15,7 @@ export default defineSpec({
     answerControl("strong", "strong takes a boolean: omitted is the role's own weight, true the role's strong one, false the regular one"),
     boolControl<Props, "numeric">("numeric"),
     boolControl<Props, "truncate">("truncate"),
-    textControl<Props, "children">("children", "다람쥐 헌 쳇바퀴 Aa 0123"),
+    textControl<Props, "children">("children", { ko: "다람쥐 헌 쳇바퀴 Aa 0123", en: "The quick brown fox Aa 0123" }),
   ],
   defaults: { variant: "body", family: "sans" },
   omitted: {

@@ -5,6 +5,7 @@ import { DOCS } from "virtual:paper-docs";
 import type { SiteHandle } from "./site/handle";
 import type { SiteLocale } from "./site/locale";
 import { DOC_GROUPS, FOUNDATIONS, PLAYGROUND_NAV } from "./site/site-map";
+import { NOT_FOUND_TITLE, NotFound } from "./site/NotFound";
 import { RouteError } from "./site/RouteError";
 import { SiteLayout } from "./site/SiteLayout";
 
@@ -12,7 +13,8 @@ const docTitle = (path: string, locale: SiteLocale) => {
   const doc = DOCS.find(({ slug }) => slug === path);
   const group = DOC_GROUPS.find(({ id }) => id !== "" && id === path);
   const title = doc && (locale === "en" ? (doc.titleEn ?? doc.title) : doc.title);
-  return doc && group ? `${locale === "ko" ? group.ko : group.label} ${title}` : title;
+  if (!doc) return path === "" ? undefined : NOT_FOUND_TITLE[locale];
+  return group ? `${locale === "ko" ? group.ko : group.label} ${title}` : title;
 };
 
 const Home = lazy(() => import("./pages/Home").then((m) => ({ default: m.Home })));
@@ -105,7 +107,7 @@ export const routes: RouteObject[] = [
         },
         { path: "docs/*", element: <Docs />, handle: handle({ sidebar: "docs", title: (params, locale) => docTitle((params["*"] ?? "").replace(/\/$/, ""), locale) }) },
         { path: "changes", element: <Changes />, handle: handle({ title: { ko: "변경 사항", en: "Changes" } }) },
-        { path: "*", element: <Navigate to="/" replace /> },
+        { path: "*", element: <NotFound />, handle: handle({ title: NOT_FOUND_TITLE }) },
         ],
       },
     ],

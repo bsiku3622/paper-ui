@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 
 import { Text } from "@studio-baeks/paper-ui";
 import { tokens, CONTROL_SIZES, TEXT_VARIANTS, type ControlSize, type TextVariant } from "@studio-baeks/paper-ui/tokens";
@@ -28,6 +28,16 @@ const PALETTE_GROUPS: PaletteGroup[] = [
     { name: "underlineOffset", value: palette.decoration.underlineOffset, font: { textDecoration: "underline", textUnderlineOffset: palette.decoration.underlineOffset }, words: { ko: "밑줄이 글자에서 떨어진 거리", en: "How far the underline sits from the text" } },
   ] },
 ];
+const FamilyStack = ({ value }: { value: string }) => (
+  <>
+    {value.split(", ").map((name, index, names) => (
+      <Fragment key={name}>
+        <span className={s.familyName}>{index < names.length - 1 ? `${name},` : name}</span>
+        {index < names.length - 1 ? " " : null}
+      </Fragment>
+    ))}
+  </>
+);
 const MONO_SCALE = { name: "monoSizeScale", value: palette.monoSizeScale };
 const CODE_SCALES = entries(palette.codeScale) as [keyof typeof palette.codeScale, string][];
 const codeBlockValue = `${px(palette.fontSize[CODE_BLOCK.spec.size])} / ${px(palette.leading[CODE_BLOCK.spec.leading])} · ${resolved(palette.weight[CODE_BLOCK.spec.weight])}`;
@@ -133,7 +143,7 @@ export const TypographyPage = () => {
               <BoardRow key={row.name}>
                 <TokenCell name={`typography.palette.${group.key}.${row.name}`} />
                 <FontSample className={s.specimen} font={row.font}>{row.words ? inLocale(row.words, locale) : (row.sample ?? SPECIMEN)}</FontSample>
-                <ValueCell>{resolved(row.value)}</ValueCell>
+                <ValueCell>{group.key === "family" ? <FamilyStack value={resolved(row.value)} /> : resolved(row.value)}</ValueCell>
               </BoardRow>
             ))}
             {group.key === "family" ? (

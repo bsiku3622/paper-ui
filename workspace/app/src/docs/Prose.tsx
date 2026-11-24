@@ -1,12 +1,13 @@
-import { useMemo } from "react";
+import { isValidElement, useMemo, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { Link as RouterLink } from "react-router-dom";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 
-import { Link } from "@studio-baeks/paper-ui";
+import { Button, Link, VisuallyHidden } from "@studio-baeks/paper-ui";
 
 import { ScrollRegion } from "../site/ScrollRegion";
+import { useCopy } from "../site/useCopy";
 import { docPath, resolveDocHref } from "./links";
 import * as s from "./prose.css";
 
@@ -27,6 +28,33 @@ const SCROLL_LABEL = {
   en: { code: "Code (scrolls sideways)", table: "Table (scrolls sideways)" },
 } as const;
 
+const COPY_LABEL = {
+  ko: { copy: "복사", copied: "복사됨", copyCode: "코드 복사" },
+  en: { copy: "Copy", copied: "Copied", copyCode: "Copy code" },
+} as const;
+
+const ANCHOR_LABEL = { ko: (title: string) => `${title} 제목으로 가는 링크`, en: (title: string) => `Link to ${title}` } as const;
+
+const textOf = (node: ReactNode): string => {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  return isValidElement<{ children?: ReactNode }>(node) ? textOf(node.props.children) : "";
+};
+
+const CopyCode = ({ text, lang }: { text: string; lang: "ko" | "en" }) => {
+  const [copied, copy] = useCopy(text);
+  const words = COPY_LABEL[lang];
+  return (
+    <>
+      <Button className={s.copy} variant="soft" size="xs" shape="rounded" aria-label={words.copyCode} onClick={copy}>{copied ? words.copied : words.copy}</Button>
+      <VisuallyHidden role="status">{copied ? words.copied : ""}</VisuallyHidden>
+    </>
+  );
+};
+
+const Anchor = ({ id, title, lang }: { id?: string; title: string; lang: "ko" | "en" }) =>
+  id ? <Link className={s.anchor} href={`#${id}`} aria-label={ANCHOR_LABEL[lang](title)} data-testid="prose-anchor">#</Link> : null;
+
 const componentsFor = (file: string, lang: "ko" | "en"): Components => ({
   a: ({ href = "", children }) => {
     const target = resolveDocHref(file, href);
@@ -41,7 +69,14 @@ const componentsFor = (file: string, lang: "ko" | "en"): Components => ({
         return <Link href={target.href} target="_blank" rel="noreferrer">{children}</Link>;
     }
   },
-  pre: ({ children }) => <ScrollRegion as="pre" label={SCROLL_LABEL[lang].code}>{children}</ScrollRegion>,
+  h2: ({ id, children }) => <h2 id={id}>{children}<Anchor id={id} title={textOf(children)} lang={lang} /></h2>,
+  h3: ({ id, children }) => <h3 id={id}>{children}<Anchor id={id} title={textOf(children)} lang={lang} /></h3>,
+  pre: ({ children }) => (
+    <div className={s.codeBlock} data-testid="prose-code">
+      <ScrollRegion as="pre" label={SCROLL_LABEL[lang].code}>{children}</ScrollRegion>
+      <CopyCode text={textOf(children).replace(/\n$/, "")} lang={lang} />
+    </div>
+  ),
   table: ({ children }) => <ScrollRegion className={s.tableScroll} data-testid="prose-table" label={SCROLL_LABEL[lang].table}><table>{children}</table></ScrollRegion>,
 });
 

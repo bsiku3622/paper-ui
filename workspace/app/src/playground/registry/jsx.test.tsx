@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { Box, Button, Field, Floating, Icon, Inline, Pressable, Stack, Surface, Text } from "@studio-baeks/paper-ui";
+import { Box, Button, Checkbox, Field, Floating, Icon, Inline, Pressable, Stack, Surface, Text } from "@studio-baeks/paper-ui";
 
 import { classNamed, componentNames, identifiersOf, named, parseChildrenText, parseOpeningTag, printJsx, spreadOf } from "./jsx";
 
@@ -61,6 +61,11 @@ describe("printJsx", () => {
     const code = print(<Surface fill="raised" border radius="md" padding="lg" paddingX="xl" paddingY="xl" width="240px" minWidth="120px" />);
     expect(code.split("\n")[0]).toBe("<Surface");
     expect(parseOpeningTag(code, "Surface")?.attrs).toMatchObject({ fill: "raised", border: true, minWidth: "120px" });
+  });
+
+  it("writes defaultChecked bare, drops the key and leaves a false one out", () => {
+    expect(print(<Checkbox key="on" defaultChecked size="lg" />)).toBe('<Checkbox defaultChecked size="lg" />');
+    expect(print(<Checkbox defaultChecked={false} />)).toBe("<Checkbox />");
   });
 
   it("leaves out the testid and a class the page asks to ignore", () => {

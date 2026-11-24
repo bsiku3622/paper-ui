@@ -56,6 +56,17 @@ test("a page far down the list opens with its row in view, and a row is a small 
   expect(height).toBe(roleDp(tokens.shape.control.height.sm));
 });
 
+test("a mark preview can be clicked on, while the printed code keeps its seed", async ({ page }) => {
+  await openPlayground(page, "checkbox", "Checkbox");
+  const preview = page.getByRole("checkbox").first();
+  const code = page.locator("pre").first();
+  const before = await code.innerText();
+  await expect(preview).toBeChecked();
+  await preview.click();
+  await expect(preview).not.toBeChecked();
+  expect(await code.innerText()).toBe(before);
+});
+
 test("a component page titles its sections with headings, like the Overview and the Foundations pages", async ({ page }) => {
   await page.goto("/playground/button");
   for (const name of ["코드", "Props"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
@@ -166,7 +177,7 @@ test("editing the code moves the controls, and code that cannot be read says so"
   await openPlayground(page, "checkbox", "Checkbox");
   await page.getByRole("button", { name: "코드 편집" }).click();
   const editor = page.getByRole("textbox", { name: "컴포넌트 코드 편집" });
-  await expect(editor).toContainText("<Checkbox checked");
+  await expect(editor).toContainText("<Checkbox defaultChecked");
   await editor.fill('<Inline as="label" gap="sm" align="center">\n  <Checkbox size="lg" />\n  <Text variant="body" as="span">저장</Text>\n</Inline>');
   await expect(nativeSelect(control(page, "size"))).toHaveValue("lg");
   await expect(page.getByRole("switch", { name: "checked", exact: true })).not.toBeChecked();

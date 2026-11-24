@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
 
-import { Badge, Button, Checkbox, Divider, Field, Grid, IconButton, Inline, Link, Select, Stack, Surface, Text } from "@studio-baeks/paper-ui";
+import { Badge, Button, Checkbox, Divider, Field, Grid, IconButton, Inline, Link, Select, Stack, Surface, Text, VisuallyHidden } from "@studio-baeks/paper-ui";
 
 import { Empty, Glyph, Menu, PageHeader, Stat, Tabs, useFace, useToast } from "../../../../kit";
 import { KIND_OPTIONS, publicUrl, recentVisits, SORT_OPTIONS, visibleFiles, type Visit } from "../../data/files";
@@ -117,7 +117,7 @@ export const FilesPage = () => {
     { id: "limit", header: "제한", track: "8.5rem", render: (file) => <Two top={expiryText(file)} sub={downloadText(file)} /> },
     { id: "date", header: "올린 날", track: "6rem", render: (file) => <Text as="span" variant="caption" numeric>{formatDay(file.createdAt)}</Text> },
     { id: "state", header: "상태", track: "5.5rem", render: (file) => <StateBadge file={file} /> },
-    { id: "actions", header: "", track: "7.5rem", render: rowActions },
+    { id: "actions", header: <VisuallyHidden>동작</VisuallyHidden>, track: "7.5rem", render: rowActions },
   ];
 
   const card = (file: AdminFile) => (

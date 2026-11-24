@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { tokens } from "@studio-baeks/paper-ui/tokens";
+import { focusRing, tokens } from "@studio-baeks/paper-ui/tokens";
 
 const gap = tokens.layout.gap;
 const BELOW_MD = `not all and (min-width: ${tokens.layout.breakpoint.md})`;
@@ -54,6 +54,7 @@ export const item = style({
     },
     "&[data-movable='true']": { cursor: "move" },
     "&[data-dragging='true']": { cursor: "grabbing" },
+    "&:focus-visible, &[data-selected='true']:focus-visible": { ...focusRing, borderRadius: tokens.shape.radius.surface.sm },
   },
 });
 

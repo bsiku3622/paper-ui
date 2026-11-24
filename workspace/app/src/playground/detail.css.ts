@@ -5,7 +5,7 @@ import { SURFACE_FILLS, codeRule, focusRing, lineRule, tokens } from "@studio-ba
 import { navHeight } from "../site/shell.css";
 
 const BP = tokens.layout.breakpoint;
-const narrow = `screen and (max-width: ${BP.md})`;
+const narrow = `screen and (max-width: ${BP.lg})`;
 
 export const detailBody = style({
   display: "grid",
@@ -122,6 +122,7 @@ export const codeImports = style({ margin: 0, paddingInline: tokens.shape.inset.
 
 export const codeBlockError = style({ ...lineRule(), borderColor: tokens.color.accent.error.soft });
 export const codeError = style({ display: "block", paddingInline: tokens.shape.inset.lg, paddingBottom: tokens.shape.inset.sm });
+export const codeNote = style({ display: "block", paddingInline: tokens.shape.inset.lg, paddingBottom: tokens.shape.inset.sm });
 
 globalStyle(`${codeBlock} pre`, {
   margin: 0,

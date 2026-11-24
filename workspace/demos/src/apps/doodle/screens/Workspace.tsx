@@ -33,6 +33,8 @@ const HINTS: Record<Tool, string> = {
   pen: "캔버스에 그려보세요",
 };
 
+const BLOCK_NAME: Record<BlockKind, string> = { text: "텍스트", image: "이미지", video: "동영상" };
+
 const isData = (value: unknown): value is Data => {
   const data = value as Partial<Data> | null;
   return Boolean(data && Array.isArray(data.docs) && Array.isArray(data.blocks) && Array.isArray(data.strokes) && Array.isArray(data.todos) && Array.isArray(data.routines) && Array.isArray(data.events));
@@ -174,7 +176,7 @@ export const Workspace = () => {
         <Placed kind="tool" x={left - 82} y={310} width={58}><AddTile side="left" onAdd={() => addDoc("left")} /></Placed>
         <Placed kind="tool" x={right + 635} y={310} width={58}><AddTile side="right" onAdd={() => addDoc("right")} /></Placed>
         {data.blocks.map((block) => (
-          <Placed key={block.id} kind="block" x={block.x} y={block.y} width={210} movable selected={selected === block.id} onSelect={() => setSelected(block.id)} onMoved={(x, y) => moveBlock(block.id, x, y)}>
+          <Placed key={block.id} kind="block" x={block.x} y={block.y} width={210} movable label={`${BLOCK_NAME[block.kind]} 블록: 방향키로 옮기고 Shift와 함께 누르면 크게 옮깁니다`} selected={selected === block.id} onSelect={() => setSelected(block.id)} onMoved={(x, y) => moveBlock(block.id, x, y)}>
             <BlockCard block={block} selected={selected === block.id} onChange={changeBlock} onDelete={deleteBlock} />
           </Placed>
         ))}

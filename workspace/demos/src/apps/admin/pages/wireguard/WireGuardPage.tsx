@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
 
-import { Badge, Button, Floating, Grid, IconButton, Inline, Link, Spinner, Stack, Surface, Text } from "@studio-baeks/paper-ui";
+import { Badge, Button, Floating, Grid, IconButton, Inline, Link, Spinner, Stack, Surface, Text, VisuallyHidden } from "@studio-baeks/paper-ui";
 
 import { Glyph, Menu, Meter, PageHeader, SectionHeader, Stat, useFace, useToast } from "../../../../kit";
 import { Legend, LineChart } from "../../content/charts";
@@ -99,7 +99,7 @@ export const WireGuardPage = () => {
     { id: "status", header: "상태", track: "minmax(10.5rem, 1fr)", render: ({ peer, online: isUp }) => <StatusBadge peer={peer} online={isUp} /> },
     { id: "traffic", header: "송수신", track: "6.5rem", render: ({ peer }) => <Two top={traffic(peer).up} sub={traffic(peer).down} /> },
     { id: "limit", header: "속도 제한", track: "6rem", render: ({ row }) => <Text as="span" ink={row.rateLimitMbps === null ? "tertiary" : undefined}>{limitLabel(row.rateLimitMbps)}</Text> },
-    { id: "actions", header: "", track: "5.5rem", render: actions },
+    { id: "actions", header: <VisuallyHidden>동작</VisuallyHidden>, track: "5.5rem", render: actions },
   ];
 
   const card = (view: PeerView) => (

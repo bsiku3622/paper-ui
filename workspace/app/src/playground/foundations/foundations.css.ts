@@ -1,6 +1,6 @@
 import { globalStyle, style, styleVariants, type ComplexStyleRule } from "@vanilla-extract/css";
 
-import { SYSTEM_COLORS, CONTROL_SIZES, ELEVATIONS, SPACES, codeRule, focusRing, lineRule, monoRule, presetRule, tokens, type ControlSize } from "@studio-baeks/paper-ui/tokens";
+import { SYSTEM_COLORS, CONTROL_SIZES, ELEVATIONS, SPACES, codeRule, lineRule, monoRule, presetRule, tokens, type ControlSize } from "@studio-baeks/paper-ui/tokens";
 
 import { bar } from "./kit.css";
 import type { PresetPath } from "./typography-roles";
@@ -11,6 +11,7 @@ const variantsOf = <K extends string>(keys: readonly K[], rule: (key: K) => Comp
   styleVariants(Object.fromEntries(keys.map((key) => [key, rule(key)])) as Record<K, ComplexStyleRule>) as Record<K, string>;
 
 export const specimen = style({ margin: 0, minWidth: 0 });
+export const familyName = style({ whiteSpace: "nowrap" });
 export const presetSample = style({ display: "block" });
 const PRESET_RULES: Record<PresetPath, (size: ControlSize) => ComplexStyleRule> = {
   button: (size) => presetRule("button", size),
@@ -49,7 +50,12 @@ export const radiusSample = styleVariants(
 );
 const strokeBase = style({ width: shape.dimension.width.sm, background: color.ink.primary });
 export const strokeLine = styleVariants({ border: shape.stroke.border, emphasis: shape.stroke.emphasis }, (height) => [strokeBase, { height }]);
-export const focusBox = style({ width: shape.control.height.md, height: shape.control.height.sm, borderRadius: shape.radius.control.sm, ...lineRule(), ...focusRing });
+const focusBase = style({ width: shape.control.height.md, height: shape.control.height.sm, borderRadius: shape.radius.control.sm, ...lineRule(), margin: shape.inset.md });
+const tripled = (length: string) => `calc(${length} + ${length} + ${length})`;
+export const focusBox = styleVariants({
+  width: { outline: `${tripled(shape.focus.width)} solid ${color.interaction.focus}`, outlineOffset: 0 },
+  offset: { outline: `${shape.focus.width} solid ${color.interaction.focus}`, outlineOffset: tripled(shape.focus.offset) },
+}, (ring) => [focusBase, ring]);
 export const targetBox = style({ width: shape.target.min, height: shape.target.min, borderRadius: shape.radius.control.xs, ...lineRule(), background: color.bg.sunken });
 const controlBase = style({ width: shape.dimension.width.sm, ...lineRule(), background: color.bg.sunken });
 export const controlBox = variantsOf(CONTROL_SIZES, (size) => [controlBase, { height: shape.control.height[size], borderRadius: shape.radius.control[size] }]);
@@ -65,7 +71,7 @@ export const zLayer = style({
   borderRadius: shape.radius.surface.sm,
   ...lineRule(),
   background: color.bg.raised,
-  selectors: Object.fromEntries(ELEVATIONS.map((_, index) => [`&:nth-child(${index + 1})`, { insetInlineStart: `calc(${shape.inset.md} * ${index})` }])),
+  selectors: Object.fromEntries(ELEVATIONS.map((_, index) => [`&:nth-child(${index + 1})`, { insetInlineStart: `calc(${shape.inset.md} * ${index})`, ...(index % 2 === 1 ? { background: color.bg.sunken } : {}) }])),
 });
 export const elevationStage = style({ display: "flex", justifyContent: "center", padding: shape.inset.md, borderRadius: shape.radius.surface.sm, background: color.bg.canvas, isolation: "isolate" });
 export const elevationCard = style({ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: shape.control.height.lg, borderRadius: shape.radius.surface.md, ...lineRule(), background: color.bg.raised });

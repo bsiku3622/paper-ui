@@ -8,10 +8,13 @@ import { ArrowRightIcon, GridIcon, LayersIcon, ShieldIcon, StarIcon } from "../c
 import { joinClass } from "../joinClass";
 import { useWords } from "../site/locale";
 import { Logo } from "../site/Logo";
+import { SkipLink } from "../site/SkipLink";
 import { useCopy } from "../site/useCopy";
 import * as s from "../site/home.css";
 import { frame } from "../site/shell.css";
 import { Wall } from "./home/Wall";
+
+const AFTER_WALL = "home-after-wall";
 
 const HOME = {
   ko: {
@@ -50,6 +53,7 @@ const HOME = {
     footerPrinciples: "원칙",
     footerDocs: "문서",
     footerAuthor: "만든 사람",
+    skipWall: "쇼케이스 건너뛰기",
   },
   en: {
     darkTheme: "Dark theme",
@@ -87,6 +91,7 @@ const HOME = {
     footerPrinciples: "Principles",
     footerDocs: "Docs",
     footerAuthor: "Made by",
+    skipWall: "Skip the showcase",
   },
 } as const;
 
@@ -132,7 +137,7 @@ const Hero = () => {
 };
 
 const Statement = () => (
-  <Box className={joinClass(frame, s.statement)}>
+  <Box as="section" id={AFTER_WALL} tabIndex={-1} className={joinClass(frame, s.statement, s.skipTarget)}>
     <Text variant="headline" as="p" strong className={s.statementText} data-testid="home-statement">
       {useWords(HOME).statement.split(" ").map((word, index) => (
         <Fragment key={`${word}-${index}`}>
@@ -291,18 +296,22 @@ const Footer = () => {
   );
 };
 
-export const Home = () => (
-  <>
-    <Box data-testid="home-column" className={`${frame} ${s.column}`}>
-      <Hero />
-    </Box>
-    <Wall />
-    <Statement />
-    <Stage />
-    <Box className={`${frame} ${s.column}`}>
-      <Principles />
-      <Closing />
-      <Footer />
-    </Box>
-  </>
-);
+export const Home = () => {
+  const t = useWords(HOME);
+  return (
+    <>
+      <Box data-testid="home-column" className={`${frame} ${s.column}`}>
+        <Hero />
+      </Box>
+      <SkipLink to={AFTER_WALL}>{t.skipWall}</SkipLink>
+      <Wall />
+      <Statement />
+      <Stage />
+      <Box className={`${frame} ${s.column}`}>
+        <Principles />
+        <Closing />
+        <Footer />
+      </Box>
+    </>
+  );
+};

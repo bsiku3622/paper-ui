@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { DOCS } from "virtual:paper-docs";
 
 import { Button, Notice, Stack, Text } from "@studio-baeks/paper-ui";
@@ -10,6 +10,7 @@ import { loadDocBody } from "../docs/content";
 import { safeDecode } from "../docs/links";
 import { Prose } from "../docs/Prose";
 import { useSiteLocale, useWords } from "../site/locale";
+import { NotFound } from "../site/NotFound";
 import { PageHeader } from "../site/PageHeader";
 import { DOC_GROUPS } from "../site/site-map";
 
@@ -56,7 +57,7 @@ export const Docs = () => {
     if (current && hash) document.getElementById(safeDecode(hash.slice(1)))?.scrollIntoView();
   }, [current, hash]);
 
-  if (!activeDoc) return <Navigate to="/docs" replace />;
+  if (!activeDoc) return <NotFound />;
   const group = DOC_GROUPS.find((one) => one.id === activeDoc.group);
   const groupLabel = (locale === "ko" ? group?.ko : group?.label) || words.group;
   const title = locale === "en" && current?.translated ? (activeDoc.titleEn ?? activeDoc.title) : activeDoc.title;
