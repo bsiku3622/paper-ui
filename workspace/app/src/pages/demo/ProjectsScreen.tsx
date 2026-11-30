@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
 
-import { Badge, Box, Button, Checkbox, Divider, Field, Floating, FormField, Inline, Link, Select, Stack, Text, Textarea } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Checkbox, Divider, Field, Floating, FormField, Icon, Inline, Link, Select, Stack, Text, Textarea } from "@studio-baeks/paper-ui";
 
-import { PlusIcon } from "../../compositions/icons";
 import {
   ConfirmDialog, DataTable, DeployBadge, Dialog, DialogFooter, EmptyState, ENVS, Facts, FilterChip, KINDS, ME, Notice, PageTitle, Pager, Panel, PersonCell, ResourceBadge, RESOURCE_STATUSES, SearchField, StatStrip, TabCount, TableBar, Tabs, Two,
   DAY, clock, formatLongDate, formatWon, formatWonShort, monthlyOf, relative, summarize, useParam, useProjectName, useStore, useTable, useWide, wait,
@@ -222,7 +221,7 @@ export const ProjectsScreen = () => {
       <PageTitle
         title="프로젝트와 자원"
         description="프로젝트마다 자원과 비용을 보고, 자원의 상태를 확인합니다."
-        aside={<Button onClick={() => setCreating(true)}><PlusIcon />새 프로젝트</Button>}
+        aside={<Button onClick={() => setCreating(true)}><Icon glyph="plus" />새 프로젝트</Button>}
       />
       <StatStrip stats={[
         { label: "프로젝트", value: String(rows.length), note: `환경 ${new Set(rows.flatMap((row) => row.project.envs)).size}종` },

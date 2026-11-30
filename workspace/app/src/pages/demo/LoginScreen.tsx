@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent, type RefObject } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
-import { Box, Button, Checkbox, Divider, Field, Floating, FormField, Grid, Inline, Link, LiveRegion, Marker, Radio, Spinner, Stack, Surface, Text, announce } from "@studio-baeks/paper-ui";
+import { announce, Box, Button, Checkbox, Divider, Field, Floating, FormField, Grid, Icon, Inline, Link, LiveRegion, Marker, Radio, Spinner, Stack, Surface, Text } from "@studio-baeks/paper-ui";
 
-import { ArrowLeftIcon, CheckIcon } from "../../compositions/icons";
 import { Dialog, DialogFooter, EMAIL, MAIN, Notice, ScreenBar, StrengthMeter, useParam, useWide, wait } from "./parts";
 
 const STEPS = ["signin", "signup", "verify", "sso", "reset", "done"] as const;
@@ -427,7 +426,7 @@ const Done = ({ outcome, email, onRestart }: { outcome: Outcome; email: string; 
   }, [copy.title]);
   return (
     <Stack gap="lg" align="center" paddingY="xl">
-      <Surface fill="sunken" radius="full" padding="md"><CheckIcon size="subheading" ink="success" /></Surface>
+      <Surface fill="sunken" radius="full" padding="md"><Icon glyph="check" size="subheading" ink="success" /></Surface>
       <Stack gap="xs" align="center">
         <Text as="h2" variant="heading">{copy.title}</Text>
         <Text as="p" ink="secondary">{copy.text}</Text>
@@ -550,7 +549,7 @@ export const LoginScreen = () => {
               </>
             ) : (
               <>
-                {here === "done" ? null : <Inline><Button size="sm" variant="ghost" onClick={restart}><ArrowLeftIcon />로그인으로 돌아가기</Button></Inline>}
+                {here === "done" ? null : <Inline><Button size="sm" variant="ghost" onClick={restart}><Icon glyph="arrow-left" />로그인으로 돌아가기</Button></Inline>}
                 {here === "verify" ? <Verify email={email || "name@paper.ui"} purpose={purpose} onDone={() => finish({ how: purpose === "signup" ? "signup" : "signin", who: (email || "name@paper.ui").split("@")[0]! })} /> : null}
                 {here === "sso" ? <Sso initialDomain={domain} onDone={finish} /> : null}
                 {here === "reset" ? <Reset onDone={finish} /> : null}

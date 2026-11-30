@@ -1,8 +1,7 @@
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 
-import { Badge, Box, Divider, Grid, Inline, Link, Stack, Text } from "@studio-baeks/paper-ui";
+import { Badge, Box, Divider, Grid, Icon, Inline, Link, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { ClockIcon } from "../../compositions/icons";
 import {
   Avatar, Bars, DAY, DataTable, DeployBadge, EmptyState, HealthBadge, Meter, METRICS, NETWORK_COST, PageTitle, Panel, StatStrip, Two,
   budgetAccent, clock, costHistory, formatMonth, formatTime, formatWon, formatWonShort, loadAccent, monthShare, monthlyOf, planPrice, relative, resourceOf, until, useStore,
@@ -69,7 +68,7 @@ export const OverviewScreen = () => {
       <PageTitle
         title="개요"
         description="Arcfield Logistics의 지금 상태입니다. 오늘 먼저 볼 것을 위에 모았습니다."
-        aside={<Inline gap="xs"><ClockIcon size="label" ink="tertiary" /><Text as="span" variant="label" strong={false} ink="tertiary" numeric>{formatTime(at)} 기준</Text></Inline>}
+        aside={<Inline gap="xs"><Icon glyph="clock" size="label" ink="tertiary" /><Text as="span" variant="label" strong={false} ink="tertiary" numeric>{formatTime(at)} 기준</Text></Inline>}
       />
       <StatStrip stats={[
         { label: "정상 서비스", value: `${healthy}/${services.length}`, note: worse ? `성능 저하·장애 ${worse}` : "모두 정상", tone: worse ? "warning" : undefined },

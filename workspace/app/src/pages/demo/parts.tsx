@@ -1,10 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type Dispatch, type FormEvent, type ReactNode, type RefObject, type SetStateAction } from "react";
 import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
 
-import { Avatar as PaperAvatar, Badge, Box, Button, DescriptionList, PageHeader, Stat, Checkbox, Divider, Field, Floating, FormField, Grid, IconButton, Inline, Paint, Pressable, Progress, SegmentControl, Select, SelectableGroup, Spinner, Stack, Surface, Text, announce, useTheme, type BadgeProps } from "@studio-baeks/paper-ui";
+import { announce, Avatar as PaperAvatar, Badge, Box, Button, Checkbox, DescriptionList, Divider, Field, Floating, FormField, Grid, Icon, IconButton, Inline, PageHeader, Paint, Pressable, Progress, SegmentControl, Select, SelectableGroup, Spinner, Stack, Stat, Surface, Text, useTheme, type BadgeProps } from "@studio-baeks/paper-ui";
 import { tokens } from "@studio-baeks/paper-ui/tokens";
-
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CloseIcon, InfoIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon, UpDownIcon } from "../../compositions/icons";
 
 export type TabItem = { id: string; label: ReactNode; panel: ReactNode };
 
@@ -71,7 +69,7 @@ export const ThemeButton = () => {
   const dark = resolved === "dark";
   return (
     <IconButton variant="soft" aria-label={dark ? "라이트 테마로 전환" : "다크 테마로 전환"} onClick={() => setTheme(dark ? "light" : "dark")}>
-      {dark ? <MoonIcon /> : <SunIcon />}
+      {dark ? <Icon glyph="moon" /> : <Icon glyph="sun" />}
     </IconButton>
   );
 };
@@ -728,7 +726,7 @@ export const PageTitle = ({ title, description, aside, back }: { title: string; 
     title={title}
     description={description}
     actions={aside}
-    back={back ? <Button as={RouterLink} to={back.to} size="sm" variant="ghost"><ArrowLeftIcon />{back.label}</Button> : undefined}
+    back={back ? <Button as={RouterLink} to={back.to} size="sm" variant="ghost"><Icon glyph="arrow-left" />{back.label}</Button> : undefined}
   />
 );
 
@@ -810,7 +808,7 @@ export const Notice = ({ accent, title, children, onDismiss }: { accent: "error"
         <Text as="p" strong ink={accent}>{title}</Text>
         {children ? <Text as="p" ink="secondary">{children}</Text> : null}
       </Stack>
-      {onDismiss ? <IconButton size="xs" variant="ghost" accent={accent} aria-label="알림 닫기" onClick={onDismiss}><CloseIcon /></IconButton> : null}
+      {onDismiss ? <IconButton size="xs" variant="ghost" accent={accent} aria-label="알림 닫기" onClick={onDismiss}><Icon glyph="close" /></IconButton> : null}
     </Inline>
   </Surface>
 );
@@ -920,7 +918,7 @@ const HeaderCell = <T,>({ column, sort, onSort }: { column: Column<T>; sort: Sor
   const text = <Text as="span" variant="label" strong={false} ink={active ? "primary" : "tertiary"}>{column.header}</Text>;
   const content = column.compare ? (
     <Pressable onPress={() => onSort(column.id)}>
-      <Inline gap="xs">{text}<UpDownIcon size="label" ink={active ? "primary" : "tertiary"} /></Inline>
+      <Inline gap="xs">{text}<Icon glyph="sort" size="label" ink={active ? "primary" : "tertiary"} /></Inline>
     </Pressable>
   ) : text;
   return (
@@ -1040,7 +1038,7 @@ export const summarize = <T,>(table: Pick<Table<T>, "total" | "all" | "sort">, c
 
 export const SearchField = ({ label, value, onChange }: { label: string; value: string; onChange: (next: string) => void }) => (
   <Box width="lg" maxWidth="full">
-    <Field size="sm" shape="pill" type="search" aria-label={label} placeholder={label} leading={<SearchIcon />} clearable value={value} onChange={(event) => onChange(event.target.value)} />
+    <Field size="sm" shape="pill" type="search" aria-label={label} placeholder={label} leading={<Icon glyph="search" />} clearable value={value} onChange={(event) => onChange(event.target.value)} />
   </Box>
 );
 
@@ -1051,7 +1049,7 @@ export const FilterChip = ({ label, options, selected, onChange }: { label: stri
   return (
     <Floating>
       <Button as={Floating.Trigger} size="sm" shape="pill" variant={active ? "soft" : "dashed"} fontSize="label">
-        {active ? <CheckIcon size="label" /> : <PlusIcon size="label" />}{label}{active ? ` · ${named}` : ""}
+        {active ? <Icon glyph="check" size="label" /> : <Icon glyph="plus" size="label" />}{label}{active ? ` · ${named}` : ""}
       </Button>
       <Floating.Content as={Surface} fill="raised" radius="md" padding="sm" width="lg" maxWidth="full" aria-label={`${label} 필터`}>
         <Stack gap="xs">
@@ -1099,9 +1097,9 @@ export const Pager = ({ table }: { table: Pick<Table<unknown>, "page" | "pages" 
       <Inline justify="between" gap="md" wrap paddingX="xl" paddingY="md">
         <Text as="span" variant="label" strong={false} ink="tertiary" numeric>{first}–{last} / {table.total}</Text>
         <Inline gap="sm">
-          <IconButton size="sm" variant="ghost" aria-label="이전 페이지" disabled={table.page === 0} onClick={() => table.setPage(table.page - 1)}><ArrowLeftIcon /></IconButton>
+          <IconButton size="sm" variant="ghost" aria-label="이전 페이지" disabled={table.page === 0} onClick={() => table.setPage(table.page - 1)}><Icon glyph="arrow-left" /></IconButton>
           <Text as="span" variant="label" strong={false} ink="tertiary" numeric>{table.page + 1} / {table.pages}</Text>
-          <IconButton size="sm" variant="ghost" aria-label="다음 페이지" disabled={table.page >= table.pages - 1} onClick={() => table.setPage(table.page + 1)}><ArrowRightIcon /></IconButton>
+          <IconButton size="sm" variant="ghost" aria-label="다음 페이지" disabled={table.page >= table.pages - 1} onClick={() => table.setPage(table.page + 1)}><Icon glyph="arrow-right" /></IconButton>
         </Inline>
       </Inline>
     </>
@@ -1266,8 +1264,8 @@ export const MemberRows = ({ limit = 5 }: { limit?: number }) => {
         ))}
       </Stack>
       <Inline justify="between" gap="md" wrap>
-        <Button size="sm" variant="hairline" onClick={() => actions.setInviting(true)}><PlusIcon />멤버 초대</Button>
-        <Button as={RouterLink} to="/demo/arcfield/security?tab=access" size="sm" variant="ghost">멤버 {members.length}명 모두 보기<ArrowRightIcon /></Button>
+        <Button size="sm" variant="hairline" onClick={() => actions.setInviting(true)}><Icon glyph="plus" />멤버 초대</Button>
+        <Button as={RouterLink} to="/demo/arcfield/security?tab=access" size="sm" variant="ghost">멤버 {members.length}명 모두 보기<Icon glyph="arrow-right" /></Button>
       </Inline>
       <MemberDialogs actions={actions} />
     </Stack>
@@ -1308,7 +1306,7 @@ export const MemberManager = () => {
   const count = (pick: (person: Person) => string, value: string) => members.filter((person) => pick(person) === value).length;
   const pending = members.filter((person) => person.pending).length;
   return (
-    <Panel title="접근 권한 목록" description={`멤버 ${members.length - pending}명이 함께하고 있고, 초대 ${pending}건이 답을 기다립니다.`} actions={<Button size="sm" onClick={() => setInviting(true)}><PlusIcon />멤버 초대</Button>}>
+    <Panel title="접근 권한 목록" description={`멤버 ${members.length - pending}명이 함께하고 있고, 초대 ${pending}건이 답을 기다립니다.`} actions={<Button size="sm" onClick={() => setInviting(true)}><Icon glyph="plus" />멤버 초대</Button>}>
       <TableBar summary={summarize(table, columns)} onReset={table.active ? table.reset : undefined}>
         <SearchField label="멤버나 팀으로 찾기" value={table.query} onChange={table.setQuery} />
         <FilterChip label="역할" selected={table.picked.role ?? []} onChange={(next) => table.pick("role", next)} options={ROLES.map((role) => ({ value: role, label: role, count: count((person) => person.role, role) }))} />
@@ -1438,8 +1436,8 @@ export const KeyRows = ({ limit = 4 }: { limit?: number }) => {
         })}
       </Stack>
       <Inline justify="between" gap="md" wrap>
-        <Button size="sm" variant="hairline" onClick={() => actions.setCreating(true)}><PlusIcon />새 키</Button>
-        <Button as={RouterLink} to="/demo/arcfield/security?tab=access" size="sm" variant="ghost">키 {live.length}개 모두 보기<ArrowRightIcon /></Button>
+        <Button size="sm" variant="hairline" onClick={() => actions.setCreating(true)}><Icon glyph="plus" />새 키</Button>
+        <Button as={RouterLink} to="/demo/arcfield/security?tab=access" size="sm" variant="ghost">키 {live.length}개 모두 보기<Icon glyph="arrow-right" /></Button>
       </Inline>
       <KeyDialogs actions={actions} />
     </Stack>
@@ -1463,7 +1461,7 @@ export const KeyManager = () => {
   ];
   const table = useTable(keys, { columns, sort: { id: "used", dir: "asc" }, size: 10, match: (row, words) => `${row.name} ${row.scope} ${row.owner}`.toLowerCase().includes(words) });
   return (
-    <Panel title="서비스 계정과 API 키" description="프로그램이 이 작업 공간에 들어오는 열쇠입니다. 지금은 가짜 값만 쓰입니다." actions={<Button size="sm" onClick={() => setCreating(true)}><PlusIcon />새 키</Button>}>
+    <Panel title="서비스 계정과 API 키" description="프로그램이 이 작업 공간에 들어오는 열쇠입니다. 지금은 가짜 값만 쓰입니다." actions={<Button size="sm" onClick={() => setCreating(true)}><Icon glyph="plus" />새 키</Button>}>
       <TableBar summary={summarize(table, columns)} onReset={table.active ? table.reset : undefined}>
         <SearchField label="키나 권한 범위로 찾기" value={table.query} onChange={table.setQuery} />
       </TableBar>
@@ -1475,7 +1473,7 @@ export const KeyManager = () => {
   );
 };
 
-const toneIcon = (tone: NoticeTone) => (tone === "success" ? <CheckIcon ink="success" /> : tone === "error" ? <CloseIcon ink="error" /> : <InfoIcon ink="info" />);
+const toneIcon = (tone: NoticeTone) => (tone === "success" ? <Icon glyph="check" ink="success" /> : tone === "error" ? <Icon glyph="close" ink="error" /> : <Icon glyph="info" ink="info" />);
 
 export const NoticeBar = () => {
   const { notice, dismiss } = useStore();
@@ -1490,7 +1488,7 @@ export const NoticeBar = () => {
             {notice.text ? <Text as="p" ink="secondary">{notice.text}</Text> : null}
           </Stack>
         </Inline>
-        <IconButton size="xs" variant="ghost" aria-label="알림 닫기" onClick={dismiss}><CloseIcon /></IconButton>
+        <IconButton size="xs" variant="ghost" aria-label="알림 닫기" onClick={dismiss}><Icon glyph="close" /></IconButton>
       </Inline>
     </Surface>
   );

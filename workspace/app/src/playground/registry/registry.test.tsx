@@ -54,7 +54,7 @@ describe("the references under an Atom", () => {
 
   it("[app.playground.reference] crosses and moves only the selects and switches of its own entry, two different ones in a crossing", () => {
     for (const entry of REGISTRY.filter((candidate) => candidate.sheet)) {
-      expect(entry.part, entry.name).not.toBe("primitives");
+      if (entry.part === "primitives") expect(entry.sheet?.matrix, entry.name).toBeUndefined();
       for (const key of axesOf(entry)) expect(entry.controls.find((control) => control.key === key)?.kind, `${entry.name}.${key}`).toMatch(/^(enum|bool)$/);
       if (entry.sheet?.matrix) expect(entry.sheet.matrix.rows, entry.name).not.toBe(entry.sheet.matrix.columns);
     }

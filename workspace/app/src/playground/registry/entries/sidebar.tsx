@@ -68,7 +68,7 @@ export default defineSpec({
         </Sidebar.Group>
         <Sidebar.Divider />
         <Sidebar.Group title={w.long}>
-          <Sidebar.Item shape={itemShape} icon={glyph.gear}>{w.settings}</Sidebar.Item>
+          <Sidebar.Item shape={itemShape} icon={glyph.settings}>{w.settings}</Sidebar.Item>
         </Sidebar.Group>
         <Sidebar.Footer>
           <Sidebar.Item shape={itemShape} icon={glyph.upload}>{w.upload}</Sidebar.Item>

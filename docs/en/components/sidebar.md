@@ -19,7 +19,7 @@ export function Shell({ upload }: { upload: () => void }) {
   return (
     <>
       <IconButton aria-label="Menu" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
-        <Icon><path d="M4 6h16M4 12h16M4 18h16" /></Icon>
+        <Icon glyph="menu" />
       </IconButton>
 
       <Sidebar id="main-nav" label="Main" open={open} onOpenChange={setOpen} offset="3.5rem">

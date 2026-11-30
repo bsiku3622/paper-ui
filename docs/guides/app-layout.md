@@ -49,7 +49,7 @@ export function AppShell({ pathname }: { pathname: string }) {
       <Surface as="header" fill="canvas" border="bottom" elevation="sticky" top="none" height={BAR} paddingX="lg">
         <Inline gap="md" height="full">
           <IconButton variant="ghost" shape="rounded" aria-label="Menu" aria-expanded={open} aria-controls={NAV_ID} onClick={() => setOpen(!open)}>
-            <Icon><path d="M4 6h16M4 12h16M4 18h16" /></Icon>
+            <Icon glyph="menu" />
           </IconButton>
           <Text as="span" variant="label">Printer console</Text>
         </Inline>

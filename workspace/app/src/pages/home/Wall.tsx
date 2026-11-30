@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { Badge, Button, Checkbox, Divider, Field, Inline, Paint, SegmentControl, Select, Slider, Stack, Surface, Switch, Text, reveal } from "@studio-baeks/paper-ui";
+import { Badge, Button, Checkbox, Divider, Field, Icon, Inline, Paint, reveal, SegmentControl, Select, Slider, Stack, Surface, Switch, Text } from "@studio-baeks/paper-ui";
 import type { Status } from "@studio-baeks/paper-ui/tokens";
 
-import { BoxIcon, DeployIcon, SearchIcon } from "../../compositions/icons";
+import { BoxIcon, DeployIcon } from "../../compositions/icons";
 import { joinClass } from "../../joinClass";
 import { useWords } from "../../site/locale";
 import * as w from "../../site/home-wall.css";
@@ -148,7 +148,7 @@ const Search = () => {
   return (
     <Card title={t.title}>
       <Stack gap="sm">
-        <Field aria-label={t.field} placeholder={t.placeholder} leading={<SearchIcon />} />
+        <Field aria-label={t.field} placeholder={t.placeholder} leading={<Icon glyph="search" />} />
         <Stack gap="xs">
           {RESULTS.map((result, index) => (
             <div key={t.results[index]} className={w.result}>

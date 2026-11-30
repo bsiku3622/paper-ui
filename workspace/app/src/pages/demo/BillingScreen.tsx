@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 
-import { Badge, Box, Button, Divider, Field, Floating, FormField, Grid, Inline, Radio, Stack, Text } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Divider, Field, Floating, FormField, Grid, Icon, Inline, Radio, Stack, Text } from "@studio-baeks/paper-ui";
 
-import { PlusIcon } from "../../compositions/icons";
 import {
   Bars, ConfirmDialog, DataTable, Dialog, DialogFooter, EmptyState, FilterChip, Meter, NETWORK_COST, Notice, PageTitle, Pager, Panel, PLANS, RESOURCES, SearchField, StatStrip, TabCount, TableBar, Tabs, Two, KINDS,
   budgetAccent, clock, costHistory, formatLongDate, formatMonth, formatPercent, formatWon, formatWonShort, monthShare, monthlyOf, planPrice, seeded, summarize, useParam, useProjectName, useStore, useTable, wait,
@@ -360,7 +359,7 @@ export const BillingScreen = () => {
                     <Text as="p" ink="tertiary">{current.summary}</Text>
                   </Stack>
                 </Panel>
-                <Panel title="결제 수단" description="다음 결제는 기본 결제 수단으로 나갑니다." actions={<Button size="sm" onClick={() => setEditing("card")}><PlusIcon />카드 추가</Button>}>
+                <Panel title="결제 수단" description="다음 결제는 기본 결제 수단으로 나갑니다." actions={<Button size="sm" onClick={() => setEditing("card")}><Icon glyph="plus" />카드 추가</Button>}>
                   <Stack as="ul" paddingX="xl" paddingY="sm">
                     {cards.map((card, index) => (
                       <Box as="li" key={card.id}>

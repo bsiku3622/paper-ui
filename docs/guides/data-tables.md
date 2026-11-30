@@ -111,7 +111,7 @@ export function JobsPanel({ jobs, status, retry, remove }: { jobs: Job[]; status
                     <Table.Cell numeric>{job.minutes}</Table.Cell>
                     <Table.Cell>
                       <IconButton size="xs" variant="ghost" shape="rounded" aria-label={`Delete ${job.file}`} onClick={() => setPending([job.id])}>
-                        <Icon><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>
+                        <Icon glyph="trash" />
                       </IconButton>
                     </Table.Cell>
                   </Table.Row>
@@ -182,7 +182,7 @@ export function DeleteJob({ file, remove }: { file: string; remove: () => Promis
       onConfirm={remove}
       trigger={
         <IconButton as={Dialog.Trigger} size="xs" variant="ghost" shape="rounded" aria-label={`Delete ${file}`}>
-          <Icon><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>
+          <Icon glyph="trash" />
         </IconButton>
       }
     />

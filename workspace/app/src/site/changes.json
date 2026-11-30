@@ -606,7 +606,10 @@
     "/playground/icon": {
       "status": "mod",
       "files": [
-        "workspace/app/src/playground/registry/entries/icon.tsx"
+        "docs/en/primitives/content.md",
+        "docs/primitives/content.md",
+        "workspace/app/src/playground/registry/entries/icon.tsx",
+        "workspace/packages/paper-ui/src/primitives/Icon.tsx"
       ]
     },
     "/playground/icon-button": {
@@ -935,7 +938,9 @@
     ".github/workflows/ci.yml",
     "README.md",
     "workspace/app/scripts/docs/extract-snippets.mjs",
+    "workspace/app/src/boundaries.test.tsx",
     "workspace/app/src/compositions/ThemeToggle.tsx",
+    "workspace/app/src/compositions/icons.tsx",
     "workspace/app/src/docs/Contents.test.tsx",
     "workspace/app/src/docs/Contents.tsx",
     "workspace/app/src/docs/DocPager.test.tsx",
@@ -961,10 +966,18 @@
     "workspace/app/src/pages/Docs.test.tsx",
     "workspace/app/src/pages/Docs.tsx",
     "workspace/app/src/pages/Home.tsx",
+    "workspace/app/src/pages/demo/BillingScreen.tsx",
     "workspace/app/src/pages/demo/DashboardScreen.tsx",
     "workspace/app/src/pages/demo/DeployScreen.tsx",
+    "workspace/app/src/pages/demo/DocsScreen.tsx",
+    "workspace/app/src/pages/demo/LoginScreen.tsx",
+    "workspace/app/src/pages/demo/MonitoringScreen.tsx",
     "workspace/app/src/pages/demo/OverviewScreen.tsx",
+    "workspace/app/src/pages/demo/ProjectsScreen.tsx",
+    "workspace/app/src/pages/demo/SecurityScreen.tsx",
+    "workspace/app/src/pages/demo/SettingsScreen.tsx",
     "workspace/app/src/pages/demo/parts.tsx",
+    "workspace/app/src/pages/home/Wall.tsx",
     "workspace/app/src/pages/showcase/Showcase.tsx",
     "workspace/app/src/pages/showcase/apps.test.ts",
     "workspace/app/src/paperdown-markdown.test.ts",
@@ -1190,6 +1203,7 @@
     "workspace/packages/paper-ui/src/primitives/a11y/textEntry.test.tsx",
     "workspace/packages/paper-ui/src/primitives/a11y/textEntry.ts",
     "workspace/packages/paper-ui/src/primitives/composition.test.ts",
+    "workspace/packages/paper-ui/src/primitives/content.test.tsx",
     "workspace/packages/paper-ui/src/primitives/control.test.tsx",
     "workspace/packages/paper-ui/src/primitives/drag/FileDrop.test.tsx",
     "workspace/packages/paper-ui/src/primitives/float/nestElevation.ts",
@@ -1204,9 +1218,12 @@
     "workspace/packages/paper-ui/src/theme/scope.test.tsx",
     "workspace/packages/paper-ui/src/theme/store.test.ts",
     "workspace/packages/paper-ui/src/theme/store.ts",
+    "workspace/packages/paper-ui/src/tokens/barrel.test.ts",
     "workspace/packages/paper-ui/src/tokens/color.test.ts",
     "workspace/packages/paper-ui/src/tokens/control-recipes.test.ts",
     "workspace/packages/paper-ui/src/tokens/elevation-recipes.test.ts",
+    "workspace/packages/paper-ui/src/tokens/glyphs.test.ts",
+    "workspace/packages/paper-ui/src/tokens/glyphs.ts",
     "workspace/packages/paper-ui/src/tokens/index.ts",
     "workspace/packages/paper-ui/src/tokens/layout.test.ts",
     "workspace/packages/paper-ui/src/tokens/motion.test.ts",
@@ -1306,6 +1323,22 @@
     "workspace/tsconfig.base.json"
   ],
   "commits": [
+    {
+      "hash": "7ae37abd",
+      "subject": "refactor: use the glyph table across the site"
+    },
+    {
+      "hash": "aebcabc5",
+      "subject": "feat: draw icons from one glyph table"
+    },
+    {
+      "hash": "32de5d22",
+      "subject": "test: read the three-step shape control as a segment"
+    },
+    {
+      "hash": "6910b905",
+      "subject": "chore: refresh the change data"
+    },
     {
       "hash": "2dfd62e9",
       "subject": "refactor: remove the sharp control shape"

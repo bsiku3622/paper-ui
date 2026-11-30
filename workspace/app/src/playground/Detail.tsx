@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
-import { Button, EmptyState, IconButton, Inline, Pressable, SegmentControl, Stack, Surface, Text, SelectableGroup, VisuallyHidden, useResolvedTheme } from "@studio-baeks/paper-ui";
+import { Button, EmptyState, Icon, IconButton, Inline, Pressable, SegmentControl, SelectableGroup, Stack, Surface, Text, useResolvedTheme, VisuallyHidden } from "@studio-baeks/paper-ui";
 import type { SurfaceFill } from "@studio-baeks/paper-ui/tokens";
 
-import { CheckIcon, CloseIcon, EditIcon } from "../compositions/icons";
+import { EditIcon } from "../compositions/icons";
 import { joinClass } from "../joinClass";
 import { pick as inLocale, useSiteLocale, useWords, type Bilingual } from "../site/locale";
 import { PageHeader } from "../site/PageHeader";
@@ -99,7 +99,7 @@ export const CodeBlock = ({ code, imports, onChange, error }: { code: string; im
           className={s.codeEdit}
           onClick={() => setEditing((current) => !current)}
         >
-          {editing ? <CloseIcon /> : <EditIcon />}
+          {editing ? <Icon glyph="close" /> : <EditIcon />}
         </IconButton>
       </div>
       {editing ? <textarea className={s.codeEditor} value={code} onChange={(event) => onChange(event.currentTarget.value)} spellCheck={false} aria-label={w.editor} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} /> : <ScrollRegion as="pre" label={scrollLabel}><code>{code}</code></ScrollRegion>}
@@ -215,7 +215,7 @@ const DetailView = ({ entry }: { entry: Entry }) => {
                         aria-label={`${background} ${w.backgroundSuffix}`}
                         title={background === FOLDED.surface && folded ? inLocale(FOLDED_TITLE, locale) : `${background} ${w.backgroundSuffix}`}
                       >
-                        {previewBackground === background ? <CheckIcon size="caption" /> : null}
+                        {previewBackground === background ? <Icon glyph="check" size="caption" /> : null}
                       </Pressable>
                     ))}
                   </SelectableGroup>
@@ -229,13 +229,9 @@ const DetailView = ({ entry }: { entry: Entry }) => {
               <CodeBlock code={code} imports={() => importsOf(entry, state, harness, locale)} onChange={editCode} error={codeError} />
             </Stack>
           </Stack>
-          {entry.part !== "primitives" ? (
-            <>
-              <PropsTable entry={entry} />
-              <VariantSheet entry={entry} harness={harness} ground={previewBackground} />
-              <StateStrip entry={entry} state={state} harness={harness} ground={previewBackground} />
-            </>
-          ) : null}
+          {entry.part !== "primitives" ? <PropsTable entry={entry} /> : null}
+          <VariantSheet entry={entry} harness={harness} ground={previewBackground} />
+          {entry.part !== "primitives" ? <StateStrip entry={entry} state={state} harness={harness} ground={previewBackground} /> : null}
           <A11yPanel entry={entry} state={state} />
         </Stack>
 

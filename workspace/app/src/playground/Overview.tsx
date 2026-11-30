@@ -1,30 +1,10 @@
 import { Fragment, useLayoutEffect, useState, type ReactNode } from "react";
 
-import {
-  Badge,
-  Box,
-  Button,
-  Checkbox,
-  Divider,
-  Field,
-  Grid,
-  Inline,
-  Label,
-  Link,
-  Marker,
-  Radio,
-  Select,
-  Spinner,
-  Stack,
-  Surface,
-  Switch,
-  Text,
-  Textarea,
-} from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Checkbox, Divider, Field, Grid, Icon, Inline, Label, Link, Marker, Radio, Select, Spinner, Stack, Surface, Switch, Text, Textarea } from "@studio-baeks/paper-ui";
 import { CONTROL_SIZES, STATUSES, SURFACE_FILLS, TEXT_VARIANTS, tokens, type ControlSize } from "@studio-baeks/paper-ui/tokens";
 
 import { Dot } from "../compositions/Dot";
-import { InfoIcon, SearchIcon } from "../compositions/icons";
+
 import { useWords, type Bilingual } from "../site/locale";
 import { PageHeader } from "../site/PageHeader";
 import { SectionHeading } from "../site/SectionHeading";
@@ -363,7 +343,7 @@ export const Overview = () => {
       <Spec label={w.pillLabel} testid="spec-pill-row">
         <Box width="12rem">
           <Field shape="pill" placeholder={w.search} aria-label={w.search} data-testid="field-pill"
-            leading={<SearchIcon size="caption" />} />
+            leading={<Icon glyph="search" size="caption" />} />
         </Box>
         <Box width="8rem">
           <Select shape="pill" aria-label={w.selectPill} data-testid="select-pill"><Select.Option value="a">{w.all}</Select.Option></Select>
@@ -377,7 +357,7 @@ export const Overview = () => {
           <Radio name="mark" defaultChecked aria-label={w.radioOn} data-testid="mark-radio" />
           <Radio name="mark-off" data-testid="mark-radio-off" aria-label={w.radioOff} />
           <Switch defaultChecked aria-label={w.switchOn} data-testid="mark-switch" />
-          <InfoIcon aria-label={w.info} data-testid="mark-icon" />
+          <Icon glyph="info" aria-label={w.info} data-testid="mark-icon" />
           <Spinner data-testid="mark-spinner" />
           <Badge data-testid="mark-badge">{w.badge}</Badge>
           <Button size="sm" data-testid="mark-button">{w.button}</Button>
@@ -385,7 +365,7 @@ export const Overview = () => {
       </Spec>
       <Spec label={w.adornmentsLabel}>
         <Box width="12rem">
-          <Field placeholder={w.search} aria-label={w.adornSearch} leading={<SearchIcon size="caption" />} />
+          <Field placeholder={w.search} aria-label={w.adornSearch} leading={<Icon glyph="search" size="caption" />} />
         </Box>
         <Box width="12rem">
           <Field defaultValue={w.clearable} aria-label={w.clearable} clearable data-testid="field-clearable" />
@@ -408,7 +388,7 @@ export const Overview = () => {
             clearable
             placeholder={w.taskSearch}
             aria-label={w.taskSearchLabel}
-            leading={<SearchIcon size="body" aria-hidden />}
+            leading={<Icon glyph="search" size="body" aria-hidden />}
             trailing={<Surface as="kbd" fill="raised" border radius="sm" paddingX="xs"><Text variant="caption">⌘ K</Text></Surface>}
           />
         </Box>
@@ -436,7 +416,7 @@ export const Overview = () => {
       <Spec label={w.linkLabel}>
         <Link href="#" onClick={(event) => event.preventDefault()} data-testid="link">{w.link}</Link>
         <Divider orientation="vertical" />
-        <InfoIcon aria-label={w.info} data-testid="icon" />
+        <Icon glyph="info" aria-label={w.info} data-testid="icon" />
       </Spec>
       <Spec label="Marker">
         <Text variant="body">{w.markerLead}<Marker>{w.markerWord}</Marker>{w.markerTail}</Text>

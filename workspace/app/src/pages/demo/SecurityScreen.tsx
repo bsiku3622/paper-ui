@@ -1,8 +1,7 @@
 import { useState } from "react";
 
-import { Badge, Box, Button, Floating, Inline, Select, Stack, Surface, Text, useFloatingContext } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Floating, Icon, Inline, Select, Stack, Surface, Text, useFloatingContext } from "@studio-baeks/paper-ui";
 
-import { ClockIcon } from "../../compositions/icons";
 import {
   DAY, DataTable, Dialog, DialogFooter, EmptyState, ENVS, Facts, FilterChip, FINDING_STATES, HOUR, KeyManager, MemberManager, PageTitle, Pager, Panel, PersonCell, SearchField, Segmented, SeverityBadge, SEVERITIES, StatStrip, TabCount, TableBar, Tabs, Two,
   clock, formatDate, formatStamp, formatTime, relative, summarize, until, useParam, useProjectName, useStore, useTable, wait,
@@ -184,7 +183,7 @@ export const SecurityScreen = () => {
         description="보안 점검 결과, 접근 권한, 감사 기록."
         aside={
           <Inline gap="sm" wrap>
-            <Inline gap="xs"><ClockIcon size="label" ink="tertiary" /><Text as="span" variant="label" strong={false} ink="tertiary" numeric>마지막 점검 {formatTime(scanned)}</Text></Inline>
+            <Inline gap="xs"><Icon glyph="clock" size="label" ink="tertiary" /><Text as="span" variant="label" strong={false} ink="tertiary" numeric>마지막 점검 {formatTime(scanned)}</Text></Inline>
             <Button size="sm" variant="hairline" loading={scanning} loadingLabel="점검하는 중" onClick={scan}>지금 점검</Button>
           </Inline>
         }

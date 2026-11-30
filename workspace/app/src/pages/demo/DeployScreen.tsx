@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
 
-import { Box, Button, Divider, Field, Floating, FormField, Grid, Inline, Link, Radio, Select, Spinner, Stack, Surface, Text } from "@studio-baeks/paper-ui";
+import { Box, Button, Divider, Field, Floating, FormField, Grid, Icon, Inline, Link, Radio, Select, Spinner, Stack, Surface, Text } from "@studio-baeks/paper-ui";
 
-import { CheckIcon, ClockIcon, CloseIcon, PlusIcon } from "../../compositions/icons";
 import {
   DAY, DEPLOY_STATUSES, DEPLOY_STEPS, DataTable, DeployBadge, Dialog, DialogFooter, EmptyState, ENVS, Facts, FilterChip, JobProgress, PageTitle, Pager, Panel, PersonCell, SearchField, SERVICES, StatStrip, TableBar, Two,
   clock, formatClock, formatPercent, formatSeconds, formatStamp, progressOf, relative, summarize, useProjectName, useStore, useTable, wait,
@@ -102,7 +101,7 @@ export const DeployScreen = () => {
 
   return (
     <Stack gap="xl">
-      <PageTitle title="배포" description="서비스에 올린 기록과 지금 진행 중인 배포입니다." aside={<Button onClick={() => setStarting(true)}><PlusIcon />새 배포</Button>} />
+      <PageTitle title="배포" description="서비스에 올린 기록과 지금 진행 중인 배포입니다." aside={<Button onClick={() => setStarting(true)}><Icon glyph="plus" />새 배포</Button>} />
       <StatStrip stats={[
         { label: "진행 중", value: String(going.length), note: going.length ? going.map((run) => run.service).join(" · ") : "없음", tone: going.length ? "info" : undefined },
         { label: "7일 배포", value: String(week.length), note: `하루 평균 ${(week.length / 7).toFixed(1)}건` },
@@ -177,7 +176,7 @@ const logOf = (run: Deployment, steps: ReturnType<typeof stepsOf>): LogLine[] =>
 const StepRow = ({ name, state, seconds }: { name: string; state: StepState; seconds: number }) => (
   <Inline justify="between" gap="md" paddingY="md">
     <Inline gap="sm">
-      {state === "done" ? <CheckIcon ink="success" /> : state === "failed" ? <CloseIcon ink="error" /> : state === "running" ? <Spinner size="xs" label={`${name} 진행 중`} /> : <ClockIcon ink="tertiary" />}
+      {state === "done" ? <Icon glyph="check" ink="success" /> : state === "failed" ? <Icon glyph="close" ink="error" /> : state === "running" ? <Spinner size="xs" label={`${name} 진행 중`} /> : <Icon glyph="clock" ink="tertiary" />}
       <Text as="span" ink={state === "waiting" || state === "skipped" ? "tertiary" : "primary"} strong={state === "running" || state === "failed"}>{name}</Text>
     </Inline>
     <Text as="span" variant="label" strong={false} ink={state === "failed" ? "error" : "tertiary"} numeric>

@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Link as RouterLink, useParams } from "react-router-dom";
 
-import { Badge, Box, Button, Divider, Field, FormField, Grid, Inline, Link, Stack, Surface, Text, Textarea } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Divider, Field, FormField, Grid, Icon, Inline, Link, Stack, Surface, Text, Textarea } from "@studio-baeks/paper-ui";
 
-import { ArrowLeftIcon, ArrowRightIcon, SearchIcon } from "../../compositions/icons";
 import { DOCS, DOC_CATEGORIES, EmptyState, Notice, PageTitle, Panel, Segmented, relative, useParam, useStore, wait, type DocCategory, type DocMeta } from "./parts";
 
 type Section = { heading: string; text?: readonly string[]; steps?: readonly string[]; code?: string; note?: string };
@@ -133,7 +132,7 @@ export const DocsScreen = () => {
       <PageTitle title="문서" description="콘솔을 쓰는 방법을 주제별로 정리했습니다." />
       <Stack gap="md">
         <Box width="measure.xs" maxWidth="full">
-          <Field size="lg" shape="pill" type="search" aria-label="문서 검색" placeholder="문서 검색" leading={<SearchIcon />} clearable value={query} onChange={(event) => setQuery(event.target.value)} />
+          <Field size="lg" shape="pill" type="search" aria-label="문서 검색" placeholder="문서 검색" leading={<Icon glyph="search" />} clearable value={query} onChange={(event) => setQuery(event.target.value)} />
         </Box>
         <Segmented label="주제" value={category} onChange={setCategory} options={[{ id: "all", label: "전체" }, ...DOC_CATEGORIES.map((entry) => ({ id: entry, label: entry }))]} />
       </Stack>
@@ -260,8 +259,8 @@ export const ArticleScreen = () => {
         </Surface>
       </Grid>
       <Inline justify="between" gap="md" wrap>
-        {previous ? <Button as={RouterLink} to={`/demo/arcfield/docs/${previous.slug}`} variant="hairline"><ArrowLeftIcon />{previous.title}</Button> : <Box />}
-        {next ? <Button as={RouterLink} to={`/demo/arcfield/docs/${next.slug}`} variant="hairline">{next.title}<ArrowRightIcon /></Button> : null}
+        {previous ? <Button as={RouterLink} to={`/demo/arcfield/docs/${previous.slug}`} variant="hairline"><Icon glyph="arrow-left" />{previous.title}</Button> : <Box />}
+        {next ? <Button as={RouterLink} to={`/demo/arcfield/docs/${next.slug}`} variant="hairline">{next.title}<Icon glyph="arrow-right" /></Button> : null}
       </Inline>
     </Stack>
   );

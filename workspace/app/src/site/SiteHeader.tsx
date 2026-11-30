@@ -1,9 +1,9 @@
 import { Link as RouterLink, useLocation } from "react-router-dom";
 
-import { Box, IconButton, Inline, Link, Surface, Text } from "@studio-baeks/paper-ui";
+import { Box, Icon, IconButton, Inline, Link, Surface, Text } from "@studio-baeks/paper-ui";
 
 import { joinClass } from "../joinClass";
-import { MenuIcon, SearchIcon } from "../compositions/icons";
+
 import { LocaleToggle } from "../compositions/LocaleToggle";
 import { ThemeToggle } from "../compositions/ThemeToggle";
 import { useSiteLocale } from "./locale";
@@ -29,7 +29,7 @@ export const SiteHeader = ({ ruled = false, menu, onSearch }: { ruled?: boolean;
       <Box className={s.headerInner}>
         <Inline gap="md" className={s.brand}>
           {menu ? (
-            <IconButton variant="ghost" shape="rounded" className={s.menuButton} aria-label={menu.contents ? (menu.open ? words.close : words.open) : (menu.open ? words.closeMenu : words.openMenu)} aria-expanded={menu.open} aria-controls={SIDEBAR_ID} onClick={menu.onToggle}><MenuIcon /></IconButton>
+            <IconButton variant="ghost" shape="rounded" className={s.menuButton} aria-label={menu.contents ? (menu.open ? words.close : words.open) : (menu.open ? words.closeMenu : words.openMenu)} aria-expanded={menu.open} aria-controls={SIDEBAR_ID} onClick={menu.onToggle}><Icon glyph="menu" /></IconButton>
           ) : null}
           <Link as={RouterLink} to="/" underline="hover" className={s.navLink.plain} aria-label={words.home}>
             <Logo height={24} />
@@ -43,7 +43,7 @@ export const SiteHeader = ({ ruled = false, menu, onSearch }: { ruled?: boolean;
         </Inline>
         <Inline gap="xs" align="center" className={s.headerActions}>
           {onSearch ? (
-            <IconButton variant="ghost" shape="rounded" aria-label={words.search} aria-keyshortcuts="Control+K Meta+K" title={`${words.search} (Ctrl/⌘ K)`} onClick={onSearch} data-testid="search-button"><SearchIcon /></IconButton>
+            <IconButton variant="ghost" shape="rounded" aria-label={words.search} aria-keyshortcuts="Control+K Meta+K" title={`${words.search} (Ctrl/⌘ K)`} onClick={onSearch} data-testid="search-button"><Icon glyph="search" /></IconButton>
           ) : null}
           <Inline gap="xs" align="center">
             {HAS_CHANGES ? (

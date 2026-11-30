@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { Button, Dialog, Field, Stack, Text, VisuallyHidden } from "@studio-baeks/paper-ui";
+import { Button, Dialog, Field, Icon, Stack, Text, VisuallyHidden } from "@studio-baeks/paper-ui";
 
-import { SearchIcon } from "../compositions/icons";
 import { useSiteLocale, useWords, type SiteLocale } from "./locale";
 import type { SearchEntry, SearchKind } from "./search-index";
 import * as s from "./search.css";
@@ -192,7 +191,7 @@ export const SearchPalette = ({ open, onOpenChange }: { open: boolean; onOpenCha
             autoComplete="off"
             ref={field}
             placeholder={words.placeholder}
-            leading={<SearchIcon aria-hidden />}
+            leading={<Icon glyph="search" aria-hidden />}
             value={query}
             onChange={(event) => { setQuery(event.target.value); setAt(0); }}
             onKeyDown={onKeyDown}

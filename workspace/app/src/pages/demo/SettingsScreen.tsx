@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 
-import { Badge, Box, Button, Checkbox, Divider, Field, Floating, FormField, Grid, Inline, Radio, Select, Stack, Surface, Switch, Text, Textarea, announce } from "@studio-baeks/paper-ui";
+import { announce, Badge, Box, Button, Checkbox, Divider, Field, Floating, FormField, Grid, Icon, Inline, Radio, Select, Stack, Surface, Switch, Text, Textarea } from "@studio-baeks/paper-ui";
 
-import { ArrowLeftIcon, CheckIcon } from "../../compositions/icons";
 import { ConfirmDialog, DAY, Dialog, DialogFooter, EMAIL, HOUR, KeyRows, MAIN, MemberRows, Notice, NoticeBar, ScreenBar, StrengthMeter, clock, formatWon, relative, useStore, wait } from "./parts";
 
 const useDraft = <T extends object>(initial: T) => {
@@ -170,7 +169,7 @@ const ProfileForm = () => {
       </Stack>
       <Inline justify="between" gap="md" wrap>
         <Inline gap="xs" role="status">
-          {flash ? <><CheckIcon ink="success" /><Text as="span" ink="success">저장했습니다</Text></> : form.dirty ? <Text as="span" ink="tertiary">저장하지 않은 변경이 있습니다: {changed.join(", ")}</Text> : null}
+          {flash ? <><Icon glyph="check" ink="success" /><Text as="span" ink="success">저장했습니다</Text></> : form.dirty ? <Text as="span" ink="tertiary">저장하지 않은 변경이 있습니다: {changed.join(", ")}</Text> : null}
         </Inline>
         <Inline gap="sm">
           <Button variant="ghost" disabled={!form.dirty || busy} onClick={() => { form.revert(); setTouched({ website: true }); }}>취소</Button>
@@ -237,7 +236,7 @@ const PasswordForm = () => {
       </Grid>
       <StrengthMeter value={next} />
       <Inline justify="between" gap="md" wrap>
-        <Inline gap="xs" role="status">{flash ? <><CheckIcon ink="success" /><Text as="span" ink="success">비밀번호를 바꿨습니다</Text></> : null}</Inline>
+        <Inline gap="xs" role="status">{flash ? <><Icon glyph="check" ink="success" /><Text as="span" ink="success">비밀번호를 바꿨습니다</Text></> : null}</Inline>
         <Button type="submit" variant="hairline" loading={busy} loadingLabel="바꾸는 중">비밀번호 바꾸기</Button>
       </Inline>
     </Stack>
@@ -406,7 +405,7 @@ const BillingCard = () => {
         </Inline>
         <Inline justify="between" gap="md" wrap>
           <Inline gap="xs" role="status">
-            {flash ? <><CheckIcon ink="success" /><Text as="span" ink="success">저장했습니다</Text></> : form.dirty ? <Text as="span" ink="tertiary">저장하지 않은 변경이 있습니다</Text> : null}
+            {flash ? <><Icon glyph="check" ink="success" /><Text as="span" ink="success">저장했습니다</Text></> : form.dirty ? <Text as="span" ink="tertiary">저장하지 않은 변경이 있습니다</Text> : null}
           </Inline>
           <Inline gap="sm">
             <Button variant="ghost" disabled={!form.dirty || busy} onClick={() => { form.revert(); setSubmitted(false); }}>취소</Button>
@@ -469,7 +468,7 @@ export const SettingsScreen = () => {
   useHashScroll();
   return (
   <Stack gap="lg" padding="lg">
-    <ScreenBar start={<Button as={RouterLink} to="/demo/arcfield" size="sm" variant="ghost"><ArrowLeftIcon />대시보드</Button>} />
+    <ScreenBar start={<Button as={RouterLink} to="/demo/arcfield" size="sm" variant="ghost"><Icon glyph="arrow-left" />대시보드</Button>} />
     <Grid {...MAIN} justifyItems="center">
       <Stack gap="xl" width="full" maxWidth="measure.xl" paddingY="lg">
         <Text as="h1" variant="display">설정</Text>

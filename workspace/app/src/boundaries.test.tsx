@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 
 import { Icon } from "@studio-baeks/paper-ui";
 
-import { GripIcon, InfoIcon, PlusIcon, SearchIcon } from "./compositions/icons";
+import { GripIcon } from "./compositions/icons";
 import { glyph } from "./playground/registry/demo";
 
 const SRC = fileURLToPath(new URL(".", import.meta.url));
@@ -31,9 +31,8 @@ describe("the app's drawings", () => {
 
   it("are the same shapes in the Playground's samples as in the set", () => {
     expect(drawing(glyph.grip)).toBe(drawing(<GripIcon />));
-    expect(drawing(glyph.plus)).toBe(drawing(<PlusIcon />));
-    expect(drawing(glyph.search)).toBe(drawing(<SearchIcon />));
-    expect(drawing(<Icon>{glyph.info}</Icon>)).toBe(drawing(<InfoIcon />));
+    expect(drawing(glyph.plus)).toBe(drawing(<Icon glyph="plus" />));
+    expect(drawing(glyph.search)).toBe(drawing(<Icon glyph="search" />));
   });
 });
 

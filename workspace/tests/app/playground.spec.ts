@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { INVENTORY, PRIMITIVE_GROUPS } from "../../packages/paper-ui/src/inventory";
 import { FOUNDATIONS } from "../../app/src/site/site-core";
 import { COLOR_VALUES_BY_MODE } from "../../packages/paper-ui/src/tokens/colors";
-import { ACCENTS, ALIGNS, CONTROL_SHAPES, CONTROL_SIZES, LINE_SIDES, SURFACE_RADII, SURFACE_THEMES, ICON_SIZES, JUSTIFIES, JUSTIFY_ITEMS, SPACES, VARIANTS } from "../../packages/paper-ui/src/tokens/vocabulary";
+import { ACCENTS, ALIGNS, CONTROL_SHAPES, CONTROL_SIZES, GLYPHS, LINE_SIDES, SURFACE_RADII, SURFACE_THEMES, ICON_SIZES, JUSTIFIES, JUSTIFY_ITEMS, SPACES, VARIANTS } from "../../packages/paper-ui/src/tokens/vocabulary";
 import { tokens } from "../../packages/paper-ui/src/tokens";
 import { pageErrors } from "../support/console";
 import { roleDp } from "../support/geometry";
@@ -170,7 +170,7 @@ test("a select names the component's real default, a segment leaves the prop out
   await expect(page.getByTestId("code-block").locator("pre")).toContainText('<Surface fill="raised" border radius="md" padding="md" width="md">');
   await openPlayground(page, "field", "Field");
   await page.getByRole("switch", { name: "leading(검색 아이콘)", exact: true }).check();
-  await expect(page.getByTestId("code-block").locator("pre")).toContainText('<circle cx="11" cy="11" r="7" />');
+  await expect(page.getByTestId("code-block").locator("pre")).toContainText('<Icon size="caption" glyph="search" />');
 });
 
 test("editing the code moves the controls, and code that cannot be read says so", async ({ page }) => {
@@ -310,6 +310,12 @@ test("[app.playground.reference] an Atom page sets out its props with their type
   await openPlayground(page, "box", "Box");
   await expect(page.getByRole("heading", { level: 2, name: "Props 표", exact: true })).toHaveCount(0);
   await expect(page.getByTestId("variant-sheet")).toHaveCount(0);
+  await openPlayground(page, "icon", "Icon");
+  await expect(page.getByRole("heading", { level: 2, name: "Props 표", exact: true })).toHaveCount(0);
+  const glyphs = page.getByTestId("variant-sheet").locator("[data-sheet=strip]");
+  await expect(glyphs).toHaveCount(1);
+  await expect(glyphs.locator("svg")).toHaveCount(GLYPHS.length + 1);
+  await expect(glyphs).toContainText("children (default)");
 });
 
 test("[app.playground.code-panel] the code panel copies what it prints, applies an edit to the controls, and a reset puts the defaults and their code back", async ({ page, context }) => {

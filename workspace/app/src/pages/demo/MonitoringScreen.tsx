@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
-import { Badge, Box, Button, Floating, Grid, Inline, Select, Stack, Text, useFloatingContext } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Floating, Grid, Icon, Inline, Select, Stack, Text, useFloatingContext } from "@studio-baeks/paper-ui";
 
-import { ClockIcon } from "../../compositions/icons";
 import {
   Bars, DataTable, Dialog, DialogFooter, EmptyState, Facts, FilterChip, HealthBadge, Meter, METRICS, MINUTE, Notice, PageTitle, Pager, Panel, PersonCell, SearchField, Segmented, StatStrip, TabCount, TableBar, Tabs, Two,
   HOUR, clock, formatCount, formatMinutes, formatPercent, formatStamp, formatTime, loadAccent, relative, resourceOf, seriesOf, summarize, useParam, useProjectName, useStore, useTable, wait,
@@ -263,7 +262,7 @@ export const MonitoringScreen = () => {
       <PageTitle
         title="모니터링"
         description="서비스의 지금 지표, 알림, 지난 사건입니다."
-        aside={<Inline gap="xs"><ClockIcon size="label" ink="tertiary" /><Text as="span" variant="label" strong={false} ink="tertiary" numeric>{formatTime(at)} 기준</Text></Inline>}
+        aside={<Inline gap="xs"><Icon glyph="clock" size="label" ink="tertiary" /><Text as="span" variant="label" strong={false} ink="tertiary" numeric>{formatTime(at)} 기준</Text></Inline>}
       />
       <StatStrip stats={[
         { label: "정상 서비스", value: `${healthy}/${services.length}`, note: services.length - healthy ? `성능 저하·장애 ${services.length - healthy}` : "모두 정상", tone: services.length - healthy ? "warning" : undefined },

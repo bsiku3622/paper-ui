@@ -1,10 +1,10 @@
 import { Fragment } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
-import { Badge, Box, Button, Inline, Link, Stack, Surface, Switch, Text, VisuallyHidden, reveal, revealAfter, useTheme } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Icon, Inline, Link, reveal, revealAfter, Stack, Surface, Switch, Text, useTheme, VisuallyHidden } from "@studio-baeks/paper-ui";
 
 import { Dot } from "../compositions/Dot";
-import { ArrowRightIcon, GridIcon, LayersIcon, ShieldIcon, StarIcon } from "../compositions/icons";
+import { ShieldIcon, StarIcon } from "../compositions/icons";
 import { joinClass } from "../joinClass";
 import { useWords } from "../site/locale";
 import { Logo } from "../site/Logo";
@@ -189,7 +189,7 @@ const Stage = () => {
         <Inline as="figcaption" gap="sm" align="center" justify="center" wrap paddingY="xl">
           <Text variant="caption" ink="secondary">{t.stageCaption}</Text>
           <Link as={RouterLink} to="/demo" underline="hover">
-            <Text variant="caption" as="span" ink="inherit" className={s.demoLink}>{t.openDemo}<ArrowRightIcon size="label" className={s.demoArrow} /></Text>
+            <Text variant="caption" as="span" ink="inherit" className={s.demoLink}>{t.openDemo}<Icon glyph="arrow-right" size="label" className={s.demoArrow} /></Text>
           </Link>
         </Inline>
       </Box>
@@ -198,7 +198,7 @@ const Stage = () => {
   );
 };
 
-const PRINCIPLE_ICONS = [<LayersIcon key="layers" />, <GridIcon key="grid" />, <StarIcon key="star" />, <ShieldIcon key="shield" />];
+const PRINCIPLE_ICONS = [<Icon glyph="layers" key="layers" />, <Icon glyph="grid" key="grid" />, <StarIcon key="star" />, <ShieldIcon key="shield" />];
 
 const Principles = () => {
   const t = useWords(HOME);
@@ -207,7 +207,7 @@ const Principles = () => {
     <div className={s.sceneHead} data-testid="home-principles-head">
       <div>
         <Inline gap="sm" align="center" className={s.eyebrow}>
-          <LayersIcon size="body" ink="secondary" />
+          <Icon glyph="layers" size="body" ink="secondary" />
           <Text variant="label" ink="secondary" as="span">{t.principlesEyebrow}</Text>
         </Inline>
         <Text variant="headline" as="h2" id="home-principles-title" className={reveal.scroll}>

@@ -4,7 +4,7 @@ import { CONTROL, SHAPE_RECIPES, SHAPE_SOURCE } from "@paper-ui/inspect/shape";
 
 import type { Bilingual } from "../../site/locale";
 import { Board, BoardGroup, BoardRow, Cell, Computed, FoundationSection, Ladder, MatrixCell, Meter, TokenCell, ValueCell, resolved, useT } from "./kit";
-import { PlusIcon } from "../../compositions/icons";
+
 import { leafPaths, valueAt } from "./paths";
 import { ROLE_ALIASES, ROLE_FORMULAS, TARGET_NOTES } from "./shape-roles";
 import * as s from "./foundations.css";
@@ -12,7 +12,7 @@ import * as s from "./foundations.css";
 const shape = tokens.shape;
 const r = SHAPE_RECIPES;
 const maxOf = (scale: Record<string, number>) => Math.max(...Object.values(scale));
-const Plus = () => <PlusIcon size="caption" />;
+const Plus = () => <Icon glyph="plus" size="caption" />;
 
 const SOURCE_COLUMNS = [{ label: "Token", track: "minmax(0, 1fr)" }, { label: "Specimen", track: "minmax(0, 1.5fr)" }, { label: "Value", align: "end" as const, track: "minmax(0, 1fr)" }];
 const ROLE_COLUMNS = [{ label: "Role", track: "minmax(0, 1fr)" }, { label: "Rule", track: "minmax(0, 1.2fr)" }, { label: "Value", align: "end" as const, track: "minmax(11rem, auto)" }];

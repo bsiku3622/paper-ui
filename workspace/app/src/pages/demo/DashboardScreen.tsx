@@ -1,28 +1,27 @@
-import { Suspense, useEffect, useRef, useState, type ComponentType, type FormEvent, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link as RouterLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
-import { Badge, Box, Button, Divider, Field, Floating, FormField, Grid, IconButton, Inline, Select, Stack, Surface, Text, Textarea, useFloatingContext } from "@studio-baeks/paper-ui";
+import { Badge, Box, Button, Divider, Field, Floating, FormField, Grid, Icon, IconButton, Inline, Select, Stack, Surface, Text, Textarea, useFloatingContext } from "@studio-baeks/paper-ui";
 
-import { ActivityIcon, BellIcon, BookIcon, BoxIcon, CardIcon, CheckIcon, ChevronDownIcon, DeployIcon, GearIcon, GridIcon, HelpIcon, LayersIcon, SearchIcon, ShieldIcon, StarIcon } from "../../compositions/icons";
+import { ActivityIcon, BellIcon, BookIcon, BoxIcon, CardIcon, DeployIcon, HelpIcon, ShieldIcon, StarIcon } from "../../compositions/icons";
 import { DAY, Dialog, DialogFooter, MAIN, NoticeBar, PageSpinner, ThemeButton, clock, relative, useStore, useWide, wait } from "./parts";
 
-type NavItemData = { id: string; label: string; icon: ComponentType; to: string; end?: boolean };
+type NavItemData = { id: string; label: string; icon: ReactNode; to: string; end?: boolean };
 
 const SECTIONS: readonly { label?: string; items: readonly NavItemData[] }[] = [
-  { items: [{ id: "overview", label: "개요", icon: GridIcon, to: "/demo/arcfield", end: true }] },
-  { label: "운영", items: [{ id: "projects", label: "프로젝트와 자원", icon: BoxIcon, to: "/demo/arcfield/projects" }, { id: "deploy", label: "배포", icon: DeployIcon, to: "/demo/arcfield/deploy" }, { id: "monitor", label: "모니터링", icon: ActivityIcon, to: "/demo/arcfield/monitoring" }] },
-  { label: "관리", items: [{ id: "billing", label: "비용과 결제", icon: CardIcon, to: "/demo/arcfield/billing" }, { id: "security", label: "보안과 접근", icon: ShieldIcon, to: "/demo/arcfield/security" }] },
+  { items: [{ id: "overview", label: "개요", icon: <Icon glyph="grid" />, to: "/demo/arcfield", end: true }] },
+  { label: "운영", items: [{ id: "projects", label: "프로젝트와 자원", icon: <BoxIcon />, to: "/demo/arcfield/projects" }, { id: "deploy", label: "배포", icon: <DeployIcon />, to: "/demo/arcfield/deploy" }, { id: "monitor", label: "모니터링", icon: <ActivityIcon />, to: "/demo/arcfield/monitoring" }] },
+  { label: "관리", items: [{ id: "billing", label: "비용과 결제", icon: <CardIcon />, to: "/demo/arcfield/billing" }, { id: "security", label: "보안과 접근", icon: <ShieldIcon />, to: "/demo/arcfield/security" }] },
 ];
 
-const FOOT: readonly NavItemData[] = [{ id: "settings", label: "설정", icon: GearIcon, to: "/demo/arcfield/settings" }, { id: "docs", label: "문서", icon: BookIcon, to: "/demo/arcfield/docs" }];
+const FOOT: readonly NavItemData[] = [{ id: "settings", label: "설정", icon: <Icon glyph="settings" />, to: "/demo/arcfield/settings" }, { id: "docs", label: "문서", icon: <BookIcon />, to: "/demo/arcfield/docs" }];
 
 const NavItem = ({ item, count, onNavigate }: { item: NavItemData; count?: number; onNavigate?: () => void }) => {
   const { pathname } = useLocation();
-  const Glyph = item.icon;
   const here = item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
   return (
     <Button as={RouterLink} to={item.to} size="sm" fontSize="body" fullWidth justify={count ? "between" : "start"} strong={here} variant="ghost" aria-current={here ? "page" : undefined} onClick={onNavigate}>
-      <Inline as="span" gap="sm"><Glyph />{item.label}</Inline>
+      <Inline as="span" gap="sm">{item.icon}{item.label}</Inline>
       {count ? <Badge accent="error" variant="soft" size="xs">{count}</Badge> : null}
     </Button>
   );
@@ -65,12 +64,12 @@ const Workspace = () => {
         </Stack>
       </Inline>
       <Floating>
-        <IconButton as={Floating.Trigger} size="sm" variant="ghost" aria-label="작업 공간 바꾸기"><ChevronDownIcon /></IconButton>
+        <IconButton as={Floating.Trigger} size="sm" variant="ghost" aria-label="작업 공간 바꾸기"><Icon glyph="chevron-down" /></IconButton>
         <Floating.Content as={Surface} fill="raised" radius="md" padding="sm" width="lg" maxWidth="full" aria-label="작업 공간" placement="bottom end">
           <Stack gap="xs">
             {WORKSPACES.map((workspace) => (
               <Button key={workspace.id} as={Floating.Close} size="sm" variant="ghost" fullWidth justify="between" selected={workspace.id === current} onClick={() => setCurrent(workspace.id)}>
-                {workspace.name}{workspace.id === current ? <CheckIcon /> : null}
+                {workspace.name}{workspace.id === current ? <Icon glyph="check" /> : null}
               </Button>
             ))}
           </Stack>
@@ -96,12 +95,12 @@ const ScopeMenu = ({ label, icon, value, options, onChange }: { label: string; i
   const current = options.find((option) => option.value === value) ?? options[0];
   return (
     <Floating>
-      <Button as={Floating.Trigger} accent={value === "all" ? "primary" : "info"} variant="soft">{icon}{current?.label}<ChevronDownIcon /></Button>
+      <Button as={Floating.Trigger} accent={value === "all" ? "primary" : "info"} variant="soft">{icon}{current?.label}<Icon glyph="chevron-down" /></Button>
       <Floating.Content as={Surface} fill="raised" radius="md" padding="sm" width="lg" maxWidth="full" aria-label={label}>
         <Stack gap="xs">
           {options.map((option) => (
             <Button key={option.value} as={Floating.Close} size="sm" variant="ghost" fullWidth justify="between" selected={option.value === value} onClick={() => onChange(option.value)}>
-              {option.label}{option.value === value ? <CheckIcon /> : null}
+              {option.label}{option.value === value ? <Icon glyph="check" /> : null}
             </Button>
           ))}
         </Stack>
@@ -276,12 +275,12 @@ const Toolbar = ({ onMenu, onSupport }: { onMenu: () => void; onSupport: () => v
     <Inline as="header" justify={scoped || !wide ? "between" : "end"} gap="sm" wrap>
       {scoped || !wide ? (
         <Inline gap="xs" wrap>
-          {wide ? null : <IconButton variant="soft" aria-label="메뉴 열기" onClick={onMenu}><GridIcon /></IconButton>}
+          {wide ? null : <IconButton variant="soft" aria-label="메뉴 열기" onClick={onMenu}><Icon glyph="grid" /></IconButton>}
           {scoped ? (
             <>
               <ScopeMenu label="프로젝트" icon={<BoxIcon />} value={scope.project} onChange={(project) => setScope({ project })}
                 options={[{ value: "all", label: "모든 프로젝트" }, ...projects.map((project) => ({ value: project.id, label: project.name }))]} />
-              <ScopeMenu label="환경" icon={<LayersIcon />} value={scope.env} onChange={(env) => setScope({ env })}
+              <ScopeMenu label="환경" icon={<Icon glyph="layers" />} value={scope.env} onChange={(env) => setScope({ env })}
                 options={[{ value: "all", label: "모든 환경" }, { value: "production", label: "production" }, { value: "staging", label: "staging" }, { value: "dev", label: "dev" }]} />
             </>
           ) : null}
@@ -289,7 +288,7 @@ const Toolbar = ({ onMenu, onSupport }: { onMenu: () => void; onSupport: () => v
       ) : null}
       <Inline gap="sm" wrap>
         <Box as="form" role="search" onSubmit={submit} width={wide ? "lg" : "full"} minWidth={0}>
-          <Field ref={input} shape="pill" variant="ghost" fill="sunken" aria-label="자원과 배포 찾기" placeholder="자원, 배포 찾기" leading={<SearchIcon />} value={query}
+          <Field ref={input} shape="pill" variant="ghost" fill="sunken" aria-label="자원과 배포 찾기" placeholder="자원, 배포 찾기" leading={<Icon glyph="search" />} value={query}
             trailing={wide ? <Badge size="xs" variant="hairline" shape="rounded"><Text as="kbd" variant="caption" ink="inherit">/</Text></Badge> : undefined}
             onChange={(event) => { setQuery(event.target.value); if (onSearchPage) go(event.target.value, true); }} />
         </Box>
