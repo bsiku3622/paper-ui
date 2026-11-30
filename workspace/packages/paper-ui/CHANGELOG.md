@@ -3,8 +3,9 @@
 Every published version has a `## <version>` heading below, newest first. The recorded API surface (`api/surface.json`)
 moves only with a version that has one: `pnpm api:update` refuses otherwise.
 
-## 0.1.6
+## 0.2.0
 
+- The `sharp` control shape is removed: `shape` and the `controlShape` of `PaperProvider` take `small`, `rounded` or `pill`. A square control sat inside surfaces that stay rounded (`radius.surface` does not follow `controlShape`). Where you gave `sharp`, give `small`, the nearest step (4 at xs, 6 from sm up).
 - A `FormField` now reaches a `SegmentControl` inside it: the field's label names the radiogroup (`aria-labelledby`), its description and error join `aria-describedby`, and an invalid field sets `aria-invalid`. What the `SegmentControl` was given itself wins, and nothing changes outside a `FormField`. The label now carries an `id` (`labelProps.id` of `useFormField`).
 - A `required` `FormField` draws a small dot after its label, `aria-hidden` and in `ink.secondary`; the input keeps its native `required`.
 - `Textarea` takes `autosize`: its height follows its content, never under `rows`, and is measured again before paint on typing, on a controlled `value`, on a form reset, when fonts load and when the width changes. There is no resize handle while it is on; a `max-height` from the caller stops the growth and scrolls the inside.

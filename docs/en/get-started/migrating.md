@@ -2,13 +2,17 @@
 
 This page gathers, version by version, what changes in your code when you upgrade paper-ui from an earlier version, what looks different on screen even if you leave your code alone, and what to check afterwards. The section of the newest version is at the top, and each later version adds its own section above it.
 
-## From 0.1.5 to 0.1.6
+## From 0.1.5 to 0.2.0
 
-0.1.6 adds the data table, the panel, the dialog, tabs, the toolbar, the toast, the progress bar, the file parts, the `framed` variant and the Molecules layer. It removes and renames no name that 0.1.5 exported, and the API test keeps that by comparing against the record of 0.1.5. So you can upgrade without editing code. A selected control and the first surface in dark mode do look different without any code change, though, so read the next two sections first.
+0.2.0 adds the data table, the panel, the dialog, tabs, the toolbar, the toast, the progress bar, the file parts, the `framed` variant and the Molecules layer, and drops the `sharp` control corner. It removes and renames no name that 0.1.5 exported (the API test keeps that by comparing against the record of 0.1.5); what is gone is one value that `shape` and `controlShape` took, `sharp`. If you did not use `sharp`, you can upgrade without editing code. A selected control and the first surface in dark mode do look different without any code change, though, so read the next two sections first.
+
+### What to change
+
+The corner of a control now has three steps: `small`, `rounded` and `pill`. A square control always stood inside rounded surfaces (the surface radius `radius.surface` does not follow `controlShape`), and it did not sit with them. Where you gave `shape="sharp"` or `controlShape="sharp"`, give `small`, the nearest step (4 at xs, 6 from sm up). With TypeScript, the type check finds those places for you ([Shape](../foundations/shape.md#radius)).
 
 ### New names
 
-The types beside a name are the ones exported in the same place. Every name in this list is new in 0.1.6.
+The types beside a name are the ones exported in the same place. Every name in this list is new in 0.2.0.
 
 | Name | Layer | What it does | Page |
 | --- | --- | --- | --- |

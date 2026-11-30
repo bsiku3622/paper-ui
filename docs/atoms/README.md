@@ -19,7 +19,7 @@ Atom은 같은 축 몇 개로 말합니다. 축의 값은 모두 Foundations에�
 | `status` (선택 표식) | error만(`ChoiceStatus`), 생략하면 중립. Checkbox · Radio · Switch · Slider가 같은 축을 씀 | Color accent `error.ink` 테 |
 | `fill` | raised · canvas · sunken. Button · IconButton · Badge는 hairline · dashed · ghost · muted에서만 받고 안 주면 투명, Field · Textarea · Select는 안 주면 `control.field` 흰 면 | Color [Surface](../foundations/color.md) 면 — 다크에서 sunken은 canvas와 같은 단계 |
 | `shadow` | boolean. 면이 있을 때만 받음. Field · Textarea · Select는 생략하면 그림자가 없고 `true`면 제자리 그림자를 얹음. 다크에서는 바탕 위 첫 면의 제자리 그림자가 아무것도 그리지 않으므로(Layout의 결정), Playground의 다크 미리보기에서 `shadow` 스위치는 변화를 보이지 않음 | Layout [resting 깊이](../foundations/layout.md#elevation--위치와-쌓임과-그림자는-한-단위다) |
-| `shape` | sharp · small · rounded · pill. 누르는 것(Button · IconButton)과 고르는 줄(SegmentControl), Badge는 기본 pill이고, 값을 받는 틀(Field · Select · Textarea)은 기본 rounded. 앱 전체의 기본은 `PaperProvider`의 `controlShape`. pill 틀은 값과 화살표를 Button과 같은 넓은 inset에 두고, Textarea에는 pill이 없음 | Shape `radius.small` · `radius.control` · `radius.pill`, [네 단계와 pill inset](../foundations/shape.md#radius) |
+| `shape` | small · rounded · pill. 누르는 것(Button · IconButton)과 고르는 줄(SegmentControl), Badge는 기본 pill이고, 값을 받는 틀(Field · Select · Textarea)은 기본 rounded. 앱 전체의 기본은 `PaperProvider`의 `controlShape`. pill 틀은 값과 화살표를 Button과 같은 넓은 inset에 두고, Textarea에는 pill이 없음 | Shape `radius.small` · `radius.control` · `radius.pill`, [네 단계와 pill inset](../foundations/shape.md#radius) |
 | `fontSize` | `label` · `caption` · `body` (`CONTROL_FONT_SIZES`) | Typography — 글자 크기만 바꾸는 탈출구. 컨트롤 상자가 담을 수 있는 역할만 받음 |
 
 [contract:atoms.field.neutral-status]: #

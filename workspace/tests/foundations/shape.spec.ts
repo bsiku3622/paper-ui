@@ -409,12 +409,12 @@ const openShapes = async (page: Page) => {
 
 const inShapes = (page: Page, selector: string) => measure(page.locator("#shapes-fixture").locator(selector));
 
-test("[foundations.shape.control-shapes] sharp has no corner and small reads radius.small of its own size, and the corners inside a control follow it", async ({ page }) => {
+test("[foundations.shape.control-shapes] small reads radius.small of its own size, and the corners inside a control follow it", async ({ page }) => {
   await openShapes(page);
   const { radius, inset } = tokens.shape;
   for (const size of CONTROL_SIZES) {
-    const corner = { sharp: 0, small: roleDp(radius.small[size]) };
-    for (const shape of ["sharp", "small"] as const) {
+    const corner = { small: roleDp(radius.small[size]) };
+    for (const shape of ["small"] as const) {
       for (const id of ["button", "icon", "field", "select", "badge", "segment"]) {
         expect((await inShapes(page, `[data-testid=${id}-${shape}-${size}]`)).radius, `${id} ${shape} ${size}`).toBe(corner[shape]);
       }
@@ -425,8 +425,8 @@ test("[foundations.shape.control-shapes] sharp has no corner and small reads rad
       expect((await measure(chosen)).radius, `segment ${shape} ${size}`).toBe(Math.max(0, corner[shape] - roleDp(SHAPE_RECIPES.segment.inset)));
     }
   }
-  for (const shape of ["sharp", "small"] as const) {
-    const corner = shape === "sharp" ? 0 : roleDp(radius.small.md);
+  for (const shape of ["small"] as const) {
+    const corner = roleDp(radius.small.md);
     await page.getByLabel(`select-${shape}-md`, { exact: true }).click();
     const list = page.getByRole("listbox");
     await expect(list).toBeVisible();

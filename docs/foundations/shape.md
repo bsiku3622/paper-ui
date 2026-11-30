@@ -83,7 +83,7 @@ Box의 `padding` · `paddingX` · `paddingY`가 이 단계를 받습니다. 앱 
 `shape="rounded"`인 컨트롤은 자기 크기의 `radius.control`을 읽습니다. Field · Select · Textarea는 기본이 rounded이고, Button · IconButton · Badge는 `shape="rounded"`를 받을 때 그렇습니다. 원본이 크기마다 따로 있어서 `PaperProvider`와 `sourceVars`로 크기별로 덮어쓸 수 있습니다.
 
 [contract:foundations.shape.control-shapes]: #
-컨트롤의 모서리(`shape`)는 네 단계입니다. `sharp`는 모서리가 없고, `small`은 자기 크기의 `radius.small`을, `rounded`는 `radius.control`을, `pill`은 `radius.pill`을 읽습니다. 안쪽의 모서리도 같은 단계를 따릅니다. SegmentControl의 칸은 `nestedRadius`로, Select 목록의 항목은 같은 곡률로, 목록은 항목 곡률에 안쪽 여백(`inset.xs`, 곡률보다 크지 않게)을 더해서, Field의 지우기 · 보기 버튼은 `radius.control.xs`를 넘지 않게 고릅니다. 그래서 `sharp` 안에서는 모두 각집니다. pill Select의 목록은 알약이 아니라 rounded로 열립니다.
+컨트롤의 모서리(`shape`)는 세 단계입니다. `small`은 자기 크기의 `radius.small`을, `rounded`는 `radius.control`을, `pill`은 `radius.pill`을 읽습니다. 안쪽의 모서리도 같은 단계를 따릅니다. SegmentControl의 칸은 `nestedRadius`로, Select 목록의 항목은 같은 곡률로, 목록은 항목 곡률에 안쪽 여백(`inset.xs`, 곡률보다 크지 않게)을 더해서, Field의 지우기 · 보기 버튼은 `radius.control.xs`를 넘지 않게 고릅니다. pill Select의 목록은 알약이 아니라 rounded로 열립니다.
 
 [contract:foundations.shape.app-shape]: #
 앱 전체의 단계는 `PaperProvider`의 `controlShape`가 정합니다. 컨트롤에 준 `shape`가 먼저이고, 없으면 가장 가까운 Provider의 `controlShape`, 그것도 없으면 부품의 기본입니다. Button · IconButton · Badge · SegmentControl의 기본은 pill, Field · Select · Textarea · Control의 기본은 rounded입니다. 여러 줄 상자에 알약은 맞지 않아서 Textarea는 `pill`을 받으면 rounded로 섭니다.

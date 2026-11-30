@@ -2,7 +2,7 @@ import { controlSizes, type ControlSize } from "./control-sizes";
 import { buildVarTree, em, keys, lengths, px, rem } from "./helpers";
 import type { TextVariant } from "./typography";
 
-export const CONTROL_SHAPES = ["sharp", "small", "rounded", "pill"] as const;
+export const CONTROL_SHAPES = ["small", "rounded", "pill"] as const;
 export type ControlShape = (typeof CONTROL_SHAPES)[number];
 
 const DIMENSION_WIDTH = { xs: 72, sm: 108, md: 160, lg: 240, xl: 360 } as const;

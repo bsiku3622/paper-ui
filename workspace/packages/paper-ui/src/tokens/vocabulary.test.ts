@@ -186,7 +186,7 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.Weekday>().toEqualTypeOf<(typeof vocabulary.WEEKDAYS)[number]>();
   });
 
-  it("[foundations.vocabulary.one-pair-per-axis] closes the 0.1.6 axes at the values their components take", () => {
+  it("[foundations.vocabulary.one-pair-per-axis] closes the 0.2.0 axes at the values their components take", () => {
     expectTypeOf<vocabulary.SegmentVariant>().toEqualTypeOf<"track" | "outline" | "underline">();
     expectTypeOf<vocabulary.Density>().toEqualTypeOf<"compact" | "regular" | "comfortable">();
     expectTypeOf<vocabulary.DialogSize>().toEqualTypeOf<"sm" | "md" | "lg">();
@@ -194,7 +194,7 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.Weekday>().toEqualTypeOf<"sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat">();
   });
 
-  it("[foundations.vocabulary.one-pair-per-axis] equals each hand-written 0.1.6 list to the key set of the style map it indexes", () => {
+  it("[foundations.vocabulary.one-pair-per-axis] equals each hand-written 0.2.0 list to the key set of the style map it indexes", () => {
     expect(Object.keys(tableDensity).sort()).toEqual([...vocabulary.DENSITIES].sort());
     expect(Object.keys(dialogSize).sort()).toEqual([...vocabulary.DIALOG_SIZES].sort());
     expect(Object.keys(emptyStateIcon).sort()).toEqual([...vocabulary.EMPTY_STATE_SIZES].sort());

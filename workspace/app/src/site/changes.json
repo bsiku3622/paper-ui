@@ -439,7 +439,8 @@
       "files": [
         "docs/en/primitives/control.md",
         "docs/primitives/control.md",
-        "workspace/app/src/playground/registry/entries/control.tsx"
+        "workspace/app/src/playground/registry/entries/control.tsx",
+        "workspace/packages/paper-ui/src/primitives/control/Control.css.ts"
       ]
     },
     "/playground/date-picker": {
@@ -1102,6 +1103,7 @@
     "workspace/fixtures/harness/src/cases/molecules/stat.tsx",
     "workspace/fixtures/harness/src/cases/rtl.tsx",
     "workspace/fixtures/harness/src/cases/scroll.tsx",
+    "workspace/fixtures/harness/src/cases/shapes.tsx",
     "workspace/fixtures/harness/src/cases/sidebar.tsx",
     "workspace/fixtures/harness/src/cases/states.tsx",
     "workspace/fixtures/harness/src/cases/table.tsx",
@@ -1188,6 +1190,7 @@
     "workspace/packages/paper-ui/src/primitives/a11y/textEntry.test.tsx",
     "workspace/packages/paper-ui/src/primitives/a11y/textEntry.ts",
     "workspace/packages/paper-ui/src/primitives/composition.test.ts",
+    "workspace/packages/paper-ui/src/primitives/control.test.tsx",
     "workspace/packages/paper-ui/src/primitives/drag/FileDrop.test.tsx",
     "workspace/packages/paper-ui/src/primitives/float/nestElevation.ts",
     "workspace/packages/paper-ui/src/primitives/interaction.test.tsx",
@@ -1303,6 +1306,14 @@
     "workspace/tsconfig.base.json"
   ],
   "commits": [
+    {
+      "hash": "2dfd62e9",
+      "subject": "refactor: remove the sharp control shape"
+    },
+    {
+      "hash": "c96a0c61",
+      "subject": "chore: refresh the change data"
+    },
     {
       "hash": "1614ba6b",
       "subject": "test: follow the one-row phone header"

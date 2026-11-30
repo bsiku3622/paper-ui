@@ -69,7 +69,6 @@ export const controlLineRoom = styleVariants({
 });
 
 export const controlShape = styleVariants({
-  sharp: { vars: { [corner]: "0px" } },
   small: { vars: { [corner]: smallCorner } },
   pill: {
     vars: {

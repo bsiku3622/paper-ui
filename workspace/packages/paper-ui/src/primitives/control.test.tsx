@@ -34,7 +34,7 @@ describe("Control", () => {
     expect(list).toContain(controlIconSize.label);
   });
 
-  it("[foundations.shape.control-shapes] gives sharp, small and pill a class of their own and rounded none, since rounded is the corner every size sets", () => {
+  it("[foundations.shape.control-shapes] gives small and pill a class of their own and rounded none, since rounded is the corner every size sets", () => {
     for (const shape of CONTROL_SHAPES) {
       const list = classes(controlClass({ shape }));
       for (const [name, value] of Object.entries(controlShape)) expect(list.includes(value), `${shape} → ${name}`).toBe(name === shape);

@@ -108,7 +108,7 @@ test("the selects offer every value of their axis, among them the ones the hand 
 
 test("the knobs that props already had now have controls", async ({ page }) => {
   await openPlayground(page, "icon-button", "IconButton");
-  expect(await optionsOf(control(page, "shape"))).toEqual([...CONTROL_SHAPES]);
+  expect(await segment(page, "shape").getByRole("radio").allTextContents()).toEqual([...CONTROL_SHAPES]);
   await openPlayground(page, "spinner", "Spinner");
   await expect(page.getByRole("textbox", { name: "label", exact: true })).toBeVisible();
   await openPlayground(page, "button", "Button");

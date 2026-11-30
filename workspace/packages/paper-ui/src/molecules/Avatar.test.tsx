@@ -130,8 +130,8 @@ describe("Avatar", () => {
   it("[molecules.avatar.sizes] takes the shape given, and the shape of the app's controls", () => {
     has(rendered({ shape: "small" }).className, controlClass({ anatomy: "icon", shape: "small", fontSize: "caption" }));
     cleanup();
-    render(<PaperProvider storageKey={null} controlShape="sharp"><Avatar name="Ada" data-testid="avatar" /></PaperProvider>);
-    has(screen.getByTestId("avatar").className, controlClass({ anatomy: "icon", shape: "sharp", fontSize: "caption" }));
+    render(<PaperProvider storageKey={null} controlShape="small"><Avatar name="Ada" data-testid="avatar" /></PaperProvider>);
+    has(screen.getByTestId("avatar").className, controlClass({ anatomy: "icon", shape: "small", fontSize: "caption" }));
   });
 
   it("[molecules.avatar.name] sends ref and native attributes, className and data-testid to the one visible span", () => {
@@ -217,17 +217,17 @@ describe("Avatar.Group", () => {
 
   it("[molecules.avatar.group] hands its shape to its Avatars unless one has its own, and draws the chip in that shape", () => {
     render(
-      <Avatar.Group shape="sharp" max={2}>
+      <Avatar.Group shape="small" max={2}>
         <Avatar name="Ada" data-testid="a" />
-        <Avatar name="Grace" shape="small" data-testid="b" />
+        <Avatar name="Grace" shape="pill" data-testid="b" />
         <Avatar name="Alan" />
       </Avatar.Group>,
     );
-    const sharp = controlClass({ anatomy: "icon", shape: "sharp" }).split(" ").slice(0, 2).join(" ");
     const small = controlClass({ anatomy: "icon", shape: "small" }).split(" ").slice(0, 2).join(" ");
-    has(screen.getByTestId("a").className, sharp);
-    has(screen.getByTestId("b").className, small);
-    has(screen.getByRole("img", { name: "1 more" }).className, sharp);
+    const pill = controlClass({ anatomy: "icon", shape: "pill" }).split(" ").slice(0, 2).join(" ");
+    has(screen.getByTestId("a").className, small);
+    has(screen.getByTestId("b").className, pill);
+    has(screen.getByRole("img", { name: "1 more" }).className, small);
   });
 
   it("[molecules.avatar.group] counts only direct Avatar elements, so a fragment counts as one", () => {

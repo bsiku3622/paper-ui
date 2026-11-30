@@ -14,7 +14,7 @@ Avatar는 사람이나 대상의 표식입니다. 그림이나 이름의 머리�
 | `name` | 머리글자와 접근 가능한 이름의 출처(필수) | |
 | `src` | 그림 주소. 없거나 불러오지 못하면 머리글자 | 없음 |
 | `size` | `xs` · `sm` · `md` · `lg` · `xl` (`CONTROL_SIZES`) | `md`. 그룹 안에서는 그룹의 `size` |
-| `shape` | `sharp` · `small` · `rounded` · `pill` (`CONTROL_SHAPES`) | `pill`, 앱의 컨트롤 모양이 있으면 그것 |
+| `shape` | `small` · `rounded` · `pill` (`CONTROL_SHAPES`) | `pill`, 앱의 컨트롤 모양이 있으면 그것 |
 | `accent` | `ACCENTS`의 하나. 주면 그 accent의 `soft` 면 | 없음(중립) |
 | `decorative` | 이름이 곁에 적혀 있을 때 보조 기술에서 숨깁니다 | `false` |
 | `className` · `data-testid` | 눈에 보이는 상자(뿌리)로 | 없음 |

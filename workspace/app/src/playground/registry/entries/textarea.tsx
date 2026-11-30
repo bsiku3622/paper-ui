@@ -14,7 +14,7 @@ export default defineSpec({
     enumControl<TextareaProps, "status">("status", vocab("STATUSES")),
     enumControl<TextareaProps, "size">("size", vocab("CONTROL_SIZES")),
     enumControl<TextareaProps, "fontSize">("fontSize", vocab("CONTROL_FONT_SIZES")),
-    enumControl<TextareaProps, "shape">("shape", subset("CONTROL_SHAPES", ["sharp", "small", "rounded"], "pill is half the height, which on a multi-line box draws a stadium")),
+    enumControl<TextareaProps, "shape">("shape", subset("CONTROL_SHAPES", ["small", "rounded"], "pill is half the height, which on a multi-line box draws a stadium")),
     enumControl<TextareaProps, "variant">("variant", vocab("INPUT_VARIANTS")),
     enumControl<TextareaProps, "fill">("fill", vocab("SURFACE_FILLS")),
     boolControl<TextareaProps, "shadow">("shadow"),

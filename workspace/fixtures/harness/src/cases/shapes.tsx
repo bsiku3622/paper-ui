@@ -3,7 +3,7 @@ import { CONTROL_SIZES } from "@studio-baeks/paper-ui/tokens";
 
 import { SELECT_OPTIONS } from "./options.js";
 
-const SHAPES = ["sharp", "small"] as const;
+const SHAPES = ["small"] as const;
 
 export const ShapesCase = () => (
   <div id="shapes-fixture">

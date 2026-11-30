@@ -14,7 +14,7 @@ An Avatar is the mark of a person or an entity. It holds a picture or the initia
 | `name` | The source of the initials and of the accessible name (required) | |
 | `src` | The address of a picture. Without it, or if it fails to load, the initials | none |
 | `size` | `xs` · `sm` · `md` · `lg` · `xl` (`CONTROL_SIZES`) | `md`. In a group, the group's `size` |
-| `shape` | `sharp` · `small` · `rounded` · `pill` (`CONTROL_SHAPES`) | `pill`, or the app's control shape if there is one |
+| `shape` | `small` · `rounded` · `pill` (`CONTROL_SHAPES`) | `pill`, or the app's control shape if there is one |
 | `accent` | One of `ACCENTS`. Given, it is that accent's `soft` face | none (neutral) |
 | `decorative` | Hides it from assistive technology when the name is printed beside it | `false` |
 | `className` · `data-testid` | To the visible box (the root) | none |

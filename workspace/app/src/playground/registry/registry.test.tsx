@@ -377,7 +377,7 @@ describe("English", () => {
       const shape = entryOf("textarea").controls.find((control) => control.key === "shape");
       expect(shape?.kind).toBe("enum");
       if (shape?.kind === "enum") expect(shape.options).not.toContain("pill");
-      expect(draw("textarea", { shape: "sharp" }).code).toContain('shape="sharp"');
+      expect(draw("textarea", { shape: "small" }).code).toContain('shape="small"');
     });
 
     it("prints Grid's gap, rows and autoFlow", () => {
@@ -422,8 +422,8 @@ describe("English", () => {
     });
 
     it("wraps the Theme sample in a PaperProvider that carries controlShape", () => {
-      const on = draw("theme", { controlShape: "sharp" });
-      expect(on.code).toContain('<PaperProvider controlShape="sharp">');
+      const on = draw("theme", { controlShape: "small" });
+      expect(on.code).toContain('<PaperProvider controlShape="small">');
       expect(draw("theme", {}).code).not.toContain("controlShape");
       expect(on.html).not.toBe(draw("theme", {}).html);
     });
