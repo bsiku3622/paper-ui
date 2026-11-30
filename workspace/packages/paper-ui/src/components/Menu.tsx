@@ -148,7 +148,7 @@ const ItemImpl = forwardRef<HTMLButtonElement, MenuItemProps>(function MenuItem(
 
 const CheckItemImpl = forwardRef<HTMLButtonElement, MenuCheckItemProps>(function MenuCheckItem({ checked, defaultChecked, onCheckedChange, closeOnSelect = false, disabled, ...props }, ref) {
   const { isSelected, toggle, selectProps } = useSelectable({ selected: checked, defaultSelected: defaultChecked, onSelectedChange: onCheckedChange, disabled, role: "menuitemcheckbox" });
-  const lead = <span className={menuSlot}>{isSelected ? <Icon><path d="M20 6 9 17l-5-5" /></Icon> : null}</span>;
+  const lead = <span className={menuSlot}>{isSelected ? <Icon glyph="check" /> : null}</span>;
   return <Row ref={ref} role="menuitemcheckbox" lead={lead} select={toggle} closeOnSelect={closeOnSelect} disabled={disabled} {...selectProps} {...props} />;
 });
 

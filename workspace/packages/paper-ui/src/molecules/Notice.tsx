@@ -8,7 +8,7 @@ import { Paint, type PaintFace } from "../primitives/paint/Paint";
 import { noticeNeutralPaint } from "../primitives/paint/recipes.css";
 import { surfaceClass } from "../primitives/paint/Surface";
 import { Text } from "../primitives/Text";
-import type { NoticeTone, Status } from "../tokens";
+import type { NoticeTone } from "../tokens";
 import { noticeAction, noticeBody, noticeIcon, noticeRoot } from "./Notice.css";
 
 export type NoticeProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "title" | "role"> & {
@@ -23,33 +23,6 @@ export type NoticeProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "ti
   "data-testid"?: string;
 };
 
-const GLYPHS = {
-  info: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v5M12 8h.01" />
-    </>
-  ),
-  success: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m8.5 12.5 2.5 2.5 4.5-5" />
-    </>
-  ),
-  warning: (
-    <>
-      <path d="M12 4 3 20h18z" />
-      <path d="M12 10v4M12 17h.01" />
-    </>
-  ),
-  error: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v5M12 16h.01" />
-    </>
-  ),
-} as const satisfies Record<Status, ReactNode>;
-
 const TONE_MESSAGE = { info: "noticeInfo", success: "noticeSuccess", warning: "noticeWarning", error: "noticeError" } as const;
 
 export const Notice = forwardRef<HTMLDivElement, NoticeProps>(function Notice(
@@ -59,7 +32,7 @@ export const Notice = forwardRef<HTMLDivElement, NoticeProps>(function Notice(
   const messages = useMessages();
   const neutral = tone === "neutral";
   const role = live === "off" || neutral ? undefined : tone === "error" ? "alert" : "status";
-  const glyph = icon === false ? null : icon !== undefined ? icon : neutral ? null : <Icon size="body">{GLYPHS[tone]}</Icon>;
+  const glyph = icon === false ? null : icon !== undefined ? icon : neutral ? null : <Icon size="body" glyph={tone} />;
   const face: PaintFace = neutral ? { variant: "muted", fill: "sunken" } : { variant: "soft" };
   return (
     <Paint

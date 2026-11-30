@@ -47,8 +47,9 @@ The types beside a name are the ones exported in the same place. Every name in t
 | `Avatar` · `AvatarProps` · `AvatarGroupProps` | Molecule | The mark of a person or a thing. `Avatar.Group` folds the overflow into one chip | [Avatar](../molecules/avatar.md) |
 | `ConfirmDialog` · `ConfirmDialogProps` | Molecule | A yes/no confirmation on `Dialog`. It brings a lock while it waits and one line for a failure | [ConfirmDialog](../molecules/confirm-dialog.md) |
 | `WEEKDAYS` · `Weekday` | Foundations | The vocabulary of the day a week starts on (`sun`, `mon`, …, `sat`). The date parts' `firstDayOfWeek` takes it | [DatePicker](../components/date-picker.md) |
+| `GLYPHS` · `Glyph` · `GLYPH_PATHS` | Foundations | The glyph table. `GLYPH_PATHS` holds one path on the 24 grid for each name, and `Icon`'s `glyph` takes the name | [Icon](../primitives/content.md#icon) |
 
-One existing name gained a member. `DragTypes`, which a `Droppable`'s `getDropOperation` receives, now has `hasFiles`. It says whether the drag carries files, and it answers the same even in engines that do not list the kinds of the files during the drag ([Drag](../primitives/drag.md)).
+Two existing names gained a member. `Icon` takes `glyph` and draws that shape of the glyph table ([Icon](../primitives/content.md#icon)). `DragTypes`, which a `Droppable`'s `getDropOperation` receives, now has `hasFiles`. It says whether the drag carries files, and it answers the same even in engines that do not list the kinds of the files during the drag ([Drag](../primitives/drag.md)).
 
 Molecules is a new, experimental layer between Atoms and Components. It collects small arrangements that independent apps built the same way by hand, and it has no values of its own ([Molecules](../molecules/README.md)).
 
@@ -57,6 +58,7 @@ Molecules is a new, experimental layer between Atoms and Components. It collects
 - A selected `hairline`, `ghost` or `muted` control (`selected`, `data-selected` or `aria-current`) now has the same look as `framed`: the accent's `soft` face inside one `border.base` line. Before, only the `soft` face was laid down, and it could not be told from a hovered one. A control that had no line gets the room for one while it is selected and keeps its size ([Color](../foundations/color.md#accent--variant)).
 - `Sidebar.Item` is `ghost` whether it is current or not, and `aria-current` draws the current one.
 - The new variant `framed` stands after `soft` in `VARIANTS`. What stood after it moves one place later.
+- The parts now draw their icons from the glyph table, so a few marks moved by about a unit on the 24 grid. The check is redrawn, the chevrons moved by half a unit, and the ring of the status icons went from a radius of 9 to 8.5. The sort arrows of `Table` are the table's `arrow-up` and `arrow-down`.
 - The first surface in dark mode stands by its face alone. The dark `resting` depth (the `shadow` prop) now draws nothing; it used to draw a 1px ring of 10% white. Light is unchanged ([Layout's elevation](../foundations/layout.md#elevation--position-stacking-and-shadow-are-one-unit)).
 
 Other behavior that an app can notice has changed in the places below. The full text is in the package's `CHANGELOG.md`.

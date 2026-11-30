@@ -53,7 +53,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
       <Row as="ol" gap="xs" align="center" className={pagerList}>
         <li>
           <PictureButton variant="ghost" size={size} shape={shape} aria-label={previousLabel ?? messages.pagerPrevious} {...(current > 1 ? reach(current - 1) : { disabled: true })}>
-            <Icon className={pagerChevron}><path d="m15 6-6 6 6 6" /></Icon>
+            <Icon className={pagerChevron} glyph="chevron-left" />
           </PictureButton>
         </li>
         {items.map((item, index) =>
@@ -79,7 +79,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
         )}
         <li>
           <PictureButton variant="ghost" size={size} shape={shape} aria-label={nextLabel ?? messages.pagerNext} {...(current < total ? reach(current + 1) : { disabled: true })}>
-            <Icon className={pagerChevron}><path d="m9 6 6 6-6 6" /></Icon>
+            <Icon className={pagerChevron} glyph="chevron-right" />
           </PictureButton>
         </li>
       </Row>

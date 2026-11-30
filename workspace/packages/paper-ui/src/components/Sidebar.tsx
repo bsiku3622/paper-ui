@@ -227,7 +227,7 @@ const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(function Side
       <div className={sidebarGroupHead}>
         <Text id={titleId} as="span" variant="label" ink="tertiary" truncate className={joinClass(controlSize[size], sidebarGroupTitle)}>{title}</Text>
         <IconButton size="xs" shape="rounded" variant="ghost" aria-labelledby={titleId} aria-expanded={expanded} aria-controls={listId} onClick={() => setExpanded(!expanded)}>
-          <Icon className={sidebarGroupChevron}><path d="m6 9 6 6 6-6" /></Icon>
+          <Icon className={sidebarGroupChevron} glyph="chevron-down" />
         </IconButton>
       </div>
       <div id={listId} hidden={!expanded} className={sidebarGroup}>{children}</div>

@@ -221,6 +221,7 @@ prop이 받는 닫힌 값의 집합을 **축**이라 부릅니다. 축마다 상
 | `DIMENSIONS` · `Dimension` | `tokens/shape.ts` | Box의 `width` · `height` 이름 값, `tokens.shape.dimension` |
 | `MEASURES` · `Measure` | `tokens/shape.ts` | Box의 `measure.<measure>` 폭, `tokens.shape.measure.<measure>` |
 | `ICON_SIZES` · `IconSize` | `tokens/shape.ts` | Icon의 `size`, IconButton의 `iconSize` — `TEXT_VARIANTS`의 부분집합 |
+| `GLYPHS` · `Glyph` | `tokens/glyphs.ts` | Icon의 `glyph` — 글리프 표 `GLYPH_PATHS`의 이름 |
 | `CONTROL_SHAPES` · `ControlShape` | `tokens/shape.ts` | Button · IconButton · Badge · Field · Select · Textarea · SegmentControl · Calendar의 `shape` (Textarea는 `pill` 제외) |
 | `SURFACE_RADII` · `SurfaceRadius` | `tokens/shape.ts` | Surface의 `radius` — `radius.surface`의 단계와 `full` |
 | `LINE_SIDES` · `LineSide` | `tokens/line-recipes.ts` | Surface · Panel의 `border`가 받는 변, `lineRule()`의 `side` — top · bottom · start · end |

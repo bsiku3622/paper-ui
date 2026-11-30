@@ -7,7 +7,7 @@ import { Box, type BoxLayoutProps } from "../primitives/Box";
 import { tableCellPaint, tableHeaderPaint, tableRowItemPaint, tableRowPaint, tableSortPaint, tableStickyPaint } from "../primitives/paint/recipes.css";
 import { Icon } from "../primitives/Icon";
 import { Pressable } from "../primitives/press/Pressable";
-import { stateAttributes, type Density, type Space } from "../tokens";
+import { stateAttributes, type Density, type Glyph, type Space } from "../tokens";
 import { tableBox, tableCell, tableDensity, tableHeader, tableInset, tableNumeric, tableRoot, tableRow, tableSort, tableSortIcon, tableTruncate } from "./Table.css";
 
 export type TableSort = "ascending" | "descending" | "none";
@@ -95,11 +95,7 @@ const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRo
   );
 });
 
-const SORT_PATHS = {
-  ascending: "M12 19V5m-6 6 6-6 6 6",
-  descending: "M12 5v14m-6-6 6 6 6-6",
-  none: "m8 9 4-4 4 4M8 15l4 4 4-4",
-} as const;
+const SORT_GLYPHS = { ascending: "arrow-up", descending: "arrow-down", none: "sort" } as const satisfies Record<NonNullable<TableHeaderProps["sort"]>, Glyph>;
 
 const TableHeaderCell = forwardRef<HTMLTableCellElement, TableHeaderProps>(function TableHeader(
   { scope = "col", numeric = false, sort, onSort, width, minWidth, maxWidth, hideBelow, className, children, ...rest },
@@ -107,7 +103,7 @@ const TableHeaderCell = forwardRef<HTMLTableCellElement, TableHeaderProps>(funct
 ) {
   const sorted = sort ?? (onSort ? "none" : undefined);
   const arrow = sorted !== undefined && (onSort !== undefined || sorted !== "none")
-    ? <Icon className={tableSortIcon}><path d={SORT_PATHS[sorted]} /></Icon>
+    ? <Icon className={tableSortIcon} glyph={SORT_GLYPHS[sorted]} />
     : null;
   return (
     <Box

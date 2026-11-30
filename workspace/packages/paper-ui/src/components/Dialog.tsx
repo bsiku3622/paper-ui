@@ -36,8 +36,6 @@ export type DialogContentProps = Omit<HTMLAttributes<HTMLDivElement>, "className
   "data-testid"?: string;
 };
 
-const CLOSE_PATH = "M6 6l12 12M18 6 6 18";
-
 const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
   { title, description, actions, actionsLayout = "row", closeButton = false, closeLabel, size = "sm", role = "dialog", dismissable, keyboardDismissDisabled, initialFocusRef, children, className, ...rest },
   ref,
@@ -70,7 +68,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function Di
             <Text id={titleId} as="h2" variant="title" className={dialogTitleRow}>{title}</Text>
             {closeButton ? (
               <IconButton as={Floating.Close} aria-label={closeLabel ?? messages.close} variant="ghost" size="sm">
-                <Icon><path d={CLOSE_PATH} /></Icon>
+                <Icon glyph="close" />
               </IconButton>
             ) : null}
           </Inline>

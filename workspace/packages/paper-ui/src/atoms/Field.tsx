@@ -38,24 +38,9 @@ export type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className"
 
 const PRESS_TARGETS = "a[href],button,input,select,textarea,[tabindex],[role=button]";
 
-const XIcon = (
-  <Icon aria-hidden>
-    <path d="M6 6 18 18M18 6 6 18" />
-  </Icon>
-);
-const EyeIcon = (
-  <Icon aria-hidden>
-    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
-    <circle cx="12" cy="12" r="2.75" />
-  </Icon>
-);
-const EyeOffIcon = (
-  <Icon aria-hidden>
-    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
-    <circle cx="12" cy="12" r="2.75" />
-    <path d="M3 3 21 21" />
-  </Icon>
-);
+const XIcon = <Icon aria-hidden glyph="close" />;
+const EyeIcon = <Icon aria-hidden glyph="eye" />;
+const EyeOffIcon = <Icon aria-hidden glyph="eye-off" />;
 
 export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   {

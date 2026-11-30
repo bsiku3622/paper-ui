@@ -29,6 +29,7 @@ export { accentProfile, itemProfile, markProfile, markForcedProfile, outlinedCon
 export type { AccentProfile } from "./color-recipes";
 
 export { CONTROL_ICON } from "./shape";
+export { GLYPH_PATHS } from "./glyphs";
 export { controlSizes } from "./control-sizes";
 export { SHAPE_RECIPES, CONTROL_LINE, CONTROL_LINE_PROPERTY, CONTROL_LINE_ROOM, insideLine, markParts, nestedRadius, strokeRing, targetReach, type StrokeSide } from "./shape-recipes";
 

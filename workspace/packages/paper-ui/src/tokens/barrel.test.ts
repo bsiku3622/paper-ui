@@ -31,6 +31,7 @@ const VALUE_ROLES: Record<string, string> = {
   MOTION_REDUCED: "the reduced-motion duration, read by styles/motion.css.ts",
   REVEAL_AFTER: "the delays a reveal's siblings wait, whole steps of the duration scale, read by styles/motion.css.ts",
   ELEVATION_NEST_LIMIT: "a count derived from the elevation source",
+  GLYPH_PATHS: "the glyphs' shapes on the 24 grid, one path each, read by Icon",
 };
 
 const exportsOf = (module: object) => Object.entries(module) as [string, unknown][];
@@ -107,7 +108,7 @@ describe("the Foundations have two orders", () => {
   const FIRST = [
     { name: "Color", files: ["palette", "color-ladder", "colors", "color-recipes"] },
     { name: "Typography", files: ["typography", "typography-recipes"] },
-    { name: "Shape", files: ["shape", "shape-recipes"] },
+    { name: "Shape", files: ["shape", "shape-recipes", "glyphs"] },
     { name: "Layout", files: ["layout"] },
     { name: "Motion", files: ["motion"] },
   ];

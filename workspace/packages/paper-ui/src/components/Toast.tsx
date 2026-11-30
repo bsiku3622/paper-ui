@@ -11,7 +11,7 @@ import { VisuallyHidden } from "../primitives/a11y/VisuallyHidden";
 import { Icon } from "../primitives/Icon";
 import { Surface } from "../primitives/paint/Surface";
 import { Text } from "../primitives/Text";
-import { MOTION, VALUE_ATTRIBUTE, type NoticeTone, type Status } from "../tokens";
+import { MOTION, VALUE_ATTRIBUTE, type NoticeTone } from "../tokens";
 import { presence } from "../styles/motion.css";
 import { toastBody, toastCard, toastEnd, toastIcon, toastPlacement, toastRegion } from "./Toast.css";
 
@@ -43,34 +43,6 @@ export type ToastProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "sty
   "data-testid"?: string;
 };
 
-const GLYPHS = {
-  info: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v5M12 8h.01" />
-    </>
-  ),
-  success: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m8.5 12.5 2.5 2.5 4.5-5" />
-    </>
-  ),
-  warning: (
-    <>
-      <path d="M12 4 3 20h18z" />
-      <path d="M12 10v4M12 17h.01" />
-    </>
-  ),
-  error: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v5M12 16h.01" />
-    </>
-  ),
-} as const satisfies Record<Status, ReactNode>;
-
-const CLOSE_PATH = "M6 6l12 12M18 6 6 18";
 const TONE_MESSAGE = { info: "noticeInfo", success: "noticeSuccess", warning: "noticeWarning", error: "noticeError" } as const;
 const DEFAULT_DURATION = 5000;
 const DEFAULT_MAX = 3;
@@ -195,7 +167,7 @@ function ToastItem({ entry, dismissLabel, onDismiss, onRemove }: ItemProps) {
     >
       {tone === "neutral" ? null : (
         <span className={toastIcon} aria-hidden="true">
-          <Icon size="body" ink={tone}>{GLYPHS[tone]}</Icon>
+          <Icon size="body" ink={tone} glyph={tone} />
         </span>
       )}
       <div className={toastBody}>
@@ -217,7 +189,7 @@ function ToastItem({ entry, dismissLabel, onDismiss, onRemove }: ItemProps) {
           </Button>
         ) : null}
         <IconButton size="xs" variant="ghost" shape="rounded" aria-label={dismissLabel} onClick={dismiss}>
-          <Icon><path d={CLOSE_PATH} /></Icon>
+          <Icon glyph="close" />
         </IconButton>
       </div>
     </Surface>

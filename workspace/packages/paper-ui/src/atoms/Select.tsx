@@ -302,7 +302,7 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
         {...stateAttributes({ focused: item.index === active, selected: isChosen, disabled: item.disabled })}
         className={joinClass(optionRow, styles.selectOption, selectOptionPaint, item.row.className)}
       >
-        {isChosen ? <Icon className={joinClass(styles.selectCheck, selectCheckPaint)}><path d="M20 6 9 17l-5-5" /></Icon> : <span aria-hidden className={styles.selectCheck} />}
+        {isChosen ? <Icon className={joinClass(styles.selectCheck, selectCheckPaint)} glyph="check" /> : <span aria-hidden className={styles.selectCheck} />}
         <span className={styles.selectOptionLabel}>{item.label}</span>
       </div>
     );
@@ -340,7 +340,7 @@ function SelectBody({ isOpen, setOpen, forwardedRef, children, status, size = "m
               : <span key={item.index} aria-hidden data-label={item.label} className={joinClass(styles.selectLabel, styles.selectSizer)} />))}
           </span>
         </button>
-        <Icon className={joinClass(styles.selectArrow, selectArrowPaint)}><path d="m6 9 6 6 6-6" /></Icon>
+        <Icon className={joinClass(styles.selectArrow, selectArrowPaint)} glyph="chevron-down" />
         <select
           ref={setNativeRef}
           aria-hidden

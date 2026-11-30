@@ -200,6 +200,7 @@ A closed set of values that a prop accepts is called an **axis**. Each axis is p
 | `DIMENSIONS` · `Dimension` | `tokens/shape.ts` | Named values of `width` · `height` of Box, `tokens.shape.dimension` |
 | `MEASURES` · `Measure` | `tokens/shape.ts` | The `measure.<measure>` width of Box, `tokens.shape.measure.<measure>` |
 | `ICON_SIZES` · `IconSize` | `tokens/shape.ts` | `size` of Icon, `iconSize` of IconButton — a subset of `TEXT_VARIANTS` |
+| `GLYPHS` · `Glyph` | `tokens/glyphs.ts` | `glyph` of Icon — the names of the glyph table `GLYPH_PATHS` |
 | `CONTROL_SHAPES` · `ControlShape` | `tokens/shape.ts` | `shape` of Button · IconButton · Badge · Field · Select · Textarea · SegmentControl · Calendar (Textarea excludes `pill`) |
 | `SURFACE_RADII` · `SurfaceRadius` | `tokens/shape.ts` | `radius` of Surface — the steps of `radius.surface` and `full` |
 | `LINE_SIDES` · `LineSide` | `tokens/line-recipes.ts` | The side `border` of Surface · Panel takes, and `side` of `lineRule()` — top · bottom · start · end |

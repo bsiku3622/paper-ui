@@ -700,6 +700,7 @@
         },
         "Icon": {
           "props": [
+            "glyph",
             "ink",
             "size"
           ],
@@ -1362,6 +1363,8 @@
         "EMPTY_STATE_SIZES",
         "FILLABLE_VARIANTS",
         "FONT_STYLESHEETS",
+        "GLYPHS",
+        "GLYPH_PATHS",
         "HEADER_LEVELS",
         "ICON_SIZES",
         "INKS",
@@ -1438,6 +1441,7 @@
         "Emphasis",
         "EmptyStateSize",
         "FillableVariant",
+        "Glyph",
         "HeaderLevel",
         "IconSize",
         "Ink",

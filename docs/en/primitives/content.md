@@ -40,7 +40,13 @@ Line breaking is decided by the typeface. sans (the default) breaks Korean only 
 
 ## Icon
 
-The system does not own an icon set. The app passes paths of a 24-unit viewBox as children (Lucide and others), and Paper UI decides size and stroke width. Size names are a subset of the Text role names and are tied together by type (`IconSize` is part of `TextVariant`). Next to `label` text use `size="label"` (14), and next to body text `body` (18). The stroke width is Shape's `stroke.icon` (1.75).
+An Icon is drawn in strokes on a 24-unit viewBox. Its shape is picked from the glyph table with `glyph`, or passed as paths in children, and Paper UI decides size and stroke width. Size names are a subset of the Text role names and are tied together by type (`IconSize` is part of `TextVariant`). Next to `label` text use `size="label"` (14), and next to body text `body` (18). The stroke width is Shape's `stroke.icon` (1.75).
+
+`glyph` draws one shape of the glyph table `GLYPH_PATHS` (`/tokens`). The names it takes are `GLYPHS`, and size, ink and name work as they do with children. Given both `glyph` and children, an Icon draws only the glyph and reports a developer error. A shape that is not in the table, such as a picture only one app has, is drawn with children as before.
+
+A glyph is one path. A glyph has no fill and no stroke width of its own, so the Icon always decides the stroke, and every point stays within 2 to 22 of the 24 grid. Names are lowercase kebab-case, such as `chevron-down` and `external-link`.
+
+Every icon a part of the package draws comes from this table. Outside it there is no path data and no SVG shape element. The table holds the glyphs the parts use and the glyphs that several apps drew separately in the same shape. The whole table is on the Icon entry of the Playground.
 
 Without `size`, an Icon inside a control uses that control's `control.icon` (Shape), and elsewhere it uses body. The size a control decides comes down as a CSS variable that the inner Icon reads, and an explicit `size` always wins over it.
 
@@ -48,8 +54,11 @@ Without `ink`, it follows the parent's text colour (currentColor).
 
 With `aria-label` or `aria-labelledby` it becomes a named image with `role="img"`, and with neither it is decoration and hidden from assistive technology.
 
+Below are Icons drawn from a glyph and from children.
+
 ```tsx
-<Icon><path d="M12 5v14M5 12h14" /></Icon>
-<Icon size="label" ink="secondary"><circle cx="12" cy="12" r="8" /></Icon>
-<Icon aria-label="Warning" ink="warning"><path d="M12 8v5M12 16h.01" /></Icon>
+<Icon glyph="plus" />
+<Icon glyph="info" size="label" ink="secondary" />
+<Icon aria-label="Warning" glyph="warning" ink="warning" />
+<Icon><path d="M4 4h16v16H4z" /></Icon>
 ```

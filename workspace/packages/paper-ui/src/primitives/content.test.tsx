@@ -1,9 +1,9 @@
 import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { plainWeightClass, textMonoClass, textNumericClass, textRoleClass, textStrongClass, textTruncateClass } from "../styles/typography.css";
-import { ICON_SIZES, INKS, TEXT_INK, TEXT_VARIANTS, type IconSize, type TextVariant } from "../tokens";
+import { GLYPH_PATHS, GLYPHS, ICON_SIZES, INKS, TEXT_INK, TEXT_VARIANTS, type IconSize, type TextVariant } from "../tokens";
 import { resolveInk } from "../resolvers";
 import { inkClass } from "../styles/color.css";
 import { Icon } from "./Icon";
@@ -125,6 +125,31 @@ describe("Icon", () => {
     expect(text.classList.contains(textMonoClass.body)).toBe(false);
     const icon = screen.getByTestId("icon");
     expect(icon.getAttribute("viewBox")).toBe("0 0 24 24");
+  });
+
+  it("[primitives.icon.glyph] draws the table's path for a glyph, on the same artboard and with the same size and name as children", () => {
+    for (const glyph of GLYPHS) {
+      const view = render(<Icon data-testid="icon" glyph={glyph} size="label" />);
+      const icon = screen.getByTestId("icon");
+      expect(icon.children.length, glyph).toBe(1);
+      expect(icon.querySelector("path")?.getAttribute("d"), glyph).toBe(GLYPH_PATHS[glyph]);
+      expect(icon.getAttribute("viewBox"), glyph).toBe("0 0 24 24");
+      expect(icon.classList.contains(iconSize.label), glyph).toBe(true);
+      expect(icon.getAttribute("aria-hidden"), glyph).toBe("true");
+      view.unmount();
+    }
+    render(<Icon glyph="warning" aria-label="Warning" />);
+    expect(screen.getByRole("img", { name: "Warning" }).querySelector("path")?.getAttribute("d")).toBe(GLYPH_PATHS.warning);
+  });
+
+  it("[primitives.icon.glyph] draws only the glyph when children come with it, and says so as a developer error", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<Icon data-testid="both" glyph="check"><circle cx="12" cy="12" r="4" /></Icon>);
+    const icon = screen.getByTestId("both");
+    expect(icon.querySelector("circle")).toBeNull();
+    expect(icon.querySelector("path")?.getAttribute("d")).toBe(GLYPH_PATHS.check);
+    expect(error).toHaveBeenCalledWith(expect.stringMatching(/^\[paper-ui\] An Icon draws its glyph or its children, not both/));
+    error.mockRestore();
   });
 
   it("[primitives.icon.artboard] takes the path it is given and names its sizes after Text roles, a class per size", () => {

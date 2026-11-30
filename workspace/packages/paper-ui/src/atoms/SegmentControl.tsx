@@ -86,7 +86,7 @@ const SegmentControlItem = forwardRef<HTMLButtonElement, SegmentControlItemProps
   const outlined = useContext(VariantContext) === "outline";
   return (
     <Pressable as={SelectableGroup.Item} ref={ref} role="radio" className={joinClass(segmentItem, segmentPaint.item, outlined && joinClass(segmentOutlineItem, segmentPaint.outlineItem), className)} {...rest}>
-      {outlined ? <Icon className={segmentCheck}><path d="M20 6 9 17l-5-5" /></Icon> : null}
+      {outlined ? <Icon className={segmentCheck} glyph="check" /> : null}
       {children}
     </Pressable>
   );

@@ -76,9 +76,7 @@ function CalendarCell({ calendar, iso, marked, range, size, shape }: CellProps) 
 }
 
 const Chevron = ({ direction }: { direction: "previous" | "next" }) => (
-  <Icon className={styles.calendarChevron}>
-    <path d={direction === "previous" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
-  </Icon>
+  <Icon className={styles.calendarChevron} glyph={direction === "previous" ? "chevron-left" : "chevron-right"} />
 );
 
 export type CalendarViewProps = {

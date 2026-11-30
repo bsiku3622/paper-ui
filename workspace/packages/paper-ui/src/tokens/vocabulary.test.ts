@@ -8,6 +8,7 @@ import { tableDensity } from "../components/Table.css";
 import { emptyStateIcon } from "../molecules/EmptyState.css";
 import { accentProfile } from "./color-recipes";
 import { COLOR_SELECTION, COLOR_VALUES, COLOR_VALUES_DARK, STATUS_PALETTE } from "./colors";
+import { GLYPH_PATHS } from "./glyphs";
 import { LAYOUT_SOURCE } from "./layout";
 import { MOTION } from "./motion-recipes";
 import * as publicEntry from "./public";
@@ -23,7 +24,7 @@ describe("vocabulary", () => {
   it("[foundations.vocabulary.one-pair-per-axis] exports every constant once and nothing else", () => {
     expect(constants.map(([name]) => name).sort()).toEqual([
       "ACCENTS", "ACCENT_TONES", "ALIGNS", "BORDER_LEVELS", "BREAKPOINTS", "CHOICE_STATUSES", "COLOR_MODES", "CONTAINERS", "CONTROL_ANATOMIES", "CONTROL_FONT_SIZES", "CONTROL_PRESETS", "CONTROL_SHAPES",
-      "CONTROL_SIZES", "DENSITIES", "DEPTHS", "DESCRIPTION_LAYOUTS", "DIALOG_SIZES", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "EMPTY_STATE_SIZES", "FILLABLE_VARIANTS", "HEADER_LEVELS", "ICON_SIZES", "INKS", "INK_LEVELS", "INPUT_VARIANTS", "JUSTIFIES", "JUSTIFY_ITEMS", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS", "LINK_UNDERLINES", "MEASURES", "MOTION_ROLES", "NOTICE_TONES", "ORIENTATIONS",
+      "CONTROL_SIZES", "DENSITIES", "DEPTHS", "DESCRIPTION_LAYOUTS", "DIALOG_SIZES", "DIMENSIONS", "DIVIDER_LEVELS", "ELEVATIONS", "EMPHASES", "EMPTY_STATE_SIZES", "FILLABLE_VARIANTS", "GLYPHS", "HEADER_LEVELS", "ICON_SIZES", "INKS", "INK_LEVELS", "INPUT_VARIANTS", "JUSTIFIES", "JUSTIFY_ITEMS", "LINE_SIDES", "LINE_STYLES", "LINE_WEIGHTS", "LINK_UNDERLINES", "MEASURES", "MOTION_ROLES", "NOTICE_TONES", "ORIENTATIONS",
       "PREVIEW_STATES", "PROGRESS_VARIANTS", "SEGMENT_VARIANTS", "SELECTABLE_VARIANTS", "SPACES", "STATE_NAMES", "STATUSES", "STAT_SIZES", "SURFACE_FILLS", "SURFACE_RADII", "SURFACE_THEMES", "TEXT_FAMILIES", "TEXT_VARIANTS", "THEME_PREFERENCES", "VARIANTS", "WEEKDAYS",
     ]);
   });
@@ -109,6 +110,7 @@ describe("vocabulary", () => {
     expect(vocabulary.DIMENSIONS).toEqual(keysOf(SHAPE_SOURCE.dimension.height));
     expect(vocabulary.MEASURES).toEqual(keysOf(SHAPE_SOURCE.measure));
     expect(vocabulary.ICON_SIZES).toEqual(keysOf(SHAPE_SOURCE.icon));
+    expect(vocabulary.GLYPHS).toEqual(keysOf(GLYPH_PATHS));
     expect(vocabulary.SURFACE_RADII).toEqual([...keysOf(SHAPE_SOURCE.radius.surface), "full"]);
     expect(vocabulary.CONTROL_SIZES).toEqual(keysOf(SHAPE_SOURCE.control.height));
     for (const size of vocabulary.ICON_SIZES) expect(vocabulary.TEXT_VARIANTS, size).toContain(size);
@@ -164,6 +166,7 @@ describe("vocabulary", () => {
     expectTypeOf<vocabulary.Dimension>().toEqualTypeOf<(typeof vocabulary.DIMENSIONS)[number]>();
     expectTypeOf<vocabulary.Measure>().toEqualTypeOf<(typeof vocabulary.MEASURES)[number]>();
     expectTypeOf<vocabulary.IconSize>().toEqualTypeOf<(typeof vocabulary.ICON_SIZES)[number]>();
+    expectTypeOf<vocabulary.Glyph>().toEqualTypeOf<(typeof vocabulary.GLYPHS)[number]>();
     expectTypeOf<vocabulary.ControlShape>().toEqualTypeOf<(typeof vocabulary.CONTROL_SHAPES)[number]>();
     expectTypeOf<vocabulary.SurfaceRadius>().toEqualTypeOf<(typeof vocabulary.SURFACE_RADII)[number]>();
     expectTypeOf<vocabulary.Elevation>().toEqualTypeOf<(typeof vocabulary.ELEVATIONS)[number]>();

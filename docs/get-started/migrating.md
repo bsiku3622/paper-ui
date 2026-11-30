@@ -47,8 +47,9 @@
 | `Avatar` · `AvatarProps` · `AvatarGroupProps` | Molecule | 사람이나 대상의 표식입니다. `Avatar.Group`이 넘치는 수를 칩 하나로 줄입니다 | [Avatar](../molecules/avatar.md) |
 | `ConfirmDialog` · `ConfirmDialogProps` | Molecule | `Dialog` 위의 예·아니오 확인입니다. 기다리는 동안의 잠금과 실패한 한 줄을 갖춥니다 | [ConfirmDialog](../molecules/confirm-dialog.md) |
 | `WEEKDAYS` · `Weekday` | Foundations | 한 주가 시작하는 요일(`sun` · `mon` · … · `sat`) 어휘입니다. 날짜 부품의 `firstDayOfWeek`가 받습니다 | [DatePicker](../components/date-picker.md) |
+| `GLYPHS` · `Glyph` · `GLYPH_PATHS` | Foundations | 글리프 표입니다. `GLYPH_PATHS`가 이름마다 24 격자의 path 하나를 갖고, `Icon`의 `glyph`가 그 이름을 받습니다 | [Icon](../primitives/content.md#icon) |
 
-이미 있던 이름에 새로 생긴 자리도 하나 있습니다. `Droppable`의 `getDropOperation`이 받는 `DragTypes`에 `hasFiles`가 더해졌습니다. 드래그가 파일을 싣고 있는지를 알려 주며, 파일의 종류를 드래그 도중에 알려 주지 않는 엔진에서도 같은 답을 줍니다([Drag](../primitives/drag.md)).
+이미 있던 이름에 새로 생긴 자리도 둘 있습니다. `Icon`은 `glyph`를 받아 글리프 표의 모양을 그립니다([Icon](../primitives/content.md#icon)). `Droppable`의 `getDropOperation`이 받는 `DragTypes`에 `hasFiles`가 더해졌습니다. 드래그가 파일을 싣고 있는지를 알려 주며, 파일의 종류를 드래그 도중에 알려 주지 않는 엔진에서도 같은 답을 줍니다([Drag](../primitives/drag.md)).
 
 Molecules는 Atom과 Component 사이에 새로 생긴 실험 단계의 층입니다. 독립된 앱들이 같은 모양으로 손수 짜 온 작은 조합을 모은 것이고, 자기 값을 갖지 않습니다([Molecules](../molecules/README.md)).
 
@@ -57,6 +58,7 @@ Molecules는 Atom과 Component 사이에 새로 생긴 실험 단계의 층입�
 - 선택된 `hairline` · `ghost` · `muted` 컨트롤(`selected`, `data-selected`, `aria-current`)은 이제 `framed`와 같은 모습입니다. 그 accent의 `soft` 면을 `border.base` 선 한 줄이 두른 모습으로, 이전에는 `soft` 면만 깔려 포인터가 올라간 모습과 구별되지 않았습니다. 선이 없던 컨트롤은 선택되는 동안 선의 자리를 얻고 크기는 그대로입니다([Color](../foundations/color.md#accent--variant)).
 - `Sidebar.Item`은 현재 항목이든 아니든 늘 `ghost`이고, 현재 항목은 `aria-current`가 그립니다.
 - 새 variant `framed`가 `VARIANTS`에서 `soft` 뒤에 섭니다. 그 뒤에 있던 항목의 자리는 한 칸씩 밀립니다.
+- 부품의 아이콘은 이제 글리프 표에서 옵니다. 그래서 24 격자에서 몇 모양이 1단위 안팎 움직였습니다. 체크가 다시 그려졌고, 꺾쇠는 0.5단위 옮겨졌고, 상태 아이콘의 원은 반지름 9에서 8.5가 되었습니다. `Table`의 정렬 화살표는 표의 `arrow-up` · `arrow-down`입니다.
 - 다크의 첫 면은 면 하나로 섭니다. 다크의 `resting` 깊이(`shadow` prop)는 이제 아무것도 그리지 않습니다. 이전에는 흰색 10% 1px 고리를 그렸습니다. 라이트는 달라지지 않았습니다([Layout의 elevation](../foundations/layout.md#elevation--위치와-쌓임과-그림자는-한-단위다)).
 
 그 밖에 앱이 알아챌 수 있는 동작이 바뀐 곳은 아래와 같습니다. 전문은 패키지의 `CHANGELOG.md`에 있습니다.

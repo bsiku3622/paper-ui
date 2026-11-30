@@ -66,7 +66,7 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(function Panel(props, r
               {actions}
               {foldable ? (
                 <IconButton size="xs" shape="rounded" variant="ghost" aria-labelledby={titleId} aria-expanded={expanded} aria-controls={bodyId} onClick={() => setExpanded(!expanded)}>
-                  <Icon className={panelChevron}><path d="m6 9 6 6 6-6" /></Icon>
+                  <Icon className={panelChevron} glyph="chevron-down" />
                 </IconButton>
               ) : null}
             </Inline>

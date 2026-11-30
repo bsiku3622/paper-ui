@@ -52,7 +52,16 @@ Content Primitive는 화면에 읽히는 것 — 글자와 아이콘 — 을 그
 ## Icon
 
 [contract:primitives.icon.artboard]: #
-아이콘 세트는 시스템이 소유하지 않습니다. 24 단위 viewBox의 path를 앱이 children으로 넣고(Lucide 등), 크기와 선 굵기는 Paper UI가 정합니다. 크기 이름은 Text 역할 이름의 부분집합이고 타입으로 묶여 있습니다(`IconSize`는 `TextVariant`의 일부). `label` 글자 옆이면 `size="label"`(14), 본문 옆이면 `body`(18). 선 굵기는 Shape의 `stroke.icon`(1.75)입니다.
+Icon은 24 단위 viewBox 위에 선으로 그리는 아이콘입니다. 모양은 `glyph`로 글리프 표에서 고르거나 path를 children으로 넣고, 크기와 선 굵기는 Paper UI가 정합니다. 크기 이름은 Text 역할 이름의 부분집합이고 타입으로 묶여 있습니다(`IconSize`는 `TextVariant`의 일부). `label` 글자 옆이면 `size="label"`(14), 본문 옆이면 `body`(18). 선 굵기는 Shape의 `stroke.icon`(1.75)입니다.
+
+[contract:primitives.icon.glyph]: #
+`glyph`는 글리프 표 `GLYPH_PATHS`(`/tokens`)의 모양 하나를 그립니다. 고를 수 있는 이름은 `GLYPHS`이고, 크기 · 잉크 · 이름은 children으로 그릴 때와 같습니다. `glyph`와 children을 함께 주면 Icon은 글리프만 그리고 개발 오류를 냅니다. 표에 없는 모양, 예를 들어 한 앱에만 있는 그림은 지금처럼 children으로 그립니다.
+
+[contract:primitives.icon.glyph-grid]: #
+글리프 하나는 path 하나입니다. 글리프는 채우기와 선 굵기를 스스로 갖지 않으므로 선은 언제나 Icon이 정하고, 모든 점은 24 격자의 2~22 안에 섭니다. 이름은 `chevron-down`, `external-link`처럼 소문자 kebab-case입니다.
+
+[contract:primitives.icon.glyph-table]: #
+패키지 부품이 그리는 아이콘은 모두 이 표에서 옵니다. 표 밖에는 path 데이터도 SVG 도형 요소도 없습니다. 표에 오르는 글리프는 부품이 쓰는 것과, 여러 앱이 같은 모양을 따로 그리던 것입니다. 표 전체는 Playground의 Icon 항목에서 볼 수 있습니다.
 
 [contract:primitives.icon.size-precedence]: #
 `size`를 주지 않으면 컨트롤 안에서는 그 컨트롤의 `control.icon`(Shape)을, 그 밖에서는 body를 씁니다. 컨트롤이 정한 크기는 CSS 변수로 내려와 안쪽 Icon이 읽고, 명시한 `size`가 언제나 그것을 이깁니다.
@@ -63,8 +72,11 @@ Content Primitive는 화면에 읽히는 것 — 글자와 아이콘 — 을 그
 [contract:primitives.icon.label]: #
 `aria-label`이나 `aria-labelledby`가 있으면 `role="img"`인 이름 있는 이미지가 되고, 둘 다 없으면 장식으로 보조 기술에서 숨겨집니다.
 
+아래는 글리프로 그린 Icon과 children으로 그린 Icon입니다.
+
 ```tsx
-<Icon><path d="M12 5v14M5 12h14" /></Icon>
-<Icon size="label" ink="secondary"><circle cx="12" cy="12" r="8" /></Icon>
-<Icon aria-label="경고" ink="warning"><path d="M12 8v5M12 16h.01" /></Icon>
+<Icon glyph="plus" />
+<Icon glyph="info" size="label" ink="secondary" />
+<Icon aria-label="경고" glyph="warning" ink="warning" />
+<Icon><path d="M4 4h16v16H4z" /></Icon>
 ```
