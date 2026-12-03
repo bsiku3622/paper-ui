@@ -258,7 +258,7 @@ Principles are guarded by eslint, not by a reviewer's memory. The name after eac
 
 Not only values come from the source. The vocabulary constants and types and the keys of class maps are also made by walking the same source tree, so adding a step to the source grows the constants, types and classes together, and a name outside the vocabulary is caught by the type.
 
-These checks are not run by anyone remembering to. The package build makes a bundle only after lint and typecheck pass, and the pre-publish step (`prepublishOnly`) and CI run lint · typecheck · unit tests · build · smoke:dist · e2e in the same order with `pnpm verify`.
+These checks are not run by anyone remembering to. The package build makes a bundle only after lint and typecheck pass, and before publishing (`prepublishOnly`) `pnpm verify` runs lint · typecheck · unit tests · build · smoke:dist · e2e in that order. CI runs them in the same order, and once the earlier checks pass it splits e2e into four jobs by browser (two for Chromium, one each for Firefox and WebKit) that run at the same time.
 
 Accessibility is guarded the same way. `eslint-plugin-jsx-a11y` is configured to read elements that were changed by `as`, so cases like `<Box as="button">` are checked too. The only thing that check reads as an element is the `as` of `Box`; components that choose their own element, such as `Surface` or `Link`, are not read as elements.
 

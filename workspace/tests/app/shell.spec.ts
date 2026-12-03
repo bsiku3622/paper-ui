@@ -6,10 +6,12 @@ import { tokens } from "../../packages/paper-ui/src/tokens";
 import { pageErrors } from "../support/console";
 import { crawlRoutes, settled } from "../support/crawl";
 import { px, roleDp } from "../support/geometry";
+import { app } from "../support/harness";
 import { tab } from "../support/keyboard";
 
 const WIDTHS = [1440, 390] as const;
 const SUFFIX = " — paper-ui";
+const PARTS = 8;
 
 const main = (page: Page) => page.getByRole("main");
 const header = (page: Page) => page.getByRole("banner");
@@ -23,34 +25,53 @@ const contentWidth = (locator: Locator) =>
     return element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   });
 
-test("every route a visitor can reach has one main and one banner, a title with the site's name, no error and no horizontal overflow, at 1440 and 390", async ({ page }) => {
-  test.setTimeout(480_000);
-  const errors = pageErrors(page);
-  const routes = await crawlRoutes(page);
-  expect(routes.length).toBeGreaterThan(60);
-  for (const part of ["/", "/demo", "/playground", "/docs", "/playground/foundations/color", "/playground/button", "/docs/get-started/philosophy"]) expect(routes, part).toContain(part);
-  const problems: string[] = [];
-  for (const width of WIDTHS) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const route of routes) {
-      const before = errors.length;
-      await page.goto(route);
-      await settled(page);
-      const at = `${route} @${width}`;
-      const found = {
-        mains: await main(page).count(),
-        banners: await header(page).count(),
-        title: await page.title(),
-        overflow: await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
-      };
-      if (found.mains !== 1) problems.push(`${at}: ${found.mains} main landmarks`);
-      if (found.banners !== 1) problems.push(`${at}: ${found.banners} banners`);
-      if (route === "/" ? found.title !== "paper-ui" : !found.title.endsWith(SUFFIX) || found.title === SUFFIX.trim()) problems.push(`${at}: title "${found.title}"`);
-      if (found.overflow > 0) problems.push(`${at}: overflows by ${found.overflow}px`);
-      if (errors.length > before) problems.push(`${at}: ${errors.slice(before).join(" | ")}`);
-    }
+// Parallel tests rerun beforeAll for each test, so the crawl is a worker fixture: once per worker, shared by every part.
+const crawled = test.extend<object, { routes: string[] }>({
+  routes: [
+    async ({ browser }, use) => {
+      const page = await browser.newPage({ baseURL: app(), colorScheme: "light", locale: "ko-KR" });
+      const routes = await crawlRoutes(page);
+      await page.close();
+      await use(routes);
+    },
+    { scope: "worker", timeout: 600_000 },
+  ],
+});
+
+crawled.describe("every route a visitor can reach", () => {
+  crawled("includes the home page and every section", ({ routes }) => {
+    expect(routes.length).toBeGreaterThan(60);
+    for (const section of ["/", "/demo", "/playground", "/docs", "/playground/foundations/color", "/playground/button", "/docs/get-started/philosophy"]) expect(routes, section).toContain(section);
+  });
+
+  for (let part = 0; part < PARTS; part++) {
+    crawled(`has one main and one banner, a title with the site's name, no error and no horizontal overflow, at 1440 and 390 (part ${part + 1} of ${PARTS})`, async ({ page, routes }) => {
+      crawled.setTimeout(240_000);
+      const errors = pageErrors(page);
+      const problems: string[] = [];
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const route of routes.filter((_, index) => index % PARTS === part)) {
+          const before = errors.length;
+          await page.goto(route);
+          await settled(page);
+          const at = `${route} @${width}`;
+          const found = {
+            mains: await main(page).count(),
+            banners: await header(page).count(),
+            title: await page.title(),
+            overflow: await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+          };
+          if (found.mains !== 1) problems.push(`${at}: ${found.mains} main landmarks`);
+          if (found.banners !== 1) problems.push(`${at}: ${found.banners} banners`);
+          if (route === "/" ? found.title !== "paper-ui" : !found.title.endsWith(SUFFIX) || found.title === SUFFIX.trim()) problems.push(`${at}: title "${found.title}"`);
+          if (found.overflow > 0) problems.push(`${at}: overflows by ${found.overflow}px`);
+          if (errors.length > before) problems.push(`${at}: ${errors.slice(before).join(" | ")}`);
+        }
+      }
+      expect(problems).toEqual([]);
+    });
   }
-  expect(problems).toEqual([]);
 });
 
 test("a page's title is its name, and it follows a client-side navigation", async ({ page }) => {

@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
@@ -30,5 +30,37 @@ jobs:
           cache: pnpm
           cache-dependency-path: workspace/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium firefox webkit
-      - run: pnpm verify
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm check
+      - run: pnpm build
+      - run: pnpm smoke:dist
+
+  e2e:
+    name: e2e (${{ matrix.name }})
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: chromium 1/2, engine: chromium, projects: "chromium*", shard: 1/2 }
+          - { name: chromium 2/2, engine: chromium, projects: "chromium*", shard: 2/2 }
+          - { name: firefox, engine: firefox, projects: "firefox", shard: 1/1 }
+          - { name: webkit, engine: webkit, projects: "webkit", shard: 1/1 }
+    defaults:
+      run:
+        working-directory: workspace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: workspace/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: workspace/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps ${{ matrix.engine }}
+      - run: pnpm test:e2e --project="${{ matrix.projects }}" --shard=${{ matrix.shard }}

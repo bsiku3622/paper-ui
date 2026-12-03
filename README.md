@@ -67,7 +67,7 @@ pnpm install
 pnpm dev          # site, playground, docs and the demo screen
 pnpm dev:demos    # the eight demo apps on port 5310; the site's dev server shows them under /demos/
 pnpm check        # lint, typecheck, unit tests and the contract check: the fast loop while working
-pnpm verify       # check, then the package and app builds, the tarball smoke, then e2e: what CI and prepublish run
+pnpm verify       # check, then the package and app builds, the tarball smoke, then e2e: what prepublish runs (CI splits e2e by browser)
 pnpm typecheck
 pnpm lint
 pnpm test         # unit tests and the contract check (every docs contract has its test)

@@ -306,7 +306,7 @@ export const panel = style([elevation.overlay, {
 값만 원본에서 나오는 것이 아닙니다. 어휘 상수와 타입, class 지도의 키도 같은 원본 tree를 돌아 만들어지므로, 원본에 단계를 더하면 상수 · 타입 · class가 함께 늘고 어휘 밖의 이름은 타입에서 걸립니다.
 
 [contract:guardrails.verify.order]: #
-이 검사는 사람이 기억해서 돌리지 않습니다. 패키지 build는 lint와 typecheck를 통과해야 번들을 만들고, 배포 전(`prepublishOnly`)과 CI는 `pnpm verify`로 lint · typecheck · 단위 테스트 · build · smoke:dist · e2e를 같은 순서로 돌립니다.
+이 검사는 사람이 기억해서 돌리지 않습니다. 패키지 build는 lint와 typecheck를 통과해야 번들을 만들고, 배포 전(`prepublishOnly`)에는 `pnpm verify`가 lint · typecheck · 단위 테스트 · build · smoke:dist · e2e를 이 순서로 돌립니다. CI도 같은 순서로 돌리되, 앞의 검사가 통과하면 e2e를 브라우저별 job 넷(Chromium 둘 · Firefox · WebKit)으로 나눠 동시에 돌립니다.
 
 [contract:guardrails.a11y.polymorphic]: #
 접근성도 같은 방식으로 지킵니다. `eslint-plugin-jsx-a11y`가 `as`로 바뀐 요소까지 읽도록 설정되어 있어, `<Box as="button">` 같은 경우도 검사합니다. 이 검사가 요소로 읽는 것은 `Box`의 `as`뿐이라, `Surface`나 `Link`처럼 자기 요소를 고르는 컴포넌트는 요소로 읽지 않습니다.

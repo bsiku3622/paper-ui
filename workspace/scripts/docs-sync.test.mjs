@@ -30,7 +30,7 @@ test("[install.fonts.snippet-matches-app] the app and install.md load exactly th
   assert.deepEqual(stylesheets(read("../packages/paper-ui/README.md").match(/```html\n([\s\S]*?)```/)?.[1] ?? ""), expected);
 });
 
-test("[guardrails.verify.order] runs lint, typecheck, unit tests, build, the tarball smoke and e2e in the order the docs name, in CI and before publishing, and a package build lints and type-checks first", () => {
+test("[guardrails.verify.order] runs lint, typecheck, unit tests, build, the tarball smoke and e2e in the order the docs name, before publishing and in CI, where every e2e project runs once on the browser its job installs, and a package build lints and type-checks first", () => {
   const { scripts } = JSON.parse(read("../package.json"));
   assert.equal(scripts.verify, "pnpm check && pnpm build && pnpm smoke:dist && pnpm test:e2e");
   assert.equal(scripts.check, "pnpm lint && pnpm typecheck && pnpm test");
@@ -41,7 +41,21 @@ test("[guardrails.verify.order] runs lint, typecheck, unit tests, build, the tar
   assert.match(paper.prepublishOnly, /pnpm -w run verify/);
   const build = paper.build;
   for (const [earlier, later] of [["eslint", "vite build"], ["tsc --noEmit", "vite build"]]) assert.ok(build.indexOf(earlier) >= 0 && build.indexOf(earlier) < build.indexOf(later), `${earlier} before ${later}`);
-  assert.match(read("../../.github/workflows/ci.yml"), /run: pnpm verify/);
+  const [checkJob, e2eJob = ""] = read("../../.github/workflows/ci.yml").split(/^ {2}e2e:$/m);
+  const steps = ["run: pnpm check", "run: pnpm build", "run: pnpm smoke:dist"].map((step) => checkJob.indexOf(step));
+  assert.ok(steps.every((at, index) => at > 0 && (index === 0 || at > steps[index - 1])), "the check job runs check, build and smoke:dist in that order");
+  assert.match(e2eJob, /^ {4}needs: check$/m);
+  assert.match(e2eJob, /run: pnpm exec playwright install --with-deps \$\{\{ matrix\.engine \}\}$/m);
+  assert.match(e2eJob, /run: pnpm test:e2e --project="\$\{\{ matrix\.projects \}\}" --shard=\$\{\{ matrix\.shard \}\}$/m);
+  const jobs = [...e2eJob.matchAll(/engine: (\w+), projects: "([^"]+)", shard: (\d+)\/(\d+) \}/g)].map(([, engine, projects, index, total]) => ({ engine, projects, index: Number(index), total: Number(total) }));
+  const projects = [...(read("../playwright.config.ts").split(/^ {2}projects: \[$/m)[1] ?? "").split(/^ {2}\],$/m)[0].matchAll(/name: "([^"]+)"/g)].map(([, name]) => name);
+  assert.ok(projects.length > 0, "playwright.config.ts names its projects");
+  for (const project of projects) {
+    const runs = jobs.filter((job) => new RegExp(`^${job.projects.replaceAll("*", ".*")}$`).test(project));
+    assert.ok(runs.length > 0, `a CI e2e job runs the ${project} project`);
+    assert.deepEqual(runs.map((run) => run.index), Array.from({ length: runs[0].total }, (_, index) => index + 1), `CI runs every shard of ${project} once`);
+    assert.ok(runs.every((run) => project.startsWith(run.engine) && run.total === runs[0].total), `${project} runs where its browser is installed`);
+  }
 });
 
 test("Vercel installs the pnpm version package.json pins in packageManager", () => {
