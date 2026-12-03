@@ -1,7 +1,7 @@
 {
   "checkpoint": {
     "ref": "checkpoint/2026-11-24",
-    "commit": "04130153"
+    "commit": "1bd901d7"
   },
   "routes": {
     "/docs": {
@@ -1325,123 +1325,123 @@
   ],
   "commits": [
     {
-      "hash": "63634942",
-      "subject": "chore: refresh the change data"
+      "hash": "6919cd43",
+      "subject": "ci: run e2e per browser and split the route crawl"
     },
     {
-      "hash": "50b5d232",
+      "hash": "bec3402c",
       "subject": "release: 0.2.0"
     },
     {
-      "hash": "f551c837",
+      "hash": "1c9163f9",
       "subject": "refactor: use the glyph table across the site"
     },
     {
-      "hash": "b88bfc5a",
+      "hash": "f5222513",
       "subject": "feat: draw icons from one glyph table"
     },
     {
-      "hash": "c90d8bc8",
+      "hash": "b029cac2",
       "subject": "refactor: remove the sharp control shape"
     },
     {
-      "hash": "45a115b9",
+      "hash": "8c45896f",
       "subject": "fix: settle the decision merges"
     },
     {
-      "hash": "590a63ea",
+      "hash": "8570d964",
       "subject": "feat: apply the decisions to forms and tooling"
     },
     {
-      "hash": "6d244f52",
+      "hash": "b87bb9b7",
       "subject": "feat: add Tooltip"
     },
     {
-      "hash": "47d2d7f0",
+      "hash": "5308b0f3",
       "subject": "feat: add Menu"
     },
     {
-      "hash": "a8ae581d",
+      "hash": "218c3794",
       "subject": "feat: apply the decisions to parts and add Scroll"
     },
     {
-      "hash": "2f541d3b",
+      "hash": "6ee1ae5a",
       "subject": "feat: apply the decisions to the site and docs"
     },
     {
-      "hash": "b9931085",
+      "hash": "ddce3708",
       "subject": "fix: settle the overnight cross-check"
     },
     {
-      "hash": "704cd538",
-      "subject": "fix: guards, print, demos and strict checks"
+      "hash": "ff7fdc00",
+      "subject": "fix: audit guards, print, demos and strict checks"
     },
     {
-      "hash": "03e7c2db",
+      "hash": "c3d2fde8",
       "subject": "docs: add contents, start paths and site contracts"
     },
     {
-      "hash": "0f6e8b91",
-      "subject": "fix: choices, boards, focus and forced colors"
+      "hash": "c0dd5a19",
+      "subject": "fix: audit choices, boards, focus, forced colors"
     },
     {
-      "hash": "d657a8be",
+      "hash": "66962bd6",
       "subject": "docs: use the molecules on the site"
     },
     {
-      "hash": "0f0b9289",
+      "hash": "2de59fe7",
       "subject": "feat: add Toast, Pager, Avatar and ConfirmDialog"
     },
     {
-      "hash": "644b159a",
+      "hash": "ce84be62",
       "subject": "fix: settle the merged molecules and tree-shaking"
     },
     {
-      "hash": "c827b60f",
-      "subject": "fix: Playground UI and registry entries"
+      "hash": "d1bf4a92",
+      "subject": "fix: audit the Playground UI and registry entries"
     },
     {
-      "hash": "eb417277",
+      "hash": "85d4ef5e",
       "subject": "docs: add accessibility and theming pages"
     },
     {
-      "hash": "d321bde6",
+      "hash": "57308b6a",
       "subject": "feat: pin, compare and share Playground previews"
     },
     {
-      "hash": "6580d726",
+      "hash": "88a05b9a",
       "subject": "feat: add five molecules from the apps"
     },
     {
-      "hash": "f3948968",
-      "subject": "fix: primitives, RTL, site shell, table and theme"
+      "hash": "fdfa1ae0",
+      "subject": "fix: audit primitives, RTL, shell, table, theme"
     },
     {
-      "hash": "43906949",
+      "hash": "c03a9f70",
       "subject": "docs: correct the foundations and dialog pages"
     },
     {
-      "hash": "4896dcc2",
-      "subject": "fix: inputs, date pickers, demos and lint rules"
+      "hash": "d7f8bcdc",
+      "subject": "fix: audit inputs, date pickers, demos and lint"
     },
     {
-      "hash": "7671ddd5",
+      "hash": "42faba1d",
       "subject": "feat: search the site with a command palette"
     },
     {
-      "hash": "1c0055ca",
+      "hash": "fe745e76",
       "subject": "test: settle the checks after the first merges"
     },
     {
-      "hash": "2e9adf13",
+      "hash": "82c235eb",
       "subject": "feat: add Tabs and Toolbar"
     },
     {
-      "hash": "abcf43b6",
+      "hash": "8fd06685",
       "subject": "feat: reopen the Molecules layer with Notice"
     },
     {
-      "hash": "c0e326ed",
+      "hash": "1bc2c31f",
       "subject": "feat: add NEW and MOD badges to the site"
     }
   ]

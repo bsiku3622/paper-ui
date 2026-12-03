@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 
 import { openPlayground } from "../support/harness";
 
+// With defaultValue off the calendar opens on today's month, so the tests that switch it off fix today in November.
+const TODAY = new Date("2026-11-20T12:00:00Z");
+
 test("[components.range-calendar.band] draws one continuous band across two week rows, with the end days solid and their inner corners square", async ({ page }) => {
   await openPlayground(page, "range-calendar", "RangeCalendar");
   const bands = page.locator("[data-preview-background] [data-part=range]");
@@ -21,6 +24,7 @@ test("[components.range-calendar.band] draws one continuous band across two week
 });
 
 test("[components.range-calendar.preview] previews the band up to the hovered day while the end is pending", async ({ page }) => {
+  await page.clock.setFixedTime(TODAY);
   await openPlayground(page, "range-calendar", "RangeCalendar");
   await page.getByRole("switch", { name: /^defaultValue/ }).click();
   await expect(page.locator("[data-preview-background] [data-part=range]")).toHaveCount(0);
@@ -32,6 +36,7 @@ test("[components.range-calendar.preview] previews the band up to the hovered da
 });
 
 test("[components.date-range-picker.pick] stays open for the start, then closes on the end with the period in the trigger and focus back on it", async ({ page }) => {
+  await page.clock.setFixedTime(TODAY);
   await openPlayground(page, "date-range-picker", "DateRangePicker");
   await page.getByRole("switch", { name: /^defaultValue/ }).click();
   const trigger = page.getByRole("button", { name: /^(기간|Dates)$/ });
