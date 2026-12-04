@@ -1325,6 +1325,10 @@
   ],
   "commits": [
     {
+      "hash": "2bc7fc88",
+      "subject": "test: pin today in the range picker tests"
+    },
+    {
       "hash": "6919cd43",
       "subject": "ci: run e2e per browser and split the route crawl"
     },

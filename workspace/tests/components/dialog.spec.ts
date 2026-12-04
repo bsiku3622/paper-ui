@@ -77,6 +77,7 @@ test("[components.dialog.actions] gathers the actions in a row at the end, or st
 test("[components.dialog.close-button] puts a close icon button named Close beside the title, and it closes the dialog", async ({ page }) => {
   await page.getByTestId("rename-open").click();
   const dialog = page.getByTestId("rename-dialog");
+  await expect(dialog).not.toHaveAttribute("data-presence", /.+/);
   const close = dialog.getByRole("button", { name: "Close", exact: true });
   const title = (await dialog.getByRole("heading", { name: "Rename file" }).boundingBox())!;
   const button = (await close.boundingBox())!;
