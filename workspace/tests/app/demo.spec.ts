@@ -104,8 +104,7 @@ test("the window scrolls and the dashboard's sidebar stands still beside it, a g
   const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
   const before = await boxOf(sidebar);
   expect(before.height + before.y * 2).toBe(500);
-  await page.evaluate(() => window.scrollTo(0, 300));
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(300);
+  await expect.poll(() => page.evaluate(() => { window.scrollTo(0, 300); return window.scrollY; })).toBe(300);
   const after = await boxOf(sidebar);
   expect(after.y).toBe(before.y);
   expect(after.height).toBe(before.height);

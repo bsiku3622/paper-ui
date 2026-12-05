@@ -214,8 +214,14 @@ test("a Field and a Button side by side share one height and one centre line", a
   const button = group.getByTestId("align-button");
   await expectStyle(field, height("md"));
   await expectStyle(button, height("md"));
-  const centre = (target: Locator) => target.evaluate((element) => element.getBoundingClientRect().top + element.getBoundingClientRect().height / 2);
-  expect(await centre(field)).toBeCloseTo(await centre(button), 0);
+  const centres = await group.evaluate((element) => {
+    const centre = (id: string) => {
+      const box = element.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect();
+      return box.top + box.height / 2;
+    };
+    return { field: centre("align-field"), button: centre("align-button") };
+  });
+  expect(centres.field).toBeCloseTo(centres.button, 0);
 });
 
 test("the Field specimens show their adornments and the password toggle", async ({ page }) => {

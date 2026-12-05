@@ -1325,6 +1325,10 @@
   ],
   "commits": [
     {
+      "hash": "d73b3649",
+      "subject": "test: let the dialog settle before measuring"
+    },
+    {
       "hash": "2bc7fc88",
       "subject": "test: pin today in the range picker tests"
     },

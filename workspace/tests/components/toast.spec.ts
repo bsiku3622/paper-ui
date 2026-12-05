@@ -34,10 +34,9 @@ test("[components.toast.region] is a region named Notifications only while a not
   const gutter = SHAPE_SOURCE.space.lg;
   expect(Math.round(1024 - (box.x + box.width))).toBe(0);
   expect(Math.round(800 - (box.y + box.height))).toBe(0);
-  const card = (await stack(page).locator("> *").first().boundingBox())!;
-  expect(Math.round(1024 - (card.x + card.width))).toBe(gutter);
-  await expect.poll(async () => { const box = (await stack(page).locator("> *").first().boundingBox())!; return Math.round(800 - (box.y + box.height)); }).toBe(gutter);
-  expect(card.width).toBeLessThanOrEqual(SHAPE_SOURCE.measure.xs);
+  const card = stack(page).locator("> *").first();
+  await expect.poll(async () => { const box = (await card.boundingBox())!; return [Math.round(1024 - (box.x + box.width)), Math.round(800 - (box.y + box.height))]; }).toEqual([gutter, gutter]);
+  expect((await card.boundingBox())!.width).toBeLessThanOrEqual(SHAPE_SOURCE.measure.xs);
 });
 
 test("[components.toast.region] centres the stack when the placement is bottom", async ({ page }) => {

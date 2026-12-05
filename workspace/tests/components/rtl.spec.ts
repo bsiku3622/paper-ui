@@ -104,6 +104,7 @@ test.describe("a wide screen", () => {
     await rtl(page);
     await page.getByTestId("rename-open").click();
     const dialog = page.getByTestId("rename-dialog");
+    await expect(dialog).not.toHaveAttribute("data-presence", /.+/);
     const title = (await dialog.getByRole("heading", { name: "Rename file" }).boundingBox())!;
     const button = (await dialog.getByRole("button", { name: "Close", exact: true }).boundingBox())!;
     expect(button.x + button.width).toBeLessThan(title.x + 1);
